@@ -45,7 +45,7 @@
             "image_tablet": "shopify://shop_images/Home-Banner-_US-3_1.jpg",
             "image_mobile": "shopify://shop_images/Home-Banner-_US-2_2.jpg",
             "heading": "Enjoy 20% off selected spas \n<br> + big savings on accessories.",
-            "heading_size": "title-md",
+            "heading_size": "title-sm",
             "heading_tag": "h1",
             "secondary_heading": "",
             "secondary_heading_size": "title-xxs",
