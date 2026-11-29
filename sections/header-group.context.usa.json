@@ -18,15 +18,15 @@
       "blocks": {
         "announcement_imVJK": {
           "type": "announcement",
-          "disabled": true,
+          "disabled": false,
           "settings": {
             "icon": "none",
-            "text": "<em><strong>15% off Inflatables  </strong></em>Shop Now",
+            "text": "&nbsp; <em><strong>Black Friday: </strong></em>20% off selected hot tubs &nbsp;",
             "link": "shopify://collections/inflatable-hot-tubs",
-            "header-5b29c9c3e192a4a4a6a439a998663cd4": null,
+            "header-439b07abdfc256f1ad4301a2c74f9ae9": null,
             "hide_icon_mobile": true,
-            "text_mobile": "<em><strong>Labor Day Sale  </strong></em>Shop Now",
-            "header-984940e8632957e6ba7351655b162d2d": null,
+            "text_mobile": "&nbsp; <em><strong>Black Friday: </strong></em>20% off selected hot tubs &nbsp;",
+            "header-b181c1db2b8c16df5966d98557c1cb0f": null,
             "highlighted_text": "text",
             "highlighted_scribble": "circle"
           }
@@ -38,10 +38,10 @@
             "icon": "rocket",
             "text": "<em><strong>Free Wi-Fi Upgrade</strong></em>  on Inflatable Hot Tubs",
             "link": "shopify://collections/inflatable-hot-tubs",
-            "header-1ec4085fcd5009e2a611881f83d31204": null,
+            "header-38e4c360cec5215e2fadc21ab01e3f42": null,
             "hide_icon_mobile": true,
             "text_mobile": "<em><strong>5% off  </strong></em>All Hot Tubs",
-            "header-e2d36e8bf0f2db2b18e03241b0f1f2db": null,
+            "header-e6edbe3a7bc3257656f665f935cbab53": null,
             "highlighted_text": "text",
             "highlighted_scribble": "circle"
           }
@@ -50,7 +50,7 @@
           "disabled": true,
           "settings": {
             "icon": "sale",
-            "text": "Order now and get <em><strong>x48 Filters in the box </strong></em>",
+            "text": "Order now and get <em><strong>x48 Filters in the box&nbsp;</strong></em>",
             "link": "shopify://collections/hot-tub-full-range",
             "highlighted_text": "text"
           }
