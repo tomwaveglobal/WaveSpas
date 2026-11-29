@@ -41,17 +41,17 @@
         "image_rmPQY4": {
           "disabled": false,
           "settings": {
-            "image": "shopify://shop_images/wave_spa_reference_crop_4464x1395_2169e76d-3052-4a31-b497-0972afba9b80.png",
-            "image_tablet": "shopify://shop_images/wave_spa_1023x768_2da5fd66-604e-4035-8879-38a759e9425c.png",
-            "image_mobile": "shopify://shop_images/Golden_Sunset_Hot_Tub_Retreat.png",
-            "heading": "<span style=\"color: #FFFFFF;\">EARLY</span><br>\n    <span style=\"color: #F59E0B;\">BLACK FRIDAY</span><br>\n    <span style=\"color: #FFFFFF;\">ACCESS</span>",
+            "image": "shopify://shop_images/Home-Banner-_US-1_1.jpg",
+            "image_tablet": "shopify://shop_images/Home-Banner-_US-3_1.jpg",
+            "image_mobile": "shopify://shop_images/Home-Banner-_US-2_2.jpg",
+            "heading": "",
             "heading_size": "title-lg tracking-heading",
-            "secondary_heading": "Get ahead of the rush with early savings on inflatable hot tubs.",
+            "secondary_heading": "Enjoy 20% off selected spas \n<br> + big savings on accessories.",
             "secondary_heading_size": "title-xxs",
             "secondary_heading_weight": "font-normal",
             "button_position": "below",
-            "button_label": "Shop Early",
-            "button_link": "shopify://collections/inflatable-hot-tubs",
+            "button_label": "Shop Now",
+            "button_link": "https://wavespas.com/en-us/collections/hot-tub-full-range",
             "button_style": "secondary"
           }
         },
