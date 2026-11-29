@@ -45,15 +45,15 @@
             "image_tablet": "shopify://shop_images/Home-Banner-_US-3_1.jpg",
             "image_mobile": "shopify://shop_images/Home-Banner-_US-2_2.jpg",
             "heading": "Enjoy 20% off selected spas \n<br> + big savings on accessories.",
-            "heading_size": "title-sm",
+            "heading_size": "title-md",
+            "heading_tag": "h1",
             "secondary_heading": "",
             "secondary_heading_size": "title-xxs",
             "secondary_heading_weight": "font-normal",
             "button_position": "below",
             "button_label": "Shop Now",
             "button_link": "https://wavespas.com/en-us/collections/hot-tub-full-range",
-            "button_style": "primary",
-            "heading_tag": "h1"
+            "button_style": "primary"
           }
         },
         "image_9rd3Vt": {
