@@ -16,13 +16,28 @@
     "announcement-bar": {
       "settings": {},
       "blocks": {
-        "announcement-2": {
+        "announcement_iKatL": {
+          "type": "announcement",
           "disabled": true,
           "settings": {
+            "icon": "none",
+            "text": "Welcome to our store",
+            "link": "",
+            "header-2bf9fa72f459a6df949b2456044fd6fa": null,
+            "hide_icon_mobile": true,
+            "text_mobile": "",
+            "header-5610d9e3a9cf96e0e898ade1f44f6184": null,
+            "highlighted_text": "none",
+            "highlighted_scribble": "circle"
+          }
+        },
+        "announcement-2": {
+          "disabled": false,
+          "settings": {
             "icon": "sale",
-            "text": "<em><strong>15% off all hot tubs </strong></em>+ Free Starter Kit",
+            "text": "<em><strong>Black Friday: </strong></em>20% off selected hot tubs",
             "link": "https://wavespas.com/collections/hot-tub-full-range",
-            "text_mobile": "<em><strong>15% off all hot tubs  </strong></em>+ Free Starter Kit",
+            "text_mobile": "&nbsp;<em><strong>Black Friday: </strong></em>20% off selected hot tubs&nbsp;",
             "highlighted_text": "text"
           }
         },
@@ -38,11 +53,29 @@
             "text": "<em><strong>BUY NOW, PAY LATER </strong></em>with flexible finance options&nbsp;"
           }
         }
-      }
+      },
+      "block_order": [
+        "announcement_iKatL",
+        "announcement-2",
+        "announcement_mnCMPh",
+        "announcement-1"
+      ]
     },
     "header": {
       "settings": {},
       "blocks": {
+        "mega_menu_tab_63jewV": {
+          "settings": {
+            "menu_title": "Saunas",
+            "button_label": "View All Saunas",
+            "button_link": "shopify://collections/saunas",
+            "tab_target_1": "Saunas",
+            "tab_target_link_1": "shopify://collections/saunas",
+            "tab_group_2": "",
+            "tab_target_2": "Accessories",
+            "tab_target_link_2": "shopify://collections/sauna-accessories"
+          }
+        },
         "mega_menu_tab_RkApqL": {
           "settings": {
             "tab_target_2": "",
@@ -55,18 +88,6 @@
             "tab_target_link_2": "shopify://collections/clearance",
             "tab_target_3": "",
             "tab_target_link_3": ""
-          }
-        },
-        "mega_menu_tab_63jewV": {
-          "settings": {
-            "menu_title": "Saunas",
-            "button_label": "View All Saunas",
-            "button_link": "shopify://collections/saunas",
-            "tab_target_1": "Saunas",
-            "tab_target_link_1": "shopify://collections/saunas",
-            "tab_group_2": "",
-            "tab_target_2": "Accessories",
-            "tab_target_link_2": "shopify://collections/sauna-accessories"
           }
         }
       },
