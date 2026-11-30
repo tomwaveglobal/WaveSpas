@@ -100,3 +100,38 @@
     mo.observe(target, { childList: true, subtree: true });
   })();
 </script>
+{%- assign contona_label = s.button_text | strip -%}
+{%- if contona_label != blank -%}
+  <script>
+    {%- comment -%}
+      Button text. Contona draws the Visualise button inside an open shadow root on
+      <div data-contona-host="room-visualiser"> (label in .ui-sfbtn__label) and takes the
+      words from its own dashboard. Swap them for the block's "Button text" whenever the
+      host appears or Contona redraws it. Blank setting = Contona's label untouched.
+    {%- endcomment -%}
+    (function () {
+      var LABEL = {{ contona_label | json }};
+      var watched = typeof WeakSet === 'function' ? new WeakSet() : null;
+      function apply(host) {
+        var root = host.shadowRoot;
+        if (!root) return;
+        var el = root.querySelector('.ui-sfbtn__label');
+        if (el && el.textContent !== LABEL) el.textContent = LABEL;
+        var btn = root.querySelector('.ui-sfbtn');
+        if (btn && btn.hasAttribute('aria-label') && btn.getAttribute('aria-label') !== LABEL) btn.setAttribute('aria-label', LABEL);
+        if (watched && !watched.has(root)) {
+          watched.add(root);
+          new MutationObserver(function () { apply(host); }).observe(root, { childList: true, subtree: true, characterData: true });
+        }
+      }
+      function scan() {
+        document.querySelectorAll('[data-contona-host="room-visualiser"]').forEach(apply);
+      }
+      scan();
+      {%- comment -%} Not debounced, so the swap lands before paint and Contona's words don't flash. {%- endcomment -%}
+      new MutationObserver(scan).observe(document.documentElement, { childList: true, subtree: true });
+      {%- comment -%} In case the shadow root is attached after the host is inserted. {%- endcomment -%}
+      [1000, 3000, 6000].forEach(function (ms) { setTimeout(scan, ms); });
+    })();
+  </script>
+{%- endif -%}
