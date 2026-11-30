@@ -188,13 +188,14 @@
     width: 56px;
     height: 56px;
     border-radius: 10px;
-    /* Soft grey behind the image on unselected tiles, white on the chosen one. The packshots have white
-       backgrounds; multiply blends them into whichever grey or white sits behind, so there's no hard
-       white box. Opaque on purpose: multiply needs a solid backdrop inside the faded sold-out tile. */
-    background: #f1f1f1;
+    /* Matches the tile: white on available tiles and the chosen one, soft grey on unselected sold-out
+       tiles (which are grey themselves). The packshots have white backgrounds; multiply blends them into
+       whatever sits behind, so there's no hard white box. Opaque on purpose: multiply needs a solid
+       backdrop inside the faded sold-out tile. */
+    background: #fff;
     transition: background-color 0.18s ease;
   }
-  .product__info .vpa[data-vpa-root] .vpa__choices--tile .vpa__tile:has(input:checked) .vpa__tile-media { background: #fff; }
+  .product__info .vpa[data-vpa-root] .vpa__choices--tile .vpa__tile:is(.vpa__tile--sold-out, .vpa__choice--unavailable):not(:has(input:checked)) .vpa__tile-media { background: #f1f1f1; }
   .product__info .vpa[data-vpa-root] .vpa__choices--tile .vpa__tile-media img { width: 100%; height: 100%; object-fit: contain; mix-blend-mode: multiply; }
   .product__info .vpa[data-vpa-root] .vpa__tile:is(.vpa__tile--sold-out, .vpa__choice--unavailable) .vpa__tile-media { filter: grayscale(0.6); }
   @media screen and (min-width: 768px) {
