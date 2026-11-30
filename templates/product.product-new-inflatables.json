@@ -15,6 +15,7 @@
         "contona_button_design_Pnnc69": {
           "type": "contona_button_design",
           "settings": {
+            "button_text": "See how it fits",
             "bg_color": "#ffffff",
             "text_color": "#000000",
             "radius": 40,
