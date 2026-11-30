@@ -11,7 +11,8 @@
   step is a soft panel and, as before, only appears once every option is chosen.
   Buttons: buy button (theme default black) full width, with Contona's "Visualise in Garden" and Restock
   Rocket's "Notify me when available" side by side underneath, styled to match it. Whichever of the two
-  is on its own takes the full width.
+  is on its own takes the full width. On pre-order (saunas) it's the same shape: Pre-Order full width, then
+  Visualise and Restock Rocket's "Expected Delivery" note side by side as matching pills.
 
   {% render 'wave-fy27-buy-box' %}
 {%- enddoc -%}
@@ -266,7 +267,7 @@
     --ctn-border: rgb(var(--color-button-background, 0 0 0)) !important;
   }
   .product__info .buy-buttons > contona-slot > [data-contona-host] { grid-column: auto; margin: 0 !important; }
-  .product__info .buy-buttons > .restock-rocket-button-container { margin: 0 !important; min-width: 0; }
+  .product__info .buy-buttons > .restock-rocket-button-container { margin: 0 !important; min-width: 0; order: 2; }
   .product__info .buy-buttons .restock-rocket-button {
     width: 100% !important;
     min-height: 60px !important;
@@ -282,9 +283,51 @@
     font-weight: 600 !important;
     line-height: 1.2 !important;
   }
+  /* Pre-order (saunas): here Contona's <contona-slot> wraps the whole buttons block, and Restock Rocket puts
+     its "Pre-order | Expected Delivery" note either inside that slot or straight after it, depending on which
+     app loads first. So the form is the grid and the wrappers in between are flattened (display: contents):
+     Pre-Order full width, Visualise bottom left, the delivery note bottom right as a matching pill
+     (Restock Rocket sets its bg/radius inline). The form's other children are hidden inputs. */
+  .product__info form.product-form:has(> contona-slot > .product-form__buttons) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--sp-3);
+  }
+  .product__info form.product-form > contona-slot:has(> .product-form__buttons),
+  .product__info form.product-form > contona-slot > .product-form__buttons,
+  .product__info form.product-form > contona-slot > .product-form__buttons > .buy-buttons { display: contents !important; }
+  .product__info contona-slot > .product-form__buttons > :is(.product-form__error-message, .buy-buttons > *) { grid-column: 1 / -1; }
+  .product__info contona-slot > .product-form__buttons > .buy-buttons > .restock-rocket-button-container { grid-column: auto; order: 2; }
+  .product__info contona-slot > [data-contona-host] { grid-column: auto; order: 1; margin: 0 !important; }
+  .product__info form.product-form .restock-rocket-preorder-description {
+    order: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    min-height: 60px;
+    margin: 0 !important;
+    padding: 0 var(--sp-4) !important;
+    border-radius: var(--buttons-radius, 999px) !important;
+    background: rgb(var(--color-button-background, 0 0 0)) !important;
+  }
+  .product__info form.product-form .restock-rocket-preorder-description .preorder-detail-item { align-items: center; gap: 8px; }
+  .product__info form.product-form .restock-rocket-preorder-description :is(.preorder-detail-item, .preorder-detail-text) {
+    color: rgb(var(--color-button-text, 255 255 255)) !important;
+    font-family: var(--font-body-family) !important;
+    font-size: 15px !important;
+    font-weight: 600 !important;
+    line-height: 1.2 !important;
+    text-align: center;
+  }
+  /* Only one of the pair there (in stock: no note; no Contona button): it takes the full width */
+  .product__info form.product-form:not(:has(.restock-rocket-preorder-description, .restock-rocket-button)) contona-slot > [data-contona-host],
+  .product__info form.product-form:not(:has(contona-slot > [data-contona-host]:not([hidden]))) :is(.restock-rocket-preorder-description, .restock-rocket-button-container) {
+    grid-column: 1 / -1;
+  }
   /* Phones: too narrow for two buttons side by side without wrapping, so all three stack full width */
   @media screen and (max-width: 599px) {
-    .product__info .buy-buttons.grid { grid-template-columns: minmax(0, 1fr); }
+    .product__info .buy-buttons.grid,
+    .product__info form.product-form:has(> contona-slot > .product-form__buttons) { grid-template-columns: minmax(0, 1fr); }
   }
   /* On its own (in stock: no Notify me; no Contona button: Notify me alone), take the full width */
   .product__info .buy-buttons:not(:has(> .restock-rocket-button-container .restock-rocket-button)) > contona-slot > [data-contona-host],
