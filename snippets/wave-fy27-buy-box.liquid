@@ -171,6 +171,31 @@
   }
   .product__info .vpa[data-vpa-root] .vpa__chip .icon { display: none; }
 
+  {%- if template.suffix == 'product-sauna-fy27' -%}
+  /* Saunas: the size tile shows the variant's packshot on the right (name, price and date on the left).
+     Spas keep media hidden: their size tiles would pick up the colour variant's image. Tiles for
+     variants without an image render no media element, so they stay text-only. */
+  .product__info .vpa[data-vpa-root] .vpa__choices--tile .vpa__tile-body:not(.vpa__tile-body--no-media) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 12px;
+    align-items: center;
+  }
+  .product__info .vpa[data-vpa-root] .vpa__choices--tile .vpa__tile-media {
+    display: block !important;
+    order: 2;
+    width: 56px;
+    height: 56px;
+    border-radius: 10px;
+    background: transparent;
+  }
+  .product__info .vpa[data-vpa-root] .vpa__choices--tile .vpa__tile-media img { width: 100%; height: 100%; object-fit: contain; mix-blend-mode: multiply; }
+  .product__info .vpa[data-vpa-root] .vpa__tile:is(.vpa__tile--sold-out, .vpa__choice--unavailable) .vpa__tile-media { opacity: 0.45; filter: grayscale(0.5); }
+  @media screen and (min-width: 768px) {
+    .product__info .vpa[data-vpa-root] .vpa__choices--tile .vpa__tile-media { width: 76px; height: 76px; }
+  }
+  {%- endif -%}
+
   /* ═══ Out of stock ═══
      Swatches: faded and crossed through in grey. Tiles (sold out, or not available with the choices so
      far): soft grey with faint text and no border. */
