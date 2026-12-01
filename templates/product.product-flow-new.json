@@ -377,7 +377,7 @@
       ],
       "settings": {
         "enable_sticky_info": true,
-        "media_size": 60,
+        "media_size": 66,
         "gallery_layout": "scroll",
         "thumbnail_position": "below",
         "image_ratio": "square",
@@ -649,18 +649,18 @@
           "type": "back_to_top",
           "settings": {}
         },
-        "nav_item_pM68Hf": {
-          "type": "nav_item",
-          "settings": {
-            "title": "Tech Specs",
-            "target_id": "product-details"
-          }
-        },
         "nav_item_yXJLBm": {
           "type": "nav_item",
           "settings": {
             "title": "Description",
             "target_id": "collage"
+          }
+        },
+        "nav_item_pM68Hf": {
+          "type": "nav_item",
+          "settings": {
+            "title": "Tech Specs",
+            "target_id": "product-details"
           }
         },
         "nav_item_running_costs": {
