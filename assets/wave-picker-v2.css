@@ -136,8 +136,7 @@
 .product__info .vpa[data-picker-v2] .vpa__tile-media,
 .product__info .vpa[data-picker-v2] .vpa__tile-info,
 .product__info .vpa[data-picker-v2] .vpa__tile .vpa__tag,
-.product__info .vpa[data-picker-v2] .vpa__discount,
-.product__info .vpa[data-picker-v2] .vpa__tile-price del { display: none !important; }
+.product__info .vpa[data-picker-v2] .vpa__discount { display: none !important; }
 .product__info .vpa[data-picker-v2] .vpa__tile-body { display: block; }
 .product__info .vpa[data-picker-v2] .vpa__tile-text { display: flex; flex-direction: column; gap: 2px; }
 .product__info .vpa[data-picker-v2] .vpa__tile-name {
@@ -152,6 +151,27 @@
   font-weight: var(--font-regular, 400);
   color: var(--wf-muted);
   font-variant-numeric: tabular-nums;
+}
+/* On sale: the price in the sale colour, then the compare-at price struck through in grey with a
+   sale-colour line, as on the main price. Wraps under the price on narrow tiles. */
+.product__info .vpa[data-picker-v2] .vpa__tile-price {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 6px;
+}
+.product__info .vpa[data-picker-v2] .vpa__tile-price:has(del) > span:first-child {
+  color: rgb(var(--color-sale-price));
+  font-weight: var(--font-medium, 500);
+}
+.product__info .vpa[data-picker-v2] .vpa__tile-price del {
+  font-size: 12px;
+  font-weight: var(--font-regular, 400);
+  color: var(--wf-muted);
+  opacity: 1;
+  text-decoration: line-through;
+  text-decoration-color: rgb(var(--color-sale-price));
+  text-decoration-thickness: 1px;
 }
 /* Pre-order date as small grey text, no pill */
 .product__info .vpa[data-picker-v2] .vpa__chip {
@@ -217,6 +237,7 @@
   box-shadow: none;
 }
 .product__info .vpa[data-picker-v2] .vpa__tile:is(.vpa__tile--sold-out, .vpa__choice--unavailable) :is(.vpa__tile-name, .vpa__tile-price, .vpa__chip) { color: var(--wf-faint); }
+.product__info .vpa[data-picker-v2] .vpa__tile:is(.vpa__tile--sold-out, .vpa__choice--unavailable) .vpa__tile-price :is(span, del) { color: var(--wf-faint); text-decoration-color: currentColor; }
 .product__info .vpa[data-picker-v2] .vpa__tile:is(.vpa__tile--sold-out, .vpa__choice--unavailable)::after { content: none; }
 .product__info .vpa[data-picker-v2] .vpa__tile--sold-out .vpa__tile-name,
 .product__info .vpa[data-picker-v2] .vpa__choice--sold-out .vpa__swatch-label { text-decoration: none; }
