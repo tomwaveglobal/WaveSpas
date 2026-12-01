@@ -129,8 +129,53 @@
             "size_chart": ""
           }
         },
+        "variant_picker_v2_MxT7d9": {
+          "type": "variant_picker_v2",
+          "settings": {
+            "show_tile_images": true,
+            "enable_dynamic_variants": true,
+            "show_variant_labels": true,
+            "picker_type": "button",
+            "show_colour_buttons": true,
+            "enable_color_swatches": true,
+            "color_swatch_type": "color",
+            "colour_layout": "spread",
+            "colour_label": "always",
+            "size_chart": "",
+            "step1_label": "Colour",
+            "step2_label": "Size",
+            "step3_label": "Edition",
+            "show_per_tile_chip": true,
+            "pre_order_chip_prefix": "Expected Delivery",
+            "pre_order_chip_trim": "Pre Order\nPre-Order\nPre-order\nPreorder\nShips\nShip\n|\n·",
+            "energy_saving_text": "<p><strong>Includes:</strong> thermal cover, and foam mat for maximum heat retention and lower energy bills.</p>",
+            "addons_enabled": true,
+            "addons_heading": "Optional Add-ons",
+            "addons_optional_label": "Optional",
+            "addons_show_in_stock": true,
+            "addons_show_pre_order": true,
+            "addons_show_out_of_stock": false,
+            "addon_sold_out_label": "Sold out",
+            "addon_text_size": "m",
+            "addon_priority_keywords": "filter,chemical,cover",
+            "addon_match_by_sku_prefix": true,
+            "addon_match_sku_prefix_length": 4,
+            "addon_sku_match_map": "GAR4: GAR4EPSCVRWW\nGAR6: GAR6EPSCVRWW\nTAH4: TAH4EPSCVRWW\nTAH6: TAH6EPSCVRWW\nCOM6: COM6EPSCVRWW\nAEG6: AEG6TCVBLKWW\nATL4: ATL4TCVBLKWW\nATL6: ATL6TCVBLKWW\nPAC4: PAC4TCVBLKWW\nPAC6: PAC6TCVBLKWW",
+            "addon_variant_match_map": "4 Person | 160x70cm: 4 Person, 160\n6 Person | 180x70cm: 6 Person, 180\n8 Person | 200x70cm: 8 Person, 200\n4 Person | 160x60cm: 4 Person, 160\n6 Person | 180x65cm: 6 Person, 180\n4 Person | 180x180cm: 4 Person\n6 Person | 200x200cm: 6 Person\n4 Person: 4 Person\n6 Person: 6 Person\n8 Person: 8 Person",
+            "most_popular_label": "Most Popular",
+            "most_popular_min_stock": 60,
+            "discount_label": "{n}% OFF",
+            "sold_out_label": "Sold Out",
+            "sold_out_hide_discount": false,
+            "prefix_edition_with_size": false,
+            "subscribe_savings_label": "Subscribe & Save",
+            "subscribe_description": "<p>Get this delivered regularly and save on every order. Cancel anytime.</p>",
+            "addon_onetime_label": "No, thanks — one-time only"
+          }
+        },
         "variant_picker_advanced_L6PJbE": {
           "type": "variant_picker_advanced",
+          "disabled": true,
           "settings": {
             "enable_dynamic_variants": true,
             "show_variant_labels": true,
@@ -222,7 +267,7 @@
         "buy_buttons_nBMjqf": {
           "type": "buy_buttons",
           "settings": {
-            "show_quantity_selector": true,
+            "show_quantity_selector": false,
             "show_price": false,
             "show_dynamic_checkout": false,
             "show_gift_card_recipient": true,
@@ -249,69 +294,33 @@
             "liquid": "{%- if localization.market.handle == 'gb' -%}{% render 'wave-finance-options', product: product %}{%- endif -%}"
           }
         },
-        "on_site_message_KFREgF": {
-          "type": "on_site_message",
+        "wave_finance_D4VXHf": {
+          "type": "wave_finance",
           "settings": {
-            "message_custom_icon": "shopify://shop_images/Klarna_paypal.png",
-            "message_icon_width": 100,
-            "message_image_checkbox": true,
-            "message_image_link": "",
-            "message_image_popup_title": "Finance Options",
-            "message": "<p>Starting at #amount* per month</p>",
-            "message_divide_amount": "3",
-            "message_price_range": "100",
-            "message_limit_amount": "100000",
-            "message_background": "#fafafa",
-            "message_text_color": "#00a341"
-          }
-        },
-        "on_site_message_CFpriq": {
-          "type": "on_site_message",
-          "settings": {
-            "message_custom_icon": "shopify://shop_images/DivideBuy.png",
-            "message_icon_width": 100,
-            "message_image_checkbox": true,
-            "message_image_link": "",
-            "message_image_popup_title": "Finance Options",
-            "message": "<p>Starting at #amount* per month</p>",
-            "message_divide_amount": "12",
-            "message_price_range": "100",
-            "message_limit_amount": "100000",
-            "message_background": "#fafafa",
-            "message_text_color": "#00a341"
-          }
-        },
-        "on_site_message_hKD98d": {
-          "type": "on_site_message",
-          "settings": {
-            "message_custom_icon": "shopify://shop_images/Payl8r.png",
-            "message_icon_width": 100,
-            "message_image_checkbox": true,
-            "message_image_link": "https://payl8r.com/retailers/payment-detail?retailer=wavedirec152h2hgw5kf",
-            "message_image_popup_title": "Finance Options",
-            "message": "<p>Starting at #amount* per month</p>",
-            "message_divide_amount": "24",
-            "message_price_range": "100",
-            "message_limit_amount": "100000",
-            "message_background": "#fafafa",
-            "message_text_color": "#00a341"
-          }
-        },
-        "on_site_message_EFzeYN": {
-          "type": "on_site_message",
-          "disabled": true,
-          "settings": {
-            "message_custom_icon": "shopify://shop_images/shop_buttons.png",
-            "message_icon_width": 100,
-            "message_image_checkbox": true,
-            "message_image_link": "",
-            "message_image_popup_title": "Finance Options",
-            "message": "<p>Starting at #amount* per month</p>",
-            "message_divide_amount": "24",
-            "message_price_range": "100",
-            "message_limit_amount": "100000",
-            "message_background": "#fafafa",
-            "message_text_color": "#00a341"
+            "markets": "gb",
+            "title": "Spread the cost",
+            "from_text": "From",
+            "per_month_short": "/month",
+            "subheading": "Over 24 months with Payl8r. Or pay in 3.",
+            "show_label": "See all payment options",
+            "hide_label": "Hide payment options",
+            "calc_label": "Pay over",
+            "calc_months": "months",
+            "calc_payments": "payments",
+            "per_month": "a month",
+            "calc_note": "Sample amounts. Your rate and payments are confirmed when you apply.",
+            "klarna_meta": "Klarna · 3 interest-free payments",
+            "dividebuy_meta": "DivideBuy · 0% interest, subject to status",
+            "payl8r_meta": "Payl8r · from 0.8% a month, subject to status",
+            "details_label": "Details",
+            "plan1_url": "/pages/klarna",
+            "plan2_url": "/pages/dividebuy",
+            "plan3_url": "/pages/payl8r",
+            "payl8r_rate": 0.8,
+            "dividebuy_min": 50,
+            "dividebuy_max": 6000,
+            "legal_1": "Choose your plan at checkout. 18+, UK residents only, subject to status. T&Cs apply.",
+            "legal_2": "Payl8r, powered by Dopple: 0% if repaid in full within 30 days, otherwise interest from 0.8% a month, subject to status. Representative example: borrowing £440.00 over 12 months at a fixed monthly interest rate of 2.50% (30.00% a year). Representative APR 65.5%. Monthly payment £47.67. Total repayable £572.04. Total charge for credit £132.04."
           }
         },
         "liquid_wave_reviews": {
@@ -447,6 +456,7 @@
         "description",
         "product_variations_rEWtef",
         "variant_picker",
+        "variant_picker_v2_MxT7d9",
         "variant_picker_advanced_L6PJbE",
         "variant_pre_order_hC7D4E",
         "inventory",
@@ -455,10 +465,7 @@
         "buy_buttons_nBMjqf",
         "share",
         "liquid_wave_finance",
-        "on_site_message_KFREgF",
-        "on_site_message_CFpriq",
-        "on_site_message_hKD98d",
-        "on_site_message_EFzeYN",
+        "wave_finance_D4VXHf",
         "liquid_wave_reviews",
         "text_7jAC96",
         "product_bundle_tWCDMV",
@@ -472,7 +479,7 @@
       ],
       "settings": {
         "enable_sticky_info": false,
-        "media_size": 66,
+        "media_size": 60,
         "gallery_layout": "scroll",
         "thumbnail_position": "below",
         "image_ratio": "square",
@@ -482,7 +489,7 @@
         "enable_video_autoplay": false,
         "enable_video_looping": true,
         "mobile_layout": "full_width",
-        "image_ratio_mobile": "square",
+        "image_ratio_mobile": "adapt",
         "mobile_thumbnail": true,
         "padding_top": 0,
         "padding_bottom": 32,
@@ -754,6 +761,13 @@
             "target_id": "shopify-section-template--28923892892035__product-details"
           }
         },
+        "nav_item_whatfits": {
+          "type": "nav_item",
+          "settings": {
+            "title": "What Fits",
+            "target_id": "shopify-section-template--28923892892035__compatible_accessories"
+          }
+        },
         "nav_item_QUgAC3": {
           "type": "nav_item",
           "settings": {
@@ -773,13 +787,6 @@
           "settings": {
             "title": "Reviews",
             "target_id": "shopify-section-template--28923892892035__rich_text_XazzCf"
-          }
-        },
-        "nav_item_whatfits": {
-          "type": "nav_item",
-          "settings": {
-            "title": "What Fits",
-            "target_id": "shopify-section-template--28923892892035__compatible_accessories"
           }
         }
       },
@@ -1402,6 +1409,40 @@
         "divider": false,
         "full_width": false,
         "rounded": true
+      }
+    },
+    "compatible_accessories": {
+      "type": "compatible-accessories-v2",
+      "settings": {
+        "product_limit": 12,
+        "columns": 4,
+        "carousel_on_desktop": true,
+        "tab_order": "Filters, Covers, Chemicals, Comfort, Cleaning, Lights, Setup, Spare Parts, Liners",
+        "quick_add": true,
+        "columns_mobile": "1",
+        "swipe_on_mobile": true,
+        "heading": "What fits this hot tub",
+        "heading_size": "title-md",
+        "heading_alignment": "text-left md:items-end md:flex-row",
+        "heading_tag": "h2",
+        "subheading": "Compatible Accessories",
+        "description": "",
+        "highlighted_text": "none",
+        "highlighted_scribble": "circle",
+        "highlighted_reveal": false,
+        "color_text": "",
+        "color_background": "",
+        "gradient_background": "",
+        "color_highlight": "",
+        "gradient_highlight": "",
+        "color_button_text": "",
+        "color_button_background": "",
+        "color_button_gradient": "",
+        "padding_top": 48,
+        "padding_bottom": 48,
+        "divider": false,
+        "full_width": false,
+        "rounded": false
       }
     },
     "rich_text_j33Gc7": {
@@ -2032,32 +2073,6 @@
         "color_button_gradient": "",
         "padding_top": 72,
         "padding_bottom": 72,
-        "divider": false,
-        "full_width": false,
-        "rounded": false
-      }
-    },
-    "compatible_accessories": {
-      "type": "compatible-accessories-v2",
-      "settings": {
-        "product_limit": 12,
-        "columns": 4,
-        "carousel_on_desktop": true,
-        "tab_order": "Filters, Covers, Chemicals, Comfort, Cleaning, Lights, Setup, Spare Parts, Liners",
-        "quick_add": true,
-        "columns_mobile": "1",
-        "swipe_on_mobile": true,
-        "heading": "What fits this hot tub",
-        "heading_size": "title-md",
-        "heading_alignment": "text-left md:items-end md:flex-row",
-        "heading_tag": "h2",
-        "subheading": "Compatible Accessories",
-        "description": "",
-        "highlighted_text": "none",
-        "highlighted_scribble": "circle",
-        "highlighted_reveal": false,
-        "padding_top": 48,
-        "padding_bottom": 48,
         "divider": false,
         "full_width": false,
         "rounded": false
