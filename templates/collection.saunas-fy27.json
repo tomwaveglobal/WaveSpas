@@ -98,7 +98,8 @@
         "padding_bottom": 72,
         "divider": false,
         "full_width": false,
-        "rounded": true
+        "rounded": true,
+        "water_fx_cards": "on"
       }
     },
     "wf_sauna_range": {
