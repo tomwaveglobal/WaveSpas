@@ -122,8 +122,7 @@
         "padding_bottom": 100,
         "divider": true,
         "full_width": true,
-        "rounded": true,
-        "water_fx_cards": "on"
+        "rounded": true
       }
     },
     "images-with-text-overlay": {
