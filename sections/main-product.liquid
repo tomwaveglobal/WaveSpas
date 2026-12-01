@@ -147,15 +147,17 @@
     <div class="featured-product product product--{{ section.settings.gallery_layout }}{% if media_count == 0 %} no-media{% endif %} flex flex-col items-start lg:grid gap-5 w-full relative">
       {%- if media_count > 0 -%}
         <div class="product__gallery-container{% if section.settings.enable_sticky_info %} lg:sticky{% endif %} flex flex-col gap-0 md:gap-8 relative w-full">
-          {%- comment -%} FY27 collection label (Lite / Lush / Luxe): the gallery places it top right of the hero image in every layout {%- endcomment -%}
-          {%- liquid
-            assign tier_label = blank
-            if template.suffix == 'product-flow-new'
-              capture tier_label
-                render 'wave-collection-colour', product: product, part: 'label'
-              endcapture
-            endif
-          -%}
+          {%- comment -%}
+            Overlays for the hero image: product badges top left, FY27 collection label (Lite / Lush / Luxe) top right.
+            The gallery renders them inside the hero image, so they stay on it in every layout and follow the
+            sticky preview. Variant changes re-render the gallery, which refreshes the badges.
+          {%- endcomment -%}
+          {%- capture hero_overlay -%}
+            {%- render 'product-badges', product: product, use_variant: true, show_save_amount: true, save_type: 'percentage', class: 'z-2 absolute top-0 left-0 grid gap-3 p-4' -%}
+            {%- if template.suffix == 'product-flow-new' -%}
+              {%- render 'wave-collection-colour', product: product, part: 'label' -%}
+            {%- endif -%}
+          {%- endcapture -%}
           {%- render 'product-media-gallery',
             product: product,
             product_id: product.id,
@@ -175,12 +177,8 @@
             first_3d_model: first_3d_model,
             product_form_id: product_form_id,
             contona_anchor: contona_block,
-            tier_label: tier_label
+            hero_overlay: hero_overlay
           -%}
-
-          <div id="BadgesOverlay-{{ section.id }}-{{ product.id }}">
-            {%- render 'product-badges', product: product, use_variant: true, show_save_amount: true, save_type: 'percentage', class: 'z-2 absolute top-0 left-0 grid gap-3 p-4' -%}
-          </div>
 
 
 

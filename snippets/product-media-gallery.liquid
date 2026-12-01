@@ -5,7 +5,7 @@
 
   @param {object} product - Shopify product object with media collection
   @param {object} [contona_anchor] - When truthy, renders the Contona Room Visualiser anchor on the first image
-  @param {string} [tier_label] - Rendered HTML of the FY27 collection label, placed top right of the hero image
+  @param {string} [hero_overlay] - Rendered HTML laid over the hero image (product badges, FY27 collection label)
   @param {string} product_form_id - Form ID for variant media switching
   @param {string} product_id - Product identifier for component targeting
   @param {string} section_id - Section identifier for namespacing
@@ -185,7 +185,7 @@
           {%- endif -%}
           {%- comment -%} Contona Room Visualiser anchor — overlays the top-right of this (the xl sticky preview / first image), mirroring the Free Cleaning Kit badge at top-left. {%- endcomment -%}
           {%- if contona_anchor -%}<div class="contona-visualiser-anchor" data-contona-anchor></div>{%- endif -%}
-          {%- if tier_label != blank -%}{{ tier_label }}{%- endif -%}
+          {%- if hero_overlay != blank -%}{{ hero_overlay }}{%- endif -%}
         </div>
       </sticky-element>
     {%- endif -%}
@@ -221,7 +221,7 @@
               autoplay: enable_video_autoplay,
               loop: enable_video_looping,
               contona_anchor: contona_anchor,
-              tier_label: tier_label
+              hero_overlay: hero_overlay
             -%}
           {%- endif -%}
 
