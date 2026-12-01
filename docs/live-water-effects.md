@@ -20,7 +20,7 @@ With both off, the page is byte-for-byte what it was: no script, no markup.
 
 | Setting | What it does | Default |
 | --- | --- | --- |
-| Live water: bubble style | Real bubbles (clusters of clear domes welling up and popping, hardly any scattered specks), Foam and shimmer (the app's white froth), Fine fizz (many small bubbles), Rolling boil (big, bold bubbles) | Real bubbles |
+| Live water: bubble style | Foam and shimmer (the app's approved look), Real bubbles (clear domes welling up and popping), Fine fizz (many small bubbles), Rolling boil (big, bold bubbles) | Foam and shimmer |
 | Live water: bubble amount | 0–300 %: how much foam and boiling. 0 % is a still surface with steam only | 100 % |
 | Live water: bubble speed | 50–200 %: how fast the water churns and the steam rises | 100 % |
 | Live water: steam amount | 0–300 %: how much steam. 0 % switches steam off | 100 % |
@@ -29,7 +29,7 @@ They are per template, like the on/off switch. The snippet passes them to the ov
 
 ## What decides whether a photo animates
 
-The script carries one water outline per photo (where the water is, as fractions of the square photo), keyed by the photo's **Shopify file name**, e.g. `Garda_Lush_2027_Charcoal.jpg`. A photo whose file name is not in that list shows no effect, so lifestyle shots stay plain. Shopify's size suffixes (`_800x`, `?width=800`) are ignored when matching.
+The script carries one water outline per photo, keyed by the photo's **Shopify file name**. An outline is the traced inner water line of the shell (a polygon in fractions of the square photo) plus a four-corner quad that gives the water's perspective; the effect is clipped to the traced line and fades out over the last 2 % before it, so no edge shows, e.g. `Garda_Lush_2027_Charcoal.jpg`. A photo whose file name is not in that list shows no effect, so lifestyle shots stay plain. Shopify's size suffixes (`_800x`, `?width=800`) are ignored when matching.
 
 Photos mapped today (18): the hero photos of the Adriatic, Aegean, Atlantic (Lite, Lush Marble, dark grey), Caspian, Como, Garda (2027 charcoal, Breton, charcoal black), Ontario, Pacific (Lite grey, Lush teal, navy) and Tahoe (Lite, graphite grey).
 
@@ -43,8 +43,8 @@ The match is on the file name, so:
 
 To map a photo (a few minutes, in the app repo):
 
-1. Add the photo's CDN key to `app/src/features/spa/photoFrames.json` if it is not there, then run `python3 -E -P dev/tools/photo-water.py --photos DIR --out DIR`. It fetches the photo at 800 px, finds the water automatically and writes an overlay image per photo to check by eye.
-2. If the automatic outline is off, add a manual override in that tool (four corners back-left, back-right, front-right, front-left; `ellipse` for round tubs; occluders for headrests) and re-run.
+1. Add the photo's CDN key to `app/src/features/spa/photoFrames.json` if it is not there, then run `python3 -E -P dev/tools/photo-water.py --photos DIR --out DIR` (needs Pillow). It fetches the photo at 800 px, finds the water automatically, traces its outline and writes an overlay image per photo to check by eye (traced line in blue, quad in red).
+2. If the automatic outline is off, add a manual override in that tool: a traced `poly` or an `inscribe` polygon for octagons, the four-corner `quad` (back-left, back-right, front-right, front-left), `ellipse` for round tubs, occluders for headrests. Photos that share a render share an entry. Re-run.
 3. Rebuild and copy the script into this theme: `web/build.sh ../WaveSpas/assets/wave-water-fx.js` (type-checks, bundles, prints the gzipped size), then push the theme.
 
 Tip: with `window.__wfxDebug = true` in the browser console before the page loads, the script logs any error it would otherwise swallow, and `window.__wfxStats` holds per-frame timings.
