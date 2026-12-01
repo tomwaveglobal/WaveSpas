@@ -181,15 +181,17 @@
   @media screen and (min-width: 768px) {
     .wfin .wfin__eyebrow { font-size: var(--text-lg); }
   }
-  .wfin .wfin__headline { display: flex; align-items: baseline; gap: 0.3rem; margin: 0; font-size: var(--text-sm); line-height: 1; }
-  .wfin .wfin__headline strong { font-size: 1.5rem; font-weight: 600; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; }
-  .wfin .wfin__per { margin-inline-start: -0.2rem; font-size: var(--text-sm); font-weight: 500; }
-  .wfin .wfin__sub { margin: 0.35rem 0 0; font-size: var(--text-sm); line-height: 1.4; color: rgb(var(--color-foreground) / 0.65); }
-  .wfin .wfin__toggle { display: inline-flex; align-items: center; gap: 0.3rem; margin-top: 0.6rem; font-size: var(--text-sm); font-weight: 500; color: rgb(var(--color-foreground)); text-decoration: none; }
+  /* Type scale: 24 for the monthly figure (one style, here and in the calculator), 18 heading, 16 body,
+     14 secondary, 12 small print; all text near-black. */
+  .wfin .wfin__headline { display: flex; align-items: baseline; gap: 0.3rem; margin: 0; font-size: 16px; line-height: 1; }
+  .wfin .wfin__headline strong { font-size: 24px; font-weight: 600; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; }
+  .wfin .wfin__per { margin-inline-start: -0.2rem; font-size: 16px; font-weight: 400; }
+  .wfin .wfin__sub { margin: 0.35rem 0 0; font-size: 14px; line-height: 1.4; color: rgb(var(--color-foreground)); }
+  .wfin .wfin__toggle { display: inline-flex; align-items: center; gap: 0.3rem; margin-top: 0.6rem; font-size: 16px; font-weight: 500; color: rgb(var(--color-foreground)); text-decoration: none; }
   .wfin .wfin__chev { width: 12px; height: 12px; transition: transform 0.2s; }
   .wfin .wfin__panel[open] .wfin__chev { transform: rotate(180deg); }
   .wfin .wfin__body { display: grid; gap: var(--sp-2); padding: var(--sp-4) 0 0; }
-  .wfin .wfin__legal { font-size: 11px; line-height: 1.45; }
+  .wfin .wfin__legal { font-size: 12px; line-height: 1.5; color: rgb(var(--color-foreground)); }
   @media (max-width: 420px) {
     .wfin .wfin__panel { padding: var(--sp-5) var(--sp-4) var(--sp-4); }
     .wfin .wfin__summary { padding: var(--sp-4); }
@@ -199,14 +201,14 @@
   }
   .wfin__calc { margin-bottom: var(--sp-1); padding: 14px 16px; border-radius: 10px; background: rgb(var(--color-foreground) / 0.025); }
   .wfin__calc-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 12px; }
-  .wfin__calc-label { font-size: 14px; font-weight: 600; }
-  .wfin__calc-amount { font-size: 14px; }
-  .wfin__calc-amount strong { font-size: 22px; font-variant-numeric: tabular-nums; }
+  .wfin__calc-label { font-size: 16px; font-weight: 500; }
+  .wfin__calc-amount { font-size: 16px; }
+  .wfin__calc-amount strong { font-size: 24px; font-weight: 600; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; }
   .wfin__calc-range { display: block; width: 100%; margin: 10px 0 4px; accent-color: #000; cursor: pointer; }
-  .wfin__calc-ticks { display: flex; justify-content: space-between; padding: 0 2px; font-size: 12px; color: #71717a; font-variant-numeric: tabular-nums; }
-  .wfin__calc-meta { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 12px; margin: 10px 0 0; font-size: 13px; font-weight: 600; }
-  .wfin .wfin__calc-link { font-size: 13px; font-weight: 500; color: rgb(var(--color-foreground)); text-decoration: underline; text-underline-offset: 3px; background: none; white-space: nowrap; }
-  .wfin__calc-note { margin: 4px 0 0; font-size: 12px; color: #71717a; }
+  .wfin__calc-ticks { display: flex; justify-content: space-between; padding: 0 2px; font-size: 12px; color: rgb(var(--color-foreground)); font-variant-numeric: tabular-nums; }
+  .wfin__calc-meta { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 12px; margin: 10px 0 0; font-size: 14px; font-weight: 500; }
+  .wfin .wfin__calc-link { font-size: 14px; font-weight: 500; color: rgb(var(--color-foreground)); text-decoration: underline; text-underline-offset: 3px; background: none; white-space: nowrap; }
+  .wfin__calc-note { margin: 4px 0 0; font-size: 12px; color: rgb(var(--color-foreground)); }
 </style>
 <script>
   if (!customElements.get('wave-finance')) {

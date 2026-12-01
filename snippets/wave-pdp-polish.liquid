@@ -3,7 +3,8 @@
   it applies everywhere, including templates added later):
   - Price: the compare-at price under the price, and no "Save £x" (also in the sticky bar and the page's
     product tiles)
-  - Short description text: 15px / 1.6
+  - Type scale: six sizes (48/24/18/16/14/12) and one near-black text colour across the buy box
+  - Short description text: 16px / 1.6
   - Gallery: light grey behind the product images, the white-backed photos multiplied onto it (display only)
   - The theme's own variant picker (accessories, robe, subscription templates), styled like Picker V2:
     colour and image swatches at the Concept demo size (40px on phones, growing to 64px) with 5px corners
@@ -36,8 +37,29 @@
     }
   }
 
-  /* ═══ Short description ═══ */
-  .product__info > .product__text p { font-size: 15px; line-height: 1.6; }
+  /* ═══ Type scale (Concept demo audit, Dec 2026) ═══
+     The buy box uses six sizes only: 48 title, 24 price, 18 section headings, 16 body/labels/cards/buttons,
+     14 secondary info (reviews, compare-at, stock), 12 small print. All readable text is one near-black
+     (23 23 23, not pure #000); the only lighter tone is the struck-through compare-at price at 60%. */
+  .product__info {
+    --color-foreground: 23 23 23;
+    --color-price: 23 23 23;
+    color: rgb(var(--color-foreground));
+  }
+  .product__info .product__vendor { font-size: 16px; }
+
+  /* ═══ Short description ═══
+     The block's text colour setting (#000000 in the templates) is written as an inline style; use the
+     near-black instead. */
+  .product__info > .product__text p { font-size: 16px; line-height: 1.6; }
+  .product__info > .product__text p[style*='color'] { color: rgb(var(--color-foreground)) !important; }
+
+  /* ═══ Main price: near-black, regular weight (the struck compare-at price beside it says it's on sale) ═══ */
+  .product__info .product__price .price--on-sale .price__regular {
+    color: rgb(var(--color-foreground));
+    font-weight: var(--font-regular, 400);
+  }
+  .product__info .product__price .price__compare .price__sale { font-size: 16px; }
 
   /* ═══ Gallery: light grey behind the product images (display only) ═══ */
   .product__gallery-container :is(.product__media, .product__thumbnail) { background-color: #f4f4f4; }
@@ -84,7 +106,7 @@
   }
   .product__info .swatches input:is([type=checkbox], [type=radio]):is(:disabled, .disabled) + .label-swatch {
     background: var(--wpp-box-off);
-    color: rgb(var(--color-foreground) / 0.36);
+    color: rgb(var(--color-foreground));
   }
   .product__info .swatches input:is([type=checkbox], [type=radio]):is(:disabled, .disabled) + .label-swatch::before {
     background: linear-gradient(to bottom right, transparent calc(50% - 0.5px), rgb(var(--color-foreground) / 0.2) calc(50% - 0.5px) calc(50% + 0.5px), transparent calc(50% + 0.5px));
