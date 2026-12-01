@@ -18,6 +18,11 @@
   @param {string} [image_ratio_mobile] - Mobile image ratio
   @param {boolean} [image_fill] - Crop images to fill container
   @param {boolean} [hide_variants] - Hide variant-attached images
+  @param {string} [water_fx] - Live water effects: 'metafield' (default), 'on' or 'off' (see wave-water-fx.liquid)
+  @param {number} [water_fx_bubbles] - Live water: bubble amount, % (100 = the app's look)
+  @param {number} [water_fx_speed] - Live water: bubble speed, %
+  @param {number} [water_fx_steam] - Live water: steam amount, %
+  @param {string} [water_fx_style] - Live water: bubble style ('bubbles', 'foam', 'fizz' or 'boil')
   @param {boolean} [enable_video_autoplay] - Auto-play videos
   @param {boolean} [enable_video_looping] - Loop video playback
   @param {boolean} [first_3d_model] - Enable AR/3D viewer
@@ -105,6 +110,7 @@
 {%- endif -%}
 {%- capture sizes -%}(max-width: 767px) calc(100vw - 40px), (max-width: 1023px) calc(100vw - 64px), 75vw{%- endcapture -%}
 
+{%- render 'wave-water-fx', product: product, media: featured_media, water_fx: water_fx, part: 'script' -%}
 <media-gallery
   id="ProductGallery-{{ section_id }}-{{ product_id }}"
   class="product__gallery product__gallery--{{ mobile_layout }} block w-full relative{% if media_count == 1 %} with-only1{% endif %}
@@ -177,6 +183,7 @@
         >
           {%- assign media_alt = featured_media.alt | default: product.title -%}
           {%- render 'media', section_id: section_id, product_id: product_id, media: featured_media, sizes: featured_media_sizes, preload: true, autoplay: enable_video_autoplay, loop: enable_video_looping, media_alt: media_alt -%}
+          {%- render 'wave-water-fx', product: product, media: featured_media, water_fx: water_fx, water_fx_bubbles: water_fx_bubbles, water_fx_speed: water_fx_speed, water_fx_steam: water_fx_steam, water_fx_style: water_fx_style -%}
 
           {%- if image_zoom != 'none' and featured_media.media_type == 'image' -%}
             <button type="button" class="absolute top-0 left-0 w-full h-full flex items-center justify-center" is="media-{{ image_zoom }}-button" aria-label="{{ 'products.media.open_media' | t: index: featured_media.position | escape }}" tabindex="-1">
@@ -211,6 +218,11 @@
               featured_media: featured_media,
               variant_images: variant_images,
               hide_variants: hide_variants,
+              water_fx: water_fx,
+              water_fx_bubbles: water_fx_bubbles,
+              water_fx_speed: water_fx_speed,
+              water_fx_steam: water_fx_steam,
+              water_fx_style: water_fx_style,
               gallery_layout: gallery_layout,
               image_zoom: image_zoom,
               image_fill: image_fill,
@@ -237,6 +249,11 @@
                   featured_media: featured_media,
                   variant_images: variant_images,
                   hide_variants: hide_variants,
+                  water_fx: water_fx,
+                  water_fx_bubbles: water_fx_bubbles,
+                  water_fx_speed: water_fx_speed,
+                  water_fx_steam: water_fx_steam,
+                  water_fx_style: water_fx_style,
                   gallery_layout: gallery_layout,
                   image_zoom: image_zoom,
                   image_fill: image_fill,
@@ -261,6 +278,11 @@
                   featured_media: featured_media,
                   variant_images: variant_images,
                   hide_variants: hide_variants,
+                  water_fx: water_fx,
+                  water_fx_bubbles: water_fx_bubbles,
+                  water_fx_speed: water_fx_speed,
+                  water_fx_steam: water_fx_steam,
+                  water_fx_style: water_fx_style,
                   gallery_layout: gallery_layout,
                   image_zoom: image_zoom,
                   image_fill: image_fill,

@@ -1,0 +1,63 @@
+{%- doc -%}
+  Live water effects (bubbles, moving surface, steam) over a product photo, as in the Wave Spas app.
+  Outputs nothing unless the effect is on for this product; then an overlay element that the
+  wave-water-fx.js asset (one deferred script per page) fills with a <canvas> once the photo has loaded
+  and is on screen. Photos without a water outline in the script (lifestyle shots, unmapped photos) show
+  nothing. Only spas: the product type must contain "Spa"/"Spas"/"Hot Tub" (inflatable, foam, drop-stitch,
+  frame / modular); saunas, spare parts and accessories never get it, whatever the settings say.
+
+  How it is switched on, in this order:
+    water_fx == 'on'         the template's product section forces it on for every spa on that template
+    water_fx == 'off'        the template forces it off
+    otherwise ('metafield')  the product's wave_fx.enabled Boolean metafield decides (default: off)
+
+  @param {object} product - Shopify product object
+  @param {object} media - The media the overlay sits on (only images get one)
+  @param {string} [water_fx] - 'metafield' (default), 'on' or 'off' (the product section's setting)
+  @param {string} [part] - 'script' outputs the deferred <script> once; default outputs the overlay
+  @param {number} [water_fx_bubbles] - Bubble amount, % (blank or 100 = the app's approved look)
+  @param {number} [water_fx_speed] - Bubble speed, % (100 = the app's speed)
+  @param {number} [water_fx_steam] - Steam amount, % (0 = no steam)
+  @param {string} [water_fx_style] - Bubble style: 'bubbles' (default), 'foam' (the app's look), 'fizz' or 'boil'
+
+  @example
+  {% render 'wave-water-fx', product: product, media: media, water_fx: water_fx %}
+{%- enddoc -%}
+
+{%- liquid
+  assign wfx_type = product.type | downcase | strip | prepend: ' '
+  assign wfx_spa = false
+  if wfx_type contains ' spa ' or wfx_type contains ' spas' or wfx_type contains 'hot tub'
+    assign wfx_spa = true
+  endif
+  assign wfx_type_end = wfx_type | slice: -4, 4
+  if wfx_type_end == ' spa'
+    assign wfx_spa = true
+  endif
+  if wfx_type contains 'spare' or wfx_type contains 'sauna'
+    assign wfx_spa = false
+  endif
+
+  assign wfx_on = false
+  if water_fx == 'on'
+    assign wfx_on = true
+  elsif water_fx == 'off'
+    assign wfx_on = false
+  elsif product.metafields.wave_fx.enabled.value == true
+    assign wfx_on = true
+  endif
+-%}
+
+{%- if wfx_spa and wfx_on -%}
+  {%- if part == 'script' -%}
+    <script src="{{ 'wave-water-fx.js' | asset_url }}" defer></script>
+  {%- elsif media.media_type == 'image' -%}
+    {%- assign wfx_file = media.preview_image.src | split: '/' | last -%}
+    <wave-water-fx class="absolute top-0 left-0 w-full h-full pointer-events-none" data-wave-water="{{ wfx_file | escape }}"
+      {%- if water_fx_bubbles != blank %} data-wave-bubbles="{{ water_fx_bubbles }}"{% endif -%}
+      {%- if water_fx_speed != blank %} data-wave-speed="{{ water_fx_speed }}"{% endif -%}
+      {%- if water_fx_steam != blank %} data-wave-steam="{{ water_fx_steam }}"{% endif -%}
+      {%- if water_fx_style != blank %} data-wave-style="{{ water_fx_style }}"{% endif -%}
+      aria-hidden="true"><canvas></canvas></wave-water-fx>
+  {%- endif -%}
+{%- endif -%}

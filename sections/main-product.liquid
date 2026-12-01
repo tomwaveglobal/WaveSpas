@@ -217,6 +217,11 @@
             mobile_thumbnail: section.settings.mobile_thumbnail,
             hide_variants: section.settings.hide_variants,
             hide_first_media: section.settings.hide_first_media,
+            water_fx: section.settings.water_fx,
+            water_fx_bubbles: section.settings.water_fx_bubbles,
+            water_fx_speed: section.settings.water_fx_speed,
+            water_fx_steam: section.settings.water_fx_steam,
+            water_fx_style: section.settings.water_fx_style,
             enable_video_autoplay: section.settings.enable_video_autoplay,
             enable_video_looping: section.settings.enable_video_looping,
             first_3d_model: first_3d_model,
@@ -1529,6 +1534,64 @@
       "default": false,
       "label": "Hide first image / use variant gang media as gallery",
       "info": "When the selected variant has a 'Gang media' metafield set, the gallery shows only those gang_media items (sticky/featured uses the first gang media). Otherwise the first product image is hidden from the gallery. Featured image for collection cards and sharing is unaffected."
+    },
+    {
+      "type": "select",
+      "id": "water_fx",
+      "label": "Live water on product photos (bubbles, moving surface, steam)",
+      "options": [
+        { "value": "metafield", "label": "Per product: follow the product's 'Live water effects' metafield" },
+        { "value": "on", "label": "On for every spa on this template" },
+        { "value": "off", "label": "Off on this template" }
+      ],
+      "default": "metafield",
+      "info": "The same live water as the Wave Spas app, drawn over the product photo. Spas only (inflatable, foam, drop-stitch, frame and modular): saunas, spares and accessories never get it. 'Per product' = switch it on under the product in the admin (Custom data metafield wave_fx.enabled, 'Live water effects'). 'On' overrides the metafield for every spa on this template. Only photos whose file name has a water outline in the script show the effect; new or re-shot photos need mapping once (see docs/live-water-effects.md). Not shown with Reduce Motion on."
+    },
+    {
+      "type": "select",
+      "id": "water_fx_style",
+      "label": "Live water: bubble style",
+      "options": [
+        { "value": "bubbles", "label": "Real bubbles (clusters welling up and popping)" },
+        { "value": "foam", "label": "Foam and shimmer (the app's white froth)" },
+        { "value": "fizz", "label": "Fine fizz (lots of small bubbles)" },
+        { "value": "boil", "label": "Rolling boil (big, bold bubbles)" }
+      ],
+      "default": "bubbles",
+      "info": "The character of the bubbles. Combine with the amount and speed dials below."
+    },
+    {
+      "type": "range",
+      "id": "water_fx_bubbles",
+      "label": "Live water: bubble amount",
+      "min": 0,
+      "max": 300,
+      "step": 10,
+      "unit": "%",
+      "default": 100,
+      "info": "How much foam and boiling. 100% is the look approved for the app; 200% is twice the bubbles, 0% is a still surface with steam only."
+    },
+    {
+      "type": "range",
+      "id": "water_fx_speed",
+      "label": "Live water: bubble speed",
+      "min": 50,
+      "max": 200,
+      "step": 10,
+      "unit": "%",
+      "default": 100,
+      "info": "How fast the water churns and the steam rises. 100% is the app's speed."
+    },
+    {
+      "type": "range",
+      "id": "water_fx_steam",
+      "label": "Live water: steam amount",
+      "min": 0,
+      "max": 300,
+      "step": 10,
+      "unit": "%",
+      "default": 100,
+      "info": "How much steam rises off the water. 0% switches steam off."
     },
     {
       "type": "checkbox",
