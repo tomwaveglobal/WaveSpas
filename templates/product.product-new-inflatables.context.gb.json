@@ -16,18 +16,6 @@
     "main-product": {
       "settings": {},
       "blocks": {
-        "on_site_message_KFREgF": {
-          "disabled": false,
-          "settings": {}
-        },
-        "on_site_message_CFpriq": {
-          "disabled": false,
-          "settings": {}
-        },
-        "on_site_message_hKD98d": {
-          "disabled": false,
-          "settings": {}
-        },
         "liquid_wave_finance": {
           "disabled": true,
           "settings": {}
