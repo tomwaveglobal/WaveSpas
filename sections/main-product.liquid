@@ -2955,7 +2955,7 @@
       "settings": [
         {
           "type": "paragraph",
-          "content": "FY27 look built in (rounded-square swatches, white tiles, add-ons panel). A separate copy of Variant picker (advanced): changing this block or its files doesn't affect templates using the original. Font sizes/weights and badge colours still come from Theme settings → Variant picker (advanced)."
+          "content": "FY27 look built in (rounded-square swatches, white tiles, add-ons panel). Defaults match product-flow-new, so a new copy looks the same. A separate copy of Variant picker (advanced): changing this block or its files doesn't affect templates using the original. Font sizes/weights and badge colours still come from Theme settings → Variant picker (advanced)."
         },
         {
           "type": "checkbox",
@@ -2981,9 +2981,18 @@
           "type": "select",
           "id": "picker_type",
           "options": [
-            { "value": "button", "label": "Button" },
-            { "value": "dropdown", "label": "Dropdown" },
-            { "value": "custom_button", "label": "Custom button" }
+            {
+              "value": "button",
+              "label": "Button"
+            },
+            {
+              "value": "dropdown",
+              "label": "Dropdown"
+            },
+            {
+              "value": "custom_button",
+              "label": "Custom button"
+            }
           ],
           "default": "button",
           "label": "Variant picker type",
@@ -3010,8 +3019,14 @@
           "type": "select",
           "id": "color_swatch_type",
           "options": [
-            { "value": "color", "label": "Colour swatch" },
-            { "value": "variant", "label": "Variant image" }
+            {
+              "value": "color",
+              "label": "Colour swatch"
+            },
+            {
+              "value": "variant",
+              "label": "Variant image"
+            }
           ],
           "default": "color",
           "label": "Swatch type",
@@ -3021,19 +3036,34 @@
           "type": "select",
           "id": "colour_layout",
           "options": [
-            { "value": "wrap",   "label": "Wrap (default — flow left, wrap as needed)" },
-            { "value": "spread", "label": "Spread evenly across the line" }
+            {
+              "value": "wrap",
+              "label": "Wrap (default — flow left, wrap as needed)"
+            },
+            {
+              "value": "spread",
+              "label": "Spread evenly across the line"
+            }
           ],
-          "default": "wrap",
+          "default": "spread",
           "label": "Swatch layout"
         },
         {
           "type": "select",
           "id": "colour_label",
           "options": [
-            { "value": "always", "label": "Always show name" },
-            { "value": "hover",  "label": "Show name on hover only" },
-            { "value": "hidden", "label": "Never show name" }
+            {
+              "value": "always",
+              "label": "Always show name"
+            },
+            {
+              "value": "hover",
+              "label": "Show name on hover only"
+            },
+            {
+              "value": "hidden",
+              "label": "Never show name"
+            }
           ],
           "default": "always",
           "label": "Swatch label",
@@ -3055,19 +3085,19 @@
         {
           "type": "text",
           "id": "step1_label",
-          "default": "Pick your colour",
+          "default": "Colour",
           "label": "Step 1 — Colour"
         },
         {
           "type": "text",
           "id": "step2_label",
-          "default": "Pick your size",
+          "default": "Size",
           "label": "Step 2 — Size"
         },
         {
           "type": "text",
           "id": "step3_label",
-          "default": "Pick your edition",
+          "default": "Edition",
           "label": "Step 3 — Edition / Bundle"
         },
         {
@@ -3083,7 +3113,7 @@
         {
           "type": "text",
           "id": "pre_order_chip_prefix",
-          "default": "Pre-order · ships",
+          "default": "Expected Delivery",
           "label": "Chip prefix"
         },
         {
@@ -3104,7 +3134,7 @@
         {
           "type": "richtext",
           "id": "energy_saving_text",
-          "default": "<p><strong>Includes:</strong> Thermal cover, and foam mat for max heat retention and lower energy bills.</p>",
+          "default": "<p><strong>Includes:</strong> thermal cover, and foam mat for maximum heat retention and lower energy bills.</p>",
           "label": "Energy-Saving info text",
           "info": "Auto-detected — shown on any tile whose value name contains 'energy', 'saving' or 'eco'. Leave blank to disable."
         },
@@ -3126,7 +3156,7 @@
         {
           "type": "text",
           "id": "addons_heading",
-          "default": "Popular Add-Ons",
+          "default": "Optional Add-ons",
           "label": "Heading"
         },
         {
@@ -3175,11 +3205,26 @@
           "label": "Add-on text size",
           "info": "Scales the product name, variant subtitle, and price together. The rest of the picker's typography is unaffected.",
           "options": [
-            { "value": "xs", "label": "Extra small" },
-            { "value": "s",  "label": "Small" },
-            { "value": "m",  "label": "Medium (default)" },
-            { "value": "l",  "label": "Large" },
-            { "value": "xl", "label": "Extra large" }
+            {
+              "value": "xs",
+              "label": "Extra small"
+            },
+            {
+              "value": "s",
+              "label": "Small"
+            },
+            {
+              "value": "m",
+              "label": "Medium (default)"
+            },
+            {
+              "value": "l",
+              "label": "Large"
+            },
+            {
+              "value": "xl",
+              "label": "Extra large"
+            }
           ],
           "default": "m"
         },
@@ -3207,7 +3252,7 @@
         {
           "type": "textarea",
           "id": "addon_sku_match_map",
-          "default": "GAR4: GAR4EPSCVRWW\nGAR6: GAR6EPSCVRWW\nTAH4: TAH4EPSCVRWW\nTAH6: TAH6EPSCVRWW\nCOM6: COM6EPSCVRWW",
+          "default": "GAR4: GAR4EPSCVRWW\nGAR6: GAR6EPSCVRWW\nTAH4: TAH4EPSCVRWW\nTAH6: TAH6EPSCVRWW\nCOM6: COM6EPSCVRWW\nAEG6: AEG6TCVBLKWW\nATL4: ATL4TCVBLKWW\nATL6: ATL6TCVBLKWW\nPAC4: PAC4TCVBLKWW\nPAC6: PAC6TCVBLKWW",
           "label": "Explicit SKU map (spa SKU → add-on SKU)",
           "info": "One mapping per line — `<spa SKU pattern>: <add-on variant SKU>`. Pattern matches the leading characters of the spa variant SKU (e.g. \"GAR4\" matches GAR4CHARATUK, GAR4FLINTATUK, etc.). Longest pattern wins, so you can have both broad (GAR4) and specific (GAR4CHARATUK) entries. Checked BEFORE implicit prefix matching."
         },
@@ -3224,7 +3269,7 @@
         },
         {
           "type": "paragraph",
-          "content": "Badge colours live in Theme settings \u2192 Variant picker (advanced) \u2192 Tags & pills, so they stay consistent across every product template."
+          "content": "Badge colours live in Theme settings → Variant picker (advanced) → Tags & pills, so they stay consistent across every product template."
         },
         {
           "type": "text",
@@ -3236,7 +3281,7 @@
         {
           "type": "number",
           "id": "most_popular_min_stock",
-          "default": 0,
+          "default": 60,
           "label": "Best Seller min stock",
           "info": "Tile must have more than this many units in stock to qualify for the Best Seller badge. 0 = always show (subject to availability)."
         },
@@ -3245,7 +3290,7 @@
           "id": "discount_label",
           "default": "{n}% OFF",
           "label": "% OFF badge text (blank to hide)",
-          "info": "Use {n} where the discount percentage should appear \u2014 e.g. \"{n}% OFF\", \"SAVE {n}%\" or \"-{n}%\". Leave blank to hide the badge on every tile."
+          "info": "Use {n} where the discount percentage should appear — e.g. \"{n}% OFF\", \"SAVE {n}%\" or \"-{n}%\". Leave blank to hide the badge on every tile."
         },
         {
           "type": "text",
@@ -3264,7 +3309,7 @@
         {
           "type": "checkbox",
           "id": "prefix_edition_with_size",
-          "default": true,
+          "default": false,
           "label": "Prefix edition tiles with the size",
           "info": "Edition tiles read \"6 Person Standard\" instead of \"Standard\", taking the size from the selected variant and dropping anything after the \"|\" (so \"6 Person | 185x65cm\" becomes \"6 Person\")."
         },
