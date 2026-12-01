@@ -982,6 +982,30 @@
     // add-ons are checked we route through /cart/add.js. With no add-ons we
     // let the native product-form flow run untouched.
 
+    // Pre-order add-ons: carry the same market-aware pre-order date the PDP
+    // shows (custom.pre_order_date_*) onto the cart line so it appears in the
+    // cart, at checkout and on the order. The pre-order app only writes its
+    // property for the main product form, never for add-ons added here.
+    // Same property name as snippets/pre-order-line-property.liquid.
+    var PRE_ORDER_PROPERTY = 'This item is on pre-order with an expected delivery date of';
+    function addPreOrderProperty(item, addonEl) {
+      var list = addonEl && addonVariants[addonEl.dataset.addonHandle];
+      if (!list) return;
+      for (var i = 0; i < list.length; i++) {
+        if (String(list[i].id) !== String(item.id)) continue;
+        if (addonStockState(list[i]) !== 'preorder') return;
+        var date = String(list[i].preOrder).trim()
+          .replace(/^pre[\s-]?order\s*[|·:\-–]?\s*/i, '')
+          .replace(/^ships?\s*[|·:\-–]?\s*/i, '')
+          .trim();
+        if (date) {
+          item.properties = {};
+          item.properties[PRE_ORDER_PROPERTY] = date;
+        }
+        return;
+      }
+    }
+
     function buildCartItems(form) {
       var qty = 1;
       if (form) {
@@ -996,6 +1020,7 @@
         var wrap = a.closest('.vpa__addon');
         var planSelect = wrap ? wrap.querySelector('.vpa__addon-plan') : null;
         if (planSelect && planSelect.value) item.selling_plan = parseInt(planSelect.value, 10);
+        addPreOrderProperty(item, wrap);
         items.push(item);
       });
       return items;
@@ -1066,6 +1091,7 @@
         var wrap = a.closest('.vpa__addon');
         var planSelect = wrap ? wrap.querySelector('.vpa__addon-plan') : null;
         if (planSelect && planSelect.value) item.selling_plan = parseInt(planSelect.value, 10);
+        addPreOrderProperty(item, wrap);
         addOnItems.push(item);
       });
 
