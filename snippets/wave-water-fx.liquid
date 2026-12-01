@@ -84,6 +84,7 @@
       {%- if wfx_steam != blank %} data-wave-steam="{{ wfx_steam }}"{% endif -%}
       {%- if wfx_style != blank %} data-wave-style="{{ wfx_style }}"{% endif -%}
       {%- if hide_on_hover %} data-wave-hide-on-hover{% endif -%}
+      {%- if context == 'menu' %} data-wave-context="menu"{% endif -%}
       aria-hidden="true"><canvas></canvas></wave-water-fx>
   {%- endif -%}
 {%- endif -%}
