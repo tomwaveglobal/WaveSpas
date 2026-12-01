@@ -42,6 +42,10 @@
     /* !important: Contona sets these inline on the host. It fixes the button at 44px tall; a border in the button colour brings it to 60px like the others */
     --ctn-border-width: 9px !important;
     --ctn-border: rgb(var(--color-button-background, 0 0 0)) !important;
+    /* Contona resets its host (:host { all: initial }), which drops the theme's font smoothing, so its
+       label rendered heavier than the other pills at the same weight. Page styles beat :host, and it inherits in. */
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
   .product__info .buy-buttons > contona-slot > [data-contona-host],
   .product__info .buy-buttons > [data-contona-host] { grid-column: auto; margin: 0 !important; }
