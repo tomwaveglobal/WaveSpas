@@ -200,15 +200,19 @@
                   is being filtered on it has to lead with the same variant or
                   it covers it with the product's default colour.
                 {%- endcomment -%}
+                {%- assign wfx_context = water_fx_context | default: 'card' -%}
+                {%- comment -%} Live water sits inside each slide, so it swipes away with its photo. {%- endcomment -%}
                 {%- if color_variant_matched -%}
                   <div class="media media--height{% unless image_fill %} media--contain{% endunless %} w-full h-full overflow-hidden">
                     {{- featured_media | image_url: width: featured_media.width | image_tag: loading: 'lazy', widths: '180,360,540,720,900,1080', is: 'lazy-image' -}}
+                    {%- render 'wave-water-fx', product: product, media: featured_media, context: wfx_context, section_mode: water_fx_cards -%}
                   </div>
                 {%- endif -%}
                 {%- for media in product_media limit: 4 -%}
                   {%- if color_variant_matched and media.id == featured_media.id -%}{%- continue -%}{%- endif -%}
                   <div class="media media--height{% unless image_fill %} media--contain{% endunless %} w-full h-full overflow-hidden">
                     {{- media | image_url: width: media.width | image_tag: loading: 'lazy', widths: '180,360,540,720,900,1080', is: 'lazy-image' -}}
+                    {%- render 'wave-water-fx', product: product, media: media, context: wfx_context, section_mode: water_fx_cards -%}
                   </div>
                 {%- endfor -%}
               </template>
@@ -217,12 +221,11 @@
 
             {{- featured_media | image_url: width: featured_media.width | image_tag: loading: 'lazy', widths: '180,360,540,720,900,1080', is: 'lazy-image' -}}
             {%- liquid
-              assign wfx_hover = false
-              if show_secondary_image and media_count > 1
-                assign wfx_hover = true
-              endif
-              assign wfx_context = water_fx_context | default: 'card'
-              render 'wave-water-fx', product: product, media: featured_media, context: wfx_context, section_mode: water_fx_cards, hide_on_hover: wfx_hover
+              # with a carousel, the water is in its slides (above); without one, on the main photo
+              unless show_secondary_image and media_count > 1
+                assign wfx_context = water_fx_context | default: 'card'
+                render 'wave-water-fx', product: product, media: featured_media, context: wfx_context, section_mode: water_fx_cards
+              endunless
             -%}
           {%- else -%}
             {%- render 'product-video',
