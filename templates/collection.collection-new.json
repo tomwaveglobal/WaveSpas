@@ -105,7 +105,7 @@
         "divider": true,
         "full_width": true,
         "rounded": true,
-        "water_fx_cards": "on"
+        "water_fx_cards": "off"
       }
     },
     "images-with-text-overlay": {

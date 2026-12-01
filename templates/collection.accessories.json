@@ -133,7 +133,7 @@
         "divider": false,
         "full_width": false,
         "rounded": true,
-        "water_fx_cards": "on"
+        "water_fx_cards": "off"
       }
     },
     "images-with-text-overlay": {
