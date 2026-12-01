@@ -133,7 +133,8 @@
         "padding_bottom": 100,
         "divider": false,
         "full_width": false,
-        "rounded": true
+        "rounded": true,
+        "water_fx_cards": "on"
       }
     },
     "faq_WrpPaW": {

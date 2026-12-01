@@ -503,7 +503,8 @@
         "padding_bottom": 32,
         "divider": false,
         "full_width": true,
-        "rounded": true
+        "rounded": true,
+        "water_fx": "on"
       }
     },
     "ss_product_videos_4_BQjpxE": {

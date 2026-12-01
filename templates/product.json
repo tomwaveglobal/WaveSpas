@@ -345,7 +345,8 @@
         "padding_bottom": 84,
         "divider": false,
         "full_width": true,
-        "rounded": false
+        "rounded": false,
+        "water_fx": "on"
       }
     },
     "ss_product_videos_4_7AB3WP": {

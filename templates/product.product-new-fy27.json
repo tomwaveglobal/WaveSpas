@@ -490,7 +490,8 @@
         "padding_bottom": 32,
         "divider": false,
         "full_width": true,
-        "rounded": true
+        "rounded": true,
+        "water_fx": "on"
       }
     },
     "scroll_spy": {

@@ -129,7 +129,8 @@
         "padding_bottom": 52,
         "divider": false,
         "full_width": true,
-        "rounded": false
+        "rounded": false,
+        "water_fx": "on"
       }
     },
     "help-drawer": {

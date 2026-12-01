@@ -1222,7 +1222,8 @@
         "padding_top": 32,
         "padding_bottom": 32,
         "full_width": true,
-        "rounded": true
+        "rounded": true,
+        "water_fx_cards": "on"
       }
     }
   },

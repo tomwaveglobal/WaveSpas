@@ -484,7 +484,8 @@
         "padding_bottom": 32,
         "divider": false,
         "full_width": true,
-        "rounded": true
+        "rounded": true,
+        "water_fx": "on"
       }
     },
     "17840224521f0f53e5": {
