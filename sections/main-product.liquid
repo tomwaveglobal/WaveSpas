@@ -150,8 +150,41 @@
 {%- render 'wave-fy27-buy-box' -%}
 {%- comment -%} product-flow-new's price, description, gallery and theme-picker polish on every template {%- endcomment -%}
 {%- render 'wave-pdp-polish' -%}
-{%- if contona_block == blank -%}
-  {%- render 'contona-button-text', label: 'See how it fits' -%}
+{%- comment -%}
+  Contona's Visualise button only on spas and saunas. Contona's loader runs on every page, so on any
+  other product (accessories, chemicals, sauna stoves/stones, robes, ice baths, furniture…) its button
+  is hidden. Spa = a product type with the word "Spa"/"Spas" (Foam Eco Spas, Inflatable Spas, Frame Spa,
+  Modular Spa…; not "Spare Parts"), or "Hot Tub"; sauna = type exactly "Sauna" (not "Sauna Accessories").
+{%- endcomment -%}
+{%- liquid
+  assign contona_type = product.type | downcase | strip | prepend: ' '
+  assign contona_on = false
+  if contona_type == ' sauna' or contona_type contains ' spa ' or contona_type contains ' spas' or contona_type contains 'hot tub'
+    assign contona_on = true
+  endif
+  assign contona_type_end = contona_type | slice: -4, 4
+  if contona_type_end == ' spa'
+    assign contona_on = true
+  endif
+-%}
+{%- if contona_on -%}
+  {%- if contona_block == blank -%}
+    {%- render 'contona-button-text', label: 'See how it fits' -%}
+  {%- endif -%}
+{%- else -%}
+  <style>
+    .product__info [data-contona-host] { display: none !important; }
+  </style>
+  <script>
+    {%- comment -%} hidden, so the buy row's "only one of the pair" rule gives Notify me / Expected Delivery the full width {%- endcomment -%}
+    (function () {
+      function hide() {
+        document.querySelectorAll('.product__info [data-contona-host]:not([hidden])').forEach(function (h) { h.hidden = true; });
+      }
+      hide();
+      new MutationObserver(hide).observe(document.documentElement, { childList: true, subtree: true });
+    })();
+  </script>
 {%- endif -%}
 
 <div class="section section--padding{% if section.settings.divider %} section--divider{% endif %}{% if section.settings.rounded %} section--rounded relative{% endif %}">
