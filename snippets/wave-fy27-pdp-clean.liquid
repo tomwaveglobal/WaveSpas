@@ -63,11 +63,16 @@
   /* No "Save £x" anywhere on the page: the product's own price (and the sticky bar) as well as the tiles */
   .price .price__save { display: none !important; }
   /* Product price: price, then the compare-at price underneath it */
-  .product__info .product__title .price--on-sale {
-    flex-direction: column;
-    flex-wrap: nowrap;
-    align-items: flex-end;
-    gap: 2px;
+  /* Only where the price sits beside the title (from 1280px). Below that the price is under the title in
+     a half-width grid cell, so right-aligning it there left it floating mid-row on phones and tablets;
+     the theme's own left-aligned price row is used instead. */
+  @media screen and (min-width: 1280px) {
+    .product__info .product__title .price--on-sale {
+      flex-direction: column;
+      flex-wrap: nowrap;
+      align-items: flex-end;
+      gap: 2px;
+    }
   }
 
   /* ═══ Description (collage): the theme's default layout and type ════ */
