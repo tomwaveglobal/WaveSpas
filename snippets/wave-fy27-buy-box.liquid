@@ -123,6 +123,14 @@
     line-height: 1.2 !important;
     text-align: center;
   }
+  /* When "Expected Delivery 22/1/2027" doesn't fit on one line, wrapping made the text box fill the pill, so the
+     truck sat at the far left. The script puts the date in its own span, which drops to a second line here; the
+     text box then shrinks to "Expected Delivery" and the truck sits right beside it, like Contona's house icon.
+     (Container width = the pill's content box; one line needs about 250px at 16px.) */
+  .product__info form .restock-rocket-preorder-description { container-type: inline-size; }
+  @container (max-width: 260px) {
+    .product__info form .restock-rocket-preorder-description .wf-pre-date { display: block; }
+  }
 </style>
 <script>
   {%- comment -%}
@@ -145,6 +153,19 @@
         if (n >= 5) return;
         if (moves) moves.set(host, n + 1);
         form.appendChild(host);
+      });
+      // Restock Rocket writes "Expected Delivery 22/1/2027" as one text node: wrap the date (after the last
+      // space) in .wf-pre-date so the CSS above can drop it to its own line. Re-runs when RR rewrites the text.
+      document.querySelectorAll('.product__info .restock-rocket-preorder-description .preorder-detail-text').forEach(function (el) {
+        if (el.querySelector('.wf-pre-date') || el.children.length) return;
+        var s = el.textContent.trim();
+        var i = s.lastIndexOf(' ');
+        if (i < 1) return;
+        var date = document.createElement('span');
+        date.className = 'wf-pre-date';
+        date.textContent = s.slice(i + 1);
+        el.textContent = s.slice(0, i) + ' ';
+        el.appendChild(date);
       });
     }
     fix();
