@@ -237,6 +237,39 @@
                   {%- endif -%}
                   {%- assign first_row = false -%}
                 {%- endif -%}
+
+              {%- when 'video_tab' -%}
+                {%- if block.settings.video != blank or block.settings.video_url != blank -%}
+                  <div class="accordion">
+                    <details class="details product-details__video-tab" is="accordion-details"{% if section.settings.open_first_row and first_row %} open{% endif %} {{ block.shopify_attributes }}>
+                      <summary class="details__summary flex items-center justify-between gap-2 cursor-pointer">
+                        <span class="heading text-base-xl font-medium leading-none flex items-center gap-2d5 md:gap-3">
+                          {{- block.settings.heading | default: 'Setup video' | escape -}}
+                        </span>
+                        {%- render 'icon', icon: 'plus-2', size: 'xs', class: 'shrink-0' -%}
+                      </summary>
+                      <div class="details__content {{ block.settings.text_size }} rte">
+                        <div class="product-details__video">
+                          {%- render 'video',
+                            video: block.settings.video,
+                            video_url: block.settings.video_url,
+                            description: block.settings.heading,
+                            show_play_button: true,
+                            muted: false,
+                            autoplay: false,
+                            loop: false,
+                            sizes: 'min(100vw, 960px)',
+                            class: 'relative w-full'
+                          -%}
+                        </div>
+                        {%- if block.settings.caption != blank -%}
+                          <div class="product-details__video-caption">{{ block.settings.caption }}</div>
+                        {%- endif -%}
+                      </div>
+                    </details>
+                  </div>
+                  {%- assign first_row = false -%}
+                {%- endif -%}
             {%- endcase -%}
           {%- endfor -%}
         </accordions-details>
@@ -276,6 +309,46 @@
     </div>
   </div>
 </div>
+
+{%- assign video_tabs = section.blocks | where: 'type', 'video_tab' -%}
+{%- if video_tabs.size > 0 -%}
+  <style>
+    #shopify-section-{{ section.id }} .product-details__video {
+      border-radius: var(--rounded-block, 12px);
+      overflow: hidden;
+    }
+    #shopify-section-{{ section.id }} .product-details__video video-media {
+      display: block;
+    }
+    #shopify-section-{{ section.id }} .product-details__video :is(img, video, iframe) {
+      margin: 0;
+    }
+    #shopify-section-{{ section.id }} .product-details__video :is(video, iframe) {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    #shopify-section-{{ section.id }} .product-details__video-caption {
+      margin-top: 1rem;
+    }
+  </style>
+  <script>
+    (() => {
+      /* Stop the setup video when its row is closed, so it doesn't keep playing out of sight. */
+      const root = document.getElementById('shopify-section-{{ section.id }}');
+      if (!root || root.dataset.videoTabBound) return;
+      root.dataset.videoTabBound = '1';
+      root.addEventListener('toggle', (event) => {
+        const details = event.target;
+        if (!details.classList || !details.classList.contains('product-details__video-tab') || details.open) return;
+        details.querySelectorAll('video-media').forEach((media) => {
+          try { media.paused = true; media.pause(); } catch (e) {}
+          media.querySelectorAll('video').forEach((v) => v.pause());
+        });
+      }, true);
+    })();
+  </script>
+{%- endif -%}
 
 {% schema %}
 {
@@ -1217,6 +1290,60 @@
           "label": "t:sections.product-details.blocks.collapsible_tab.settings.metafields.label",
           "info": "t:sections.product-details.blocks.collapsible_tab.settings.metafields.info",
           "placeholder": "custom.key_1\ncustom.key_2\ncustom.key_3"
+        },
+        {
+          "type": "select",
+          "id": "text_size",
+          "options": [
+            {
+              "value": "text-sm",
+              "label": "t:sections.global.settings.text_size.options__1.label"
+            },
+            {
+              "value": "text-base",
+              "label": "t:sections.global.settings.text_size.options__2.label"
+            },
+            {
+              "value": "text-base lg:text-lg",
+              "label": "t:sections.global.settings.text_size.options__3.label"
+            },
+            {
+              "value": "text-base lg:text-xl",
+              "label": "t:sections.global.settings.text_size.options__4.label"
+            }
+          ],
+          "default": "text-base",
+          "label": "t:sections.global.settings.text_size.label"
+        }
+      ]
+    },
+    {
+      "type": "video_tab",
+      "name": "Collapsible video",
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "default": "Setup video",
+          "label": "Heading"
+        },
+        {
+          "type": "video",
+          "id": "video",
+          "label": "Video",
+          "info": "Connect a dynamic source, e.g. the product's Setup Video metafield (custom.setup_video). The row is hidden on products with no video."
+        },
+        {
+          "type": "video_url",
+          "id": "video_url",
+          "accept": ["youtube", "vimeo"],
+          "label": "Or YouTube / Vimeo URL",
+          "info": "Used only when no video is set above."
+        },
+        {
+          "type": "richtext",
+          "id": "caption",
+          "label": "Text under the video (optional)"
         },
         {
           "type": "select",

@@ -984,13 +984,24 @@
             "metafields": "",
             "text_size": "text-base"
           }
+        },
+        "video_tab_setup": {
+          "type": "video_tab",
+          "settings": {
+            "heading": "Setup video",
+            "video": "{{ product.metafields.custom.setup_video.value }}",
+            "video_url": "",
+            "caption": "",
+            "text_size": "text-base"
+          }
         }
       },
       "block_order": [
         "specification_g7Fp6A",
         "collapsible_tab_VJ49Qd",
         "collapsible_tab-1",
-        "collapsible_tab-2"
+        "collapsible_tab-2",
+        "video_tab_setup"
       ],
       "custom_css": [],
       "settings": {
