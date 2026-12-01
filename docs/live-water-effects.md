@@ -12,7 +12,7 @@ Each section that shows product cards has its own **Live water on product cards*
 
 *Use theme setting* follows Theme settings → **Live water effects**: *Product cards* and *Mega menu product cards*, each Off (default), Per product or On for every spa, plus a bubble style and a steam amount for cards.
 
-The water sits on the card's main photo, resizes with the card, hides while the card shows its second photo on hover, and only animates while the card is on screen.
+On a card with swipeable photos the water is drawn inside each photo's slide, so it swipes away with its photo and the next spa photo brings its own (photos that are not mapped, like lifestyle shots, stay plain). A card animates only while at least 30 % of it is on screen and stops below 15 %, and at most 4 cards animate at once on desktop (2 on phones), with a lighter particle budget than the product page.
 
 ## Loading
 
@@ -47,7 +47,7 @@ They are per template, like the on/off switch. The snippet passes them to the ov
 
 The script carries one water outline per photo, keyed by the photo's **Shopify file name**. An outline is the traced inner water line of the shell (a polygon in fractions of the square photo) plus a four-corner quad that gives the water's perspective; the effect is clipped to the traced line and fades out over the last 2 % before it, so no edge shows, e.g. `Garda_Lush_2027_Charcoal.jpg`. A photo whose file name is not in that list shows no effect, so lifestyle shots stay plain. Shopify's size suffixes (`_800x`, `?width=800`) are ignored when matching.
 
-Photos mapped today (18): the hero photos of the Adriatic, Aegean, Atlantic (Lite, Lush Marble, dark grey), Caspian, Como, Garda (2027 charcoal, Breton, charcoal black), Ontario, Pacific (Lite grey, Lush teal, navy) and Tahoe (Lite, graphite grey).
+Photos mapped today: 56 website photos, covering the hero photo of every colour of every inflatable, foam, drop-stitch and frame spa on the site, including the Adriatic, Adriatic Lush and Adriatic Luxe. EnergySave bundle shots and lifestyle photos are deliberately left plain.
 
 ## When a spa photo is added or re-shot
 
@@ -60,6 +60,8 @@ The match is on the file name, so:
 What counts as the water: everything where the water meets the shell or rim (the visible water surface), not the inner walls above it. Every bubble and foam fleck fades out over the last stretch before that line, so a slightly-off outline never shows as an edge. A raised lid can be marked (`steamOccluders`) so steam rises behind it.
 
 To map a photo (a few minutes, in the app repo):
+
+0. **A new colour of an existing spa** (same render, different finish) needs no tracing: put its CDN key (`1/0058/2284/0889/files/Name.jpg`) in a JSON list and run `python3 -E -P dev/tools/photo-water-match.py --keys KEYS.json --out DIR`. It compares the tub's silhouette with every mapped photo and copies the outline when they match (IoU ≥ 0.95), and draws a review sheet (`match-sheet.png`) to check by eye. Then skip to step 3.
 
 1. Add the photo's CDN key to `app/src/features/spa/photoFrames.json` if it is not there, then run `python3 -E -P dev/tools/photo-water.py --photos DIR --out DIR` (needs Pillow). It fetches the photo at 800 px, finds the water automatically, traces its outline and writes an overlay image per photo to check by eye (traced line in blue, quad in red).
 2. If the automatic outline is off, add a manual override in that tool: a traced `poly` or an `inscribe` polygon for octagons, the four-corner `quad` (back-left, back-right, front-right, front-left), `ellipse` for round tubs, occluders for headrests. Photos that share a render share an entry. Re-run.
