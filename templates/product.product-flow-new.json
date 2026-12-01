@@ -100,9 +100,10 @@
             "size_chart": ""
           }
         },
-        "variant_picker_advanced_Vyc9TT": {
-          "type": "variant_picker_advanced",
+        "variant_picker_v2_Vyc9TT": {
+          "type": "variant_picker_v2",
           "settings": {
+            "show_tile_images": true,
             "enable_dynamic_variants": true,
             "show_variant_labels": true,
             "picker_type": "button",
@@ -356,7 +357,7 @@
         "text_DDUxag",
         "description",
         "product_variations_rEWtef",
-        "variant_picker_advanced_Vyc9TT",
+        "variant_picker_v2_Vyc9TT",
         "variant_picker",
         "variant_pre_order_hC7D4E",
         "countdown",

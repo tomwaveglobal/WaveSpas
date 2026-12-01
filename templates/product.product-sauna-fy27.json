@@ -61,9 +61,10 @@
             "border_radius": 0
           }
         },
-        "variant_picker_advanced_Vyc9TT": {
-          "type": "variant_picker_advanced",
+        "variant_picker_v2_Vyc9TT": {
+          "type": "variant_picker_v2",
           "settings": {
+            "show_tile_images": true,
             "enable_dynamic_variants": true,
             "show_variant_labels": true,
             "picker_type": "button",
@@ -245,7 +246,7 @@
         "liquid_wave_rating",
         "liquid_PrDUTW",
         "text_DDUxag",
-        "variant_picker_advanced_Vyc9TT",
+        "variant_picker_v2_Vyc9TT",
         "countdown",
         "buy_buttons_nBMjqf",
         "wave_quote",

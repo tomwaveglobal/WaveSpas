@@ -649,6 +649,15 @@
                 product_form_id: product_form_id
               -%}
 
+            {%- when 'variant_picker_v2' -%}
+              {%- render 'wave-picker-v2',
+                block: block,
+                product: product,
+                product_id: product.id,
+                section_id: section.id,
+                product_form_id: product_form_id
+              -%}
+
             {%- when 'product_variations' -%}
               {%- render 'product-variants',
                 block: block,
@@ -2608,6 +2617,352 @@
         {
           "type": "paragraph",
           "content": "Style, Size and per-element font weights/sizes all live under Theme settings → Variant picker (advanced)."
+        },
+        {
+          "type": "checkbox",
+          "id": "enable_dynamic_variants",
+          "default": true,
+          "label": "Enable dynamic product options",
+          "info": "Disables choices that can't form a valid variant with the current selection."
+        },
+        {
+          "type": "checkbox",
+          "id": "show_variant_labels",
+          "default": true,
+          "label": "Show variant labels"
+        },
+        {
+          "type": "select",
+          "id": "picker_type",
+          "options": [
+            { "value": "button", "label": "Button" },
+            { "value": "dropdown", "label": "Dropdown" },
+            { "value": "custom_button", "label": "Custom button" }
+          ],
+          "default": "button",
+          "label": "Variant picker type",
+          "info": "Stepped flow always renders as tiles/swatches; this setting is kept for parity with the standard picker."
+        },
+        {
+          "type": "checkbox",
+          "id": "show_colour_buttons",
+          "default": true,
+          "label": "Show colour buttons"
+        },
+        {
+          "type": "header",
+          "content": "Colour swatches"
+        },
+        {
+          "type": "checkbox",
+          "id": "enable_color_swatches",
+          "default": true,
+          "label": "Enable colour swatches",
+          "info": "If off, the colour step renders as text buttons."
+        },
+        {
+          "type": "select",
+          "id": "color_swatch_type",
+          "options": [
+            { "value": "color", "label": "Colour swatch" },
+            { "value": "variant", "label": "Variant image" }
+          ],
+          "default": "color",
+          "label": "Swatch type",
+          "info": "Colour swatch uses settings.swatch_config (Name:filename or Name:#hex). Variant image uses each variant's featured image."
+        },
+        {
+          "type": "select",
+          "id": "colour_layout",
+          "options": [
+            { "value": "wrap",   "label": "Wrap (default — flow left, wrap as needed)" },
+            { "value": "spread", "label": "Spread evenly across the line" }
+          ],
+          "default": "wrap",
+          "label": "Swatch layout"
+        },
+        {
+          "type": "select",
+          "id": "colour_label",
+          "options": [
+            { "value": "always", "label": "Always show name" },
+            { "value": "hover",  "label": "Show name on hover only" },
+            { "value": "hidden", "label": "Never show name" }
+          ],
+          "default": "always",
+          "label": "Swatch label",
+          "info": "Pair with Spread layout when names are long — keeps the row clean."
+        },
+        {
+          "type": "header",
+          "content": "Size chart"
+        },
+        {
+          "type": "page",
+          "id": "size_chart",
+          "label": "Size chart page"
+        },
+        {
+          "type": "header",
+          "content": "Step labels"
+        },
+        {
+          "type": "text",
+          "id": "step1_label",
+          "default": "Pick your colour",
+          "label": "Step 1 — Colour"
+        },
+        {
+          "type": "text",
+          "id": "step2_label",
+          "default": "Pick your size",
+          "label": "Step 2 — Size"
+        },
+        {
+          "type": "text",
+          "id": "step3_label",
+          "default": "Pick your edition",
+          "label": "Step 3 — Edition / Bundle"
+        },
+        {
+          "type": "header",
+          "content": "Pre-order chip"
+        },
+        {
+          "type": "checkbox",
+          "id": "show_per_tile_chip",
+          "default": true,
+          "label": "Show pre-order chip on tiles"
+        },
+        {
+          "type": "text",
+          "id": "pre_order_chip_prefix",
+          "default": "Pre-order · ships",
+          "label": "Chip prefix"
+        },
+        {
+          "type": "textarea",
+          "id": "pre_order_chip_trim",
+          "default": "Pre Order\nPre-Order\nPre-order\nPreorder\nShips\nShip\n|\n·",
+          "label": "Trim from metafield",
+          "info": "One pattern per line. Each is stripped from the start of the variant's pre-order metafield value before the chip prefix is added, so you don't get duplicate words like \"Pre-order · ships | Ships 19/06/26\". Matching is case-insensitive and stops once nothing more matches."
+        },
+        {
+          "type": "paragraph",
+          "content": "Pre-order chip reads variant metafield custom.pre_order_date_{uk|eu|usa} for the active market. To pull from a pre-order app, point that metafield at the app's data — usually configurable via the app's Shopify integration."
+        },
+        {
+          "type": "header",
+          "content": "Energy-Saving Bundle blurb"
+        },
+        {
+          "type": "richtext",
+          "id": "energy_saving_text",
+          "default": "<p><strong>Includes:</strong> Thermal cover, and foam mat for max heat retention and lower energy bills.</p>",
+          "label": "Energy-Saving info text",
+          "info": "Auto-detected — shown on any tile whose value name contains 'energy', 'saving' or 'eco'. Leave blank to disable."
+        },
+        {
+          "type": "paragraph",
+          "content": "For ad-hoc per-variant copy on other tiles, set variant metafield custom.tile_info — its value renders as a soft info pill below the price."
+        },
+        {
+          "type": "header",
+          "content": "Step 4 — Add-Ons"
+        },
+        {
+          "type": "checkbox",
+          "id": "addons_enabled",
+          "default": true,
+          "label": "Show Add-Ons step",
+          "info": "Reveals after all earlier steps are picked. Reads product.metafields.custom.popular_upgrades."
+        },
+        {
+          "type": "text",
+          "id": "addons_heading",
+          "default": "Popular Add-Ons",
+          "label": "Heading"
+        },
+        {
+          "type": "text",
+          "id": "addons_optional_label",
+          "default": "Optional",
+          "label": "Optional badge text"
+        },
+        {
+          "type": "header",
+          "content": "Add-On visibility"
+        },
+        {
+          "type": "paragraph",
+          "content": "Which add-ons appear, by stock state. An add-on counts as pre-order when its variant has a pre-order date metafield for the shopper's market — that wins over Shopify's stock status, since pre-order variants report as available at zero stock."
+        },
+        {
+          "type": "checkbox",
+          "id": "addons_show_in_stock",
+          "default": true,
+          "label": "Show in-stock add-ons"
+        },
+        {
+          "type": "checkbox",
+          "id": "addons_show_pre_order",
+          "default": true,
+          "label": "Show pre-order add-ons",
+          "info": "Shows the same \"ships DD/MM/YY\" chip the size tiles use, so shoppers know the add-on will delay the whole order."
+        },
+        {
+          "type": "checkbox",
+          "id": "addons_show_out_of_stock",
+          "default": false,
+          "label": "Show out-of-stock add-ons",
+          "info": "Off by default. When on, the row appears struck through and cannot be ticked — add-ons are added to the cart individually, so an out-of-stock one would fail the add."
+        },
+        {
+          "type": "text",
+          "id": "addon_sold_out_label",
+          "default": "Sold out",
+          "label": "Out-of-stock add-on tag (blank to hide)"
+        },
+        {
+          "type": "select",
+          "id": "addon_text_size",
+          "label": "Add-on text size",
+          "info": "Scales the product name, variant subtitle, and price together. The rest of the picker's typography is unaffected.",
+          "options": [
+            { "value": "xs", "label": "Extra small" },
+            { "value": "s",  "label": "Small" },
+            { "value": "m",  "label": "Medium (default)" },
+            { "value": "l",  "label": "Large" },
+            { "value": "xl", "label": "Extra large" }
+          ],
+          "default": "m"
+        },
+        {
+          "type": "text",
+          "id": "addon_priority_keywords",
+          "default": "filter,chemical,cover",
+          "label": "Pin-to-top keywords",
+          "info": "Comma-separated. Add-on products whose title contains the keyword get pushed to the top of the list in the order listed (e.g. filters first, then chemicals, then covers)."
+        },
+        {
+          "type": "checkbox",
+          "id": "addon_match_by_sku_prefix",
+          "default": true,
+          "label": "Match add-on variants by SKU prefix",
+          "info": "PRIMARY matcher. Compares the first N chars of the spa variant's SKU against each add-on variant's SKU. e.g. GAR6CHARATUK → matches GAR6EPSCVRWW. Falls back to keyword matching below if no SKU match."
+        },
+        {
+          "type": "number",
+          "id": "addon_match_sku_prefix_length",
+          "default": 4,
+          "label": "Max SKU prefix length",
+          "info": "Picker tries this length first (e.g. 4 → GAR4), then falls back to shorter prefixes (3 → GAR) if no add-on SKU matches at that length. Bump to 5/6 if some of your products use longer model+size codes. Default 4 fits Wave Spas (3-char model + 1 digit size)."
+        },
+        {
+          "type": "textarea",
+          "id": "addon_sku_match_map",
+          "default": "GAR4: GAR4EPSCVRWW\nGAR6: GAR6EPSCVRWW\nTAH4: TAH4EPSCVRWW\nTAH6: TAH6EPSCVRWW\nCOM6: COM6EPSCVRWW",
+          "label": "Explicit SKU map (spa SKU → add-on SKU)",
+          "info": "One mapping per line — `<spa SKU pattern>: <add-on variant SKU>`. Pattern matches the leading characters of the spa variant SKU (e.g. \"GAR4\" matches GAR4CHARATUK, GAR4FLINTATUK, etc.). Longest pattern wins, so you can have both broad (GAR4) and specific (GAR4CHARATUK) entries. Checked BEFORE implicit prefix matching."
+        },
+        {
+          "type": "textarea",
+          "id": "addon_variant_match_map",
+          "default": "4 Person | 160x70cm: 4 Person, 160\n6 Person | 180x70cm: 6 Person, 180\n8 Person | 200x70cm: 8 Person, 200\n4 Person | 160x60cm: 4 Person, 160\n6 Person | 180x65cm: 6 Person, 180\n4 Person | 180x180cm: 4 Person\n6 Person | 200x200cm: 6 Person\n4 Person: 4 Person\n6 Person: 6 Person\n8 Person: 8 Person",
+          "label": "Add-on variant match (size → keywords) — FALLBACK",
+          "info": "Only used when SKU-prefix matching is off or doesn't find a hit. One mapping per line — `<spa size value>: <comma-separated keywords>`. Spa product's title first word (e.g. \"Tahoe\") is added as a required keyword when the add-on has model-prefixed variants."
+        },
+        {
+          "type": "header",
+          "content": "Badges (Best Seller / Sold Out / % OFF)"
+        },
+        {
+          "type": "paragraph",
+          "content": "Badge colours live in Theme settings \u2192 Variant picker (advanced) \u2192 Tags & pills, so they stay consistent across every product template."
+        },
+        {
+          "type": "text",
+          "id": "most_popular_label",
+          "default": "Most Popular",
+          "label": "Best Seller tag text (blank to hide)",
+          "info": "Shown on the first tile of an option, only when its variant is available AND inventory exceeds the threshold below."
+        },
+        {
+          "type": "number",
+          "id": "most_popular_min_stock",
+          "default": 0,
+          "label": "Best Seller min stock",
+          "info": "Tile must have more than this many units in stock to qualify for the Best Seller badge. 0 = always show (subject to availability)."
+        },
+        {
+          "type": "text",
+          "id": "discount_label",
+          "default": "{n}% OFF",
+          "label": "% OFF badge text (blank to hide)",
+          "info": "Use {n} where the discount percentage should appear \u2014 e.g. \"{n}% OFF\", \"SAVE {n}%\" or \"-{n}%\". Leave blank to hide the badge on every tile."
+        },
+        {
+          "type": "text",
+          "id": "sold_out_label",
+          "default": "Sold Out",
+          "label": "Sold-out tag (blank to hide)",
+          "info": "Shown on any option tile whose variant has no stock and no pre-order date, in every step. Colours that are sold out in every size are struck through instead."
+        },
+        {
+          "type": "checkbox",
+          "id": "sold_out_hide_discount",
+          "default": false,
+          "label": "Hide the % OFF tag on sold-out options",
+          "info": "Off: a sold-out option shows its discount tag with Sold Out stacked underneath. On: the discount tag is hidden so the tile shows only Sold Out."
+        },
+        {
+          "type": "checkbox",
+          "id": "prefix_edition_with_size",
+          "default": true,
+          "label": "Prefix edition tiles with the size",
+          "info": "Edition tiles read \"6 Person Standard\" instead of \"Standard\", taking the size from the selected variant and dropping anything after the \"|\" (so \"6 Person | 185x65cm\" becomes \"6 Person\")."
+        },
+        {
+          "type": "header",
+          "content": "Subscriptions on Add-Ons"
+        },
+        {
+          "type": "text",
+          "id": "subscribe_savings_label",
+          "default": "Subscribe & Save",
+          "label": "Subscribe headline"
+        },
+        {
+          "type": "richtext",
+          "id": "subscribe_description",
+          "default": "<p>Get this delivered regularly and save on every order. Cancel anytime.</p>",
+          "label": "Subscribe description",
+          "info": "Shown under the headline inside the subscribe panel. Use this to spell out the benefit clearly (e.g. cancel anytime, free delivery, etc.)."
+        },
+        {
+          "type": "text",
+          "id": "addon_onetime_label",
+          "default": "No, thanks — one-time only",
+          "label": "One-time option label",
+          "info": "Plans render first in the dropdown so a subscription is pre-selected by default; the one-time option sits at the bottom for opt-out."
+        }
+      ]
+    },
+    {
+      "type": "variant_picker_v2",
+      "name": "Picker V2",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "paragraph",
+          "content": "FY27 look built in (rounded-square swatches, white tiles, add-ons panel). A separate copy of Variant picker (advanced): changing this block or its files doesn't affect templates using the original. Font sizes/weights and badge colours still come from Theme settings → Variant picker (advanced)."
+        },
+        {
+          "type": "checkbox",
+          "id": "show_tile_images",
+          "default": true,
+          "label": "Show variant images on tiles",
+          "info": "Size and edition tiles show their variant's image on the right. Turn off for text-only tiles."
         },
         {
           "type": "checkbox",
