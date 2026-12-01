@@ -2072,6 +2072,60 @@
     ]
   },
   {
+    "name": "Live water effects",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "The Wave Spas app's live water (foam, moving surface, steam) over spa photos. Spas only: saunas, spares and accessories never get it. Only photos with a mapped water outline animate. Product pages are set per template in the Product section. Pauses off screen; off with Reduce Motion."
+      },
+      {
+        "type": "select",
+        "id": "water_fx_cards",
+        "label": "Product cards (collections, search, recommendations)",
+        "options": [
+          { "value": "off", "label": "Off" },
+          { "value": "metafield", "label": "Per product (wave_fx.enabled metafield)" },
+          { "value": "on", "label": "On for every spa" }
+        ],
+        "default": "off",
+        "info": "The card's main photo. Hidden while the card shows its second photo on hover."
+      },
+      {
+        "type": "select",
+        "id": "water_fx_menu",
+        "label": "Mega menu product cards",
+        "options": [
+          { "value": "off", "label": "Off" },
+          { "value": "metafield", "label": "Per product (wave_fx.enabled metafield)" },
+          { "value": "on", "label": "On for every spa" }
+        ],
+        "default": "off"
+      },
+      {
+        "type": "select",
+        "id": "water_fx_cards_style",
+        "label": "Bubble style on cards and in the menu",
+        "options": [
+          { "value": "foam", "label": "Foam and shimmer (as in the app)" },
+          { "value": "bubbles", "label": "Real bubbles (domes popping)" },
+          { "value": "fizz", "label": "Fine fizz (lots of small bubbles)" },
+          { "value": "boil", "label": "Rolling boil (big, bold bubbles)" }
+        ],
+        "default": "foam"
+      },
+      {
+        "type": "range",
+        "id": "water_fx_cards_steam",
+        "label": "Steam on cards and in the menu",
+        "min": 0,
+        "max": 300,
+        "step": 10,
+        "unit": "%",
+        "default": 100
+      }
+    ]
+  },
+  {
     "name": "Variant picker (advanced)",
     "settings": [
       {

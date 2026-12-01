@@ -388,6 +388,8 @@
                       {%- for product in products limit: block.settings[tab_product_limit] -%}
                         {%- render 'product-card',
                           product: product,
+                          water_fx_context: 'menu',
+                          water_fx_cards: section.settings.water_fx_cards,
                           product_id: product.id,
                           section_id: section.id,
                           block_id: block_id,

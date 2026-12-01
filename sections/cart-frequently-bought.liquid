@@ -89,6 +89,7 @@
                   id="fbt-{{ upgrade_product.id }}">
               </label>
               {%- render 'product-card',
+                water_fx_cards: section.settings.water_fx_cards,
                 product: upgrade_product,
                 lazy_load: false,
                 image_ratio: settings.product_image_ratio,
@@ -435,6 +436,23 @@
       "id": "rounded",
       "default": false,
       "label": "Rounded corners"
+    },
+    {
+      "type": "header",
+      "content": "Live water"
+    },
+    {
+      "type": "select",
+      "id": "water_fx_cards",
+      "label": "Live water on product cards",
+      "options": [
+        { "value": "theme", "label": "Use theme setting" },
+        { "value": "on", "label": "On for every spa" },
+        { "value": "metafield", "label": "Per product (wave_fx.enabled metafield)" },
+        { "value": "off", "label": "Off" }
+      ],
+      "default": "theme",
+      "info": "The Wave Spas app's live water over spa photos on these cards. 'Use theme setting' follows Theme settings > Live water effects > Product cards."
     }
   ],
   "presets": [

@@ -9,6 +9,11 @@
   @param {object} featured_media - Product's featured media
   @param {object} variant_images - Array of variant image sources
   @param {boolean} [hide_variants] - Hide variant-attached media
+  @param {string} [water_fx] - Live water effects: 'metafield' (default), 'on' or 'off' (see wave-water-fx.liquid)
+  @param {number} [water_fx_bubbles] - Live water: bubble amount, %
+  @param {number} [water_fx_speed] - Live water: bubble speed, %
+  @param {number} [water_fx_steam] - Live water: steam amount, %
+  @param {string} [water_fx_style] - Live water: bubble style ('bubbles', 'foam', 'fizz' or 'boil')
   @param {string} [image_ratio] - Desktop aspect ratio
   @param {string} [image_ratio_mobile] - Mobile aspect ratio
   @param {boolean} [image_fill] - Crop to fill (vs contain)
@@ -114,6 +119,7 @@
     {%- if image_ratio == 'adapt' or image_ratio_mobile == 'adapt' %} style="--aspect-ratio: {{ media.aspect_ratio }};"{% endif -%}
   >
     {%- render 'media', section_id: section_id, product_id: product_id, media: media, media_alt: media_alt, sizes: sizes, preload: preload, autoplay: autoplay, loop: loop -%}
+    {%- render 'wave-water-fx', product: product, media: media, water_fx: water_fx, water_fx_bubbles: water_fx_bubbles, water_fx_speed: water_fx_speed, water_fx_steam: water_fx_steam, water_fx_style: water_fx_style -%}
 
     {%- if image_zoom != 'none' and media.media_type == 'image' -%}
       <button type="button" class="absolute top-0 left-0 w-full h-full flex items-center justify-center" is="media-{{ image_zoom }}-button" aria-label="{{ 'products.media.open_media' | t: index: media.position | escape }}" tabindex="-1">
