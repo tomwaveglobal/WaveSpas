@@ -14,9 +14,9 @@
   gap: var(--pv2-gap);
   /* Soft grey boxes, as on the gallery, finance and add-ons panels. Opaque (mixed into the page
      background) so the multiply-blended packshots on the tiles blend into it cleanly. */
-  --pv2-box: color-mix(in srgb, rgb(var(--color-foreground)) 4%, rgb(var(--color-background)));
-  --pv2-box-hover: color-mix(in srgb, rgb(var(--color-foreground)) 7%, rgb(var(--color-background)));
-  --pv2-box-off: color-mix(in srgb, rgb(var(--color-foreground)) 2.5%, rgb(var(--color-background)));
+  --pv2-box: #fafafa;
+  --pv2-box-hover: color-mix(in srgb, rgb(var(--color-foreground)) 4%, rgb(var(--color-background)));
+  --pv2-box-off: #fafafa;
   --vpa-border: rgb(var(--color-foreground) / 0.1);
   --vpa-border-selected: rgb(var(--color-foreground));
   --vpa-border-strong: rgb(var(--color-foreground));
