@@ -258,7 +258,7 @@
         "icon_list_4xTkbm"
       ],
       "settings": {
-        "enable_sticky_info": false,
+        "enable_sticky_info": true,
         "media_size": 60,
         "gallery_layout": "scroll",
         "thumbnail_position": "below",

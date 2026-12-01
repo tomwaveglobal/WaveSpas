@@ -10,7 +10,13 @@
 /* ═══ Picker: "Refined" (picker lab) ════════════════════════════════
    .product__info .vpa[data-picker-v2] keeps these above the base picker rules further down this file. */
 .product__info .vpa[data-picker-v2] {
-  gap: var(--sp-6);
+  --pv2-gap: var(--sp-5);
+  gap: var(--pv2-gap);
+  /* Soft grey boxes, as on the gallery, finance and add-ons panels. Opaque (mixed into the page
+     background) so the multiply-blended packshots on the tiles blend into it cleanly. */
+  --pv2-box: color-mix(in srgb, rgb(var(--color-foreground)) 4%, rgb(var(--color-background)));
+  --pv2-box-hover: color-mix(in srgb, rgb(var(--color-foreground)) 7%, rgb(var(--color-background)));
+  --pv2-box-off: color-mix(in srgb, rgb(var(--color-foreground)) 2.5%, rgb(var(--color-background)));
   --vpa-border: rgb(var(--color-foreground) / 0.1);
   --vpa-border-selected: rgb(var(--color-foreground));
   --vpa-border-strong: rgb(var(--color-foreground));
@@ -34,7 +40,7 @@
 /* Step headings: small uppercase name ("COLOUR") with the chosen option after it in grey. No numbers. */
 .product__info .vpa[data-picker-v2] .vpa__head {
   gap: 8px;
-  margin-block-end: 12px;
+  margin-block-end: 10px;
   flex-wrap: nowrap;
   align-items: baseline;
   line-height: 1.25;
@@ -59,21 +65,21 @@
 }
 .product__info .vpa[data-picker-v2] .vpa__status::before { content: none; }
 
-/* ═══ Colour: rounded-square swatches, black ring on the chosen one ═══ */
+/* ═══ Colour: rounded-square swatches, black ring hugging the chosen one (no white gap) ═══ */
 .product__info .vpa[data-picker-v2] .vpa__choices--swatch {
   display: flex;
   flex-wrap: wrap;
   justify-content: flex-start;
-  gap: 12px;
+  gap: 10px;
 }
 .product__info .vpa[data-picker-v2] .vpa__swatch {
   position: relative;
   width: auto;
   max-width: none;
   gap: 0;
-  padding: 3px;
-  border-radius: 15px;
-  box-shadow: 0 0 0 1px transparent;
+  padding: 0;
+  border-radius: 10px;
+  box-shadow: 0 0 0 0 transparent;
   transition: box-shadow 0.18s ease;
 }
 .product__info .vpa[data-picker-v2] .vpa__swatch:has(input:checked) { box-shadow: 0 0 0 2px rgb(var(--color-foreground)); }
@@ -81,10 +87,11 @@
 .product__info .vpa[data-picker-v2] .vpa__swatch input:checked + .vpa__swatch-fill {
   width: 52px;
   height: 52px;
-  border-radius: 12px;
+  border-radius: 10px;
+  background-color: var(--pv2-box);
   background-size: cover;
   background-position: center;
-  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.08);
+  box-shadow: none;
   transform: none;
   transition: transform 0.18s ease, opacity 0.18s ease;
 }
@@ -93,7 +100,7 @@
   .product__info .vpa[data-picker-v2] .vpa__swatch input:checked + .vpa__swatch-fill { width: 58px; height: 58px; }
 }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .product__info .vpa[data-picker-v2] .vpa__swatch:hover .vpa__swatch-fill { transform: translateY(-2px); }
+  .product__info .vpa[data-picker-v2] .vpa__swatch:not(:has(input:checked)):hover .vpa__swatch-fill { transform: translateY(-2px); }
 }
 /* The heading names the chosen colour, so the labels under the swatches are for screen readers only
    (each swatch also has a title tooltip). */
@@ -107,27 +114,27 @@
   white-space: nowrap;
 }
 
-/* ═══ Size and edition: white tiles with a hairline border and the price; black ring + soft lift when chosen ═══ */
+/* ═══ Size and edition: soft grey tiles, no outline; black ring when chosen ═══ */
 .product__info .vpa[data-picker-v2] .vpa__choices--tile {
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
+  gap: 8px;
   padding-block-start: 0;
 }
 .product__info .vpa[data-picker-v2] .vpa__choices--tile .vpa__tile {
-  padding: 16px 18px;
+  padding: 10px 12px 10px 14px;
   border: 0;
-  border-radius: 14px;
-  background: rgb(var(--color-background));
-  box-shadow: inset 0 0 0 1px var(--wf-line);
+  border-radius: 12px;
+  background: var(--pv2-box);
+  box-shadow: inset 0 0 0 0 transparent;
   transition: box-shadow 0.18s ease, background-color 0.18s ease;
 }
 @media (hover: hover) {
-  .product__info .vpa[data-picker-v2] .vpa__choices--tile .vpa__tile:hover { box-shadow: inset 0 0 0 1px var(--wf-line-2); }
+  .product__info .vpa[data-picker-v2] .vpa__choices--tile .vpa__tile:hover { background: var(--pv2-box-hover); }
 }
 .product__info .vpa[data-picker-v2] .vpa__choices--tile .vpa__tile:has(input:checked),
 .product__info .vpa[data-picker-v2] .vpa__choices--tile .vpa__tile:has(input:checked):hover {
-  background: rgb(var(--color-background));
-  box-shadow: inset 0 0 0 2px rgb(var(--color-foreground)), var(--wf-lift);
+  background: var(--pv2-box);
+  box-shadow: inset 0 0 0 2px rgb(var(--color-foreground));
 }
 .product__info .vpa[data-picker-v2] .vpa__tile-media,
 .product__info .vpa[data-picker-v2] .vpa__tile-info,
@@ -135,10 +142,10 @@
 .product__info .vpa[data-picker-v2] .vpa__discount,
 .product__info .vpa[data-picker-v2] .vpa__tile-price del { display: none !important; }
 .product__info .vpa[data-picker-v2] .vpa__tile-body { display: block; }
-.product__info .vpa[data-picker-v2] .vpa__tile-text { display: flex; flex-direction: column; gap: 4px; }
+.product__info .vpa[data-picker-v2] .vpa__tile-text { display: flex; flex-direction: column; gap: 2px; }
 .product__info .vpa[data-picker-v2] .vpa__tile-name {
   margin: 0;
-  font-size: 15px;
+  font-size: 14px;
   font-weight: var(--font-medium, 500);
   line-height: 1.3;
 }
@@ -171,24 +178,28 @@
   gap: 12px;
   align-items: center;
 }
+/* Same size as the add-on images (48px, 40px on small phones). */
 .product__info .vpa[data-picker-v2][data-tile-media="true"] .vpa__choices--tile .vpa__tile-media {
   display: block !important;
   order: 2;
-  width: 56px;
-  height: 56px;
-  border-radius: 10px;
-  /* Matches the tile: white on available tiles and the chosen one, soft grey on unselected sold-out
-     tiles (which are grey themselves). The packshots have white backgrounds; multiply blends them into
-     whatever sits behind, so there's no hard white box. Opaque on purpose: multiply needs a solid
-     backdrop inside the faded sold-out tile. */
-  background: #fff;
+  width: 48px;
+  height: 48px;
+  border-radius: 8px;
+  /* Matches the tile behind it (grey, lighter on unselected unavailable tiles). The packshots have white
+     backgrounds; multiply blends them into this colour, so there's no hard white box. Opaque on purpose:
+     multiply needs a solid backdrop inside a faded (locked) step. */
+  background: var(--pv2-box);
   transition: background-color 0.18s ease;
 }
-.product__info .vpa[data-picker-v2][data-tile-media="true"] .vpa__choices--tile .vpa__tile:is(.vpa__tile--sold-out, .vpa__choice--unavailable):not(:has(input:checked)) .vpa__tile-media { background: #f1f1f1; }
+@media (hover: hover) {
+  .product__info .vpa[data-picker-v2][data-tile-media="true"] .vpa__choices--tile .vpa__tile:hover .vpa__tile-media { background: var(--pv2-box-hover); }
+}
+.product__info .vpa[data-picker-v2][data-tile-media="true"] .vpa__choices--tile .vpa__tile:has(input:checked) .vpa__tile-media { background: var(--pv2-box); }
+.product__info .vpa[data-picker-v2][data-tile-media="true"] .vpa__choices--tile .vpa__tile:is(.vpa__tile--sold-out, .vpa__choice--unavailable):not(:has(input:checked)) .vpa__tile-media { background: var(--pv2-box-off); }
 .product__info .vpa[data-picker-v2][data-tile-media="true"] .vpa__choices--tile .vpa__tile-media img { width: 100%; height: 100%; object-fit: contain; mix-blend-mode: multiply; }
 .product__info .vpa[data-picker-v2][data-tile-media="true"] .vpa__tile:is(.vpa__tile--sold-out, .vpa__choice--unavailable) .vpa__tile-media { filter: grayscale(0.6); }
-@media screen and (min-width: 768px) {
-  .product__info .vpa[data-picker-v2][data-tile-media="true"] .vpa__choices--tile .vpa__tile-media { width: 76px; height: 76px; }
+@media screen and (max-width: 479px) {
+  .product__info .vpa[data-picker-v2][data-tile-media="true"] .vpa__choices--tile .vpa__tile-media { width: 40px; height: 40px; }
 }
 
 /* ═══ Out of stock ═══
@@ -199,13 +210,13 @@
 .product__info .vpa[data-picker-v2] .vpa__swatch.vpa__choice--sold-out::after {
   content: '';
   position: absolute;
-  inset: 3px;
-  border-radius: 12px;
+  inset: 0;
+  border-radius: 10px;
   background: linear-gradient(to top right, transparent calc(50% - 0.75px), rgb(0 0 0 / 0.45) calc(50% - 0.75px), rgb(0 0 0 / 0.45) calc(50% + 0.75px), transparent calc(50% + 0.75px));
   pointer-events: none;
 }
 .product__info .vpa[data-picker-v2] .vpa__choices--tile .vpa__tile:is(.vpa__tile--sold-out, .vpa__choice--unavailable):not(:has(input:checked)) {
-  background: var(--wf-soft);
+  background: var(--pv2-box-off);
   box-shadow: none;
 }
 .product__info .vpa[data-picker-v2] .vpa__tile:is(.vpa__tile--sold-out, .vpa__choice--unavailable) :is(.vpa__tile-name, .vpa__tile-price, .vpa__chip) { color: var(--wf-faint); }
@@ -240,6 +251,9 @@
 .vpa[data-picker-v2] .wf-addons-toggle svg { width: 14px; height: 14px; transform: rotate(45deg); transition: transform 0.2s; }
 .vpa[data-picker-v2] .vpa__step--addons[data-collapsed] .wf-addons-toggle svg { transform: rotate(0deg); }
 .product__info .vpa[data-picker-v2] .vpa__step--addons .vpa__title { cursor: pointer; }
+/* Until it's revealed the add-ons step is 0px tall but still a flex item, so it added a full step gap
+   above the buy buttons. Pull it up by that gap while hidden. */
+.product__info .vpa[data-picker-v2] .vpa__step--addons:not([data-revealed='true']) { margin-block-start: calc(var(--pv2-gap) * -1); }
 .product__info .vpa[data-picker-v2] .vpa__step--addons[data-revealed='true'] {
   padding: var(--sp-5);
   border: 0;
@@ -261,6 +275,10 @@
 .product__info .vpa[data-picker-v2] .vpa__addon-media { background: rgb(var(--color-foreground) / 0.03); }
 .product__info .vpa[data-picker-v2] .vpa__addon-name { font-weight: var(--font-medium, 500); }
 .product__info .vpa[data-picker-v2] .vpa__addon-price { font-weight: var(--font-regular, 400); }
+
+/* Short description text block above the picker: 1.25 line-height read as a dense slab next to the airy
+   picker. Open it up a little (15px / 1.6), as on the Concept demo. */
+.product__info:has(> .vpa[data-picker-v2]) > .product__text p { font-size: 15px; line-height: 1.6; }
 
 /* ══════════ 2. Base picker (copied from product-variant-picker-advanced.css) ══════════ */
 /* Stepped variant picker (snippets/product-variant-picker-advanced.liquid).
