@@ -220,7 +220,8 @@
               if show_secondary_image and media_count > 1
                 assign wfx_hover = true
               endif
-              render 'wave-water-fx', product: product, media: featured_media, context: water_fx_context | default: 'card', hide_on_hover: wfx_hover
+              assign wfx_context = water_fx_context | default: 'card'
+              render 'wave-water-fx', product: product, media: featured_media, context: wfx_context, hide_on_hover: wfx_hover
             -%}
           {%- else -%}
             {%- render 'product-video',
