@@ -8,7 +8,15 @@ Leave the template's "Live water on product photos" setting on *Per product*, th
 
 ## Product cards and the mega menu
 
-Theme settings → **Live water effects**: *Product cards* (collections, search, recommendations) and *Mega menu product cards*, each Off (default), Per product (the same metafield) or On for every spa, plus a bubble style and a steam amount for cards. The water sits on the card's main photo, resizes with the card, hides while the card shows its second photo on hover, and only animates while the card is on screen. The script loads once per page however many cards use it.
+Each section that shows product cards has its own **Live water on product cards** setting (Live water, at the bottom of the section's settings): collection page, search, featured collection, featured collections, product recommendations, recently viewed, shop the look, bought together, compatible accessories. The header has **Live water on mega menu product cards**. Each offers *Use theme setting* (default), *On for every spa*, *Per product* (the same metafield) or *Off*.
+
+*Use theme setting* follows Theme settings → **Live water effects**: *Product cards* and *Mega menu product cards*, each Off (default), Per product or On for every spa, plus a bubble style and a steam amount for cards.
+
+The water sits on the card's main photo, resizes with the card, hides while the card shows its second photo on hover, and only animates while the card is on screen.
+
+## Loading
+
+`layout/theme.liquid` holds a small inline loader that downloads `wave-water-fx.js` once, and only when a `<wave-water-fx>` overlay is on the page, including overlays the theme inserts later (the mega menu, recommendations). With everything off there are no overlays and nothing is downloaded.
 
 ## Switching it on (product pages)
 

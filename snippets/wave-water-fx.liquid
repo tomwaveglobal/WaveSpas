@@ -1,7 +1,7 @@
 {%- doc -%}
   Live water effects (bubbles, moving surface, steam) over a product photo, as in the Wave Spas app.
   Outputs nothing unless the effect is on for this product; then an overlay element that the
-  wave-water-fx.js asset (one deferred script per page) fills with a <canvas> once the photo has loaded
+  wave-water-fx.js asset (loaded once by layout/theme.liquid when an overlay is on the page) fills with a <canvas> once the photo has loaded
   and is on screen. Photos without a water outline in the script (lifestyle shots, unmapped photos) show
   nothing. Only spas: the product type must contain "Spa"/"Spas"/"Hot Tub" (inflatable, foam, drop-stitch,
   frame / modular); saunas, spare parts and accessories never get it, whatever the settings say.
@@ -74,12 +74,8 @@
 -%}
 
 {%- if wfx_spa and wfx_on -%}
-  {%- comment -%} Loads the script once per page, however many photos (gallery, cards, menu) ask for it. {%- endcomment -%}
-  {%- capture wfx_loader -%}
-    <script>(function(){if(window.__wfxLoad)return;window.__wfxLoad=1;var s=document.createElement('script');s.src={{ 'wave-water-fx.js' | asset_url | json }};s.defer=true;document.head.appendChild(s);})();</script>
-  {%- endcapture -%}
   {%- if part == 'script' -%}
-    {{ wfx_loader }}
+    {%- comment -%} Nothing to output: layout/theme.liquid loads the script once an overlay is on the page. {%- endcomment -%}
   {%- elsif media.media_type == 'image' -%}
     {%- assign wfx_file = media.preview_image.src | split: '/' | last -%}
     <wave-water-fx class="absolute top-0 left-0 w-full h-full pointer-events-none" data-wave-water="{{ wfx_file | escape }}"
@@ -89,6 +85,5 @@
       {%- if wfx_style != blank %} data-wave-style="{{ wfx_style }}"{% endif -%}
       {%- if hide_on_hover %} data-wave-hide-on-hover{% endif -%}
       aria-hidden="true"><canvas></canvas></wave-water-fx>
-    {%- if context == 'card' or context == 'menu' -%}{{ wfx_loader }}{%- endif -%}
   {%- endif -%}
 {%- endif -%}

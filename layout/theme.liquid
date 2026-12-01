@@ -211,5 +211,8 @@
     {%- if request.design_mode == false and settings.preload_links -%}
       <script src="{{ 'instant-page.js' | asset_url }}" type="module" fetchpriority="low" defer="defer"></script>
     {%- endif -%}
+  {%- comment -%} Live water effects: loads wave-water-fx.js only once a <wave-water-fx> overlay is on the page
+       (product gallery, product cards, mega menu; also ones the theme inserts later). None on the page = nothing downloaded. {%- endcomment -%}
+  <script>(function(){var u={{ 'wave-water-fx.js' | asset_url | json }},q=0;function go(){if(window.__wfxLoad)return true;if(!document.querySelector('wave-water-fx'))return false;window.__wfxLoad=1;var s=document.createElement('script');s.src=u;s.defer=true;document.head.appendChild(s);return true}if(go())return;var mo=new MutationObserver(function(){if(q)return;q=1;requestAnimationFrame(function(){q=0;if(go())mo.disconnect()})});mo.observe(document.documentElement,{childList:true,subtree:true});})();</script>
   </body>
 </html>
