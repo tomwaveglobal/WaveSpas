@@ -21,6 +21,7 @@
   @param {boolean} [autoplay] - Auto-play videos
   @param {boolean} [loop] - Loop video playback
   @param {object} [contona_anchor] - When truthy, renders the Contona Room Visualiser anchor on the featured media
+  @param {string} [tier_label] - Rendered HTML of the FY27 collection label, placed top right of the featured media
 
   @example
   {% render 'product-media',
@@ -118,5 +119,6 @@
     {%- endif -%}
     {%- comment -%} Contona Room Visualiser anchor — overlays the top-right of the featured (first) image in the slider/grid (below xl). At xl the sticky preview carries it; this duplicate is hidden via CSS. {%- endcomment -%}
     {%- if contona_anchor and media.id == featured_media.id -%}<div class="contona-visualiser-anchor" data-contona-anchor></div>{%- endif -%}
+    {%- if tier_label != blank and media.id == featured_media.id -%}{{ tier_label }}{%- endif -%}
   </div>
 {%- endif -%}
