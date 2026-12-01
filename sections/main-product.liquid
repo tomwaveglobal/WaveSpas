@@ -1538,14 +1538,14 @@
     {
       "type": "select",
       "id": "water_fx",
-      "label": "Live water on product photos (bubbles, moving surface, steam)",
+      "label": "Live water on product photos",
       "options": [
-        { "value": "metafield", "label": "Per product: follow the product's 'Live water effects' metafield" },
+        { "value": "metafield", "label": "Per product (wave_fx.enabled metafield)" },
         { "value": "on", "label": "On for every spa on this template" },
         { "value": "off", "label": "Off on this template" }
       ],
       "default": "metafield",
-      "info": "The same live water as the Wave Spas app, drawn over the product photo. Spas only (inflatable, foam, drop-stitch, frame and modular): saunas, spares and accessories never get it. 'Per product' = switch it on under the product in the admin (Custom data metafield wave_fx.enabled, 'Live water effects'). 'On' overrides the metafield for every spa on this template. Only photos whose file name has a water outline in the script show the effect; new or re-shot photos need mapping once (see docs/live-water-effects.md). Not shown with Reduce Motion on."
+      "info": "The Wave Spas app's live water drawn over the photo: bubbles, a moving surface and steam. Spas only (inflatable, foam, drop-stitch, frame, modular); saunas, spares and accessories never get it. 'Per product' follows the product's wave_fx.enabled metafield ('Live water effects' under the product in the admin). 'On' overrides it for every spa on this template. Only photos with a mapped water outline animate; new or re-shot photos need mapping once (docs/live-water-effects.md). Off with Reduce Motion."
     },
     {
       "type": "select",
