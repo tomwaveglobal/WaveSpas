@@ -55,7 +55,7 @@
         "liquid_PrDUTW": {
           "type": "liquid",
           "settings": {
-            "liquid": ""
+            "liquid": "{% render 'wave-fy27-buy-box' %}"
           }
         },
         "text_DDUxag": {

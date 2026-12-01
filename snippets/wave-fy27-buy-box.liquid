@@ -18,6 +18,9 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: var(--sp-3);
   }
+  /* Contona wraps the buy button and Visualise in <contona-slot>; dissolve it so both join this grid
+     (also in wave-fy27-pdp-layout, but the buy box needs it on templates that don't render that). */
+  .product__info .buy-buttons > contona-slot { display: contents !important; }
   .product__info .buy-buttons > contona-slot > .product-form__submit,
   .product__info .buy-buttons > .product-form__submit {
     grid-column: 1 / -1;
