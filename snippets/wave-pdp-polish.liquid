@@ -1,8 +1,7 @@
 {%- doc -%}
   The product-flow-new look for the product area of every product template (rendered by main-product, so
   it applies everywhere, including templates added later):
-  - Price: the compare-at price under the price, and no "Save £x" (also in the sticky bar and the page's
-    product tiles)
+  - Price: the compare-at price and "Save £x" under the price
   - Type scale: six sizes (48/24/18/16/14/12) and one near-black text colour across the buy box
   - Short description text: 16px / 1.6
   - Gallery: light grey behind the product images, the white-backed photos multiplied onto it (display only)
@@ -23,8 +22,7 @@
     --wpp-box-off: #f7f7f7;
   }
 
-  /* ═══ Price: price, then the compare-at price underneath; no "Save £x" ═══ */
-  .price .price__save { display: none !important; }
+  /* ═══ Price: price, then the compare-at price and "Save £x" underneath ═══ */
   /* Only where the price sits beside the title (from 1280px). Below that the price is under the title in
      a half-width grid cell, so right-aligning it there left it floating mid-row on phones and tablets;
      the theme's own left-aligned price row is used instead. */
@@ -57,7 +55,7 @@
 
   /* ═══ Main price: regular weight; on sale it keeps the theme's orange sale colour ═══ */
   .product__info .product__price .price--on-sale .price__regular { font-weight: var(--font-regular, 400); }
-  .product__info .product__price .price__compare .price__sale { font-size: 16px; }
+  .product__info .product__price .price__compare :is(.price__sale, .price__save) { font-size: 16px; }
 
   /* ═══ Gallery: light grey behind the product images (display only) ═══ */
   .product__gallery-container :is(.product__media, .product__thumbnail) { background-color: #f4f4f4; }

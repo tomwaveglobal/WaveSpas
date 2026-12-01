@@ -4,7 +4,7 @@
   - Compatible accessories tabs styled as the section navigation bar: a grey pill bar, the chosen tab a
     black pill (the bar's grey comes from the scroll-spy section's background setting, #ececec)
   - "Included in the box" images as rounded squares instead of circles
-  - Prices (the product's own and the tiles'): price on top, the compare-at price underneath, no "Save £x"
+  - Prices (the product's own and the tiles'): price on top, the compare-at price and "Save £x" underneath
   - Gallery and product tiles: light grey behind the product images. The photos have white backgrounds baked in, so the
     images are multiplied onto the grey: white shows as the grey, colours are unchanged (lifestyle shots
     darken by ~4%). Display only; the image files are untouched.
@@ -54,14 +54,12 @@
     border-radius: var(--rounded-block, 10px);
   }
 
-  /* ═══ Product tiles: price, then compare-at price; no "Save £x" ═════ */
+  /* ═══ Product tiles: price, then compare-at price and "Save £x" ═════ */
   main .shopify-section:not([id$='__main-product']) .price--on-sale {
     flex-direction: column;
     flex-wrap: nowrap;
     gap: 2px;
   }
-  /* No "Save £x" anywhere on the page: the product's own price (and the sticky bar) as well as the tiles */
-  .price .price__save { display: none !important; }
   /* Product price: price, then the compare-at price underneath it */
   /* Only where the price sits beside the title (from 1280px). Below that the price is under the title in
      a half-width grid cell, so right-aligning it there left it floating mid-row on phones and tablets;
