@@ -11,8 +11,9 @@
       'on'         on for every spa on that template
       'off'        off on that template
       'metafield'  the product's wave_fx.enabled Boolean metafield decides (default: off)
-    product cards (context 'card') and mega menu cards (context 'menu'): the global theme settings
-      water_fx_cards / water_fx_menu, with the same three values ('off' is the default)
+    product cards (context 'card') and mega menu cards (context 'menu'): each section's own
+      "Live water on product cards" choice; on "Use theme setting" (the default) the global theme settings
+      water_fx_cards / water_fx_menu decide, with the same three values ('off' is the default)
 
   @param {object} product - Shopify product object
   @param {object} media - The media the overlay sits on (only images get one)
@@ -24,6 +25,7 @@
   @param {string} [water_fx_style] - Bubble style: 'foam' (the app's look, default), 'bubbles', 'fizz' or 'boil'
   @param {string} [context] - 'pdp' (default), 'card' or 'menu'
   @param {boolean} [hide_on_hover] - Card: hide the water while the card shows its second photo on hover
+  @param {string} [section_mode] - Card/menu: the section's own choice; 'theme' (or blank) follows the theme setting
 
   @example
   {% render 'wave-water-fx', product: product, media: media, water_fx: water_fx %}
@@ -50,6 +52,11 @@
     assign wfx_mode = settings.water_fx_cards
   elsif context == 'menu'
     assign wfx_mode = settings.water_fx_menu
+  endif
+  if context == 'card' or context == 'menu'
+    if section_mode != blank and section_mode != 'theme'
+      assign wfx_mode = section_mode
+    endif
   endif
   if context == 'card' or context == 'menu'
     assign wfx_style = settings.water_fx_cards_style

@@ -12,6 +12,7 @@
   @param {boolean} [lazy_load] - Enable lazy loading (reserved for future use)
   @param {boolean} [show_secondary_image] - Show image on hover
   @param {string} [water_fx_context] - Live water: 'card' (default) or 'menu' (see wave-water-fx.liquid)
+  @param {string} [water_fx_cards] - Live water: the section's own choice ('theme', 'on', 'metafield', 'off')
   @param {boolean} [show_multiple_images] - Show multiple images on hover
   @param {boolean} [show_vendor] - Display product vendor name
   @param {boolean} [title_truncation] - Enable product title truncation
@@ -221,7 +222,7 @@
                 assign wfx_hover = true
               endif
               assign wfx_context = water_fx_context | default: 'card'
-              render 'wave-water-fx', product: product, media: featured_media, context: wfx_context, hide_on_hover: wfx_hover
+              render 'wave-water-fx', product: product, media: featured_media, context: wfx_context, section_mode: water_fx_cards, hide_on_hover: wfx_hover
             -%}
           {%- else -%}
             {%- render 'product-video',

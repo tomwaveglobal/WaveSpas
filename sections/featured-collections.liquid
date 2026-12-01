@@ -93,6 +93,7 @@
                 <motion-list class="product-grid card-grid card-grid--{{ section.settings.columns }} mobile:card-grid--{{ section.settings.columns_mobile }} grid">
                   {%- for product in products limit: section.settings.product_limit -%}
                     {%- render 'product-card',
+                      water_fx_cards: section.settings.water_fx_cards,
                       product: product,
                       product_id: product.id,
                       section_id: section.id,
@@ -490,6 +491,23 @@
       "id": "rounded",
       "default": false,
       "label": "t:sections.global.settings.rounded.label"
+    },
+    {
+      "type": "header",
+      "content": "Live water"
+    },
+    {
+      "type": "select",
+      "id": "water_fx_cards",
+      "label": "Live water on product cards",
+      "options": [
+        { "value": "theme", "label": "Use theme setting" },
+        { "value": "on", "label": "On for every spa" },
+        { "value": "metafield", "label": "Per product (wave_fx.enabled metafield)" },
+        { "value": "off", "label": "Off" }
+      ],
+      "default": "theme",
+      "info": "The Wave Spas app's live water over spa photos on these cards. 'Use theme setting' follows Theme settings > Live water effects > Product cards."
     }
   ],
   "blocks": [
