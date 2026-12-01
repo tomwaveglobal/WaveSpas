@@ -1,5 +1,7 @@
 {%- doc -%}
-  Clean buy box for product-flow-new and product-sauna-fy27: restyles the buy buttons. CSS only.
+  Clean buy box: restyles the buy buttons the same way on every product template. CSS only.
+  main-product renders it for every template (product-flow, product-flow-new and product-sauna-fy27 also
+  render it from a Custom Liquid block, which is harmless).
   (The picker's FY27 "Refined" look used to live here too; it's now built into the main-product
   "Picker V2" block: snippets/wave-picker-v2.liquid + assets/wave-picker-v2.css.)
 
@@ -7,6 +9,9 @@
   Rocket's "Notify me when available" side by side underneath, styled to match it. Whichever of the two
   is on its own takes the full width. On pre-order (saunas) it's the same shape: Pre-Order full width, then
   Visualise and Restock Rocket's "Expected Delivery" note side by side as matching pills.
+
+  Templates with the quantity selector or the price on the button (.buy-buttons.flex: product, product-new,
+  robe-new, subscription…) get the same: quantity, then the buy button full width, then the pair.
 
   {% render 'wave-fy27-buy-box' %}
 {%- enddoc -%}
@@ -38,7 +43,8 @@
     --ctn-border-width: 9px !important;
     --ctn-border: rgb(var(--color-button-background, 0 0 0)) !important;
   }
-  .product__info .buy-buttons > contona-slot > [data-contona-host] { grid-column: auto; margin: 0 !important; }
+  .product__info .buy-buttons > contona-slot > [data-contona-host],
+  .product__info .buy-buttons > [data-contona-host] { grid-column: auto; margin: 0 !important; }
   .product__info .buy-buttons > .restock-rocket-button-container { margin: 0 !important; min-width: 0; order: 2; }
   .product__info .buy-buttons .restock-rocket-button {
     width: 100% !important;
@@ -93,7 +99,7 @@
   }
   /* Only one of the pair there (in stock: no note; no Contona button): it takes the full width */
   .product__info form.product-form:not(:has(.restock-rocket-preorder-description, .restock-rocket-button)) contona-slot > [data-contona-host],
-  .product__info form.product-form:not(:has(contona-slot > [data-contona-host]:not([hidden]))) :is(.restock-rocket-preorder-description, .restock-rocket-button-container) {
+  .product__info form.product-form:not(:has([data-contona-host]:not([hidden]))) :is(.restock-rocket-preorder-description, .restock-rocket-button-container) {
     grid-column: 1 / -1;
   }
   /* Phones: too narrow for two buttons side by side without wrapping, so all three stack full width */
@@ -103,7 +109,49 @@
   }
   /* On its own (in stock: no Notify me; no Contona button: Notify me alone), take the full width */
   .product__info .buy-buttons:not(:has(> .restock-rocket-button-container .restock-rocket-button)) > contona-slot > [data-contona-host],
-  .product__info .buy-buttons:not(:has(> contona-slot > [data-contona-host]:not([hidden]))) > .restock-rocket-button-container {
+  .product__info .buy-buttons:not(:has(> .restock-rocket-button-container .restock-rocket-button)) > [data-contona-host],
+  .product__info .buy-buttons:not(:has([data-contona-host]:not([hidden]))) > .restock-rocket-button-container {
     grid-column: 1 / -1;
+  }
+
+  /* ═══ Quantity / price-on-button layout (.buy-buttons.flex) ══════════
+     Same buy row as above under the quantity selector. Contona and Restock Rocket put their buttons in
+     different wrappers depending on the page and app load order (the pre-order note lands straight in the
+     form), so the form is the grid and the wrappers in between are flattened (display: contents).
+     Order: quantity + buy button (full width), then Visualise | Notify me / Expected Delivery, then the
+     rest (dynamic checkout, quantity rules). */
+  .product__info form.product-form:has(.buy-buttons.flex) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--sp-3);
+  }
+  .product__info form.product-form:has(.buy-buttons.flex) :is(.product-form__buttons, .buy-buttons.flex, contona-slot) {
+    display: contents !important;
+  }
+  /* :where keeps this default weak, so the Contona / Restock Rocket rules below win */
+  .product__info form.product-form:has(.buy-buttons.flex) > *,
+  .product__info form.product-form:has(.buy-buttons.flex) :where(.product-form__buttons, .buy-buttons.flex, contona-slot) > * {
+    grid-column: 1 / -1;
+    order: 3;
+  }
+  .product__info form.product-form:has(.buy-buttons.flex) :is(.product-form__error-message, quantity-input, .product-form__submit) { order: 0; }
+  .product__info form.product-form:has(.buy-buttons.flex) quantity-input { justify-self: start; }
+  .product__info form.product-form:has(.buy-buttons.flex) [data-contona-host] {
+    grid-column: auto;
+    order: 1;
+    margin: 0 !important;
+  }
+  .product__info form.product-form:has(.buy-buttons.flex) :is(.restock-rocket-button-container, .restock-rocket-preorder-description) {
+    grid-column: auto;
+    order: 2;
+    margin: 0 !important;
+    min-width: 0;
+  }
+  /* Only one of the pair (in stock: no note; no Contona button): it takes the full width */
+  .product__info form.product-form:has(.buy-buttons.flex):not(:has(.restock-rocket-preorder-description, .restock-rocket-button)) [data-contona-host],
+  .product__info form.product-form:has(.buy-buttons.flex):not(:has([data-contona-host]:not([hidden]))) :is(.restock-rocket-button-container, .restock-rocket-preorder-description) {
+    grid-column: 1 / -1;
+  }
+  @media screen and (max-width: 599px) {
+    .product__info form.product-form:has(.buy-buttons.flex) { grid-template-columns: minmax(0, 1fr); }
   }
 </style>

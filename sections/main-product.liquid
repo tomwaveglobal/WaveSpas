@@ -142,6 +142,16 @@
   {%- endcapture -%}
 {%- endif  -%}
 
+{%- comment -%}
+  Same buy row on every product template (buy button full width, then Visualise | Notify me /
+  Expected Delivery as matching pills), and the Visualise button says "See how it fits" where the
+  template has no Contona Button Design block (that block's "Button text" wins where it exists).
+{%- endcomment -%}
+{%- render 'wave-fy27-buy-box' -%}
+{%- if contona_block == blank -%}
+  {%- render 'contona-button-text', label: 'See how it fits' -%}
+{%- endif -%}
+
 <div class="section section--padding{% if section.settings.divider %} section--divider{% endif %}{% if section.settings.rounded %} section--rounded relative{% endif %}">
   <div class="page-width{% if media_count > 0 %}{% if section.settings.full_width %} page-width--full{% endif %}{% else %} page-width--narrow{% endif %} relative">
     <div class="featured-product product product--{{ section.settings.gallery_layout }}{% if media_count == 0 %} no-media{% endif %} flex flex-col items-start lg:grid gap-5 w-full relative">
