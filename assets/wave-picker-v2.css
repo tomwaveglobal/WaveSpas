@@ -10,7 +10,9 @@
 /* ═══ Picker: "Refined" (picker lab) ════════════════════════════════
    .product__info .vpa[data-picker-v2] keeps these above the base picker rules further down this file. */
 .product__info .vpa[data-picker-v2] {
-  --pv2-gap: var(--sp-5);
+  /* Spacing scale (Concept demo audit): 8 between cards, 12 label to options, 24 between fieldsets and
+     blocks. Radius: 10px on every box, card, swatch and thumbnail; pills for buttons. Boxes pad 20px. */
+  --pv2-gap: var(--sp-6);
   gap: var(--pv2-gap);
   /* Soft grey boxes, as on the gallery, finance and add-ons panels. Opaque (mixed into the page
      background) so the multiply-blended packshots on the tiles blend into it cleanly. */
@@ -43,7 +45,7 @@
    (16px medium). No numbers. */
 .product__info .vpa[data-picker-v2] .vpa__head {
   gap: 8px;
-  margin-block-end: 10px;
+  margin-block-end: 12px;
   flex-wrap: nowrap;
   align-items: baseline;
   line-height: 1.25;
@@ -68,12 +70,12 @@
 }
 .product__info .vpa[data-picker-v2] .vpa__status::before { content: none; }
 
-/* ═══ Colour: Concept-demo-sized square swatches (5px corners), black ring hugging the chosen one (no white gap) ═══ */
+/* ═══ Colour: Concept-demo-sized square swatches (10px corners), black ring hugging the chosen one (no white gap) ═══ */
 .product__info .vpa[data-picker-v2] .vpa__choices--swatch {
   display: flex;
   flex-wrap: wrap;
   justify-content: flex-start;
-  gap: var(--sp-4);
+  gap: var(--sp-3);
 }
 .product__info .vpa[data-picker-v2] .vpa__swatch {
   position: relative;
@@ -81,7 +83,7 @@
   max-width: none;
   gap: 0;
   padding: 0;
-  border-radius: 5px;
+  border-radius: 10px;
   box-shadow: 0 0 0 0 transparent;
   transition: box-shadow 0.18s ease;
 }
@@ -91,7 +93,7 @@
   /* Concept demo swatch size: 40px on phones, growing with the screen to 64px */
   width: clamp(var(--sp-10), 3.368vw, var(--sp-16));
   height: clamp(var(--sp-10), 3.368vw, var(--sp-16));
-  border-radius: 5px;
+  border-radius: 10px;
   background-color: var(--pv2-box);
   background-size: cover;
   background-position: center;
@@ -121,9 +123,9 @@
   padding-block-start: 0;
 }
 .product__info .vpa[data-picker-v2] .vpa__choices--tile .vpa__tile {
-  padding: 10px 12px 10px 14px;
+  padding: 20px;
   border: 0;
-  border-radius: 12px;
+  border-radius: 10px;
   background: var(--pv2-box);
   box-shadow: inset 0 0 0 0 transparent;
   transition: box-shadow 0.18s ease, background-color 0.18s ease;
@@ -204,7 +206,7 @@
   order: 2;
   width: 48px;
   height: 48px;
-  border-radius: 8px;
+  border-radius: 10px;
   /* Matches the tile behind it (grey, lighter on unselected unavailable tiles). The packshots have white
      backgrounds; multiply blends them into this colour, so there's no hard white box. Opaque on purpose:
      multiply needs a solid backdrop inside a faded (locked) step. */
@@ -231,7 +233,7 @@
   content: '';
   position: absolute;
   inset: 0;
-  border-radius: 5px;
+  border-radius: 10px;
   background: linear-gradient(to top right, transparent calc(50% - 0.75px), rgb(0 0 0 / 0.45) calc(50% - 0.75px), rgb(0 0 0 / 0.45) calc(50% + 0.75px), transparent calc(50% + 0.75px));
   pointer-events: none;
 }
@@ -279,13 +281,13 @@
 .product__info .vpa[data-picker-v2] .vpa__step--addons[data-revealed='true'] {
   padding: var(--sp-5);
   border: 0;
-  border-radius: var(--rounded-card, 14px);
+  border-radius: 10px;
   background: rgb(var(--color-foreground) / 0.03);
 }
 .product__info .vpa[data-picker-v2] .vpa__addon {
   border: 0;
   border-radius: 10px;
-  padding: var(--sp-3) var(--sp-4);
+  padding: var(--sp-3);
   background: rgb(var(--color-background));
 }
 .product__info .vpa[data-picker-v2] .vpa__addon:has(input.vpa__addon-check:checked) {
@@ -294,7 +296,7 @@
 }
 .product__info .vpa[data-picker-v2] .vpa__addon-check { border-width: 1.5px; border-color: rgb(var(--color-foreground) / 0.35); }
 .product__info .vpa[data-picker-v2] .vpa__addon-check:checked { border-color: rgb(var(--color-foreground)); }
-.product__info .vpa[data-picker-v2] .vpa__addon-media { background: rgb(var(--color-foreground) / 0.03); }
+.product__info .vpa[data-picker-v2] .vpa__addon-media { border-radius: 10px; background: rgb(var(--color-foreground) / 0.03); }
 /* Add-on rows on the card scale: name 16/500, price 16/400, variant 14 (secondary), date chip 12 (small print) */
 .product__info .vpa[data-picker-v2] .vpa__addon-name { font-size: 16px; font-weight: var(--font-medium, 500); }
 .product__info .vpa[data-picker-v2] .vpa__addon-price { font-size: 16px; font-weight: var(--font-regular, 400); }

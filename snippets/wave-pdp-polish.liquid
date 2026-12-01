@@ -7,7 +7,7 @@
   - Short description text: 16px / 1.6
   - Gallery: light grey behind the product images, the white-backed photos multiplied onto it (display only)
   - The theme's own variant picker (accessories, robe, subscription templates), styled like Picker V2:
-    colour and image swatches at the Concept demo size (40px on phones, growing to 64px) with 5px corners
+    colour and image swatches at the Concept demo size (40px on phones, growing to 64px) with 10px corners
     and a black ring hugging the chosen one (no white gap); option buttons as soft grey boxes, no outline
     until chosen, then a black ring; unavailable options faded grey instead of red
   Picker V2 carries its own styles (assets/wave-picker-v2.css); the review stars are the
@@ -46,7 +46,8 @@
     --color-price: 23 23 23;
     color: rgb(var(--color-foreground));
   }
-  .product__info .product__vendor { font-size: 16px; }
+  /* Block (not inline) with a 20px line box, so the gap to the title is the title's own 12px margin */
+  .product__info .product__vendor { display: block; width: fit-content; font-size: 16px; line-height: 1.25; }
 
   /* ═══ Short description ═══
      The block's text colour setting (#000000 in the templates) is written as an inline style; use the
@@ -68,7 +69,7 @@
   /* ═══ Theme variant picker: swatches ═══ */
   .product__info .swatches .color-swatch {
     --swatch-size: clamp(var(--sp-10), 3.368vw, var(--sp-16));
-    --swatch-radius: 5px;
+    --swatch-radius: 10px;
     --swatch-offset: 0px;
   }
   .product__info .swatches .color-swatch.with-image { background-color: var(--wpp-box); }

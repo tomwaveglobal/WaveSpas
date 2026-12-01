@@ -139,20 +139,21 @@
 </wave-finance>
 <style>
   /* Laid out like Product Highlights: white box with a light grey border, the title sitting in the top
-     border, and the summary in a soft grey tile inside. Black, white and grey only. */
+     border, and the summary in a soft grey tile inside. Black, white and grey only.
+     Same box family as the picker: 10px corners, 20px padding (outer box and the grey tiles inside). */
   .wfin { display: block; margin-top: var(--sp-8); }
   .wfin .wfin__panel {
     position: relative;
     overflow: visible;
-    padding: var(--sp-6);
+    padding: var(--sp-5);
     border: 1px solid rgb(var(--color-border-light, var(--color-foreground) / 0.1));
-    border-radius: var(--rounded-block, 10px);
+    border-radius: 10px;
     background: rgb(var(--color-background));
   }
   .wfin .wfin__summary {
     gap: 0.2rem 1rem;
-    padding: var(--sp-4) var(--sp-6);
-    border-radius: var(--sp-2d5);
+    padding: var(--sp-5);
+    border-radius: 10px;
     background: rgb(var(--color-foreground) / 0.025);
   }
   .wfin .wfin__summary > :not(.wfin__logos) { grid-column: 1; }
@@ -199,7 +200,7 @@
     .wfin .wfin__logos { grid-column: 1; grid-row: auto; align-items: flex-start; margin-top: 0.5rem; }
     .wfin .wfin__logo-row { justify-content: flex-start; }
   }
-  .wfin__calc { margin-bottom: var(--sp-1); padding: 14px 16px; border-radius: 10px; background: rgb(var(--color-foreground) / 0.025); }
+  .wfin__calc { margin-bottom: var(--sp-1); padding: var(--sp-5); border-radius: 10px; background: rgb(var(--color-foreground) / 0.025); }
   .wfin__calc-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 12px; }
   .wfin__calc-label { font-size: 16px; font-weight: 500; }
   .wfin__calc-amount { font-size: 16px; }

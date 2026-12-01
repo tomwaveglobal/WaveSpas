@@ -77,6 +77,12 @@
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
+  /* Its button type is fixed at 15px / 600 inside the shadow root (no --ctn-* variable); the exposed part
+     takes the theme's button type, 16px / 500, like the buy and Notify buttons. */
+  .product__info [data-contona-host]::part(button) {
+    font-size: 16px;
+    font-weight: var(--font-medium, 500);
+  }
 
   /* ═══ Notify me (Restock Rocket) ═══ */
   .product__info .restock-rocket-button-container { margin: 0 !important; min-width: 0; }
