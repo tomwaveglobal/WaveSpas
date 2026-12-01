@@ -65,12 +65,12 @@
 }
 .product__info .vpa[data-picker-v2] .vpa__status::before { content: none; }
 
-/* ═══ Colour: rounded-square swatches, black ring hugging the chosen one (no white gap) ═══ */
+/* ═══ Colour: Concept-demo-sized square swatches (5px corners), black ring hugging the chosen one (no white gap) ═══ */
 .product__info .vpa[data-picker-v2] .vpa__choices--swatch {
   display: flex;
   flex-wrap: wrap;
   justify-content: flex-start;
-  gap: 10px;
+  gap: var(--sp-4);
 }
 .product__info .vpa[data-picker-v2] .vpa__swatch {
   position: relative;
@@ -78,26 +78,23 @@
   max-width: none;
   gap: 0;
   padding: 0;
-  border-radius: 10px;
+  border-radius: 5px;
   box-shadow: 0 0 0 0 transparent;
   transition: box-shadow 0.18s ease;
 }
 .product__info .vpa[data-picker-v2] .vpa__swatch:has(input:checked) { box-shadow: 0 0 0 2px rgb(var(--color-foreground)); }
 .product__info .vpa[data-picker-v2] .vpa__swatch .vpa__swatch-fill,
 .product__info .vpa[data-picker-v2] .vpa__swatch input:checked + .vpa__swatch-fill {
-  width: 52px;
-  height: 52px;
-  border-radius: 10px;
+  /* Concept demo swatch size: 40px on phones, growing with the screen to 64px */
+  width: clamp(var(--sp-10), 3.368vw, var(--sp-16));
+  height: clamp(var(--sp-10), 3.368vw, var(--sp-16));
+  border-radius: 5px;
   background-color: var(--pv2-box);
   background-size: cover;
   background-position: center;
   box-shadow: none;
   transform: none;
   transition: transform 0.18s ease, opacity 0.18s ease;
-}
-@media screen and (min-width: 768px) {
-  .product__info .vpa[data-picker-v2] .vpa__swatch .vpa__swatch-fill,
-  .product__info .vpa[data-picker-v2] .vpa__swatch input:checked + .vpa__swatch-fill { width: 58px; height: 58px; }
 }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .product__info .vpa[data-picker-v2] .vpa__swatch:not(:has(input:checked)):hover .vpa__swatch-fill { transform: translateY(-2px); }
@@ -211,7 +208,7 @@
   content: '';
   position: absolute;
   inset: 0;
-  border-radius: 10px;
+  border-radius: 5px;
   background: linear-gradient(to top right, transparent calc(50% - 0.75px), rgb(0 0 0 / 0.45) calc(50% - 0.75px), rgb(0 0 0 / 0.45) calc(50% + 0.75px), transparent calc(50% + 0.75px));
   pointer-events: none;
 }
