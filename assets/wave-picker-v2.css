@@ -157,7 +157,7 @@
   color: rgb(var(--color-foreground));
   font-variant-numeric: tabular-nums;
 }
-/* On sale: the price in near-black, then the compare-at price (14px) struck through in grey with a
+/* On sale: the price in the orange sale colour, then the compare-at price (14px) struck through in grey with a
    sale-colour line, as on the main price. Wraps under the price on narrow tiles. */
 .product__info .vpa[data-picker-v2] .vpa__tile-price {
   display: flex;
@@ -166,7 +166,7 @@
   gap: 0 6px;
 }
 .product__info .vpa[data-picker-v2] .vpa__tile-price:has(del) > span:first-child {
-  color: rgb(var(--color-foreground));
+  color: rgb(var(--color-sale-price));
   font-weight: var(--font-regular, 400);
 }
 .product__info .vpa[data-picker-v2] .vpa__tile-price del {
@@ -242,7 +242,7 @@
   box-shadow: none;
 }
 .product__info .vpa[data-picker-v2] .vpa__tile:is(.vpa__tile--sold-out, .vpa__choice--unavailable) > .vpa__tile-body { opacity: 1; }
-.product__info .vpa[data-picker-v2] .vpa__tile:is(.vpa__tile--sold-out, .vpa__choice--unavailable) :is(.vpa__tile-name, .vpa__tile-price, .vpa__tile-price > span, .vpa__chip) { color: rgb(var(--color-foreground)); }
+.product__info .vpa[data-picker-v2] .vpa__tile:is(.vpa__tile--sold-out, .vpa__choice--unavailable) :is(.vpa__tile-name, .vpa__tile-price, .vpa__chip) { color: rgb(var(--color-foreground)); }
 .product__info .vpa[data-picker-v2] .vpa__tile:is(.vpa__tile--sold-out, .vpa__choice--unavailable) .vpa__tile-price del { color: var(--wf-struck); }
 .product__info .vpa[data-picker-v2] .vpa__tile:is(.vpa__tile--sold-out, .vpa__choice--unavailable)::after { content: none; }
 .product__info .vpa[data-picker-v2] .vpa__tile--sold-out .vpa__tile-name,

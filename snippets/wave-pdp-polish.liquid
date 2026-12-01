@@ -55,11 +55,8 @@
   .product__info > .product__text p { font-size: 16px; line-height: 1.6; }
   .product__info > .product__text p[style*='color'] { color: rgb(var(--color-foreground)) !important; }
 
-  /* ═══ Main price: near-black, regular weight (the struck compare-at price beside it says it's on sale) ═══ */
-  .product__info .product__price .price--on-sale .price__regular {
-    color: rgb(var(--color-foreground));
-    font-weight: var(--font-regular, 400);
-  }
+  /* ═══ Main price: regular weight; on sale it keeps the theme's orange sale colour ═══ */
+  .product__info .product__price .price--on-sale .price__regular { font-weight: var(--font-regular, 400); }
   .product__info .product__price .price__compare .price__sale { font-size: 16px; }
 
   /* ═══ Gallery: light grey behind the product images (display only) ═══ */
