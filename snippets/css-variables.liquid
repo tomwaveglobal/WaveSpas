@@ -265,6 +265,32 @@
       width: {{ settings.advanced_badge_image_desktop | default: 120 | divided_by: 2.0 }}px;
     }
   }
+  {%- comment -%}
+    Product page gallery (top left) and mega-menu cards: badges ~20% bigger than the theme setting
+    (images ×1.2, menu ×0.6 = 1.2 × half; text pills +2px with padding to match). Collection cards keep the settings.
+  {%- endcomment -%}
+  .badges--pdp .badge-image {
+    width: {{ settings.advanced_badge_image_mobile | default: 60 | times: 1.2 }}px;
+  }
+  .mega-menu__container .badge-image {
+    width: {{ settings.advanced_badge_image_mobile | default: 60 | times: 0.6 }}px;
+  }
+  :is(.badges--pdp, .mega-menu__container .badges) .badge {
+    font-size: {{ settings.product_badge_text_size | default: 12 | plus: 2 }}px;
+    padding: 7px 12px;
+  }
+  @media screen and (min-width: 768px) {
+    .badges--pdp .badge-image {
+      width: {{ settings.advanced_badge_image_desktop | default: 120 | times: 1.2 }}px;
+    }
+    .mega-menu__container .badge-image {
+      width: {{ settings.advanced_badge_image_desktop | default: 120 | times: 0.6 }}px;
+    }
+    :is(.badges--pdp, .mega-menu__container .badges) .badge {
+      font-size: {{ settings.product_badge_text_size_desktop | default: 16 | plus: 2 }}px;
+      padding: 12px 19px;
+    }
+  }
   .badge-image-wrap .badge-on-image {
     position: absolute;
     left: 50%;
