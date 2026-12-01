@@ -460,7 +460,7 @@
       ],
       "settings": {
         "enable_sticky_info": true,
-        "media_size": 60,
+        "media_size": 66,
         "gallery_layout": "scroll",
         "thumbnail_position": "below",
         "image_ratio": "square",
