@@ -46,6 +46,9 @@
   unless product.has_only_default_variant
     if product_variant.metafields.theme.gang_media.value != blank and product_variant.metafields.theme.gang_media.list?
       assign show_product_media = false
+      if media.id == featured_media.id
+        assign show_product_media = true
+      endif
       for gang_media in product_variant.metafields.theme.gang_media.value
         if gang_media.id == media.id
           assign show_product_media = true
