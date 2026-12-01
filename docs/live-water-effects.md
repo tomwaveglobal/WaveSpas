@@ -2,7 +2,15 @@
 
 The product page hero photos can show the same live water as the Wave Spas app: bubbles and foam, a moving surface and rising steam, drawn on a transparent `<canvas>` over the existing photo. The photo itself (SEO, alt text, loading, zoom, gallery) is untouched. Spas only: inflatable, foam, drop-stitch, frame and modular. Saunas, spares and accessories never get it.
 
-## Switching it on
+## Testing on one product
+
+Leave the template's "Live water on product photos" setting on *Per product*, then switch on the product's "Live water effects" metafield for just that one product. Nothing else changes. Or try anything on an unpublished copy of the theme: shoppers never see it.
+
+## Product cards and the mega menu
+
+Theme settings → **Live water effects**: *Product cards* (collections, search, recommendations) and *Mega menu product cards*, each Off (default), Per product (the same metafield) or On for every spa, plus a bubble style and a steam amount for cards. The water sits on the card's main photo, resizes with the card, hides while the card shows its second photo on hover, and only animates while the card is on screen. The script loads once per page however many cards use it.
+
+## Switching it on (product pages)
 
 Two switches, checked in this order:
 
@@ -41,6 +49,8 @@ The match is on the file name, so:
 - **A photo replaced with the same file name** keeps its old outline. If the tub moved in the new shot, the water will be in the wrong place: re-map it.
 - **A photo re-uploaded under a new name** (Shopify adds a suffix to duplicates) is treated as a new photo.
 
+What counts as the water: everything where the water meets the shell or rim (the visible water surface), not the inner walls above it. Every bubble and foam fleck fades out over the last stretch before that line, so a slightly-off outline never shows as an edge. A raised lid can be marked (`steamOccluders`) so steam rises behind it.
+
 To map a photo (a few minutes, in the app repo):
 
 1. Add the photo's CDN key to `app/src/features/spa/photoFrames.json` if it is not there, then run `python3 -E -P dev/tools/photo-water.py --photos DIR --out DIR` (needs Pillow). It fetches the photo at 800 px, finds the water automatically, traces its outline and writes an overlay image per photo to check by eye (traced line in blue, quad in red).
@@ -53,7 +63,7 @@ Tip: with `window.__wfxDebug = true` in the browser console before the page load
 
 | File | Role |
 | --- | --- |
-| `assets/wave-water-fx.js` | Built bundle: engine + outlines + canvas renderer (about 7.5 KB gzipped). Built in the app repo by `web/build.sh`; never edited here. |
+| `assets/wave-water-fx.js` | Built bundle: engine + outlines + canvas renderer (about 9 KB gzipped). Built in the app repo by `web/build.sh`; never edited here. |
 | `snippets/wave-water-fx.liquid` | Decides on/off (spa type, template setting, metafield); outputs the deferred script once per gallery and a `<wave-water-fx data-wave-water="file.jpg">` overlay per image. |
 | `snippets/product-media.liquid`, `snippets/product-media-gallery.liquid` | Render the overlay next to each gallery image and the sticky preview; pass the template setting through. |
 | `sections/main-product.liquid` | The "Live water on product photos" setting. |

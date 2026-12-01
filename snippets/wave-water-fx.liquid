@@ -6,10 +6,13 @@
   nothing. Only spas: the product type must contain "Spa"/"Spas"/"Hot Tub" (inflatable, foam, drop-stitch,
   frame / modular); saunas, spare parts and accessories never get it, whatever the settings say.
 
-  How it is switched on, in this order:
-    water_fx == 'on'         the template's product section forces it on for every spa on that template
-    water_fx == 'off'        the template forces it off
-    otherwise ('metafield')  the product's wave_fx.enabled Boolean metafield decides (default: off)
+  How it is switched on:
+    product page (context 'pdp', the default): the Product section's water_fx setting
+      'on'         on for every spa on that template
+      'off'        off on that template
+      'metafield'  the product's wave_fx.enabled Boolean metafield decides (default: off)
+    product cards (context 'card') and mega menu cards (context 'menu'): the global theme settings
+      water_fx_cards / water_fx_menu, with the same three values ('off' is the default)
 
   @param {object} product - Shopify product object
   @param {object} media - The media the overlay sits on (only images get one)
@@ -18,7 +21,9 @@
   @param {number} [water_fx_bubbles] - Bubble amount, % (blank or 100 = the app's approved look)
   @param {number} [water_fx_speed] - Bubble speed, % (100 = the app's speed)
   @param {number} [water_fx_steam] - Steam amount, % (0 = no steam)
-  @param {string} [water_fx_style] - Bubble style: 'bubbles' (default), 'foam' (the app's look), 'fizz' or 'boil'
+  @param {string} [water_fx_style] - Bubble style: 'foam' (the app's look, default), 'bubbles', 'fizz' or 'boil'
+  @param {string} [context] - 'pdp' (default), 'card' or 'menu'
+  @param {boolean} [hide_on_hover] - Card: hide the water while the card shows its second photo on hover
 
   @example
   {% render 'wave-water-fx', product: product, media: media, water_fx: water_fx %}
@@ -38,10 +43,23 @@
     assign wfx_spa = false
   endif
 
+  assign wfx_mode = water_fx
+  assign wfx_style = water_fx_style
+  assign wfx_steam = water_fx_steam
+  if context == 'card'
+    assign wfx_mode = settings.water_fx_cards
+  elsif context == 'menu'
+    assign wfx_mode = settings.water_fx_menu
+  endif
+  if context == 'card' or context == 'menu'
+    assign wfx_style = settings.water_fx_cards_style
+    assign wfx_steam = settings.water_fx_cards_steam
+  endif
+
   assign wfx_on = false
-  if water_fx == 'on'
+  if wfx_mode == 'on'
     assign wfx_on = true
-  elsif water_fx == 'off'
+  elsif wfx_mode == 'off'
     assign wfx_on = false
   elsif product.metafields.wave_fx.enabled.value == true
     assign wfx_on = true
@@ -49,15 +67,21 @@
 -%}
 
 {%- if wfx_spa and wfx_on -%}
+  {%- comment -%} Loads the script once per page, however many photos (gallery, cards, menu) ask for it. {%- endcomment -%}
+  {%- capture wfx_loader -%}
+    <script>(function(){if(window.__wfxLoad)return;window.__wfxLoad=1;var s=document.createElement('script');s.src={{ 'wave-water-fx.js' | asset_url | json }};s.defer=true;document.head.appendChild(s);})();</script>
+  {%- endcapture -%}
   {%- if part == 'script' -%}
-    <script src="{{ 'wave-water-fx.js' | asset_url }}" defer></script>
+    {{ wfx_loader }}
   {%- elsif media.media_type == 'image' -%}
     {%- assign wfx_file = media.preview_image.src | split: '/' | last -%}
     <wave-water-fx class="absolute top-0 left-0 w-full h-full pointer-events-none" data-wave-water="{{ wfx_file | escape }}"
       {%- if water_fx_bubbles != blank %} data-wave-bubbles="{{ water_fx_bubbles }}"{% endif -%}
       {%- if water_fx_speed != blank %} data-wave-speed="{{ water_fx_speed }}"{% endif -%}
-      {%- if water_fx_steam != blank %} data-wave-steam="{{ water_fx_steam }}"{% endif -%}
-      {%- if water_fx_style != blank %} data-wave-style="{{ water_fx_style }}"{% endif -%}
+      {%- if wfx_steam != blank %} data-wave-steam="{{ wfx_steam }}"{% endif -%}
+      {%- if wfx_style != blank %} data-wave-style="{{ wfx_style }}"{% endif -%}
+      {%- if hide_on_hover %} data-wave-hide-on-hover{% endif -%}
       aria-hidden="true"><canvas></canvas></wave-water-fx>
+    {%- if context == 'card' or context == 'menu' -%}{{ wfx_loader }}{%- endif -%}
   {%- endif -%}
 {%- endif -%}

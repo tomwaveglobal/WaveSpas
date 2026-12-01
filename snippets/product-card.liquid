@@ -11,6 +11,7 @@
   @param {boolean} [image_fill] - Crop images to fill container
   @param {boolean} [lazy_load] - Enable lazy loading (reserved for future use)
   @param {boolean} [show_secondary_image] - Show image on hover
+  @param {string} [water_fx_context] - Live water: 'card' (default) or 'menu' (see wave-water-fx.liquid)
   @param {boolean} [show_multiple_images] - Show multiple images on hover
   @param {boolean} [show_vendor] - Display product vendor name
   @param {boolean} [title_truncation] - Enable product title truncation
@@ -214,6 +215,13 @@
             {%- endif -%}
 
             {{- featured_media | image_url: width: featured_media.width | image_tag: loading: 'lazy', widths: '180,360,540,720,900,1080', is: 'lazy-image' -}}
+            {%- liquid
+              assign wfx_hover = false
+              if show_secondary_image and media_count > 1
+                assign wfx_hover = true
+              endif
+              render 'wave-water-fx', product: product, media: featured_media, context: water_fx_context | default: 'card', hide_on_hover: wfx_hover
+            -%}
           {%- else -%}
             {%- render 'product-video',
               video: featured_media,
