@@ -49,7 +49,14 @@
         },
         "reviews_io_reviewsio_rating_output_F6kwka": {
           "type": "shopify://apps/reviews-io/blocks/reviewsio-rating-output/92a082e5-b297-4e88-b428-ac96cbc505f9",
-          "settings": {}
+          "settings": {},
+          "disabled": true
+        },
+        "liquid_wave_rating": {
+          "type": "liquid",
+          "settings": {
+            "liquid": "{% render 'wave-product-rating', product: product, section_id: section.id, target: 'rich_text_4dFGek', hide_empty: true %}"
+          }
         },
         "description": {
           "type": "description",
@@ -298,6 +305,7 @@
         "breadcrumb_ybVtDL",
         "title",
         "reviews_io_reviewsio_rating_output_F6kwka",
+        "liquid_wave_rating",
         "description",
         "countdown",
         "variant_picker",
@@ -320,7 +328,7 @@
         "icon_list_4pRH6W"
       ],
       "settings": {
-        "enable_sticky_info": false,
+        "enable_sticky_info": true,
         "media_size": 66,
         "gallery_layout": "scroll",
         "thumbnail_position": "beside",

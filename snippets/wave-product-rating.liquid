@@ -2,13 +2,15 @@
   Star rating row under the PDP title: five amber ★ stars (partly filled for the average), the average
   ("4.9"), a hairline divider and the review count ("364 reviews"). Links to the Reviews section.
   Reads this product's stats from the public REVIEWS.io API by variant SKU, the same source as the
-  reviews.io rating snippet it replaces. With no reviews it shows empty stars and "No reviews yet".
+  reviews.io rating snippet it replaces. With no reviews it shows empty stars and "No reviews yet", or
+  nothing at all with hide_empty (as the reviews.io snippet did).
   Keeps its height while loading so the page doesn't jump, and collapses if the API fails.
 
   @param {object} product - Product being viewed
   @param {string} [section_id] - The calling section's ID (section.id), needed with target
   @param {string} [target] - Section key to link to (e.g. 'rich_text_XazzCf'); its section must be on the same template
   @param {string} [store] - REVIEWS.io store ID, defaults to wave-spas
+  @param {boolean} [hide_empty] - Hide the row (no space kept) when the product has no reviews
 
   @example
   {% render 'wave-product-rating', product: product, section_id: section.id, target: 'rich_text_XazzCf' %}
@@ -21,7 +23,7 @@
   endif
 -%}
 {%- if skus != blank -%}
-  <wave-product-rating class="wpr" data-store="{{ store | default: 'wave-spas' | escape }}" data-skus="{{ skus | escape }}">
+  <wave-product-rating class="wpr" data-store="{{ store | default: 'wave-spas' | escape }}" data-skus="{{ skus | escape }}"{% if hide_empty %} data-hide-empty{% endif %}>
     <a class="wpr__link" href="{{ href }}">
       <span class="wpr__stars" aria-hidden="true" data-wpr-fill>★★★★★</span>
       <span class="wpr__average" data-wpr-average></span>
@@ -34,6 +36,7 @@
     .wpr { display: block; margin: 0; min-height: 1.125rem; visibility: hidden; }
     .wpr.is-ready { visibility: visible; }
     .wpr[hidden] { display: none; }
+    .product__info > :has(> wave-product-rating[hidden]) { display: none; }
     .wpr .wpr__link { display: inline-flex; align-items: center; gap: 0.5rem; color: rgb(var(--color-foreground)); text-decoration: none; line-height: 1; }
     /* the liquid block wraps this in .rte, whose links get an underline background */
     .wpr .wpr__link { background-image: none !important; }
@@ -92,6 +95,7 @@
             this.querySelector('[data-wpr-count]').textContent = count.toLocaleString('en-GB') + (count === 1 ? ' review' : ' reviews');
             label.setAttribute('aria-label', 'Rated ' + average.toFixed(1) + ' out of 5 from ' + count + (count === 1 ? ' review' : ' reviews'));
           } else {
+            if (this.hasAttribute('data-hide-empty')) { this.hidden = true; return; }
             this.querySelector('[data-wpr-count]').textContent = 'No reviews yet';
           }
           this.classList.add('is-ready');

@@ -148,6 +148,8 @@
   template has no Contona Button Design block (that block's "Button text" wins where it exists).
 {%- endcomment -%}
 {%- render 'wave-fy27-buy-box' -%}
+{%- comment -%} product-flow-new's price, description, gallery and theme-picker polish on every template {%- endcomment -%}
+{%- render 'wave-pdp-polish' -%}
 {%- if contona_block == blank -%}
   {%- render 'contona-button-text', label: 'See how it fits' -%}
 {%- endif -%}

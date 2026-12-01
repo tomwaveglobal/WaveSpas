@@ -1,0 +1,87 @@
+{%- doc -%}
+  The product-flow-new look for the product area of every product template (rendered by main-product, so
+  it applies everywhere, including templates added later):
+  - Price: the compare-at price under the price, and no "Save £x" (also in the sticky bar and the page's
+    product tiles)
+  - Short description text: 15px / 1.6
+  - Gallery: light grey behind the product images, the white-backed photos multiplied onto it (display only)
+  - The theme's own variant picker (accessories, robe, subscription templates), styled like Picker V2:
+    colour and image swatches at the Concept demo size (40px on phones, growing to 64px) with 5px corners
+    and a black ring hugging the chosen one (no white gap); option buttons as soft grey boxes, no outline
+    until chosen, then a black ring; unavailable options faded grey instead of red
+  Picker V2 carries its own styles (assets/wave-picker-v2.css); the review stars are the
+  wave-product-rating snippet, placed per template.
+
+  @example
+  {% render 'wave-pdp-polish' %}
+{%- enddoc -%}
+<style>
+  .product__info {
+    --wpp-box: color-mix(in srgb, rgb(var(--color-foreground)) 4%, rgb(var(--color-background)));
+    --wpp-box-hover: color-mix(in srgb, rgb(var(--color-foreground)) 7%, rgb(var(--color-background)));
+    --wpp-box-off: color-mix(in srgb, rgb(var(--color-foreground)) 2.5%, rgb(var(--color-background)));
+  }
+
+  /* ═══ Price: price, then the compare-at price underneath; no "Save £x" ═══ */
+  .price .price__save { display: none !important; }
+  .product__info .product__title .price--on-sale {
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-items: flex-end;
+    gap: 2px;
+  }
+
+  /* ═══ Short description ═══ */
+  .product__info > .product__text p { font-size: 15px; line-height: 1.6; }
+
+  /* ═══ Gallery: light grey behind the product images (display only) ═══ */
+  .product__gallery-container :is(.product__media, .product__thumbnail) { background-color: #f4f4f4; }
+  .product__gallery-container :is(.product__media, .product__thumbnail) img { mix-blend-mode: multiply; }
+
+  /* ═══ Theme variant picker: swatches ═══ */
+  .product__info .swatches .color-swatch {
+    --swatch-size: clamp(var(--sp-10), 3.368vw, var(--sp-16));
+    --swatch-radius: 5px;
+    --swatch-offset: 0px;
+  }
+  .product__info .swatches .color-swatch.with-image { background-color: var(--wpp-box); }
+  /* No inner shadow or white inset; plain colour swatches keep a faint edge so white/cream still show */
+  .product__info .swatches input + .color-swatch::before { box-shadow: inset 0 0 0 1px rgb(var(--color-foreground) / 0.08); }
+  .product__info .swatches input + .color-swatch.with-image::before { box-shadow: none; }
+  /* Black ring flush with the swatch, only on the chosen one */
+  .product__info .swatches input + .color-swatch::after {
+    inset: 0;
+    opacity: 0;
+    background: none;
+    box-shadow: 0 0 0 2px rgb(var(--color-foreground));
+  }
+  .product__info .swatches input:checked + .color-swatch::after { opacity: 1; }
+  @media (hover: hover) {
+    .product__info .swatches input:not(:disabled):not(.disabled):not(:checked) + .color-swatch:hover::after { opacity: 0.25; }
+  }
+  /* Unavailable: faded, crossed through in grey */
+  .product__info .swatches input:is([type=checkbox], [type=radio]):is(:disabled, .disabled) + .color-swatch { opacity: 0.45; filter: grayscale(0.5); }
+  .product__info .swatches input:is([type=checkbox], [type=radio]):is(:disabled, .disabled) + .color-swatch::before {
+    background: linear-gradient(to bottom right, transparent calc(50% - 0.75px), rgb(0 0 0 / 0.45) calc(50% - 0.75px), rgb(0 0 0 / 0.45) calc(50% + 0.75px), transparent calc(50% + 0.75px));
+  }
+
+  /* ═══ Theme variant picker: option buttons (size etc.) as Picker V2 tiles ═══ */
+  .product__info .swatches input + .label-swatch {
+    padding: 10px 16px;
+    border-radius: 10px;
+    background: var(--wpp-box);
+    transition: background-color 0.18s ease;
+  }
+  .product__info .swatches input + .label-swatch::after { inset: 0; box-shadow: inset 0 0 0 0 transparent; }
+  .product__info .swatches input:checked + .label-swatch::after { box-shadow: inset 0 0 0 2px rgb(var(--color-foreground)); }
+  @media (hover: hover) {
+    .product__info .swatches input:not(:disabled):not(.disabled) + .label-swatch:hover { background: var(--wpp-box-hover); }
+  }
+  .product__info .swatches input:is([type=checkbox], [type=radio]):is(:disabled, .disabled) + .label-swatch {
+    background: var(--wpp-box-off);
+    color: rgb(var(--color-foreground) / 0.36);
+  }
+  .product__info .swatches input:is([type=checkbox], [type=radio]):is(:disabled, .disabled) + .label-swatch::before {
+    background: linear-gradient(to bottom right, transparent calc(50% - 0.5px), rgb(var(--color-foreground) / 0.2) calc(50% - 0.5px) calc(50% + 0.5px), transparent calc(50% + 0.5px));
+  }
+</style>
