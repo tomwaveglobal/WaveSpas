@@ -478,7 +478,7 @@
               `value_unavailable` is exactly that test at option level.
             {%- endcomment -%}
             <label class="vpa__swatch{% if value_unavailable %} vpa__choice--sold-out{% endif %}" for="{{ input_id }}" title="{{ value_string | escape }}">
-              <input type="radio" id="{{ input_id }}" name="vpa-{{ vpa_id }}-{{ option_pos }}" value="{{ value_string | escape }}" data-option-position="{{ option_pos }}" data-value="{{ value_string | escape }}" data-option-value="{{ value_string | escape }}" data-option-value-id="{{ value.id }}">
+              <input type="radio" id="{{ input_id }}" name="vpa-{{ vpa_id }}-{{ option_pos }}" value="{{ value_string | escape }}" data-option-position="{{ option_pos }}" data-value="{{ value_string | escape }}" data-option-value="{{ value_string | escape }}" data-option-value-id="{{ value.id }}"{% if option.values.size == 1 %} checked{% endif %}>
               <span class="vpa__swatch-fill" style="{% if sw_image_url != '' %}background-image: url('{{ sw_image_url }}');{% endif %}{% if sw_bg != '' %}background-color: {{ sw_bg }};{% else %}background-color: rgb(var(--color-foreground)/0.06);{% endif %}"></span>
               <span class="vpa__swatch-label">{{ value_string }}</span>
             </label>
@@ -486,7 +486,7 @@
           {%- elsif is_color -%}
             {%- comment -%} Colour text-button (when image swatches disabled) — always clickable too, marked when fully sold out. {%- endcomment -%}
             <label class="vpa__text-btn{% if value_unavailable %} vpa__choice--sold-out{% endif %}" for="{{ input_id }}">
-              <input type="radio" id="{{ input_id }}" name="vpa-{{ vpa_id }}-{{ option_pos }}" value="{{ value_string | escape }}" data-option-position="{{ option_pos }}" data-value="{{ value_string | escape }}" data-option-value="{{ value_string | escape }}" data-option-value-id="{{ value.id }}">
+              <input type="radio" id="{{ input_id }}" name="vpa-{{ vpa_id }}-{{ option_pos }}" value="{{ value_string | escape }}" data-option-position="{{ option_pos }}" data-value="{{ value_string | escape }}" data-option-value="{{ value_string | escape }}" data-option-value-id="{{ value.id }}"{% if option.values.size == 1 %} checked{% endif %}>
               {{ value_string }}
             </label>
 
@@ -531,7 +531,7 @@
                 colours can have different discount %.
               {%- endcomment -%}
               <span class="vpa__discount" data-tile-discount data-has-discount="{% if discount_text != '' %}true{% else %}false{% endif %}"{% if hide_discount %} hidden{% endif %}>{{ discount_text }}</span>
-              <input type="radio" id="{{ input_id }}" name="vpa-{{ vpa_id }}-{{ option_pos }}" value="{{ value_string | escape }}" data-option-position="{{ option_pos }}" data-value="{{ value_string | escape }}" data-option-value="{{ value_string | escape }}" data-option-value-id="{{ value.id }}">
+              <input type="radio" id="{{ input_id }}" name="vpa-{{ vpa_id }}-{{ option_pos }}" value="{{ value_string | escape }}" data-option-position="{{ option_pos }}" data-value="{{ value_string | escape }}" data-option-value="{{ value_string | escape }}" data-option-value-id="{{ value.id }}"{% if option.values.size == 1 %} checked{% endif %}>
               <div class="vpa__tile-body{% if rep_image == blank %} vpa__tile-body--no-media{% endif %}">
                 {%- if rep_image != blank -%}
                   <div class="vpa__tile-media">

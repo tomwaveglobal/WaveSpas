@@ -928,6 +928,22 @@
       });
     }
 
+    // A step with only one value (one colour, one size or one edition) has
+    // nothing to choose, so it's ticked from the start: on first paint, and
+    // again after resetLaterSteps clears the steps after a change. Later steps
+    // then unlock as if the shopper had picked it. A value that doesn't exist
+    // with the current selection (disabled input) is left alone.
+    function autoSelectSingleValues() {
+      root.querySelectorAll('.vpa__step[data-option-position]').forEach(function (step) {
+        var inputs = step.querySelectorAll('input[data-option-position]');
+        if (inputs.length !== 1) return;
+        var input = inputs[0];
+        if (input.disabled) return;
+        input.checked = true;
+        selected[+input.dataset.optionPosition] = input.dataset.value;
+      });
+    }
+
     // ═══ Event handlers ══════════════════════════════════════════════════
     root.addEventListener('change', function (e) {
       var input = e.target.closest('input[data-option-position]');
@@ -937,6 +953,7 @@
       // Reset later steps so a size/edition that doesn't exist for the newly
       // chosen colour can't leave the picker stuck on an unavailable variant.
       resetLaterSteps(+input.dataset.optionPosition);
+      autoSelectSingleValues();
       updateAvailability();
       renumberAndLock();
       updateAllTiles();
@@ -1242,6 +1259,10 @@
         }
       }
     })();
+
+    // Single-value steps start ticked (see autoSelectSingleValues). Runs after the
+    // ?variant= hydrate, so it only fills steps that hydrate left empty.
+    autoSelectSingleValues();
 
     updateAvailability();
     renumberAndLock();
