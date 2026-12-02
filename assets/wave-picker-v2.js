@@ -177,18 +177,39 @@
       });
     }
 
+    // Display order of each option (data-step-num on its fieldset: colour 1, size 2,
+    // edition 3, others 10+). Only EARLIER steps decide whether a later option value
+    // exists, so picking an edition never hides a size the shopper may go back to.
+    var stepNumByPos = {};
+    root.querySelectorAll('.vpa__step[data-option-position]').forEach(function (step) {
+      stepNumByPos[+step.dataset.optionPosition] = +step.dataset.stepNum;
+    });
+    function stepNumOf(pos) { return stepNumByPos[pos] || 0; }
+
+    // Does variant v match the user's selections, ignoring `pos` itself? With
+    // earlierOnly, only selections in steps shown before `pos` count.
+    function matchesOtherSelections(v, pos, earlierOnly) {
+      for (var i = 1; i <= optionCount; i++) {
+        if (i === pos || !selected[i]) continue;
+        if (earlierOnly && stepNumOf(i) >= stepNumOf(pos)) continue;
+        if (normOpt(selected[i]) !== normOpt(v['option' + i])) return false;
+      }
+      return true;
+    }
+
     // Variant that matches a tile's option value + the user's OTHER selections
-    // (used for per-tile chip/image/Most-Popular evaluation).
+    // (used for per-tile chip/image/Most-Popular/Sold-out evaluation). Falls back
+    // to the earlier steps only, for a tile that's visible but doesn't combine
+    // with a LATER pick (choosing it resets that later step). Among the matches a
+    // sellable one (in stock or pre-order) wins, so while a step is still open a
+    // tile reads "sold out" only if EVERY variant it can lead to is unsellable
+    // (Brown Rattan Standard: sold out as 4 Person, in stock as 6 Person).
     function variantForTile(pos, value) {
       var tileVal = normOpt(value);
-      return variants.find(function (v) {
-        if (normOpt(v['option' + pos]) !== tileVal) return false;
-        for (var i = 1; i <= optionCount; i++) {
-          if (i === pos) continue;
-          if (selected[i] && normOpt(selected[i]) !== normOpt(v['option' + i])) return false;
-        }
-        return true;
-      });
+      var ofValue = variants.filter(function (v) { return normOpt(v['option' + pos]) === tileVal; });
+      var pool = ofValue.filter(function (v) { return matchesOtherSelections(v, pos, false); });
+      if (!pool.length) pool = ofValue.filter(function (v) { return matchesOtherSelections(v, pos, true); });
+      return pool.find(function (v) { return v.available || preOrderByVariant[v.id]; }) || pool[0];
     }
 
     // ═══ UI updaters — keep DOM in sync with `selected` ══════════════════
@@ -208,13 +229,12 @@
         // "Notify me when available"; updateTilePills marks it sold out and
         // updateBuyButtons shows "Sold out". Only combinations with no variant
         // at all are locked.
+        // "Possible" = a variant with this value exists alongside the EARLIER
+        // steps' picks. An impossible value (e.g. a 6 Person in a colour that's
+        // only made as a 4 Person) gets vpa__choice--unavailable, which the
+        // stylesheet hides; it's also disabled so it can't be submitted.
         var possible = variants.some(function (v) {
-          if (normOpt(v['option' + pos]) !== value) return false;
-          for (var i = 1; i <= optionCount; i++) {
-            if (i === pos) continue;
-            if (selected[i] && normOpt(selected[i]) !== normOpt(v['option' + i])) return false;
-          }
-          return true;
+          return normOpt(v['option' + pos]) === value && matchesOtherSelections(v, pos, true);
         });
         var label = input.closest('label');
         if (label) label.classList.toggle('vpa__choice--unavailable', !possible);
@@ -820,7 +840,10 @@
       // that option and Shopify falls back to first-available, which is
       // why tiles after a click were rendering with Charcoal Black as the
       // colour context. A direct ?variant=<id> is unambiguous.
-      var fullV = findVariant() || findFirstCompatibleVariant();
+      // Partial selection: the same in-stock-first variant the buy form points at
+      // (resolveActiveVariant), not simply the first match — fetching a sold-out
+      // 4 Person for Brown Rattan rendered its tiles against that variant.
+      var fullV = findVariant() || resolveActiveVariant() || findFirstCompatibleVariant();
       if (!fullV) return;
       if (fullV.id === lastSectionFetch) return;
       lastSectionFetch = fullV.id;
@@ -876,6 +899,11 @@
                 dl.classList.toggle('vpa__tile--sold-out', !srcSoldOut.hasAttribute('hidden'));
               }
             });
+            // The server judges each tile against the ONE variant it rendered; the
+            // picker judges it against every variant the tile can still lead to
+            // (variantForTile). Re-apply the picker's verdict so a tile reads sold
+            // out only when all of those are unsellable. Prices stay from the server.
+            updateAllTiles();
           }
 
           // (3) Update the same product-info regions the standard
@@ -897,7 +925,7 @@
 
           // (4) Fire variant:change so the media-gallery + any other
           // listeners that don't read from the section response react.
-          var v = findVariant() || findFirstCompatibleVariant();
+          var v = findVariant() || resolveActiveVariant() || findFirstCompatibleVariant();
           if (v) dispatchVariantChange(v);
         })
         .catch(function (err) {
@@ -929,19 +957,36 @@
     }
 
     // A step with only one value (one colour, one size or one edition) has
-    // nothing to choose, so it's ticked from the start: on first paint, and
-    // again after resetLaterSteps clears the steps after a change. Later steps
-    // then unlock as if the shopper had picked it. A value that doesn't exist
-    // with the current selection (disabled input) is left alone.
+    // nothing to choose, so it's ticked from the start. "Only one" counts the
+    // values that exist with the earlier picks (hidden ones don't count), so
+    // a colour made in one size ticks that size. Re-run after resetLaterSteps
+    // clears the steps after a change. Returns true if it ticked anything.
     function autoSelectSingleValues() {
+      var changed = false;
       root.querySelectorAll('.vpa__step[data-option-position]').forEach(function (step) {
-        var inputs = step.querySelectorAll('input[data-option-position]');
+        var inputs = Array.prototype.filter.call(
+          step.querySelectorAll('input[data-option-position]'),
+          function (i) { return !i.disabled; }
+        );
         if (inputs.length !== 1) return;
         var input = inputs[0];
-        if (input.disabled) return;
+        var pos = +input.dataset.optionPosition;
         input.checked = true;
-        selected[+input.dataset.optionPosition] = input.dataset.value;
+        if (selected[pos] !== input.dataset.value) {
+          selected[pos] = input.dataset.value;
+          changed = true;
+        }
       });
+      return changed;
+    }
+
+    // Availability and single-value ticks feed each other (ticking a size can
+    // leave one edition), so repeat until nothing changes.
+    function settleSelection() {
+      for (var pass = 0; pass <= optionCount; pass++) {
+        updateAvailability();
+        if (!autoSelectSingleValues()) break;
+      }
     }
 
     // ═══ Event handlers ══════════════════════════════════════════════════
@@ -953,8 +998,7 @@
       // Reset later steps so a size/edition that doesn't exist for the newly
       // chosen colour can't leave the picker stuck on an unavailable variant.
       resetLaterSteps(+input.dataset.optionPosition);
-      autoSelectSingleValues();
-      updateAvailability();
+      settleSelection();
       renumberAndLock();
       updateAllTiles();
       // Always point the form's hidden id at the best variant for the current
@@ -1262,9 +1306,8 @@
 
     // Single-value steps start ticked (see autoSelectSingleValues). Runs after the
     // ?variant= hydrate, so it only fills steps that hydrate left empty.
-    autoSelectSingleValues();
+    settleSelection();
 
-    updateAvailability();
     renumberAndLock();
     updateAllTiles();
     // If the page loaded already pointing at a complete selection (?variant=…),
