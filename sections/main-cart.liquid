@@ -1051,6 +1051,240 @@
       gap: 8px;
     }
   }
+
+  /* ===== FY27 LOOK (matches the PDP buy box: wave-pdp-polish + Picker V3) =====
+     Six sizes only: 24 price, 18 headings, 16 body / names / prices / buttons, 14 secondary info, 12 small print.
+     One near-black ink (23 23 23); the only lighter tone is the struck compare-at price at 60%.
+     Add-ons copy the PDP's Optional Add-ons panel: soft grey box, white rounded rows, 48px images. */
+  .cart__content {
+    --color-foreground: 23 23 23;
+    --color-price: 23 23 23;
+    --wc-ink: rgb(23 23 23);
+    --wc-struck: rgb(23 23 23 / 0.6);
+    --wc-panel: rgb(23 23 23 / 0.03);
+    --wc-line: rgb(23 23 23 / 0.1);
+    --wc-motion: 0.2s cubic-bezier(0.7, 0, 0.3, 1);
+    color: var(--wc-ink);
+  }
+
+  /* Prices: price first (sale colour when reduced), compare-at after it at 14px, struck in grey with a sale-colour line */
+  .cart__content .price { color: var(--wc-ink); }
+  .cart__content .price .money { font-size: inherit !important; font-weight: inherit !important; color: inherit !important; }
+  .cart__content .wc-now { color: rgb(var(--color-sale-price)); font-weight: 400; }
+  .cart__content .price del.wc-was,
+  .cart__content .price del.wc-was * {
+    font-size: 14px;
+    font-weight: 400;
+    color: var(--wc-struck) !important;
+    text-decoration: line-through !important;
+    text-decoration-color: rgb(var(--color-sale-price)) !important;
+    text-decoration-thickness: 1px !important;
+  }
+
+  /* ----- Line items ----- */
+  .cart__content .cart-item__media { border-radius: 10px; background: #f7f7f7; }
+  .cart__content .cart-item__media img { mix-blend-mode: multiply; }
+  .cart__content .cart__item-title { font-size: 16px; font-weight: 500; line-height: 1.3; color: var(--wc-ink); }
+  .cart__content .cart-item-stars { gap: 8px; margin-top: 6px; font-size: 14px; }
+  .cart__content .cart-item-stars__star { font-size: 14px; color: #f59e0b; }
+  .cart__content .cart-item-stars__star--empty { color: rgb(23 23 23 / 0.15); }
+  .cart__content .cart-item-stars__value { font-size: 14px; font-weight: 400; font-variant-numeric: tabular-nums; }
+  .cart__content .cart-item-stars__count { font-size: 14px; color: var(--wc-ink); padding-inline-start: 8px; border-inline-start: 1px solid var(--wc-line); }
+  .cart__content .cart-item__details dl > div,
+  .cart__content .cart-item__details > .grid > p {
+    font-size: 14px;
+    line-height: 1.3;
+    color: var(--wc-ink);
+    opacity: 1;
+  }
+  .cart__content .cart-item__details dl dt { font-weight: 400; }
+  .cart__content .cart-item__details dl dd { font-weight: 500; }
+  .cart__content .cart-item .price { font-size: 16px; font-weight: 400; line-height: 1.3; align-items: baseline; gap: 2px 8px; }
+  .cart__content .cart-item td:last-child .price { font-size: 16px; font-weight: 500; line-height: 1.3; }
+  .cart__content .cart-item .quantity__input { font-size: 16px; color: var(--wc-ink); }
+  .cart__content .cart-item__quantity .link { font-size: 14px; color: var(--wc-ink); }
+
+  /* ----- EnergySave upgrade: soft grey panel with an amber edge, PDP type scale ----- */
+  .cart__content .energy-upgrade-banner,
+  .cart__content .energy-upgrade-banner:hover,
+  .cart__content .energy-upgrade-banner:active,
+  .cart__content .energy-upgrade-banner:focus {
+    background: var(--wc-panel) !important;
+    border: 1.5px solid #f59e0b !important;
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: none !important;
+  }
+  .cart__content .energy-upgrade-banner__decorative { display: none; }
+  .cart__content .energy-upgrade-banner__content { gap: 20px; }
+  .cart__content .energy-upgrade-banner__left { gap: 16px; }
+  .cart__content .energy-upgrade-banner__image,
+  .cart__content .energy-upgrade-banner__fallback {
+    width: 64px;
+    height: 64px;
+    border-radius: 10px;
+    background: #fff;
+    overflow: hidden;
+  }
+  .cart__content .energy-upgrade-banner__image img { width: 100%; height: 100%; object-fit: cover; border-radius: 0; }
+  .cart__content .energy-upgrade-banner__text { gap: 2px; }
+  .cart__content .energy-upgrade-banner__title { font-size: 16px; font-weight: 500; line-height: 1.3; color: var(--wc-ink); margin: 0; }
+  .cart__content .energy-upgrade-banner__benefit { font-size: 14px; font-weight: 400; line-height: 1.4; color: var(--wc-ink); margin: 0; }
+  .cart__content .energy-upgrade-banner__benefit strong { font-weight: 500; color: #b45309; }
+  .cart__content .energy-upgrade-banner__info { font-size: 14px; font-weight: 400; line-height: 1.4; color: var(--wc-ink); margin: 0; }
+  .cart__content .energy-upgrade-btn,
+  .cart__content .energy-upgrade-btn:hover,
+  .cart__content .energy-upgrade-btn:active,
+  .cart__content .energy-upgrade-btn:focus {
+    min-height: 48px;
+    padding: 0 24px;
+    border-radius: 999px;
+    background: var(--wc-ink);
+    color: #fff;
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1;
+    box-shadow: none !important;
+    transform: none;
+  }
+  .cart__content .energy-upgrade-btn:disabled { background: rgb(23 23 23 / 0.4); }
+
+  /* ----- Optional add-ons: the PDP panel ----- */
+  .cart__content .consolidated-upgrades { margin-top: 0; padding-top: 0; border-top: 0; }
+  .cart__content .consolidated-upgrades > td { padding: 32px 0 0 !important; border: 0 !important; }
+  .cart__content .consolidated-upgrades .upgrade-section {
+    background: var(--wc-panel);
+    border-radius: 10px;
+    padding: 20px;
+    margin: 0;
+  }
+  .cart__content .consolidated-upgrades .upgrade-section__header { margin: 0 0 16px; }
+  .cart__content .consolidated-upgrades .upgrade-section__title {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 20px;
+    letter-spacing: 0;
+    color: var(--wc-ink);
+  }
+  .cart__content .consolidated-upgrades .upgrade-section__title::before { content: none; display: none; }
+  .cart__content .consolidated-upgrades .upgrade-section__products { gap: 8px; }
+  .cart__content .consolidated-upgrades .upgrade-card,
+  .cart__content .consolidated-upgrades .upgrade-card:first-child,
+  .cart__content .consolidated-upgrades .upgrade-card:last-child,
+  .cart__content .consolidated-upgrades .upgrade-card:hover {
+    background: #fff;
+    border: 0 !important;
+    border-radius: 10px;
+    padding: 12px;
+    gap: 12px;
+    align-items: center;
+    flex-wrap: nowrap;
+    transition: box-shadow var(--wc-motion);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .cart__content .consolidated-upgrades .upgrade-card:hover { box-shadow: inset 0 0 0 2px var(--wc-ink); }
+  }
+  .cart__content .consolidated-upgrades .upgrade-card__image {
+    width: 48px;
+    height: 48px;
+    border: 0 !important;
+    border-radius: 10px;
+    background: var(--wc-panel);
+  }
+  .cart__content .consolidated-upgrades .upgrade-card__image img { width: 100%; height: 100%; object-fit: cover; border-radius: 0; }
+  .cart__content .consolidated-upgrades .upgrade-card__details { gap: 16px; align-items: center; }
+  .cart__content .consolidated-upgrades .upgrade-card__content { gap: 2px; }
+  .cart__content .consolidated-upgrades .upgrade-card__title { font-size: 16px; font-weight: 500; line-height: 1.3; color: var(--wc-ink); }
+  .cart__content .consolidated-upgrades .upgrade-card__title a:hover { text-decoration: none; }
+  .cart__content .consolidated-upgrades .upgrade-card__variant-text { margin: 0; font-size: 14px; font-weight: 400; line-height: 1.2; color: var(--wc-ink); }
+  .cart__content .consolidated-upgrades .upgrade-card__variant-selector,
+  .cart__content .consolidated-upgrades .upgrade-card__variant-selector:hover,
+  .cart__content .consolidated-upgrades .upgrade-card__variant-selector:focus {
+    align-self: flex-start;
+    width: auto;
+    max-width: 100%;
+    margin-top: 4px;
+    padding: 6px 30px 6px 10px;
+    border: 1px solid rgb(23 23 23 / 0.2) !important;
+    border-radius: 8px;
+    background-color: #fff;
+    background-position: right 10px center;
+    font-size: 14px;
+    line-height: 1.2;
+    color: var(--wc-ink);
+  }
+  .cart__content .consolidated-upgrades .upgrade-card__variant-selector:hover { border-color: var(--wc-ink) !important; }
+  .cart__content .consolidated-upgrades .upgrade-card__actions-row { gap: 16px; }
+  .cart__content .consolidated-upgrades .price {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 2px;
+    min-width: 0;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.3;
+    font-variant-numeric: tabular-nums;
+    color: var(--wc-ink);
+  }
+  .cart__content .consolidated-upgrades .price :is(.price__sale, .price__regular) { color: var(--wc-ink) !important; font-size: 16px; font-weight: 400; }
+  .cart__content .consolidated-upgrades .upgrade-card__add-btn,
+  .cart__content .consolidated-upgrades .upgrade-card__add-btn:focus,
+  .cart__content .consolidated-upgrades .upgrade-card__add-btn:active {
+    min-width: 0;
+    min-height: 40px;
+    padding: 0 18px;
+    border: 1px solid var(--wc-ink) !important;
+    border-radius: 999px;
+    background: #fff;
+    color: var(--wc-ink);
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1;
+    transition: background-color var(--wc-motion), color var(--wc-motion);
+  }
+  .cart__content .consolidated-upgrades .upgrade-card__add-btn:hover { background: var(--wc-ink); color: #fff; }
+  .cart__content .consolidated-upgrades .upgrade-card__add-btn:disabled {
+    border-color: rgb(23 23 23 / 0.3) !important;
+    background: #fff;
+    color: rgb(23 23 23 / 0.4);
+  }
+  @media (max-width: 767px) {
+    .cart__content .consolidated-upgrades > td { padding-top: 24px !important; }
+    .cart__content .consolidated-upgrades .upgrade-section { padding: 16px; }
+    .cart__content .consolidated-upgrades .upgrade-card { align-items: flex-start; }
+    .cart__content .consolidated-upgrades .upgrade-card__details { flex-direction: column; align-items: stretch; gap: 10px; }
+    .cart__content .consolidated-upgrades .upgrade-card__actions-row { justify-content: space-between; width: 100%; }
+    .cart__content .consolidated-upgrades .price { align-items: flex-start; }
+    .cart__content .consolidated-upgrades .upgrade-card__add-btn { width: auto; }
+  }
+  @media (max-width: 640px) {
+    .cart__content .energy-upgrade-banner { padding: 16px; }
+    .cart__content .energy-upgrade-banner__content { gap: 16px; }
+    .cart__content .energy-upgrade-banner__image,
+    .cart__content .energy-upgrade-banner__fallback { width: 56px; height: 56px; }
+    .cart__content .energy-upgrade-btn { width: 100%; }
+  }
+
+  /* ----- Summary: PDP scale (18 headings, 24 price, 16 body, 14 notes, 60px 16/500 buttons) ----- */
+  .cart__content .cart__sidebar { color: var(--wc-ink); }
+  .cart__content .free-shipping-bar .text-sm { font-size: 16px; line-height: 1.4; }
+  .cart__content .totals__subtotal { font-size: 18px; font-weight: 500; line-height: 1.2; }
+  .cart__content .totals__subtotal-value,
+  .cart__content .totals__subtotal-value .money { font-size: 24px; font-weight: 600; line-height: 1; }
+  .cart__content .tax-note { font-size: 14px; line-height: 1.4; color: var(--wc-ink); opacity: 1; }
+  .cart__content .tax-note a { color: inherit; }
+  .cart__content .cart__sidebar [name="checkout"] { min-height: 60px; font-size: 16px; font-weight: 500; }
+  .cart__content .cart__sidebar .text-base-2xl,
+  .cart__content .cart-details .details__summary .text-base-2xl { font-size: 18px; font-weight: 500; }
+  .cart__content :is(.cart__sidebar, .cart-details) .button .btn-text { font-size: 16px; font-weight: 500; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cart__content .consolidated-upgrades .upgrade-card,
+    .cart__content .consolidated-upgrades .upgrade-card__add-btn { transition: none; }
+  }
+
 </style>
 
 
@@ -1257,18 +1491,8 @@
                                       endif
                                     -%}
                                     {%- if item.variant.compare_at_price > item.variant.price -%}
-                                      <span class="sr-only">{{ 'products.price.regular_price' | t }}</span>
-                                      <span class="price__regular inline-flex items-center relative" style="text-decoration: line-through !important; color: #000;">
-                                        {%- liquid
-                                          if settings.currency_code_enabled
-                                            echo item.variant.compare_at_price | money_with_currency
-                                          else
-                                            echo item.variant.compare_at_price | money
-                                          endif
-                                        -%}
-                                      </span>
                                       <span class="sr-only">{{ 'products.price.sale_price' | t }}</span>
-                                      <span class="price__sale whitespace-nowrap" style="color: #ffa500;">
+                                      <span class="wc-now whitespace-nowrap">
                                         {%- liquid
                                           if settings.currency_code_enabled
                                             echo item.variant.price | money_with_currency
@@ -1277,11 +1501,19 @@
                                           endif
                                         -%}
                                       </span>
-                                    {%- elsif item.original_price != item.final_price -%}
                                       <span class="sr-only">{{ 'products.price.regular_price' | t }}</span>
-                                      <span class="price__regular inline-flex items-center relative" style="text-decoration: line-through !important; color: #000;">{{ money_price }}</span>
+                                      <del class="wc-was whitespace-nowrap">
+                                        {%- liquid
+                                          if settings.currency_code_enabled
+                                            echo item.variant.compare_at_price | money_with_currency
+                                          else
+                                            echo item.variant.compare_at_price | money
+                                          endif
+                                        -%}
+                                      </del>
+                                    {%- elsif item.original_price != item.final_price -%}
                                       <span class="sr-only">{{ 'products.price.sale_price' | t }}</span>
-                                      <span class="price__sale whitespace-nowrap" style="color: #ffa500;">
+                                      <span class="wc-now whitespace-nowrap">
                                         {%- liquid
                                           if settings.currency_code_enabled
                                             echo item.final_price | money_with_currency
@@ -1290,6 +1522,8 @@
                                           endif
                                         -%}
                                       </span>
+                                      <span class="sr-only">{{ 'products.price.regular_price' | t }}</span>
+                                      <del class="wc-was whitespace-nowrap">{{ money_price }}</del>
                                     {%- else -%}
                                       <span class="price__regular whitespace-nowrap">{{ money_price }}</span>
                                     {%- endif -%}
@@ -1629,7 +1863,7 @@
                                       Save up to <strong>30% on running costs</strong> annually
                                     </p>
                                     <p class="energy-upgrade-banner__info">
-                                      {%- case cart.currency.iso_code -%}{%- when 'USD' -%}{%- assign energy_worth = '$250' -%}{%- when 'EUR' -%}{%- assign energy_worth = '€230' -%}{%- when 'GBP' -%}{%- assign energy_worth = '£200' -%}{%- else -%}{%- assign energy_worth = blank -%}{%- endcase -%}
+                                      {%- case cart.currency.iso_code -%}{%- when 'USD' -%}{%- assign energy_worth = '$400' -%}{%- when 'EUR' -%}{%- assign energy_worth = '€400' -%}{%- when 'GBP' -%}{%- assign energy_worth = '£300' -%}{%- else -%}{%- assign energy_worth = blank -%}{%- endcase -%}
                                       Bundle includes EnergySave™ Cover & Floor Mats{%- if energy_worth != blank %} worth up to {{ energy_worth }}{%- endif -%}
                                     </p>
                                   </div>
@@ -1709,7 +1943,7 @@
                         <div class="upgrade-section">
                           <div class="upgrade-section__header">
                             <h3 class="upgrade-section__title">
-                              Popular Add Ons
+                              Optional Add-ons
                             </h3>
                           </div>
 
@@ -2461,11 +2695,9 @@
             
             if (hasSale) {
               priceWrapper.classList.add('price--on-sale');
-              priceHTML = '<span class="sr-only">Regular price</span>' +
-                         '<span class="price__regular inline-flex items-center relative upgrade-compare-price-' + priceClassSuffix + '" style="text-decoration: line-through !important; color: #000;">' + 
-                         formatMoney(parseInt(comparePrice)) + '</span>' +
-                         '<span class="sr-only">Sale price</span>' +
-                         '<span class="price__sale whitespace-nowrap upgrade-price-' + priceClassSuffix + '" style="color: #ffa500;">' + 
+              // One price, as on the PDP add-on rows
+              priceHTML = (hasSale ? '<span class="sr-only">Sale price</span>' : '') +
+                         '<span class="price__sale whitespace-nowrap upgrade-price-' + priceClassSuffix + '">' +
                          formatMoney(parseInt(newPrice)) + '</span>';
             } else {
               priceWrapper.classList.remove('price--on-sale');
