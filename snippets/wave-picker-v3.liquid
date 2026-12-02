@@ -568,10 +568,6 @@
                   {%- if tile_sub != blank -%}
                     <div class="vpa__tile-sub">{{ tile_sub }}</div>
                   {%- endif -%}
-                  {%- comment -%} Shown by the stylesheet while the label has vpa__tile--sold-out (set here, kept current by the JS). {%- endcomment -%}
-                  {%- if block.settings.sold_out_label != blank -%}
-                    <span class="vpa__tile-soldout">{{ block.settings.sold_out_label }}</span>
-                  {%- endif -%}
 
                   {%- comment -%}
                     Pre-order chip — strip a leading "Pre Order"/"Pre-order" from
