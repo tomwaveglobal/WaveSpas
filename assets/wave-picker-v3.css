@@ -122,9 +122,9 @@
    square → name (dimensions under it) → price on the right. Soft grey tile, black 2px ring + filled tick
    when chosen. Flex rather than grid, so a tile without an image (or with images switched off) closes up. */
 .product__info .vpa[data-picker-v3] .vpa__choices--tile {
-  /* Side by side when there's room for two 210px tiles (desktop info column, tablets), one per row on phones.
-     auto-fit collapses unused tracks, so a lone tile (the others hidden as non-existent) spans the full width. */
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
+  /* Side by side only when there's room for two tiles of 500px or more (a picker at least 1008px wide);
+     otherwise one per row. auto-fit collapses unused tracks, so a lone tile spans the full width. */
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 500px), 1fr));
   gap: 8px;
   padding-block-start: 0;
 }
