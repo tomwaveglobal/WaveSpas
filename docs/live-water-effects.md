@@ -12,7 +12,7 @@ Each section that shows product cards has its own **Live water on product cards*
 
 *Use theme setting* follows Theme settings → **Live water effects**: *Product cards* and *Mega menu product cards*, each Off (default), Per product or On for every spa, plus a bubble style and a steam amount for cards.
 
-On a card with swipeable photos the water is drawn inside each photo's slide, so it swipes away with its photo and the next spa photo brings its own (photos that are not mapped, like lifestyle shots, stay plain). A card animates only while at least 30 % of it is on screen and stops below 15 %, and at most 4 cards animate at once on desktop (2 on phones), with a lighter particle budget than the product page.
+On a card with swipeable photos the water is drawn inside each photo's slide, so it swipes away with its photo and the next spa photo brings its own (photos that are not mapped, like lifestyle shots, stay plain). Only one card has water at a time: with a mouse, the card under the pointer (no card otherwise); on phones and tablets, the card nearest the middle of the screen, picked again each time scrolling stops. The water holds still while the page scrolls, fades out when its card loses the focus, and a card only holds canvas memory while it has the water.
 
 ## Loading
 
