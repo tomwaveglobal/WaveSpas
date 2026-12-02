@@ -1251,13 +1251,20 @@
     color: rgb(23 23 23 / 0.4);
   }
   @media (max-width: 767px) {
+    /* Reviews line may wrap on phones, so the item row never pushes quantity/Remove off screen */
+    .cart__content .cart-item-stars { flex-wrap: wrap; white-space: normal; row-gap: 4px; }
+    .cart__content .cart-item-stars__count { white-space: nowrap; padding-inline-start: 0; border-inline-start: 0; }
     .cart__content .consolidated-upgrades > td { padding-top: 24px !important; }
     .cart__content .consolidated-upgrades .upgrade-section { padding: 16px; }
-    .cart__content .consolidated-upgrades .upgrade-card { align-items: flex-start; }
-    .cart__content .consolidated-upgrades .upgrade-card__details { flex-direction: column; align-items: stretch; gap: 10px; }
+    .cart__content .consolidated-upgrades .upgrade-card,
+    .cart__content .consolidated-upgrades .upgrade-card:first-child,
+    .cart__content .consolidated-upgrades .upgrade-card:last-child { align-items: flex-start; }
+    .cart__content .consolidated-upgrades .upgrade-card__details { flex-direction: column; align-items: stretch; gap: 8px; }
     .cart__content .consolidated-upgrades .upgrade-card__actions-row { justify-content: space-between; width: 100%; }
     .cart__content .consolidated-upgrades .price { align-items: flex-start; }
-    .cart__content .consolidated-upgrades .upgrade-card__add-btn { width: auto; }
+    .cart__content .consolidated-upgrades .upgrade-card__add-btn,
+    .cart__content .consolidated-upgrades .upgrade-card__add-btn:focus,
+    .cart__content .consolidated-upgrades .upgrade-card__add-btn:active { width: auto; min-height: 36px; padding: 0 16px; }
   }
   @media (max-width: 640px) {
     .cart__content .energy-upgrade-banner { padding: 16px; }
@@ -1279,6 +1286,13 @@
   .cart__content .cart__sidebar .text-base-2xl,
   .cart__content .cart-details .details__summary .text-base-2xl { font-size: 18px; font-weight: 500; }
   .cart__content :is(.cart__sidebar, .cart-details) .button .btn-text { font-size: 16px; font-weight: 500; }
+
+  /* Summary column = the panel's width, so the panel ends on the page edge in line with "Continue shopping"
+     (the payment-icon row under it used to stretch the column 64px wider than the 480px panel) */
+  @media (min-width: 1024px) {
+    .cart__content > .cart__aside { flex: none; width: clamp(340px, 30vw, 480px); }
+    .cart__content > .cart__aside .cart__sidebar { width: auto; }
+  }
 
   @media (prefers-reduced-motion: reduce) {
     .cart__content .consolidated-upgrades .upgrade-card,
@@ -2239,7 +2253,7 @@
           {%- endif -%}
         </div>
 
-        <div class="grow-0">
+        <div class="cart__aside grow-0">
           <sticky-element class="flex flex-col gap-7d5 lg:sticky top-0">
             <div class="cart__sidebar flex flex-col gap-7d5 md:gap-10">
               {%- for block in section.blocks -%}
