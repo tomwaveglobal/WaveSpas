@@ -147,7 +147,6 @@
   box-shadow: inset 0 0 0 2px rgb(var(--color-foreground));
 }
 .product__info .vpa[data-picker-v3] .vpa__tile-media,
-.product__info .vpa[data-picker-v3] .vpa__tile-info,
 .product__info .vpa[data-picker-v3] .vpa__tile .vpa__tag,
 .product__info .vpa[data-picker-v3] .vpa__discount { display: none !important; }
 .product__info .vpa[data-picker-v3] .vpa__choices--tile .vpa__tile-body,
@@ -232,6 +231,23 @@
   line-height: 1.3;
   color: rgb(var(--color-foreground));
 }
+/* What the edition includes ("Includes Cover"): a plain 14px line under the name, like the dimensions; no pill.
+   (Block settings Energy-Saving / Standard edition text, or the variant's custom.tile_info.) */
+.product__info .vpa[data-picker-v3] .vpa__tile-info {
+  display: block;
+  margin: 0;
+  padding: 0;
+  border-radius: 0;
+  background: none;
+  font-size: 14px;
+  font-weight: var(--font-regular, 400);
+  line-height: 1.3;
+  color: rgb(var(--color-foreground));
+  -webkit-line-clamp: unset;
+}
+.product__info .vpa[data-picker-v3] .vpa__tile-info :is(p, strong) { margin: 0; font-weight: inherit; }
+.product__info .vpa[data-picker-v3] .vpa__tile--sold-out .vpa__tile-info { opacity: 0.45; }
+
 /* Price on the right, like the add-on rows. On sale: the price in the orange sale colour with the compare-at
    price (14px) under it, struck through in grey with a sale-colour line, as on the main price. */
 .product__info .vpa[data-picker-v3] .vpa__tile-price {

@@ -570,6 +570,26 @@
                   {%- endif -%}
 
                   {%- comment -%}
+                    What the edition includes, as a line under the name: the Energy-Saving text on any value
+                    containing "energy"/"saving"/"eco" (e.g. "EnergySave Bundle"), the Standard edition text on an
+                    edition value named "Standard", otherwise the variant's custom.tile_info metafield.
+                  {%- endcomment -%}
+                  {%- liquid
+                    assign value_lc = value_string | downcase | strip
+                    assign is_energy_value = false
+                    if value_lc contains 'energy' or value_lc contains 'saving' or value_lc contains 'eco'
+                      assign is_energy_value = true
+                    endif
+                  -%}
+                  {%- if is_energy_value and block.settings.energy_saving_text != blank -%}
+                    <span class="vpa__tile-info">{{ block.settings.energy_saving_text }}</span>
+                  {%- elsif is_edition and value_lc == 'standard' and block.settings.standard_edition_text != blank -%}
+                    <span class="vpa__tile-info">{{ block.settings.standard_edition_text }}</span>
+                  {%- elsif rep_tile_info != blank -%}
+                    <span class="vpa__tile-info">{{ rep_tile_info }}</span>
+                  {%- endif -%}
+
+                  {%- comment -%}
                     Pre-order chip — strip a leading "Pre Order"/"Pre-order" from
                     the metafield value so it doesn't double up with the chip prefix.
                   {%- endcomment -%}
@@ -599,19 +619,6 @@
                     </span>
                   {%- endif -%}
 
-                  {%- comment -%} Energy-Saving Bundle blurb (auto-shown on matching value names). {%- endcomment -%}
-                  {%- liquid
-                    assign value_lc = value_string | downcase
-                    assign is_energy_value = false
-                    if value_lc contains 'energy' or value_lc contains 'saving' or value_lc contains 'eco'
-                      assign is_energy_value = true
-                    endif
-                  -%}
-                  {%- if is_energy_value and block.settings.energy_saving_text != blank -%}
-                    <span class="vpa__tile-info">{{ block.settings.energy_saving_text }}</span>
-                  {%- elsif rep_tile_info != blank -%}
-                    <span class="vpa__tile-info">{{ rep_tile_info }}</span>
-                  {%- endif -%}
                 </div>
                 {%- if rep_variant -%}
                   {%- comment -%}
