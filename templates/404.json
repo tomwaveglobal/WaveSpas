@@ -11,23 +11,343 @@
   "sections": {
     "main-404": {
       "type": "main-404",
+      "blocks": {
+        "heading_1": {
+          "type": "heading",
+          "settings": {
+            "heading": "This page has floated off"
+          }
+        },
+        "text_2": {
+          "type": "text",
+          "settings": {
+            "text": "<p>The link may be old or mistyped. Search below, jump into a range, or our team will point you the right way.</p>"
+          }
+        },
+        "search_3": {
+          "type": "search",
+          "settings": {}
+        },
+        "buttons_4": {
+          "type": "buttons",
+          "settings": {
+            "label_1": "Shop hot tubs",
+            "link_1": "shopify://collections/hot-tub-full-range",
+            "label_2": "Contact us",
+            "link_2": "shopify://pages/contact-us"
+          }
+        },
+        "quick_link_5": {
+          "type": "quick_link",
+          "settings": {
+            "label": "Eco Foam hot tubs",
+            "link": "shopify://collections/foam-hot-tubs"
+          }
+        },
+        "quick_link_6": {
+          "type": "quick_link",
+          "settings": {
+            "label": "Inflatable hot tubs",
+            "link": "shopify://collections/inflatable-hot-tubs"
+          }
+        },
+        "quick_link_7": {
+          "type": "quick_link",
+          "settings": {
+            "label": "Modular hot tubs",
+            "link": "shopify://collections/hot-tub-modular-spas"
+          }
+        },
+        "quick_link_8": {
+          "type": "quick_link",
+          "settings": {
+            "label": "Drop Stitch hot tubs",
+            "link": "shopify://collections/drop-stitch-hot-tubs"
+          }
+        },
+        "quick_link_9": {
+          "type": "quick_link",
+          "settings": {
+            "label": "Ice baths",
+            "link": "shopify://collections/hot-tub-ice-baths"
+          }
+        },
+        "quick_link_10": {
+          "type": "quick_link",
+          "settings": {
+            "label": "Saunas",
+            "link": "shopify://collections/saunas"
+          }
+        },
+        "quick_link_11": {
+          "type": "quick_link",
+          "settings": {
+            "label": "Accessories",
+            "link": "shopify://collections/hot-tub-accessories"
+          }
+        },
+        "quick_link_12": {
+          "type": "quick_link",
+          "settings": {
+            "label": "Chemicals",
+            "link": "shopify://collections/hot-tub-chemicals"
+          }
+        },
+        "quick_link_13": {
+          "type": "quick_link",
+          "settings": {
+            "label": "Covers",
+            "link": "shopify://collections/hot-tub-covers"
+          }
+        },
+        "quick_link_14": {
+          "type": "quick_link",
+          "settings": {
+            "label": "Sale",
+            "link": "shopify://collections/hot-tub-spa-sale"
+          }
+        },
+        "help_link_15": {
+          "type": "help_link",
+          "settings": {
+            "icon": "support",
+            "title": "Help centre",
+            "text": "Guides, tips and answers",
+            "link": "shopify://blogs/knowledge-base"
+          }
+        },
+        "help_link_16": {
+          "type": "help_link",
+          "settings": {
+            "icon": "chat_bubble",
+            "title": "FAQs",
+            "text": "Quick answers to common questions",
+            "link": "shopify://pages/knowledge-base-faqs"
+          }
+        },
+        "help_link_17": {
+          "type": "help_link",
+          "settings": {
+            "icon": "truck",
+            "title": "Delivery & returns",
+            "text": "Free next-day delivery on hot tubs",
+            "link": "shopify://pages/knowledge-base-shipping-and-returns"
+          }
+        },
+        "help_link_18": {
+          "type": "help_link",
+          "settings": {
+            "icon": "shield",
+            "title": "Warranty",
+            "text": "What your hot tub is covered for",
+            "link": "shopify://pages/knowledge-base-warranty"
+          }
+        },
+        "help_link_19": {
+          "type": "help_link",
+          "settings": {
+            "icon": "wrench",
+            "title": "Set-up guides",
+            "text": "Up and running in minutes",
+            "link": "shopify://pages/knowledge-base-hot-tub-spa-how-to-guide"
+          }
+        },
+        "help_link_20": {
+          "type": "help_link",
+          "settings": {
+            "icon": "email",
+            "title": "Contact us",
+            "text": "Our team is happy to help",
+            "link": "shopify://pages/contact-us"
+          }
+        }
+      },
+      "block_order": [
+        "heading_1",
+        "text_2",
+        "search_3",
+        "buttons_4",
+        "quick_link_5",
+        "quick_link_6",
+        "quick_link_7",
+        "quick_link_8",
+        "quick_link_9",
+        "quick_link_10",
+        "quick_link_11",
+        "quick_link_12",
+        "quick_link_13",
+        "quick_link_14",
+        "help_link_15",
+        "help_link_16",
+        "help_link_17",
+        "help_link_18",
+        "help_link_19",
+        "help_link_20"
+      ],
       "settings": {
-        "heading_size": "title-xl tracking-heading",
-        "padding_top": 120,
-        "padding_bottom": 120,
+        "eyebrow": "Error 404",
+        "quick_heading": "Popular right now",
+        "help_heading": "Need a hand?",
+        "heading_size": "title-lg tracking-heading",
+        "heading_tag": "h1",
+        "padding_top": 72,
+        "padding_bottom": 48,
+        "divider": false,
         "rounded": false
       }
     },
-    "empty-space": {
-      "type": "empty-space",
+    "shop-by-range": {
+      "type": "collection-list",
+      "blocks": {
+        "collection_A6AcF4": {
+          "type": "collection",
+          "settings": {
+            "collection": "foam-hot-tubs",
+            "image": "shopify://shop_images/mobile_03.jpg",
+            "title": "Eco-Foam Hot Tubs",
+            "description": "",
+            "overlay_content": false,
+            "color_text": "#ffffff",
+            "color_overlay": "#000000",
+            "overlay_opacity": 30
+          }
+        },
+        "collection_KYeFrN": {
+          "type": "collection",
+          "settings": {
+            "collection": "inflatable-hot-tubs",
+            "image": "shopify://shop_images/mobile_01.jpg",
+            "title": "Inflatable Hot Tubs",
+            "description": "",
+            "overlay_content": false,
+            "color_text": "#ffffff",
+            "color_overlay": "#000000",
+            "overlay_opacity": 30
+          }
+        },
+        "collection_9kDDVV": {
+          "type": "collection",
+          "settings": {
+            "collection": "hot-tub-modular-spas",
+            "image": "shopify://shop_images/mobile_04.jpg",
+            "title": "Modular Hot Tubs",
+            "description": "",
+            "overlay_content": false,
+            "color_text": "#ffffff",
+            "color_overlay": "#000000",
+            "overlay_opacity": 30
+          }
+        },
+        "collection_AJNh7p": {
+          "type": "collection",
+          "settings": {
+            "collection": "drop-stitch-hot-tubs",
+            "image": "shopify://shop_images/mobile_02.jpg",
+            "title": "Drop-Stitch Hot Tubs",
+            "description": "",
+            "overlay_content": false,
+            "color_text": "#ffffff",
+            "color_overlay": "#000000",
+            "overlay_opacity": 30
+          }
+        }
+      },
+      "block_order": [
+        "collection_A6AcF4",
+        "collection_KYeFrN",
+        "collection_9kDDVV",
+        "collection_AJNh7p"
+      ],
+      "name": "t:sections.collection-list.presets.name",
       "settings": {
-        "desktop_height": 120,
-        "mobile_height": 20
+        "card_style": "card",
+        "image_type": "collection",
+        "image_ratio": "square",
+        "show_products_count": false,
+        "show_view_all": false,
+        "columns": 4,
+        "carousel_on_desktop": true,
+        "columns_mobile": "1",
+        "swipe_on_mobile": true,
+        "heading": "Shop by range",
+        "heading_size": "title-md",
+        "heading_alignment": "text-left md:items-end md:flex-row",
+        "heading_tag": "h2",
+        "subheading": "",
+        "description": "",
+        "highlighted_text": "none",
+        "highlighted_scribble": "circle",
+        "highlighted_reveal": false,
+        "color_text": "",
+        "color_background": "",
+        "gradient_background": "",
+        "color_highlight": "",
+        "gradient_highlight": "",
+        "color_button_text": "",
+        "color_button_background": "",
+        "color_button_gradient": "",
+        "padding_top": 40,
+        "padding_bottom": 40,
+        "divider": false,
+        "full_width": false,
+        "rounded": false
+      }
+    },
+    "best-sellers": {
+      "type": "featured-collection",
+      "settings": {
+        "collection": "hot-tub-full-range",
+        "product_limit": 8,
+        "columns": 4,
+        "carousel_on_desktop": true,
+        "show_view_all": true,
+        "columns_mobile": "1",
+        "swipe_on_mobile": true,
+        "heading": "Best sellers",
+        "heading_size": "title-md",
+        "heading_alignment": "text-left md:items-end md:flex-row",
+        "heading_tag": "h2",
+        "padding_top": 40,
+        "padding_bottom": 40
+      }
+    },
+    "reviews": {
+      "type": "wave-review-highlights",
+      "settings": {
+        "heading": "What our customers are saying",
+        "store": "wave-spas",
+        "source": "store",
+        "min_rating": "4",
+        "count": 12,
+        "autoplay": 6,
+        "star_colour": "#ffae00",
+        "background": "#ffffff",
+        "padding_top": 48,
+        "padding_bottom": 48
+      }
+    },
+    "recently-viewed": {
+      "type": "recently-viewed",
+      "settings": {
+        "product_limit": 6,
+        "columns": 4,
+        "carousel_on_desktop": true,
+        "columns_mobile": "1",
+        "swipe_on_mobile": true,
+        "heading": "Recently viewed",
+        "heading_size": "title-md",
+        "heading_alignment": "text-left md:items-end md:flex-row",
+        "heading_tag": "h2",
+        "padding_top": 40,
+        "padding_bottom": 80
       }
     }
   },
   "order": [
     "main-404",
-    "empty-space"
+    "shop-by-range",
+    "best-sellers",
+    "reviews",
+    "recently-viewed"
   ]
 }
