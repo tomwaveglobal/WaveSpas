@@ -150,6 +150,7 @@
     "product_icon_list": true,
     "product_icon_list_max": 4,
     "product_icon_list_carousel": false,
+    "card_rating_position": "below_title",
     "product_disable_collection_portion": true,
     "cart_type": "page",
     "cart_icon": "bag",
