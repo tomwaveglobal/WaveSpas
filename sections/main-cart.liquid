@@ -1169,102 +1169,118 @@
   }
   .cart__content .consolidated-upgrades .upgrade-section__title::before { content: none; display: none; }
   .cart__content .consolidated-upgrades .upgrade-section__products { gap: 8px; }
-  .cart__content .consolidated-upgrades .upgrade-card,
-  .cart__content .consolidated-upgrades .upgrade-card:first-child,
-  .cart__content .consolidated-upgrades .upgrade-card:last-child,
-  .cart__content .consolidated-upgrades .upgrade-card:hover {
-    background: #fff;
+
+  /* Rows copy the PDP (wave-picker-v3.css "Optional add-ons"): tick box, 48px image, name 16/500,
+     "Variant:" 14, delivery chip 12, price 16 on the right; 2px black ring on hover (fine pointer) and when ticked */
+  .cart__content .wc-addon {
+    display: grid;
+    grid-template-columns: auto 48px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
     border: 0 !important;
     border-radius: 10px;
-    padding: 12px;
-    gap: 12px;
-    align-items: center;
-    flex-wrap: nowrap;
-    transition: box-shadow var(--wc-motion);
+    background: #fff;
+    color: var(--wc-ink);
+    cursor: pointer;
+    transition: box-shadow var(--wc-motion), background-color var(--wc-motion);
   }
+  /* !important: the file's old global *:active / *:focus rules strip box-shadow mid-click */
+  .cart__content .wc-addon:has(.wc-addon__check:checked) { box-shadow: inset 0 0 0 2px var(--wc-ink) !important; }
+  .cart__content .wc-addon[aria-busy="true"] { cursor: progress; }
+  .cart__content .wc-addon[aria-busy="true"] > :not(.wc-addon__check) { opacity: 0.6; }
   @media (hover: hover) and (pointer: fine) {
-    .cart__content .consolidated-upgrades .upgrade-card:hover { box-shadow: inset 0 0 0 2px var(--wc-ink); }
+    .cart__content .wc-addon:hover { box-shadow: inset 0 0 0 2px var(--wc-ink) !important; }
   }
-  .cart__content .consolidated-upgrades .upgrade-card__image {
+  .cart__content .wc-addon__check,
+  .cart__content .wc-addon__check:focus,
+  .cart__content .wc-addon__check:active {
+    appearance: none;
+    -webkit-appearance: none;
+    position: relative;
+    width: 20px;
+    height: 20px;
+    margin: 0;
+    flex: none;
+    border: 1.5px solid rgb(23 23 23 / 0.35) !important;
+    border-radius: 5px;
+    background: #fff;
+    cursor: pointer;
+    transition: background-color var(--wc-motion), border-color var(--wc-motion);
+  }
+  .cart__content .wc-addon__check:checked,
+  .cart__content .wc-addon__check:checked:focus,
+  .cart__content .wc-addon__check:checked:active { background: var(--wc-ink); border-color: var(--wc-ink) !important; }
+  .cart__content .wc-addon__check:checked::after {
+    content: '';
+    position: absolute;
+    left: 5.5px;
+    top: 1.5px;
+    width: 5px;
+    height: 10px;
+    border: solid #fff;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+  }
+  .cart__content .wc-addon__check:focus-visible { outline: 2px solid var(--wc-ink) !important; outline-offset: 2px; }
+  .cart__content .wc-addon__media {
+    display: block;
     width: 48px;
     height: 48px;
-    border: 0 !important;
+    overflow: hidden;
     border-radius: 10px;
     background: var(--wc-panel);
   }
-  .cart__content .consolidated-upgrades .upgrade-card__image img { width: 100%; height: 100%; object-fit: cover; border-radius: 0; }
-  .cart__content .consolidated-upgrades .upgrade-card__details { gap: 16px; align-items: center; }
-  .cart__content .consolidated-upgrades .upgrade-card__content { gap: 2px; }
-  .cart__content .consolidated-upgrades .upgrade-card__title { font-size: 16px; font-weight: 500; line-height: 1.3; color: var(--wc-ink); }
-  .cart__content .consolidated-upgrades .upgrade-card__title a:hover { text-decoration: none; }
-  .cart__content .consolidated-upgrades .upgrade-card__variant-text { margin: 0; font-size: 14px; font-weight: 400; line-height: 1.2; color: var(--wc-ink); }
-  .cart__content .consolidated-upgrades .upgrade-card__variant-selector,
-  .cart__content .consolidated-upgrades .upgrade-card__variant-selector:hover,
-  .cart__content .consolidated-upgrades .upgrade-card__variant-selector:focus {
-    align-self: flex-start;
-    width: auto;
+  .cart__content .wc-addon__media img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .cart__content .wc-addon__name-wrap { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  .cart__content .wc-addon__name { font-size: 16px; font-weight: 500; line-height: 1.3; }
+  .cart__content .wc-addon__variant { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; font-size: 14px; font-weight: 400; line-height: 1.2; }
+  .cart__content .wc-addon__variant-label { opacity: 0.7; }
+  /* Variant choice reads as text with a small caret, like the PDP's "Variant: 2 Pack" */
+  .cart__content .wc-addon__select,
+  .cart__content .wc-addon__select:focus,
+  .cart__content .wc-addon__select:active {
+    appearance: none;
+    -webkit-appearance: none;
     max-width: 100%;
-    margin-top: 4px;
-    padding: 6px 30px 6px 10px;
-    border: 1px solid rgb(23 23 23 / 0.2) !important;
-    border-radius: 8px;
-    background-color: #fff;
-    background-position: right 10px center;
-    font-size: 14px;
+    margin: 0;
+    padding: 0 16px 0 0;
+    border: 0 !important;
+    background: transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23171717' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right center;
+    font: inherit;
+    color: inherit;
     line-height: 1.2;
-    color: var(--wc-ink);
+    cursor: pointer;
   }
-  .cart__content .consolidated-upgrades .upgrade-card__variant-selector:hover { border-color: var(--wc-ink) !important; }
-  .cart__content .consolidated-upgrades .upgrade-card__actions-row { gap: 16px; }
-  .cart__content .consolidated-upgrades .price {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-end;
-    gap: 2px;
-    min-width: 0;
-    font-size: 16px;
-    font-weight: 400;
-    line-height: 1.3;
-    font-variant-numeric: tabular-nums;
-    color: var(--wc-ink);
-  }
-  .cart__content .consolidated-upgrades .price :is(.price__sale, .price__regular) { color: var(--wc-ink) !important; font-size: 16px; font-weight: 400; }
-  .cart__content .consolidated-upgrades .upgrade-card__add-btn,
-  .cart__content .consolidated-upgrades .upgrade-card__add-btn:focus,
-  .cart__content .consolidated-upgrades .upgrade-card__add-btn:active {
-    min-width: 0;
-    min-height: 40px;
-    padding: 0 18px;
-    border: 1px solid var(--wc-ink) !important;
-    border-radius: 999px;
-    background: #fff;
-    color: var(--wc-ink);
-    font-size: 14px;
+  .cart__content .wc-addon__select:focus-visible { outline: 2px solid var(--wc-ink) !important; outline-offset: 2px; border-radius: 2px; }
+  .cart__content .wc-addon__chip[hidden] { display: none; }
+  .cart__content .wc-addon__chip {
+    align-self: flex-start;
+    margin-top: 3px;
+    padding: 3px 7px;
+    border-radius: 6px;
+    background: rgb(23 23 23 / 0.04);
+    font-size: 12px;
     font-weight: 500;
-    line-height: 1;
-    transition: background-color var(--wc-motion), color var(--wc-motion);
+    line-height: 1.3;
   }
-  .cart__content .consolidated-upgrades .upgrade-card__add-btn:hover { background: var(--wc-ink); color: #fff; }
-  .cart__content .consolidated-upgrades .upgrade-card__add-btn:disabled {
-    border-color: rgb(23 23 23 / 0.3) !important;
-    background: #fff;
-    color: rgb(23 23 23 / 0.4);
+  .cart__content .wc-addon__price,
+  .cart__content .wc-addon__price .wc-addon__amount,
+  .cart__content .wc-addon__price .money {
+    font-size: 16px !important;
+    font-weight: 400 !important;
+    line-height: 1.3;
+    color: var(--wc-ink) !important;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
   }
+
   @media (max-width: 767px) {
     /* Reviews line may wrap on phones, so the item row never pushes quantity/Remove off screen */
     .cart__content .cart-item-stars { flex-wrap: wrap; white-space: normal; row-gap: 4px; }
     .cart__content .cart-item-stars__count { white-space: nowrap; padding-inline-start: 0; border-inline-start: 0; }
     .cart__content .consolidated-upgrades > td { padding-top: 24px !important; }
     .cart__content .consolidated-upgrades .upgrade-section { padding: 16px; }
-    .cart__content .consolidated-upgrades .upgrade-card,
-    .cart__content .consolidated-upgrades .upgrade-card:first-child,
-    .cart__content .consolidated-upgrades .upgrade-card:last-child { align-items: flex-start; }
-    .cart__content .consolidated-upgrades .upgrade-card__details { flex-direction: column; align-items: stretch; gap: 8px; }
-    .cart__content .consolidated-upgrades .upgrade-card__actions-row { justify-content: space-between; width: 100%; }
-    .cart__content .consolidated-upgrades .price { align-items: flex-start; }
-    .cart__content .consolidated-upgrades .upgrade-card__add-btn,
-    .cart__content .consolidated-upgrades .upgrade-card__add-btn:focus,
-    .cart__content .consolidated-upgrades .upgrade-card__add-btn:active { width: auto; min-height: 36px; padding: 0 16px; }
   }
   @media (max-width: 640px) {
     .cart__content .energy-upgrade-banner { padding: 16px; }
@@ -1294,18 +1310,12 @@
     .cart__content > .cart__aside .cart__sidebar { width: auto; }
   }
 
-  /* Nothing moves on hover/tap: no theme zoom on the bag item image, no lift on Add to Bag, no fade on add-on images */
+  /* Nothing moves on hover/tap: no theme zoom on the bag item image */
   .cart__content .cart-item__media img,
   .cart__content .cart-item__media:hover img { --tw-scale-x: 1; --tw-scale-y: 1; transform: none; transition: none; }
-  .cart__content .consolidated-upgrades .upgrade-card__image,
-  .cart__content .consolidated-upgrades .upgrade-card__image:active,
-  .cart__content .consolidated-upgrades .upgrade-card__image img { opacity: 1; transform: none; transition: none; }
-  .cart__content .consolidated-upgrades .upgrade-card__add-btn:hover,
-  .cart__content .consolidated-upgrades .upgrade-card__add-btn:active { transform: none !important; box-shadow: none; }
 
   @media (prefers-reduced-motion: reduce) {
-    .cart__content .consolidated-upgrades .upgrade-card,
-    .cart__content .consolidated-upgrades .upgrade-card__add-btn { transition: none; }
+    .cart__content :is(.wc-addon, .wc-addon__check) { transition: none; }
   }
 
 </style>
@@ -2009,88 +2019,97 @@
                                             assign unique_id = cart_item.key | replace: ':', '' | append: "-" | append: forloop.index
                                           -%}
 
-                                          <div class="upgrade-card" data-product-id="{{ upgrade_product.id }}" data-card-index="{{ unique_id }}">
-                                            
-                                            {%- comment -%} Image {%- endcomment -%}
-                                            <a href="{{ upgrade_product.url }}" 
-                                               class="upgrade-card__image">
-                                              {%- if upgrade_product.featured_image -%}
-                                                <img src="{{ upgrade_product.featured_image | image_url: width: 120 }}" 
-                                                     alt="{{ upgrade_product.title | escape }}"
-                                                     loading="lazy">
+                                          {%- liquid
+                                            # Variant: match the bag item's SKU like the PDP (4-char prefix, then 3), else first available
+                                            assign addon_variant = first_available_variant
+                                            if available_variants_count > 1
+                                              assign bag_sku = cart_item.sku | upcase
+                                              if bag_sku.size >= 3
+                                                assign sku_matched = false
+                                                for plen in (3..4) reversed
+                                                  if sku_matched
+                                                    break
+                                                  endif
+                                                  assign bag_prefix = bag_sku | slice: 0, plen
+                                                  for v in upgrade_product.variants
+                                                    if v.available and v.sku != blank
+                                                      assign v_prefix = v.sku | upcase | slice: 0, plen
+                                                      if v_prefix == bag_prefix
+                                                        assign addon_variant = v
+                                                        assign sku_matched = true
+                                                        break
+                                                      endif
+                                                    endif
+                                                  endfor
+                                                endfor
+                                              endif
+                                            endif
+
+                                            # Expected delivery chip from the market's pre-order date, cleaned as on the PDP
+                                            case localization.market.metafields.country.code
+                                              when 'EU'
+                                                assign pre_order_key = 'pre_order_date_eu'
+                                              when 'US'
+                                                assign pre_order_key = 'pre_order_date_usa'
+                                              else
+                                                assign pre_order_key = 'pre_order_date_uk'
+                                            endcase
+                                            assign addon_po = addon_variant.metafields.custom[pre_order_key] | default: '' | remove: 'Pre Order' | remove: 'Pre-Order' | remove: 'Pre-order' | remove: 'Preorder' | remove: 'Ships' | remove: 'Ship' | remove: '|' | remove: '·' | strip
+
+                                            assign addon_money = addon_variant.price | money
+                                            if settings.currency_code_enabled
+                                              assign addon_money = addon_variant.price | money_with_currency
+                                            endif
+                                            assign addon_image = upgrade_product.featured_image
+                                            if addon_variant.featured_image
+                                              assign addon_image = addon_variant.featured_image
+                                            endif
+                                          -%}
+
+                                          {%- comment -%} Same row as the PDP's Optional Add-ons: tick box, image, name / variant / delivery, price. Ticking adds it to the bag. {%- endcomment -%}
+                                          <label class="wc-addon" for="wc-addon-{{ unique_id }}" data-product-id="{{ upgrade_product.id }}" data-card-index="{{ unique_id }}">
+                                            <input type="checkbox"
+                                                   id="wc-addon-{{ unique_id }}"
+                                                   class="wc-addon__check individual-add-btn"
+                                                   data-variant-id="{{ addon_variant.id }}"
+                                                   data-card-index="{{ unique_id }}"
+                                                   data-parent-index="consolidated">
+                                            <span class="wc-addon__media">
+                                              {%- if addon_image -%}
+                                                {{ addon_image | image_url: width: 144 | image_tag: loading: 'lazy', widths: '48, 96, 144', sizes: '48px', width: 48, height: 48, alt: upgrade_product.title }}
                                               {%- endif -%}
-                                            </a>
-
-                                            <div class="upgrade-card__details">
-                                              <div class="upgrade-card__content">
-                                                {%- comment -%} Title {%- endcomment -%}
-                                                <h4 class="upgrade-card__title">
-                                                  <a href="{{ upgrade_product.url }}">
-                                                    {{ upgrade_product.title | escape }}
-                                                  </a>
-                                                </h4>
-
-                                                {%- comment -%} Variant Selector {%- endcomment -%}
-                                                {%- if available_variants_count > 1 -%}
-                                                  <select class="upgrade-card__variant-selector variant-selector-consolidated" 
+                                            </span>
+                                            <span class="wc-addon__name-wrap">
+                                              <span class="wc-addon__name">{{ upgrade_product.title | escape }}</span>
+                                              {%- if available_variants_count > 1 -%}
+                                                <span class="wc-addon__variant">
+                                                  <span class="wc-addon__variant-label">Variant:</span>
+                                                  <select class="wc-addon__select variant-selector-consolidated"
+                                                          aria-label="{{ upgrade_product.title | escape }} variant"
                                                           data-card-index="{{ unique_id }}"
-                                                          data-parent-index="consolidated"
-                                                          data-product-options='{%- assign upgrade_options_json = upgrade_product.options | json | escape -%}{%- render 'market-spelling', text: upgrade_options_json -%}'>
+                                                          data-parent-index="consolidated">
                                                     {%- for variant in upgrade_product.variants -%}
                                                       {%- if variant.available -%}
-                                                        <option value="{{ variant.id }}" 
+                                                        {%- assign v_po = variant.metafields.custom[pre_order_key] | default: '' | remove: 'Pre Order' | remove: 'Pre-Order' | remove: 'Pre-order' | remove: 'Preorder' | remove: 'Ships' | remove: 'Ship' | remove: '|' | remove: '·' | strip -%}
+                                                        <option value="{{ variant.id }}"
                                                                 data-price="{{ variant.price }}"
                                                                 data-compare-price="{{ variant.compare_at_price }}"
-                                                                data-title="{{ variant.title | escape }}"
-                                                                data-option1="{{ variant.option1 | escape }}"
-                                                                data-option2="{{ variant.option2 | escape }}"
-                                                                data-option3="{{ variant.option3 | escape }}"
-                                                                {% if variant.id == first_available_variant.id %}selected{% endif %}>
-                                                          {{ variant.title | escape }}
-                                                        </option>
+                                                                data-preorder="{{ v_po | escape }}"
+                                                                {% if variant.id == addon_variant.id %}selected{% endif %}>{{ variant.title | escape }}</option>
                                                       {%- endif -%}
                                                     {%- endfor -%}
                                                   </select>
-                                                {%- elsif first_available_variant.title != 'Default Title' -%}
-                                                  <div class="upgrade-card__variant-text">
-                                                    {{ first_available_variant.title }}
-                                                  </div>
-                                                {%- endif -%}
-                                              </div>
-                                              
-                                              <div class="upgrade-card__actions-row">
-                                                {%- comment -%} Price {%- endcomment -%}
-                                                <div class="price{% if first_available_variant.compare_at_price > first_available_variant.price %} price--on-sale{% endif %} upgrade-price-wrapper-{{ unique_id }}">
-                                                  {%- liquid
-                                                    assign money_price = first_available_variant.price | money
-                                                    if settings.currency_code_enabled
-                                                      assign money_price = first_available_variant.price | money_with_currency
-                                                    endif
-                                                  -%}
-                                                  {%- if first_available_variant.compare_at_price > first_available_variant.price -%}
-                                                    <span class="sr-only">{{ 'products.price.sale_price' | t }}</span>
-                                                    <span class="price__sale whitespace-nowrap upgrade-price-{{ unique_id }}">
-                                                      {{ money_price }}
-                                                    </span>
-                                                  {%- else -%}
-                                                    <span class="price__regular whitespace-nowrap upgrade-price-{{ unique_id }}">
-                                                      {{ money_price }}
-                                                    </span>
-                                                  {%- endif -%}
-                                                </div>
-                                                
-                                                {%- comment -%} Add Button {%- endcomment -%}
-                                                <button type="button" 
-                                                        class="upgrade-card__add-btn individual-add-btn"
-                                                        data-variant-id="{{ first_available_variant.id }}"
-                                                        data-card-index="{{ unique_id }}"
-                                                        data-parent-index="consolidated">
-                                                  Add to Bag
-                                                </button>
-                                              </div>
-                                            </div>
-                                          </div>
-                                          
+                                                </span>
+                                              {%- elsif addon_variant.title != 'Default Title' -%}
+                                                <span class="wc-addon__variant"><span class="wc-addon__variant-label">Variant:</span> {{ addon_variant.title | escape }}</span>
+                                              {%- endif -%}
+                                              <span class="wc-addon__chip" data-addon-chip{% if addon_po == blank %} hidden{% endif %}>Expected Delivery {{ addon_po }}</span>
+                                            </span>
+                                            <span class="wc-addon__price upgrade-price-wrapper-{{ unique_id }}">
+                                              <span class="wc-addon__amount upgrade-price-{{ unique_id }}">{{ addon_money }}</span>
+                                            </span>
+                                          </label>
+
                                           {%- assign all_upgrades = all_upgrades | replace: upgrade_id_str, "" -%}
                                         {%- endif -%}
                                       {%- endif -%}
@@ -2659,6 +2678,15 @@
           if (addBtn) {
             addBtn.setAttribute('data-variant-id', newVariantId);
           }
+
+          // Expected delivery chip follows the chosen variant (as on the PDP)
+          var addonRow = selector.closest('.wc-addon');
+          var chip = addonRow && addonRow.querySelector('[data-addon-chip]');
+          if (chip) {
+            var po = selectedOption.getAttribute('data-preorder') || '';
+            chip.textContent = po ? 'Expected Delivery ' + po : '';
+            chip.hidden = !po;
+          }
           
           // Update variant options display
           var variantOptionsDisplay = section.querySelector('.upgrade-variant-options-' + parentIndex + '-' + cardIndex);
@@ -2720,7 +2748,7 @@
               priceWrapper.classList.add('price--on-sale');
               // One price, as on the PDP add-on rows
               priceHTML = (hasSale ? '<span class="sr-only">Sale price</span>' : '') +
-                         '<span class="price__sale whitespace-nowrap upgrade-price-' + priceClassSuffix + '">' +
+                         '<span class="wc-addon__amount upgrade-price-' + priceClassSuffix + '">' +
                          formatMoney(parseInt(newPrice)) + '</span>';
             } else {
               priceWrapper.classList.remove('price--on-sale');
@@ -2738,17 +2766,21 @@
       
       // Handle individual add buttons
       addButtons.forEach(function(btn) {
-        btn.addEventListener('click', function(e) {
-          e.preventDefault();
+        var isCheck = btn.type === 'checkbox';
+        btn.addEventListener(isCheck ? 'change' : 'click', function(e) {
+          if (!isCheck) e.preventDefault();
           e.stopPropagation();
           
-          if (btn.disabled) return;
+          if (isCheck && !btn.checked) return;
+          if (btn.disabled && !isCheck) return;
           
           var variantId = btn.getAttribute('data-variant-id');
           if (!variantId) return;
           
+          var row = btn.closest('.wc-addon');
+          if (row) row.setAttribute('aria-busy', 'true');
           btn.disabled = true;
-          btn.textContent = 'Adding...';
+          if (!isCheck) btn.textContent = 'Adding...';
           
           fetch('/cart/add.js', {
             method: 'POST',
@@ -2766,9 +2798,14 @@
           })
           .catch(function(error) {
             console.error('Error:', error);
-            alert('Error: ' + error.message);
-            btn.textContent = 'Add';
+            if (row) row.removeAttribute('aria-busy');
             btn.disabled = false;
+            if (isCheck) {
+              btn.checked = false;
+            } else {
+              alert('Error: ' + error.message);
+              btn.textContent = 'Add';
+            }
           });
         });
       });
