@@ -382,7 +382,7 @@
 }
 .product__info .vpa[data-picker-v3] .vpa__addon:has(input.vpa__addon-check:checked) {
   background: rgb(var(--color-background));
-  box-shadow: inset 0 0 0 1.5px rgb(var(--color-foreground));
+  box-shadow: inset 0 0 0 2px rgb(var(--color-foreground));
 }
 .product__info .vpa[data-picker-v3] .vpa__addon-check { border-width: 1.5px; border-color: rgb(var(--color-foreground) / 0.35); }
 .product__info .vpa[data-picker-v3] .vpa__addon-check:checked { border-color: rgb(var(--color-foreground)); }
@@ -396,6 +396,34 @@
 /* Short description text block above the picker: 1.25 line-height read as a dense slab next to the airy
    picker. 16px / 1.6, as on the Concept demo. */
 .product__info:has(> .vpa[data-picker-v3]) > .product__text p { font-size: 16px; line-height: 1.6; }
+
+/* ═══ Theme motion (Concept's own variant buttons: .label-swatch / .color-swatch in theme.css) ═══
+   The theme's option buttons animate their outline over --animation-short (0.2s, cubic-bezier(0.7, 0, 0.3, 1))
+   and show the 2px black ring on hover with a fine pointer, not only when chosen. Same here for swatches, tiles,
+   tick boxes and add-on rows (whose chosen ring goes 1.5px → 2px to match). The swatch lift on hover is replaced
+   by that ring; sold-out tiles get it too, as they're still selectable. Touch screens get no hover ring
+   (it would stick after a tap); reduced motion turns the transitions off. */
+.product__info .vpa[data-picker-v3] {
+  --pv3-motion: var(--animation-short, 0.2s cubic-bezier(0.7, 0, 0.3, 1));
+}
+.product__info .vpa[data-picker-v3] .vpa__swatch { transition: box-shadow var(--pv3-motion); }
+.product__info .vpa[data-picker-v3] .vpa__swatch .vpa__swatch-fill { transition: opacity var(--pv3-motion); }
+.product__info .vpa[data-picker-v3] .vpa__choices--tile .vpa__tile { transition: box-shadow var(--pv3-motion), background-color var(--pv3-motion); }
+.product__info .vpa[data-picker-v3] .vpa__tick { transition: background-color var(--pv3-motion), border-color var(--pv3-motion); }
+.product__info .vpa[data-picker-v3] .vpa__tick svg { transition: opacity var(--pv3-motion), transform var(--pv3-motion); }
+.product__info .vpa[data-picker-v3] .vpa__tile-media img { transition: filter var(--pv3-motion), opacity var(--pv3-motion); }
+.product__info .vpa[data-picker-v3] .vpa__addon { transition: box-shadow var(--pv3-motion), background-color var(--pv3-motion); }
+.product__info .vpa[data-picker-v3] .vpa__addon-check { transition: background-color var(--pv3-motion), border-color var(--pv3-motion); }
+@media (hover: hover) and (pointer: fine) {
+  .product__info .vpa[data-picker-v3] .vpa__swatch:not(:has(input:checked)):hover .vpa__swatch-fill { transform: none; }
+  .product__info .vpa[data-picker-v3] .vpa__swatch:hover { box-shadow: 0 0 0 2px rgb(var(--color-foreground)); }
+  .product__info .vpa[data-picker-v3] .vpa__choices--tile .vpa__tile:not(.vpa__choice--unavailable):hover,
+  .product__info .vpa[data-picker-v3] .vpa__choices--tile .vpa__tile.vpa__tile--sold-out:not(:has(input:checked)):hover,
+  .product__info .vpa[data-picker-v3] .vpa__addon:hover { box-shadow: inset 0 0 0 2px rgb(var(--color-foreground)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .product__info .vpa[data-picker-v3] :is(.vpa__swatch, .vpa__swatch-fill, .vpa__tile, .vpa__tick, .vpa__tick svg, .vpa__tile-media img, .vpa__addon, .vpa__addon-check) { transition: none; }
+}
 
 /* ══════════ 2. Base picker (copied from product-variant-picker-advanced.css) ══════════ */
 /* Stepped variant picker (snippets/product-variant-picker-advanced.liquid).
