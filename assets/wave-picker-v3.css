@@ -153,7 +153,7 @@
   gap: 16px;
 }
 
-/* Tick box: the add-on checkbox's shape (rounded square, 1.5px border), filled near-black with a white tick
+/* Tick box: the add-on checkbox's shape (20px rounded square, 5px corners, 1.5px border), filled near-black with a white tick
    on the chosen tile. Decorative: the real control is the visually hidden radio inside the label. */
 .product__info .vpa[data-picker-v3] .vpa__tick {
   display: inline-flex;
@@ -163,7 +163,7 @@
   width: 20px;
   height: 20px;
   border: 1.5px solid rgb(var(--color-foreground) / 0.35);
-  border-radius: 6px;
+  border-radius: 5px;
   background: rgb(var(--color-background));
   color: rgb(var(--color-background));
   transition: background-color 0.18s ease, border-color 0.18s ease;
