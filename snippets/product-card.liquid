@@ -416,15 +416,18 @@
       {%- endif -%}
 
       <div class="product-card__details flex flex-col lg:flex-row items-baseline gap-2 w-full">
-        <p class="grow{% if title_truncation %} line-clamp-{{ title_line_limit }}{% endif %}">
-          <a class="product-card__title reversed-link text-base-xl font-medium leading-tight" href="{{ product_url }}">
-            {% if product.metafields.product_card_overwrite.title != blank %}
-              {{ product.metafields.product_card_overwrite.title | escape }}
-            {% else %}
-              {{- product.title | escape -}}
-            {% endif %}
-          </a>
-        </p>
+        <div class="product-card__heading grow flex flex-col gap-1d5">
+          <p class="{% if title_truncation %}line-clamp-{{ title_line_limit }}{% endif %}">
+            <a class="product-card__title reversed-link text-base-xl font-medium leading-tight" href="{{ product_url }}">
+              {% if product.metafields.product_card_overwrite.title != blank %}
+                {{ product.metafields.product_card_overwrite.title | escape }}
+              {% else %}
+                {{- product.title | escape -}}
+              {% endif %}
+            </a>
+          </p>
+          {%- render 'wave-card-rating', product: product -%}
+        </div>
         <div class="flex flex-col gap-2">
           {%- render 'product-price', product: product, class: 'flex flex-wrap lg:flex-col lg:items-end gap-2 md:gap-1d5' -%}
           {%- if product.quantity_price_breaks_configured? -%}
@@ -432,7 +435,6 @@
           {%- endif -%}
         </div>
       </div>
-      <div class="ruk_rating_snippet" data-sku="{{ product.handle }};{{ product.variants | map: 'sku' | join: ';' }};{{ product.variants | map: 'id' | join: ';' }}"></div>
 
       {%- if show_color_swatches and settings.product_card_swatches_overlay == false -%}
         {%- render 'product-card-swatches', product: product, product_url: product_url, show_quick_view: show_quick_view, quick_view_id: quick_view_id -%}
