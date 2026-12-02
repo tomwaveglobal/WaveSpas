@@ -61,8 +61,53 @@
             "border_radius": 0
           }
         },
+        "variant_picker_v3_9pweU7": {
+          "type": "variant_picker_v3",
+          "settings": {
+            "show_tile_images": true,
+            "enable_dynamic_variants": true,
+            "show_variant_labels": true,
+            "picker_type": "button",
+            "show_colour_buttons": true,
+            "enable_color_swatches": true,
+            "color_swatch_type": "color",
+            "colour_layout": "spread",
+            "colour_label": "always",
+            "size_chart": "",
+            "step1_label": "Colour",
+            "step2_label": "Size",
+            "step3_label": "Edition",
+            "show_per_tile_chip": true,
+            "pre_order_chip_prefix": "Expected Delivery",
+            "pre_order_chip_trim": "Pre Order\nPre-Order\nPre-order\nPreorder\nShips\nShip\n|\n·",
+            "energy_saving_text": "<p><strong>Includes:</strong> thermal cover, and foam mat for maximum heat retention and lower energy bills.</p>",
+            "addons_enabled": true,
+            "addons_heading": "Optional Add-ons",
+            "addons_optional_label": "Optional",
+            "addons_show_in_stock": true,
+            "addons_show_pre_order": true,
+            "addons_show_out_of_stock": false,
+            "addon_sold_out_label": "Sold out",
+            "addon_text_size": "m",
+            "addon_priority_keywords": "filter,chemical,cover",
+            "addon_match_by_sku_prefix": true,
+            "addon_match_sku_prefix_length": 4,
+            "addon_sku_match_map": "GAR4: GAR4EPSCVRWW\nGAR6: GAR6EPSCVRWW\nTAH4: TAH4EPSCVRWW\nTAH6: TAH6EPSCVRWW\nCOM6: COM6EPSCVRWW\nAEG6: AEG6TCVBLKWW\nATL4: ATL4TCVBLKWW\nATL6: ATL6TCVBLKWW\nPAC4: PAC4TCVBLKWW\nPAC6: PAC6TCVBLKWW",
+            "addon_variant_match_map": "4 Person | 160x70cm: 4 Person, 160\n6 Person | 180x70cm: 6 Person, 180\n8 Person | 200x70cm: 8 Person, 200\n4 Person | 160x60cm: 4 Person, 160\n6 Person | 180x65cm: 6 Person, 180\n4 Person | 180x180cm: 4 Person\n6 Person | 200x200cm: 6 Person\n4 Person: 4 Person\n6 Person: 6 Person\n8 Person: 8 Person",
+            "most_popular_label": "Most Popular",
+            "most_popular_min_stock": 60,
+            "discount_label": "{n}% OFF",
+            "sold_out_label": "Sold Out",
+            "sold_out_hide_discount": false,
+            "prefix_edition_with_size": false,
+            "subscribe_savings_label": "Subscribe & Save",
+            "subscribe_description": "<p>Get this delivered regularly and save on every order. Cancel anytime.</p>",
+            "addon_onetime_label": "No, thanks — one-time only"
+          }
+        },
         "variant_picker_v2_Vyc9TT": {
           "type": "variant_picker_v2",
+          "disabled": true,
           "settings": {
             "show_tile_images": true,
             "enable_dynamic_variants": true,
@@ -246,6 +291,7 @@
         "liquid_wave_rating",
         "liquid_PrDUTW",
         "text_DDUxag",
+        "variant_picker_v3_9pweU7",
         "variant_picker_v2_Vyc9TT",
         "countdown",
         "buy_buttons_nBMjqf",
@@ -266,6 +312,11 @@
         "image_zoom": "lightbox",
         "hide_variants": false,
         "hide_first_media": false,
+        "water_fx": "metafield",
+        "water_fx_style": "foam",
+        "water_fx_bubbles": 100,
+        "water_fx_speed": 100,
+        "water_fx_steam": 100,
         "enable_video_autoplay": false,
         "enable_video_looping": true,
         "mobile_layout": "full_width",
@@ -711,7 +762,8 @@
         "padding_bottom": 72,
         "divider": false,
         "full_width": false,
-        "rounded": false
+        "rounded": false,
+        "water_fx_cards": "theme"
       }
     },
     "wf_sauna_range": {
@@ -1032,7 +1084,8 @@
         "padding_bottom": 72,
         "divider": false,
         "full_width": false,
-        "rounded": true
+        "rounded": true,
+        "water_fx_cards": "theme"
       }
     },
     "custom_liquid_39pV3N": {
