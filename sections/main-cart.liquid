@@ -1294,6 +1294,15 @@
     .cart__content > .cart__aside .cart__sidebar { width: auto; }
   }
 
+  /* Nothing moves on hover/tap: no theme zoom on the bag item image, no lift on Add to Bag, no fade on add-on images */
+  .cart__content .cart-item__media img,
+  .cart__content .cart-item__media:hover img { --tw-scale-x: 1; --tw-scale-y: 1; transform: none; transition: none; }
+  .cart__content .consolidated-upgrades .upgrade-card__image,
+  .cart__content .consolidated-upgrades .upgrade-card__image:active,
+  .cart__content .consolidated-upgrades .upgrade-card__image img { opacity: 1; transform: none; transition: none; }
+  .cart__content .consolidated-upgrades .upgrade-card__add-btn:hover,
+  .cart__content .consolidated-upgrades .upgrade-card__add-btn:active { transform: none !important; box-shadow: none; }
+
   @media (prefers-reduced-motion: reduce) {
     .cart__content .consolidated-upgrades .upgrade-card,
     .cart__content .consolidated-upgrades .upgrade-card__add-btn { transition: none; }
