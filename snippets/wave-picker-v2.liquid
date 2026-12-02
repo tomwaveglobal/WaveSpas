@@ -210,6 +210,11 @@
         assign step_label = 'Pick your ' | append: option.name | downcase
       endif
 
+      capture step_label_spelt
+        render 'market-spelling', text: step_label
+      endcapture
+      assign step_label = step_label_spelt | strip
+
       assign render_swatches = block.settings.enable_color_swatches
     -%}
 
