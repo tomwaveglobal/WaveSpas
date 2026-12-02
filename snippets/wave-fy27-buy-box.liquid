@@ -82,6 +82,23 @@
   .product__info [data-contona-host]::part(button) {
     font-size: 16px;
     font-weight: var(--font-medium, 500);
+    /* 9px border + its 12px padding + a 16px line came to 61.2px (and the Expected Delivery pill beside it
+       stretched to match); pin it to 60px like the buy button. It's inline-flex centred, so the label stays centred. */
+    height: 60px;
+    min-height: 0;
+  }
+
+  /* ═══ Buy button (Add to cart / Pre-order / Sold out) ═══
+     The theme sizes it fluidly: --font-button-size shrinks to 14px on phones and it is only 60px tall from 640px
+     (about 49px below). Contona, Notify me and the Expected Delivery pill are fixed at 60px / 16px, so on a phone
+     the buy button sat smaller with smaller type than the pills under it. Fixed here to match them at every width. */
+  .product__info form[data-type="add-to-cart-form"] .product-form__submit {
+    min-height: 60px !important;
+    height: 60px;
+    padding-block: 0 !important;
+    font-size: 16px !important;
+    font-weight: var(--font-medium, 500);
+    line-height: 1.2;
   }
 
   /* ═══ Notify me (Restock Rocket) ═══ */
