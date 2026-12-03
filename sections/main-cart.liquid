@@ -1893,12 +1893,28 @@
                                       Upgrade to our EnergySave™ Bundle
                                     </h4>
                                     <p class="energy-upgrade-banner__benefit">
-                                      Save up to <strong>30% on running costs</strong> annually
+                                      {{ section.settings.energysave_benefit | default: 'Save up to <strong>30% on running costs</strong> annually' }}
                                     </p>
-                                    <p class="energy-upgrade-banner__info">
-                                      {%- case cart.currency.iso_code -%}{%- when 'USD' -%}{%- assign energy_worth = '$400' -%}{%- when 'EUR' -%}{%- assign energy_worth = '€400' -%}{%- when 'GBP' -%}{%- assign energy_worth = '£300' -%}{%- else -%}{%- assign energy_worth = blank -%}{%- endcase -%}
-                                      Bundle includes EnergySave™ Cover & Floor Mats{%- if energy_worth != blank %} worth up to {{ energy_worth }}{%- endif -%}
-                                    </p>
+                                    {%- comment -%}
+                                      Theme editor > Cart > EnergySave upgrade: "Show bundle saving" on shows the saving line for the
+                                      shopper's currency (only when the bundle really is discounted); off shows the eco line instead.
+                                    {%- endcomment -%}
+                                    {%- liquid
+                                      assign energy_info = section.settings.energysave_eco_line
+                                      if section.settings.energysave_show_saving
+                                        case cart.currency.iso_code
+                                          when 'USD'
+                                            assign energy_info = section.settings.energysave_saving_usd
+                                          when 'EUR'
+                                            assign energy_info = section.settings.energysave_saving_eur
+                                          else
+                                            assign energy_info = section.settings.energysave_saving_gbp
+                                        endcase
+                                      endif
+                                    -%}
+                                    {%- if energy_info != blank -%}
+                                      <p class="energy-upgrade-banner__info">{{ energy_info }}</p>
+                                    {%- endif -%}
                                   </div>
                                 </div>
                                 
@@ -2934,6 +2950,47 @@
       "id": "add_discount_code",
       "label": "t:sections.main-cart.settings.add_discount_code.label",
       "default": true
+    },
+    {
+      "type": "header",
+      "content": "EnergySave upgrade"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "energysave_benefit",
+      "label": "Benefit line",
+      "default": "Save up to <strong>30% on running costs</strong> annually"
+    },
+    {
+      "type": "checkbox",
+      "id": "energysave_show_saving",
+      "label": "Show bundle saving",
+      "info": "Turn on only while the EnergySave bundle is genuinely discounted against buying the cover and mats separately. Off shows the eco line instead.",
+      "default": false
+    },
+    {
+      "type": "inline_richtext",
+      "id": "energysave_saving_gbp",
+      "label": "Saving line (£)",
+      "default": "Bundle includes EnergySave™ Cover & Floor Mats worth up to £300"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "energysave_saving_usd",
+      "label": "Saving line ($)",
+      "default": "Bundle includes EnergySave™ Cover & Floor Mats worth up to $400"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "energysave_saving_eur",
+      "label": "Saving line (€)",
+      "default": "Bundle includes EnergySave™ Cover & Floor Mats worth up to €400"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "energysave_eco_line",
+      "label": "Eco line (when saving is off)",
+      "default": "Thermal cover & insulated floor mats keep the heat in"
     },
     {
       "type": "header",
