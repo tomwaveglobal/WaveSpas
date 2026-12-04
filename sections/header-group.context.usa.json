@@ -21,11 +21,11 @@
           "disabled": false,
           "settings": {
             "icon": "gift",
-            "text": "<em><strong>Free Chemicals </strong></em>with every hot tub order!",
+            "text": "<em><strong>Free Chemicals </strong></em>With Every Hot Tub Order!",
             "link": "shopify://collections/inflatable-hot-tubs",
             "header-c30c347f9363784ddf5442192de4ea86": null,
             "hide_icon_mobile": true,
-            "text_mobile": "&nbsp;<em><strong>Free Chemicals </strong></em>with every hot tub order!&nbsp;",
+            "text_mobile": "&nbsp;<em><strong>Free Chemicals </strong></em>With Every Hot Tub Order!&nbsp;",
             "header-11891ea27256a1ce1333dd11a01e676c": null,
             "highlighted_text": "text",
             "highlighted_scribble": "circle"
@@ -33,14 +33,14 @@
         },
         "announcement_qLAXY": {
           "type": "announcement",
-          "disabled": true,
+          "disabled": false,
           "settings": {
             "icon": "rocket",
-            "text": "<em><strong>Free Wi-Fi Upgrade</strong></em>  on Inflatable Hot Tubs",
+            "text": "&nbsp;<em><strong> Gift Now, Pay Later</strong></em> With Klarna & PayPal &nbsp;",
             "link": "shopify://collections/inflatable-hot-tubs",
             "header-8b9086f9a5dcdc368af9e9778b1e514e": null,
             "hide_icon_mobile": true,
-            "text_mobile": "<em><strong>5% off  </strong></em>All Hot Tubs",
+            "text_mobile": "&nbsp;<em><strong> Gift Now, Pay Later</strong></em> With Klarna & PayPal &nbsp;",
             "header-855f86d904bb9d0f0359ed8a84cf78d0": null,
             "highlighted_text": "text",
             "highlighted_scribble": "circle"

@@ -23,16 +23,16 @@
             "icon": "none",
             "text": "Welcome to our store",
             "link": "",
-            "header-2bf9fa72f459a6df949b2456044fd6fa": null,
+            "header-5aabc115ae8f7bb4d87e727886b5be36": null,
             "hide_icon_mobile": true,
             "text_mobile": "",
-            "header-5610d9e3a9cf96e0e898ade1f44f6184": null,
+            "header-6e8b64b359f1148745de59f480134f9f": null,
             "highlighted_text": "none",
             "highlighted_scribble": "circle"
           }
         },
         "announcement-2": {
-          "disabled": false,
+          "disabled": true,
           "settings": {
             "icon": "sale",
             "text": "<em><strong>Black Friday: </strong></em>20% off selected hot tubs",
@@ -48,9 +48,11 @@
           }
         },
         "announcement-1": {
+          "disabled": false,
           "settings": {
             "icon": "creadit_card",
-            "text": "<em><strong>BUY NOW, PAY LATER </strong></em>with flexible finance options&nbsp;"
+            "text": "<em><strong>&nbsp;Gift Now, Pay Later</strong></em> With Klarna & PayPal&nbsp;",
+            "text_mobile": "<em><strong>&nbsp;Gift Now, Pay Later</strong></em> With Klarna & PayPal&nbsp;"
           }
         }
       },
