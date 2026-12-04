@@ -20,13 +20,13 @@
           "type": "announcement",
           "disabled": false,
           "settings": {
-            "icon": "none",
-            "text": "&nbsp; <em><strong>Black Friday: </strong></em>20% off selected hot tubs &nbsp;",
+            "icon": "gift",
+            "text": "<em><strong>Free Chemicals </strong></em>with every hot tub order!",
             "link": "shopify://collections/inflatable-hot-tubs",
-            "header-439b07abdfc256f1ad4301a2c74f9ae9": null,
+            "header-c30c347f9363784ddf5442192de4ea86": null,
             "hide_icon_mobile": true,
-            "text_mobile": "&nbsp; <em><strong>Black Friday: </strong></em>20% off selected hot tubs &nbsp;",
-            "header-b181c1db2b8c16df5966d98557c1cb0f": null,
+            "text_mobile": "&nbsp;<em><strong>Free Chemicals </strong></em>with every hot tub order!&nbsp;",
+            "header-11891ea27256a1ce1333dd11a01e676c": null,
             "highlighted_text": "text",
             "highlighted_scribble": "circle"
           }
@@ -38,10 +38,10 @@
             "icon": "rocket",
             "text": "<em><strong>Free Wi-Fi Upgrade</strong></em>  on Inflatable Hot Tubs",
             "link": "shopify://collections/inflatable-hot-tubs",
-            "header-38e4c360cec5215e2fadc21ab01e3f42": null,
+            "header-8b9086f9a5dcdc368af9e9778b1e514e": null,
             "hide_icon_mobile": true,
             "text_mobile": "<em><strong>5% off  </strong></em>All Hot Tubs",
-            "header-e6edbe3a7bc3257656f665f935cbab53": null,
+            "header-855f86d904bb9d0f0359ed8a84cf78d0": null,
             "highlighted_text": "text",
             "highlighted_scribble": "circle"
           }
