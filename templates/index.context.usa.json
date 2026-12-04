@@ -41,7 +41,7 @@
         "image_rmPQY4": {
           "disabled": false,
           "settings": {
-            "image": "shopify://shop_images/Carousel_Home_page_2_4.jpg",
+            "image": "shopify://shop_images/Cozy_Winter_Cabin_Hot_Tub_Retreat.png",
             "image_tablet": "shopify://shop_images/Tablet_2.jpg",
             "image_mobile": "shopify://shop_images/Mobile_2_1.jpg",
             "heading": "The Ultimate Gift of Relaxation.",
@@ -73,6 +73,7 @@
           }
         },
         "image_hc4WwT": {
+          "disabled": true,
           "settings": {
             "image": "shopify://shop_images/US_Seasonal-transition-2_f51373ad-ce36-48d6-b7cb-bf03603ac57d.jpg",
             "image_tablet": "shopify://shop_images/US_Seasonal-transition-22_f9931515-33ce-403e-ac88-bbd4e37c6f30.jpg",
