@@ -42,6 +42,7 @@
       "settings": {
         "transparent_header": false,
         "show_image": true,
+        "image": "{{ collection.metafields.custom.collection_banner.value }}",
         "image_height": "400px",
         "content_position": "md:items-end md:justify-start",
         "text_alignment": "left",
