@@ -10,7 +10,15 @@
   endif
 
   if section.settings.show_image
+    # Hero fallback: template image (e.g. custom.collection_banner) > collection image >
+    # the collection's own lifestyle photo (custom.collage_image_1) > the section's fallback image.
     assign desktop_image = section.settings.image | default: collection.image
+    if desktop_image == blank and section.settings.use_collage_image
+      assign desktop_image = collection.metafields.custom.collage_image_1.value
+    endif
+    if desktop_image == blank
+      assign desktop_image = section.settings.fallback_image
+    endif
     assign mobile_image = section.settings.image_mobile | default: desktop_image
   endif
 
@@ -203,6 +211,21 @@
       "id": "image",
       "label": "t:sections.global.settings.image.label",
       "info": "t:sections.main-collection-banner.settings.image.info"
+    },
+    {
+      "visible_if": "{{ section.settings.show_image == true }}",
+      "type": "checkbox",
+      "id": "use_collage_image",
+      "label": "Use the collection's lifestyle photo if it has no image",
+      "info": "Falls back to the custom.collage_image_1 metafield.",
+      "default": true
+    },
+    {
+      "visible_if": "{{ section.settings.show_image == true }}",
+      "type": "image_picker",
+      "id": "fallback_image",
+      "label": "Fallback image",
+      "info": "Shown when the collection has no image or lifestyle photo."
     },
     {
       "visible_if": "{{ section.settings.show_image == true }}",
