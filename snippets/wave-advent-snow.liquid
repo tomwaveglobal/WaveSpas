@@ -1,0 +1,25 @@
+{%- doc -%}
+  Falling snow for the advent calendar: CSS-only flakes with fixed pseudo-random positions.
+  @param {number} count - How many flakes
+  @param {string} [height] - How far they fall, e.g. '900px'
+{%- enddoc -%}
+{%- assign flakes = count | default: 50 | plus: 0 -%}
+<div class="wadv-snow" aria-hidden="true" style="--h: {{ height | default: '900px' }}">
+  {%- for i in (1..flakes) -%}
+    {%- liquid
+      assign x = i | times: 37 | modulo: 100
+      assign s = i | times: 7 | modulo: 5 | plus: 2
+      assign d = i | times: 13 | modulo: 9 | plus: 8
+      assign t = i | times: 29 | modulo: 20
+      assign dx = i | times: 53 | modulo: 80 | minus: 40
+      assign o = i | times: 17 | modulo: 50 | plus: 40
+      assign b = i | modulo: 3
+      if b == 0
+        assign b = 1
+      else
+        assign b = 0
+      endif
+    -%}
+    <i style="--x:{{ x }}%;--s:{{ s }}px;--d:{{ d }}s;--t:-{{ t }}s;--dx:{{ dx }}px;--o:.{{ o }};--b:{{ b }}px"></i>
+  {%- endfor -%}
+</div>
