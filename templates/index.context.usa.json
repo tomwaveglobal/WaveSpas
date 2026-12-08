@@ -45,7 +45,7 @@
             "image_tablet": "shopify://shop_images/Tablet_2.jpg",
             "image_mobile": "shopify://shop_images/Mobile_2_1.jpg",
             "heading": "The Ultimate Gift of Relaxation.",
-            "heading_size": "title-lg tracking-heading",
+            "heading_size": "title-md",
             "heading_tag": "h1",
             "secondary_heading": "Give them something to look forward to. From slow winter evenings to special moments together, a hot tub is the gift of relaxation all year round.",
             "secondary_heading_size": "title-xxs",
