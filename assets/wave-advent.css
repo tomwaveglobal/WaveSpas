@@ -28,7 +28,10 @@
 }
 .wadv *, .wadv *::before, .wadv *::after { box-sizing: border-box; }
 .wadv [hidden] { display: none !important; }
-.wadv button { font: inherit; cursor: pointer; border: 0; background: none; color: inherit; padding: 0; }
+:where(.wadv) button { font: inherit; cursor: pointer; border: 0; background: none; color: inherit; padding: 0; }
+.wadv-sr { position: absolute !important; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+/* white buttons on the dark panels, like .wf--dark */
+.wadv-sign, .wadv-dlg { --color-button-background: 255 255 255; --color-button-text: 0 0 0; --color-button-border: 255 255 255; }
 
 /* Type ------------------------------------------------------------------ */
 .wadv-eyebrow {
@@ -207,9 +210,11 @@
   width: 280px;
   height: 360px;
   margin-left: -140px;
-  transition: transform 0.55s var(--wadv-ease), opacity 0.4s ease;
+  transition: transform 0.55s var(--wadv-ease);
 }
 .wadv.is-js .wadv-card[data-far] { display: none; }
+/* cards stay solid so the ones behind don't show through; only their contents fade */
+.wadv.is-js .wadv-card > * { opacity: var(--wadv-dim, 1); transition: opacity 0.4s ease; }
 .wadv.is-js .wadv-card[aria-current='true'] { box-shadow: inset 0 0 0 1.5px var(--wadv-accent), 0 30px 70px -25px rgba(0, 0, 0, 0.9); }
 .wadv.is-js .wadv-card[data-state='open'][aria-current='true'] { box-shadow: 0 30px 70px -25px rgba(245, 158, 11, 0.55); }
 
@@ -354,7 +359,10 @@
 .wadv-pic-p { font-size: 13px; color: var(--wadv-steel); }
 .wadv-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 8px; }
 .wadv-terms { margin-top: 28px; padding-top: 14px; border-top: 1px solid var(--wadv-rule); }
-.wadv-terms summary { display: flex; align-items: center; min-height: 44px; font-weight: 600; cursor: pointer; }
+.wadv-terms summary { display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 44px; font-weight: 600; cursor: pointer; list-style: none; }
+.wadv-terms summary::-webkit-details-marker { display: none; }
+.wadv-terms summary::after { content: '+'; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--wadv-soft); font-size: 16px; transition: transform 0.25s var(--wadv-ease); }
+.wadv-terms[open] summary::after { transform: rotate(45deg); }
 .wadv-terms .wadv-rte { font-size: 14px; padding-bottom: 4px; }
 .wadv-panel--none .wadv-lede { color: var(--wadv-steel); }
 

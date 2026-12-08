@@ -8,15 +8,21 @@
           "settings": {
             "door": 1,
             "runs_for": 1,
-            "card_title": "Free filter set",
+            "card_title": "Free Comfort Pack",
             "card_line": "With any hot tub",
-            "title": "Free spare filter set with any hot tub",
-            "text": "<p>Buy any Wave hot tub today and we'll add a spare filter set free.</p>",
+            "title": "Free Comfort Pack with any hot tub (worth £59.99)",
+            "text": "<p>Settle in for the holidays. Order any Wave hot tub today and we'll add a Comfort Pack (a drinks holder and two head rests) free.</p>",
             "code": "",
-            "discount_text": "<p>Taken off automatically in your basket. No code needed.</p>",
+            "products_heading": "Included in this offer",
+            "products": [
+              "luxury-comfort-pack-3"
+            ],
+            "show_prices": false,
+            "discount_heading": "Your discount",
+            "discount_text": "<p>Added automatically in your basket. No code needed.</p>",
             "button_label": "Shop hot tubs",
             "button_link": "shopify://collections/hot-tub-full-range",
-            "terms": "<p>Sample terms for door 1. Valid on orders placed on the door's day between the times shown, while stocks last. One per order.</p>"
+            "terms": "<p>Sample offer for testing. Valid on orders placed on wavespas.com during the times shown on this door, while stocks last. Can't be combined with other offers.</p>"
           }
         },
         "door_2": {
@@ -24,15 +30,23 @@
           "settings": {
             "door": 2,
             "runs_for": 1,
-            "card_title": "Extra 10% off",
-            "card_line": "On spa accessories",
-            "title": "Extra 10% off all spa accessories",
-            "text": "<p>Treat your tub. Take an extra 10% off every accessory in the shop today.</p>",
-            "code": "SAMPLE10",
-            "discount_text": "<p>Use the code at checkout.</p>",
-            "button_label": "Shop hot tubs",
-            "button_link": "shopify://collections/hot-tub-full-range",
-            "terms": "<p>Sample terms for door 2. Valid on orders placed on the door's day between the times shown, while stocks last. One per order.</p>"
+            "card_title": "20% off robes",
+            "card_line": "Stay toasty between dips",
+            "title": "20% off all changing robes",
+            "text": "<p>Our waterproof, windproof changing robes are the best gift a hot tubber can get. 20% off every robe, today only.</p>",
+            "code": "ROBE20",
+            "products_heading": "Included in this offer",
+            "products": [
+              "3-in-1-changing-robe",
+              "towel-robe-navy",
+              "kids-robe"
+            ],
+            "show_prices": false,
+            "discount_heading": "Your discount",
+            "discount_text": "<p>Use the code at checkout. One use per order.</p>",
+            "button_label": "Shop robes",
+            "button_link": "shopify://products/3-in-1-changing-robe",
+            "terms": "<p>Sample offer for testing. Valid on orders placed on wavespas.com during the times shown on this door, while stocks last. Can't be combined with other offers.</p>"
           }
         },
         "door_3": {
@@ -40,15 +54,21 @@
           "settings": {
             "door": 3,
             "runs_for": 1,
-            "card_title": "Free cover lifter",
-            "card_line": "With any hot tub",
-            "title": "Free cover lifter with any hot tub",
-            "text": "<p>Lifting the cover just got easy. Order any hot tub today and get a cover lifter free.</p>",
+            "card_title": "Free starter kit",
+            "card_line": "Crystal clear from day one",
+            "title": "Free Chemical Starter Kit with any hot tub",
+            "text": "<p>Everything you need for sparkling water on your first soak: the 500g Chemical Starter Kit, free with any hot tub ordered today.</p>",
             "code": "",
-            "discount_text": "<p>Taken off automatically in your basket. No code needed.</p>",
+            "products_heading": "Included in this offer",
+            "products": [
+              "chemical-starter-kit-500g"
+            ],
+            "show_prices": false,
+            "discount_heading": "Your discount",
+            "discount_text": "<p>Added automatically in your basket. No code needed.</p>",
             "button_label": "Shop hot tubs",
             "button_link": "shopify://collections/hot-tub-full-range",
-            "terms": "<p>Sample terms for door 3. Valid on orders placed on the door's day between the times shown, while stocks last. One per order.</p>"
+            "terms": "<p>Sample offer for testing. Valid on orders placed on wavespas.com during the times shown on this door, while stocks last. Can't be combined with other offers.</p>"
           }
         },
         "door_4": {
@@ -56,15 +76,22 @@
           "settings": {
             "door": 4,
             "runs_for": 1,
-            "card_title": "Free chemical kit",
-            "card_line": "With any hot tub",
-            "title": "Free starter chemical kit with any hot tub",
-            "text": "<p>Everything you need for crystal clear water, free with any hot tub ordered today.</p>",
-            "code": "",
-            "discount_text": "<p>Taken off automatically in your basket. No code needed.</p>",
-            "button_label": "Shop hot tubs",
-            "button_link": "shopify://collections/hot-tub-full-range",
-            "terms": "<p>Sample terms for door 4. Valid on orders placed on the door's day between the times shown, while stocks last. One per order.</p>"
+            "card_title": "Glow up: 25% off",
+            "card_line": "LED hot tub lights",
+            "title": "25% off LED lights",
+            "text": "<p>Make the long winter nights magical. Take 25% off our submersible LED light and smart outdoor LED strip.</p>",
+            "code": "GLOW25",
+            "products_heading": "Included in this offer",
+            "products": [
+              "submersible-led-hot-tub-light",
+              "smart-outdoor-led-strip-light"
+            ],
+            "show_prices": false,
+            "discount_heading": "Your discount",
+            "discount_text": "<p>Use the code at checkout. One use per order.</p>",
+            "button_label": "Shop lights",
+            "button_link": "shopify://products/smart-outdoor-led-strip-light",
+            "terms": "<p>Sample offer for testing. Valid on orders placed on wavespas.com during the times shown on this door, while stocks last. Can't be combined with other offers.</p>"
           }
         },
         "door_5": {
@@ -72,15 +99,22 @@
           "settings": {
             "door": 5,
             "runs_for": 1,
-            "card_title": "£100 off",
-            "card_line": "Selected hot tubs",
-            "title": "£100 off selected hot tubs",
-            "text": "<p>Save £100 on selected Wave hot tubs, today only.</p>",
+            "card_title": "Free filter set",
+            "card_line": "With any hot tub",
+            "title": "A spare filter set, free with any hot tub",
+            "text": "<p>Keep the water fresh all year. Buy any Wave hot tub today and get a spare set of filters free.</p>",
             "code": "",
-            "discount_text": "<p>Taken off automatically in your basket. No code needed.</p>",
+            "products_heading": "Included in this offer",
+            "products": [
+              "cartridge-filter",
+              "screw-on-filter"
+            ],
+            "show_prices": false,
+            "discount_heading": "Your discount",
+            "discount_text": "<p>Added automatically in your basket. No code needed.</p>",
             "button_label": "Shop hot tubs",
             "button_link": "shopify://collections/hot-tub-full-range",
-            "terms": "<p>Sample terms for door 5. Valid on orders placed on the door's day between the times shown, while stocks last. One per order.</p>"
+            "terms": "<p>Sample offer for testing. Valid on orders placed on wavespas.com during the times shown on this door, while stocks last. Can't be combined with other offers.</p>"
           }
         },
         "door_6": {
@@ -88,15 +122,22 @@
           "settings": {
             "door": 6,
             "runs_for": 1,
-            "card_title": "Free steps",
-            "card_line": "With any hot tub",
-            "title": "Free spa steps with any hot tub",
-            "text": "<p>Step in with style. Free spa steps with any hot tub ordered today.</p>",
-            "code": "",
-            "discount_text": "<p>Taken off automatically in your basket. No code needed.</p>",
-            "button_label": "Shop hot tubs",
-            "button_link": "shopify://collections/hot-tub-full-range",
-            "terms": "<p>Sample terms for door 6. Valid on orders placed on the door's day between the times shown, while stocks last. One per order.</p>"
+            "card_title": "£250 off saunas",
+            "card_line": "Outdoor barrel and cube saunas",
+            "title": "£250 off our outdoor saunas",
+            "text": "<p>Hot tub's best friend. Save £250 on the Cobar barrel sauna and the Jama cube sauna, today only.</p>",
+            "code": "SAUNA250",
+            "products_heading": "Included in this offer",
+            "products": [
+              "cobar-sauna",
+              "outdoor-cube-sauna-thermo-spruce-black"
+            ],
+            "show_prices": false,
+            "discount_heading": "Your discount",
+            "discount_text": "<p>Use the code at checkout. One use per order.</p>",
+            "button_label": "Shop saunas",
+            "button_link": "shopify://products/cobar-sauna",
+            "terms": "<p>Sample offer for testing. Valid on orders placed on wavespas.com during the times shown on this door, while stocks last. Can't be combined with other offers.</p>"
           }
         },
         "door_7": {
@@ -104,15 +145,21 @@
           "settings": {
             "door": 7,
             "runs_for": 1,
-            "card_title": "Free filter set",
-            "card_line": "With any hot tub",
-            "title": "Free spare filter set with any hot tub",
-            "text": "<p>Buy any Wave hot tub today and we'll add a spare filter set free.</p>",
+            "card_title": "Free thermal cover",
+            "card_line": "Upgrade with any hot tub",
+            "title": "Free Energy Save thermal cover upgrade",
+            "text": "<p>Keep the heat in and the bills down. Order any hot tub today and we'll upgrade you to the Energy Save thermal cover free.</p>",
             "code": "",
-            "discount_text": "<p>Taken off automatically in your basket. No code needed.</p>",
+            "products_heading": "Included in this offer",
+            "products": [
+              "energy-save-thermal-cover"
+            ],
+            "show_prices": false,
+            "discount_heading": "Your discount",
+            "discount_text": "<p>Added automatically in your basket. No code needed.</p>",
             "button_label": "Shop hot tubs",
             "button_link": "shopify://collections/hot-tub-full-range",
-            "terms": "<p>Sample terms for door 7. Valid on orders placed on the door's day between the times shown, while stocks last. One per order.</p>"
+            "terms": "<p>Sample offer for testing. Valid on orders placed on wavespas.com during the times shown on this door, while stocks last. Can't be combined with other offers.</p>"
           }
         },
         "door_8": {
@@ -120,15 +167,21 @@
           "settings": {
             "door": 8,
             "runs_for": 1,
-            "card_title": "Extra 10% off",
-            "card_line": "On spa accessories",
-            "title": "Extra 10% off all spa accessories",
-            "text": "<p>Treat your tub. Take an extra 10% off every accessory in the shop today.</p>",
-            "code": "SAMPLE10",
-            "discount_text": "<p>Use the code at checkout.</p>",
-            "button_label": "Shop hot tubs",
-            "button_link": "shopify://collections/hot-tub-full-range",
-            "terms": "<p>Sample terms for door 8. Valid on orders placed on the door's day between the times shown, while stocks last. One per order.</p>"
+            "card_title": "30% off vacuum",
+            "card_line": "Cordless and easy",
+            "title": "30% off the cordless spa vacuum",
+            "text": "<p>The easiest way to keep the floor of your tub spotless. 30% off our cordless vacuum, today only.</p>",
+            "code": "CLEAN30",
+            "products_heading": "Included in this offer",
+            "products": [
+              "hot-tub-vacuum"
+            ],
+            "show_prices": false,
+            "discount_heading": "Your discount",
+            "discount_text": "<p>Use the code at checkout. One use per order.</p>",
+            "button_label": "Shop the vacuum",
+            "button_link": "shopify://products/hot-tub-vacuum",
+            "terms": "<p>Sample offer for testing. Valid on orders placed on wavespas.com during the times shown on this door, while stocks last. Can't be combined with other offers.</p>"
           }
         },
         "door_9": {
@@ -136,15 +189,21 @@
           "settings": {
             "door": 9,
             "runs_for": 1,
-            "card_title": "Free cover lifter",
-            "card_line": "With any hot tub",
-            "title": "Free cover lifter with any hot tub",
-            "text": "<p>Lifting the cover just got easy. Order any hot tub today and get a cover lifter free.</p>",
+            "card_title": "Free sauna stones",
+            "card_line": "With any sauna",
+            "title": "Free 16kg sauna stones with any sauna",
+            "text": "<p>Buy any Wave sauna today and we'll throw in a 16kg bag of sauna stones, ready for your first steam.</p>",
             "code": "",
-            "discount_text": "<p>Taken off automatically in your basket. No code needed.</p>",
-            "button_label": "Shop hot tubs",
-            "button_link": "shopify://collections/hot-tub-full-range",
-            "terms": "<p>Sample terms for door 9. Valid on orders placed on the door's day between the times shown, while stocks last. One per order.</p>"
+            "products_heading": "Included in this offer",
+            "products": [
+              "sauna-stones-16kg"
+            ],
+            "show_prices": false,
+            "discount_heading": "Your discount",
+            "discount_text": "<p>Added automatically in your basket. No code needed.</p>",
+            "button_label": "Shop saunas",
+            "button_link": "shopify://products/cobar-sauna",
+            "terms": "<p>Sample offer for testing. Valid on orders placed on wavespas.com during the times shown on this door, while stocks last. Can't be combined with other offers.</p>"
           }
         },
         "door_10": {
@@ -152,15 +211,21 @@
           "settings": {
             "door": 10,
             "runs_for": 1,
-            "card_title": "Free chemical kit",
-            "card_line": "With any hot tub",
-            "title": "Free starter chemical kit with any hot tub",
-            "text": "<p>Everything you need for crystal clear water, free with any hot tub ordered today.</p>",
+            "card_title": "Half-price bundle",
+            "card_line": "Relax and Refresh",
+            "title": "Half price Relax and Refresh bundle",
+            "text": "<p>Three drinks holders and six head rests: kit out the whole family at half price.</p>",
             "code": "",
-            "discount_text": "<p>Taken off automatically in your basket. No code needed.</p>",
-            "button_label": "Shop hot tubs",
-            "button_link": "shopify://collections/hot-tub-full-range",
-            "terms": "<p>Sample terms for door 10. Valid on orders placed on the door's day between the times shown, while stocks last. One per order.</p>"
+            "products_heading": "Included in this offer",
+            "products": [
+              "relax-and-refresh-bundle"
+            ],
+            "show_prices": false,
+            "discount_heading": "Your discount",
+            "discount_text": "<p>Added automatically in your basket. No code needed.</p>",
+            "button_label": "Shop the bundle",
+            "button_link": "shopify://products/relax-and-refresh-bundle",
+            "terms": "<p>Sample offer for testing. Valid on orders placed on wavespas.com during the times shown on this door, while stocks last. Can't be combined with other offers.</p>"
           }
         },
         "door_11": {
@@ -168,15 +233,21 @@
           "settings": {
             "door": 11,
             "runs_for": 1,
-            "card_title": "£100 off",
-            "card_line": "Selected hot tubs",
-            "title": "£100 off selected hot tubs",
-            "text": "<p>Save £100 on selected Wave hot tubs, today only.</p>",
+            "card_title": "Free covers",
+            "card_line": "Inflatable thermal covers",
+            "title": "Free inflatable thermal cover with any inflatable hot tub",
+            "text": "<p>Our thermally efficient inflatable cover sits under the lid to trap the heat. Free with any inflatable hot tub today.</p>",
             "code": "",
-            "discount_text": "<p>Taken off automatically in your basket. No code needed.</p>",
-            "button_label": "Shop hot tubs",
-            "button_link": "shopify://collections/hot-tub-full-range",
-            "terms": "<p>Sample terms for door 11. Valid on orders placed on the door's day between the times shown, while stocks last. One per order.</p>"
+            "products_heading": "Included in this offer",
+            "products": [
+              "inflatable-cover"
+            ],
+            "show_prices": false,
+            "discount_heading": "Your discount",
+            "discount_text": "<p>Added automatically in your basket. No code needed.</p>",
+            "button_label": "Shop inflatables",
+            "button_link": "shopify://collections/inflatable-hot-tubs",
+            "terms": "<p>Sample offer for testing. Valid on orders placed on wavespas.com during the times shown on this door, while stocks last. Can't be combined with other offers.</p>"
           }
         },
         "door_12": {
@@ -184,207 +255,19 @@
           "settings": {
             "door": 12,
             "runs_for": 1,
-            "card_title": "Free steps",
-            "card_line": "With any hot tub",
-            "title": "Free spa steps with any hot tub",
-            "text": "<p>Step in with style. Free spa steps with any hot tub ordered today.</p>",
-            "code": "",
-            "discount_text": "<p>Taken off automatically in your basket. No code needed.</p>",
+            "card_title": "£100 off any hot tub",
+            "card_line": "Our Christmas Eve gift to you",
+            "title": "£100 off any hot tub, Christmas Eve only",
+            "text": "<p>The big one. Take £100 off any Wave hot tub with this code, today only.</p>",
+            "code": "XMAS100",
+            "products_heading": "",
+            "products": [],
+            "show_prices": false,
+            "discount_heading": "Your discount",
+            "discount_text": "<p>Use the code at checkout. One use per order.</p>",
             "button_label": "Shop hot tubs",
             "button_link": "shopify://collections/hot-tub-full-range",
-            "terms": "<p>Sample terms for door 12. Valid on orders placed on the door's day between the times shown, while stocks last. One per order.</p>"
-          }
-        },
-        "door_13": {
-          "type": "door",
-          "settings": {
-            "door": 13,
-            "runs_for": 1,
-            "card_title": "Free filter set",
-            "card_line": "With any hot tub",
-            "title": "Free spare filter set with any hot tub",
-            "text": "<p>Buy any Wave hot tub today and we'll add a spare filter set free.</p>",
-            "code": "",
-            "discount_text": "<p>Taken off automatically in your basket. No code needed.</p>",
-            "button_label": "Shop hot tubs",
-            "button_link": "shopify://collections/hot-tub-full-range",
-            "terms": "<p>Sample terms for door 13. Valid on orders placed on the door's day between the times shown, while stocks last. One per order.</p>"
-          }
-        },
-        "door_14": {
-          "type": "door",
-          "settings": {
-            "door": 14,
-            "runs_for": 1,
-            "card_title": "Extra 10% off",
-            "card_line": "On spa accessories",
-            "title": "Extra 10% off all spa accessories",
-            "text": "<p>Treat your tub. Take an extra 10% off every accessory in the shop today.</p>",
-            "code": "SAMPLE10",
-            "discount_text": "<p>Use the code at checkout.</p>",
-            "button_label": "Shop hot tubs",
-            "button_link": "shopify://collections/hot-tub-full-range",
-            "terms": "<p>Sample terms for door 14. Valid on orders placed on the door's day between the times shown, while stocks last. One per order.</p>"
-          }
-        },
-        "door_15": {
-          "type": "door",
-          "settings": {
-            "door": 15,
-            "runs_for": 1,
-            "card_title": "Free cover lifter",
-            "card_line": "With any hot tub",
-            "title": "Free cover lifter with any hot tub",
-            "text": "<p>Lifting the cover just got easy. Order any hot tub today and get a cover lifter free.</p>",
-            "code": "",
-            "discount_text": "<p>Taken off automatically in your basket. No code needed.</p>",
-            "button_label": "Shop hot tubs",
-            "button_link": "shopify://collections/hot-tub-full-range",
-            "terms": "<p>Sample terms for door 15. Valid on orders placed on the door's day between the times shown, while stocks last. One per order.</p>"
-          }
-        },
-        "door_16": {
-          "type": "door",
-          "settings": {
-            "door": 16,
-            "runs_for": 1,
-            "card_title": "Free chemical kit",
-            "card_line": "With any hot tub",
-            "title": "Free starter chemical kit with any hot tub",
-            "text": "<p>Everything you need for crystal clear water, free with any hot tub ordered today.</p>",
-            "code": "",
-            "discount_text": "<p>Taken off automatically in your basket. No code needed.</p>",
-            "button_label": "Shop hot tubs",
-            "button_link": "shopify://collections/hot-tub-full-range",
-            "terms": "<p>Sample terms for door 16. Valid on orders placed on the door's day between the times shown, while stocks last. One per order.</p>"
-          }
-        },
-        "door_17": {
-          "type": "door",
-          "settings": {
-            "door": 17,
-            "runs_for": 1,
-            "card_title": "£100 off",
-            "card_line": "Selected hot tubs",
-            "title": "£100 off selected hot tubs",
-            "text": "<p>Save £100 on selected Wave hot tubs, today only.</p>",
-            "code": "",
-            "discount_text": "<p>Taken off automatically in your basket. No code needed.</p>",
-            "button_label": "Shop hot tubs",
-            "button_link": "shopify://collections/hot-tub-full-range",
-            "terms": "<p>Sample terms for door 17. Valid on orders placed on the door's day between the times shown, while stocks last. One per order.</p>"
-          }
-        },
-        "door_18": {
-          "type": "door",
-          "settings": {
-            "door": 18,
-            "runs_for": 1,
-            "card_title": "Free steps",
-            "card_line": "With any hot tub",
-            "title": "Free spa steps with any hot tub",
-            "text": "<p>Step in with style. Free spa steps with any hot tub ordered today.</p>",
-            "code": "",
-            "discount_text": "<p>Taken off automatically in your basket. No code needed.</p>",
-            "button_label": "Shop hot tubs",
-            "button_link": "shopify://collections/hot-tub-full-range",
-            "terms": "<p>Sample terms for door 18. Valid on orders placed on the door's day between the times shown, while stocks last. One per order.</p>"
-          }
-        },
-        "door_19": {
-          "type": "door",
-          "settings": {
-            "door": 19,
-            "runs_for": 1,
-            "card_title": "Free filter set",
-            "card_line": "With any hot tub",
-            "title": "Free spare filter set with any hot tub",
-            "text": "<p>Buy any Wave hot tub today and we'll add a spare filter set free.</p>",
-            "code": "",
-            "discount_text": "<p>Taken off automatically in your basket. No code needed.</p>",
-            "button_label": "Shop hot tubs",
-            "button_link": "shopify://collections/hot-tub-full-range",
-            "terms": "<p>Sample terms for door 19. Valid on orders placed on the door's day between the times shown, while stocks last. One per order.</p>"
-          }
-        },
-        "door_20": {
-          "type": "door",
-          "settings": {
-            "door": 20,
-            "runs_for": 1,
-            "card_title": "Extra 10% off",
-            "card_line": "On spa accessories",
-            "title": "Extra 10% off all spa accessories",
-            "text": "<p>Treat your tub. Take an extra 10% off every accessory in the shop today.</p>",
-            "code": "SAMPLE10",
-            "discount_text": "<p>Use the code at checkout.</p>",
-            "button_label": "Shop hot tubs",
-            "button_link": "shopify://collections/hot-tub-full-range",
-            "terms": "<p>Sample terms for door 20. Valid on orders placed on the door's day between the times shown, while stocks last. One per order.</p>"
-          }
-        },
-        "door_21": {
-          "type": "door",
-          "settings": {
-            "door": 21,
-            "runs_for": 1,
-            "card_title": "Free cover lifter",
-            "card_line": "With any hot tub",
-            "title": "Free cover lifter with any hot tub",
-            "text": "<p>Lifting the cover just got easy. Order any hot tub today and get a cover lifter free.</p>",
-            "code": "",
-            "discount_text": "<p>Taken off automatically in your basket. No code needed.</p>",
-            "button_label": "Shop hot tubs",
-            "button_link": "shopify://collections/hot-tub-full-range",
-            "terms": "<p>Sample terms for door 21. Valid on orders placed on the door's day between the times shown, while stocks last. One per order.</p>"
-          }
-        },
-        "door_22": {
-          "type": "door",
-          "settings": {
-            "door": 22,
-            "runs_for": 1,
-            "card_title": "Free chemical kit",
-            "card_line": "With any hot tub",
-            "title": "Free starter chemical kit with any hot tub",
-            "text": "<p>Everything you need for crystal clear water, free with any hot tub ordered today.</p>",
-            "code": "",
-            "discount_text": "<p>Taken off automatically in your basket. No code needed.</p>",
-            "button_label": "Shop hot tubs",
-            "button_link": "shopify://collections/hot-tub-full-range",
-            "terms": "<p>Sample terms for door 22. Valid on orders placed on the door's day between the times shown, while stocks last. One per order.</p>"
-          }
-        },
-        "door_23": {
-          "type": "door",
-          "settings": {
-            "door": 23,
-            "runs_for": 1,
-            "card_title": "£100 off",
-            "card_line": "Selected hot tubs",
-            "title": "£100 off selected hot tubs",
-            "text": "<p>Save £100 on selected Wave hot tubs, today only.</p>",
-            "code": "",
-            "discount_text": "<p>Taken off automatically in your basket. No code needed.</p>",
-            "button_label": "Shop hot tubs",
-            "button_link": "shopify://collections/hot-tub-full-range",
-            "terms": "<p>Sample terms for door 23. Valid on orders placed on the door's day between the times shown, while stocks last. One per order.</p>"
-          }
-        },
-        "door_24": {
-          "type": "door",
-          "settings": {
-            "door": 24,
-            "runs_for": 1,
-            "card_title": "Free steps",
-            "card_line": "With any hot tub",
-            "title": "Free spa steps with any hot tub",
-            "text": "<p>Step in with style. Free spa steps with any hot tub ordered today.</p>",
-            "code": "",
-            "discount_text": "<p>Taken off automatically in your basket. No code needed.</p>",
-            "button_label": "Shop hot tubs",
-            "button_link": "shopify://collections/hot-tub-full-range",
-            "terms": "<p>Sample terms for door 24. Valid on orders placed on the door's day between the times shown, while stocks last. One per order.</p>"
+            "terms": "<p>Sample offer for testing. Valid on orders placed on wavespas.com during the times shown on this door, while stocks last. Can't be combined with other offers.</p>"
           }
         },
         "products": {
@@ -392,7 +275,13 @@
           "settings": {
             "eyebrow": "Christmas favourites",
             "heading": "Gifts for the hot tub lover",
-            "collection": "hot-tub-chemicals",
+            "text": "<p>Stocking fillers and big wishes, all in stock for Christmas.</p>",
+            "products": [
+              "3-in-1-changing-robe",
+              "luxury-comfort-pack-3",
+              "smart-outdoor-led-strip-light",
+              "hot-tub-vacuum"
+            ],
             "limit": 4,
             "columns": 4
           }
@@ -407,7 +296,10 @@
         },
         "faq_1": {
           "type": "faq",
-          "settings": {}
+          "settings": {
+            "question": "How do the 12 Days of Wave work?",
+            "answer": "<p>A new door opens every day at 00:00 UK time, and behind it is that day's offer. Each door shows its offer, dates and terms when it opens.</p>"
+          }
         },
         "faq_2": {
           "type": "faq",
@@ -441,18 +333,6 @@
         "door_10",
         "door_11",
         "door_12",
-        "door_13",
-        "door_14",
-        "door_15",
-        "door_16",
-        "door_17",
-        "door_18",
-        "door_19",
-        "door_20",
-        "door_21",
-        "door_22",
-        "door_23",
-        "door_24",
         "products",
         "info",
         "signup",
@@ -462,8 +342,12 @@
         "terms"
       ],
       "settings": {
-        "start_date": "2026-12-01",
-        "days": 24
+        "start_date": "2026-12-05",
+        "days": 12,
+        "eyebrow": "12 days. 12 offers.",
+        "heading": "The 12 Days of <em>Wave</em>",
+        "intro": "<p>A new hot tub and sauna offer behind every door. Each offer lasts 24 hours only, so if you see something you love, grab it before it's gone. Doors open at 00:00 UK time.</p>",
+        "faq_heading": "12 Days of Wave FAQs"
       }
     }
   },

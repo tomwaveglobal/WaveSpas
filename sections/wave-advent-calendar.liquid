@@ -432,7 +432,7 @@
                     <p class="wadv-msg wadv-msg--err">{{ form.errors | default_errors }}</p>
                   {%- endif -%}
                   <div class="wadv-field">
-                    <label class="visually-hidden" for="wadv-email-{{ block.id }}">{{ block.settings.placeholder }}</label>
+                    <label class="wadv-sr" for="wadv-email-{{ block.id }}">{{ block.settings.placeholder }}</label>
                     <input type="email" name="contact[email]" id="wadv-email-{{ block.id }}" placeholder="{{ block.settings.placeholder | escape }}" autocomplete="email" required>
                     <button class="button button--primary" type="submit"><span class="btn-fill" data-fill></span><span class="btn-text">{{ block.settings.button_label }}</span></button>
                   </div>

@@ -174,7 +174,7 @@
         if (a > maxA) { c.setAttribute('data-far', ''); c.tabIndex = -1; }
         else { c.removeAttribute('data-far'); c.tabIndex = a === 0 ? 0 : -1; }
         c.style.transform = 'translateX(' + x + 'px) translateZ(' + z + 'px) rotateY(' + rot + 'deg) scale(' + sc + ')';
-        c.style.opacity = a === 0 ? 1 : 1 - a * 0.18;
+        c.style.setProperty('--wadv-dim', a === 0 ? 1 : Math.max(0.25, 1 - a * 0.2));
         c.style.zIndex = 40 - a;
         c.setAttribute('aria-current', a === 0 ? 'true' : 'false');
       });
