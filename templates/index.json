@@ -708,7 +708,7 @@
         "spinning_text"
       ],
       "settings": {
-        "product": "garda-hot-tub",
+        "product": "como-hot-tub",
         "show_media_badges": true,
         "badge_mode": "both",
         "enable_sticky_info": true,
@@ -1101,7 +1101,8 @@
         "padding_bottom": 52,
         "divider": false,
         "full_width": false,
-        "rounded": true
+        "rounded": true,
+        "water_fx_cards": "theme"
       }
     },
     "blog-posts-collage": {
