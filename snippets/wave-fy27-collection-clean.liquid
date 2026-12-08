@@ -43,56 +43,7 @@
   /* ═══ Banner title: "Lush Collection", not "LushCollection" ══════════ */
   [id$='__main-collection-banner'] .wf-title-light { margin-inline-start: 0.24em; }
 
-  /* ═══ Banner with a photo: grows to fit its text instead of clipping it ═══
-     The theme fixes the banner height and lays the text over it with overflow hidden, which cut off
-     the badge and title on phones and the second paragraph on desktop. Here the height chosen in the
-     editor (Image height / Mobile image height) becomes a minimum, using the theme's own scale, the
-     photo fills the banner, and the text sits at the bottom with room to breathe. */
-  [id$='__main-collection-banner'] .banner[class*='media--'] {
-    display: flex;
-    height: auto;
-  }
-  [id$='__main-collection-banner'] .banner[class*='media--'] > .banner__media {
-    position: absolute;
-    inset: 0;
-  }
-  [id$='__main-collection-banner'] .banner[class*='media--'] > .banner__content {
-    position: relative;
-    flex: 1 1 auto;
-    display: flex;
-    height: auto;
-  }
-  [id$='__main-collection-banner'] .banner[class*='media--'] > .banner__content > .page-width {
-    height: auto;
-    padding-block: clamp(32px, 4vw, 56px);
-  }
-  {%- liquid
-    assign banner_sizes = '300,400,450,500,550,600,650,700,750,800,850,900' | split: ','
-    assign mobile_sizes = '200,250,300,400,500,600' | split: ','
-  -%}
-  {%- comment -%} Phones (theme: 65% of the setting; "auto"/"adapt" mobile heights keep that, never under 320px) {%- endcomment -%}
-  {%- for h in banner_sizes -%}
-    {%- assign n = h | times: 1 -%}
-  [id$='__main-collection-banner'] .banner.media--{{ h }}px { min-height: max(320px, {{ n | times: 0.65 }}px); }
-  {%- endfor %}
-  [id$='__main-collection-banner'] .banner.media--100vh { min-height: 100svh; }
-  @media screen and (max-width: 767px) {
-    {%- for h in mobile_sizes %}
-    [id$='__main-collection-banner'] .banner.mobile\:media--{{ h }}px { min-height: {{ h }}px; }
-    {%- endfor %}
-    [id$='__main-collection-banner'] .banner.mobile\:media--100vh { min-height: 100svh; }
-  }
-  @media screen and (min-width: 768px) {
-    {%- for h in banner_sizes -%}
-      {%- assign n = h | times: 1 %}
-    [id$='__main-collection-banner'] .banner.media--{{ h }}px { min-height: {{ n | times: 0.85 }}px; }
-    {%- endfor %}
-  }
-  @media screen and (min-width: 1536px) {
-    {%- for h in banner_sizes %}
-    [id$='__main-collection-banner'] .banner.media--{{ h }}px { min-height: {{ h }}px; }
-    {%- endfor %}
-  }
+  /* Banner grow-to-fit CSS now lives in snippets/wave-collection-banner-fit (rendered by main-collection-banner on every template). */
 
   /* ═══ Product tiles: price, then compare-at price; no "Save £x" ═════ */
   [id$='__main-collection'] .price--on-sale,
