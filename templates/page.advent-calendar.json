@@ -269,55 +269,6 @@
             "button_link": "shopify://collections/hot-tub-full-range",
             "terms": "<p>Sample offer for testing. Valid on orders placed on wavespas.com during the times shown on this door, while stocks last. Can't be combined with other offers.</p>"
           }
-        },
-        "products": {
-          "type": "products",
-          "settings": {
-            "eyebrow": "Christmas favourites",
-            "heading": "Gifts for the hot tub lover",
-            "text": "<p>Stocking fillers and big wishes, all in stock for Christmas.</p>",
-            "products": [
-              "3-in-1-changing-robe",
-              "luxury-comfort-pack-3",
-              "smart-outdoor-led-strip-light",
-              "hot-tub-vacuum"
-            ],
-            "limit": 4,
-            "columns": 4
-          }
-        },
-        "info": {
-          "type": "info",
-          "settings": {}
-        },
-        "signup": {
-          "type": "signup",
-          "settings": {}
-        },
-        "faq_1": {
-          "type": "faq",
-          "settings": {
-            "question": "How do the 12 Days of Wave work?",
-            "answer": "<p>A new door opens every day at 00:00 UK time, and behind it is that day's offer. Each door shows its offer, dates and terms when it opens.</p>"
-          }
-        },
-        "faq_2": {
-          "type": "faq",
-          "settings": {
-            "question": "How do I know when the next door opens?",
-            "answer": "<p>The countdown at the top of this page shows when the next door opens.</p>"
-          }
-        },
-        "faq_3": {
-          "type": "faq",
-          "settings": {
-            "question": "Can I use another discount code with a door's offer?",
-            "answer": "<p>Each door's terms, shown with its offer, say whether other codes can be used with it.</p>"
-          }
-        },
-        "terms": {
-          "type": "terms",
-          "settings": {}
         }
       },
       "block_order": [
@@ -332,14 +283,7 @@
         "door_9",
         "door_10",
         "door_11",
-        "door_12",
-        "products",
-        "info",
-        "signup",
-        "faq_1",
-        "faq_2",
-        "faq_3",
-        "terms"
+        "door_12"
       ],
       "settings": {
         "start_date": "2026-12-05",
@@ -347,7 +291,8 @@
         "eyebrow": "12 days. 12 offers.",
         "heading": "The 12 Days of <em>Wave</em>",
         "intro": "<p>A new hot tub and sauna offer behind every door. Each offer lasts 24 hours only, so if you see something you love, grab it before it's gone. Doors open at 00:00 UK time.</p>",
-        "faq_heading": "12 Days of Wave FAQs"
+        "faq_heading": "12 Days of Wave FAQs",
+        "body_padding_bottom": 72
       }
     }
   },
