@@ -895,7 +895,7 @@
         "heading": "Compare Products",
         "heading_size": "title-lg tracking-heading",
         "heading_alignment": "text-center md:items-center",
-        "heading_tag": "h2",
+        "heading_tag": "h1",
         "subheading": "",
         "description": "",
         "button_label": "",
