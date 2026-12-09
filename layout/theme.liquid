@@ -37,12 +37,11 @@
       <link rel="shortcut icon" href="{{ settings.favicon | image_url: width: 32, height: 32 }}" type="image/png" />
     {%- endif -%}
 
-    <script
-      src="https://studio.contona.ai/js/contona-loader.js"
-      data-api-key="ZtrRpUyoKjp7mgrBN1Z2iaSbHaVRO8Ro"
-      data-base-url="https://studio.contona.ai"
-      async
-    ></script>
+    {%- comment -%}
+      Contona's storefront loader comes from the Contona Studio app embed (Theme settings >
+      App embeds). Don't hard-code a second copy here: the loader runs once per page, so a
+      second tag only downloads 33KB of unminified JS that never runs.
+    {%- endcomment -%}
 
     {%- comment -%}
       Regional copies of a product (-etl = US, -ce = EU) and USA-blog articles share
