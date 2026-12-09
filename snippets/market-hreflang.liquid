@@ -1,0 +1,170 @@
+{%- doc -%}
+  Outputs the hreflang alternates for the current page, in place of Shopify's
+  automatic tags (Online Store > Preferences > "Automatic hreflang tags" must be
+  OFF while this is on, or the page carries two conflicting sets).
+
+  Why the theme does this and not Shopify (measured on live, 2026-12-09):
+    UK and US sell the same models as separate products with different handles
+    (atlantic-hot-tub / atlantic-hot-tub-etl), each published to one market only.
+    Shopify's automatic tags assume one handle in every market, so a UK product
+    page got no alternates at all, and a US product page advertised
+    /products/<handle>-etl as the UK version — a URL that is not a UK page and
+    301s to a collection or the homepage. Collections, pages and the homepage
+    share handles across markets and were already correct; this snippet gives
+    them the same output Shopify did.
+
+  How each alternate is chosen:
+    - The market list is `localization.available_countries` at render time, so a
+      market that is switched on or off changes the tags with no theme edit.
+    - Every URL is built by `localization-market-url` (the same rules as the
+      country selector: locale slug, root-served markets, language fallback).
+    - Non-product pages: the canonical path, in every market.
+    - Product pages: this product for the current market; for any other market,
+      only the product named in its override metafield
+      (custom.uk_override_url / us_override_url / eu_override_url, stored as
+      `products/<handle>`). An override that points at a collection, or no
+      override, means "not sold there" and that market is left out. A product
+      sold in both markets under one handle carries its own handle in both.
+    - When nothing but the page itself is left, nothing is output: a lone
+      self-reference adds nothing (the canonical already says it), and this is
+      what Shopify output for a single-market product.
+    - Only alternates in the current language are output. Translated handles can
+      differ per language and Liquid cannot see another language's handle, so an
+      alternate in another language would be a guess; it is left out instead.
+
+  The default market (market metafield default.market = true, served from the
+  root) also gets x-default and a language-only tag (`en`), as Shopify's
+  automatic tags did.
+
+  @param {string} self_canonical - The canonical URL this page outputs. Pass the
+    same value as the <link rel="canonical">; hreflang is only output when it is
+    this page's own canonical_url (a page that canonicalises elsewhere, such as a
+    US blog copy of a UK article, must not also declare alternates).
+
+  @example
+  {%- render 'market-hreflang', self_canonical: page_canonical -%}
+{%- enddoc -%}
+
+{%- liquid
+  comment
+    Split the canonical URL into origin (https://wavespas.com) and a path with the
+    current market root removed (/en-us/products/x -> /products/x). The path keeps
+    its query string, so ?page=2 pages point at ?page=2 alternates.
+  endcomment
+  assign url_parts = canonical_url | split: '/'
+  assign url_origin = url_parts[0] | append: '//' | append: url_parts[2]
+  assign origin_size = url_origin | size
+  assign base_path = canonical_url | slice: origin_size, 4000
+  if base_path == blank
+    assign base_path = '/'
+  endif
+
+  assign market_root = routes.root_url | downcase
+  if market_root != '/'
+    assign root_size = market_root | size
+    assign path_head = base_path | slice: 0, root_size | downcase
+    assign path_next = base_path | slice: root_size, 1
+    if path_head == market_root
+      if path_next == '' or path_next == '/' or path_next == '?'
+        assign base_path = base_path | slice: root_size, 4000
+        assign path_first = base_path | slice: 0, 1
+        if path_first != '/'
+          assign base_path = '/' | append: base_path
+        endif
+      endif
+    endif
+  endif
+
+  assign is_product = false
+  if request.page_type == 'product' and product
+    assign is_product = true
+  endif
+
+  assign current_market = localization.country.market.handle
+  assign current_language = localization.language.iso_code
+  assign self_url = url_origin | append: base_path
+  if base_path == '/'
+    assign self_url = url_origin | append: '/'
+  endif
+
+  assign tags = ''
+  assign others = 0
+  assign default_done = false
+
+  for country in localization.available_countries
+    assign market = country.market
+
+    comment
+      Leave out a market that does not offer the current language (see docblock).
+    endcomment
+    assign offers_language = false
+    for language in country.available_languages
+      if language.iso_code == current_language
+        assign offers_language = true
+      endif
+    endfor
+    unless offers_language
+      continue
+    endunless
+
+    assign alt_path = ''
+    if market.handle == current_market
+      assign alt_path = base_path
+    elsif is_product == false
+      assign alt_path = base_path
+    else
+      assign market_code = market.metafields.country.code
+      assign override = ''
+      if market.metafields.routing.served_from_root == true
+        assign override = product.metafields.custom.uk_override_url
+      elsif market_code == 'UK'
+        assign override = product.metafields.custom.uk_override_url
+      elsif market_code == 'US'
+        assign override = product.metafields.custom.us_override_url
+      elsif market_code == 'EU'
+        assign override = product.metafields.custom.eu_override_url
+      endif
+      assign override = override | strip
+      assign override_head = override | slice: 0
+      if override_head == '/'
+        assign override = override | slice: 1, 2000
+      endif
+      assign override_kind = override | slice: 0, 9
+      if override_kind == 'products/'
+        assign alt_path = '/' | append: override
+      endif
+    endif
+
+    if alt_path == blank
+      continue
+    endif
+
+    capture alt_relative
+      render 'localization-market-url', country: country, path: alt_path
+    endcapture
+    assign alt_relative = alt_relative | strip
+    assign alt_url = url_origin | append: alt_relative
+
+    if alt_url != self_url
+      assign others = others | plus: 1
+    endif
+
+    assign region_code = current_language | append: '-' | append: country.iso_code
+    assign tags = tags | append: '<link rel="alternate" hreflang="' | append: region_code | append: '" href="' | append: alt_url | append: '">' | append: '@@'
+
+    if market.metafields.default.market == true and default_done == false
+      assign default_done = true
+      assign tags = tags | append: '<link rel="alternate" hreflang="x-default" href="' | append: alt_url | append: '">' | append: '@@'
+      assign tags = tags | append: '<link rel="alternate" hreflang="' | append: current_language | append: '" href="' | append: alt_url | append: '">' | append: '@@'
+    endif
+  endfor
+
+  if others > 0 and self_canonical == canonical_url
+    echo '<!-- market-hreflang -->'
+    assign tag_list = tags | split: '@@'
+    for tag in tag_list
+      echo tag
+    endfor
+    echo '<!-- /market-hreflang -->'
+  endif
+-%}
