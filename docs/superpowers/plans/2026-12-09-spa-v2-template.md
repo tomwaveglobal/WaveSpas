@@ -122,6 +122,23 @@
 - [ ] **Step 5: Run the checks.** Expected: all PASS. Re-run the Task 4 checks (no regressions). Take screenshots.
 - [ ] **Step 6: Commit** `git commit -m "Spa v2: App + Ready by section (specs-driven warm-up maths)"`.
 
+### Task 5b: Page stylesheet, Product details v2, Running cost v2, Reviews media (spec §12)
+
+**Files:**
+- Create: `assets/wave-pdp-v2.css`, `snippets/wave-pdp-v2-styles.liquid` (outputs the stylesheet tag; rendered by a `custom-liquid` section added to the v2 template), `sections/product-details-v2.liquid` (copy of `product-details.liquid` + packing-list card), `sections/wave-fy27-running-cost-v2.liquid` (copy of `wave-fy27-running-cost.liquid` + rc2 layout + EnergySave card), `sections/wave-fy27-reviews-media.liquid`, `assets/wave-fy27-reviews-media.{css,js}`
+- Modify: `templates/product.product-flow-v2.json` only (swap in the v2 sections, add reviews media above the Reviews.io app section)
+
+**Interfaces:**
+- Consumes: `custom.in_the_box`, `custom.product_image_2`, `custom.ugc_1–5`, `specs.*`; the EnergySave Bundle variant matched on Colour + Size exactly as `sections/main-cart.liquid:1824-1860`; `variant:change`.
+- Produces: `<wf-reviews-media data-store="wave-spas" data-skus="…">`; running-cost-v2 settings mirroring the cart's `energysave_*` ids.
+
+- [ ] **Step 1: Render checks** (same script): `in-the-box card` (5 rows with labels from `in_the_box`, photo src = product_image_2's file); `energysave card follows variant` (select Pebble White + 6 Person → card image = that bundle variant's photo, price = bundle − standard); `energysave button` (click → buy box shows Edition "EnergySave Bundle"); `reviews media` (rating + ≥1 photo after scroll; colour filter narrows the grid; a photo click opens the dialog with review text; the Reviews.io widget is still present below); `page rhythm` (computed background of product details = rgb(250,250,250)); `original sections untouched` (`git diff main -- sections/product-details.liquid sections/wave-fy27-running-cost.liquid sections/main-cart.liquid` empty).
+- [ ] **Step 2: Run** → FAIL.
+- [ ] **Step 3: Build**, porting the mockup CSS from PDP2's override blocks (`.mk-box`, `.rc2`, `.mk-rv/.mk-ph/.mk-soc/.mk-lb`, section rhythm) into the new files. Reviews API failure or zero photos → section A hides; B is unaffected. For Reviews.io widget CSS, inspect the real widget markup on the preview theme first; selectors only inside `wave-pdp-v2.css`.
+- [ ] **Step 4: Theme check** (0 offences) and push `--only` the new files + template.
+- [ ] **Step 5: Run checks** → PASS. Screenshots vs the mockup's V2 + Reviews · Hybrid tabs.
+- [ ] **Step 6: Commit** `git commit -m "Spa v2: page styles, product details v2, running cost v2, reviews media"`.
+
 ### Task 6: Hand-over
 
 **Files:** none new.

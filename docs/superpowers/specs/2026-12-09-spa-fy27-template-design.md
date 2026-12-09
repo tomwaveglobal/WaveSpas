@@ -238,3 +238,16 @@ All content is **section settings**: it's the same for every Wi-Fi foam spa.
 - Dropped for now: variant `hotspots.image`, `specs.has_wifi`, `energysave.*`.
 
 **Left to the builder:** CSS/JS structure (port from mockup F, using store tokens), the mobile swipe row, line drawing, how the App section's videos lazy-load, and the theme-editor schema layout.
+
+## 12. Additions agreed 9 Dec (section-by-section review of PDP2)
+
+PDP2 restyles more than the two new sections. Every change is **add-only**: new section files, plus a new stylesheet loaded only by the v2 template.
+
+| Area | Decision | Data |
+|---|---|---|
+| Page rhythm (alternating grey/white, rounded tops on grey, 72px padding, Wave black #171717 in FY27 sections, tiers heading left, Key Highlights as 6 equal boxes, whole-spa main photo) | New `assets/wave-pdp-v2.css`, loaded by a small new section/snippet in the v2 template only, scoped by section-type selectors | none |
+| Product details → **new version** `product-details-v2` | "Included in the box" packing-list card: kit photo, item count, one row per item with the store's box icons; sub-headings in black | Rows: existing `custom.in_the_box`. Kit photo: existing `custom.product_image_2` (the collage's "20 Minute Setup" picture), set as the section's dynamic source. No new metafield |
+| Running cost → **new version** `wave-fy27-running-cost-v2` | Grey calculator card beside a black EnergySave card | Calculator: same `specs.*` logic as the current section. EnergySave card **maps like the cart upgrade** (`sections/main-cart.liquid` 1824–1911): the EnergySave Bundle variant with the selected Colour + Size gives the photo, and price difference = bundle − Standard. The button selects that variant in the buy box. Wording comes from section settings mirroring the cart's (`energysave_benefit`, `energysave_show_saving`, `energysave_saving_gbp/usd/eur`, `energysave_eco_line`) plus item rows (icon + label). No per-item prices, no SKU list |
+| Reviews → **hybrid (approved)** | **A.** New section `wave-fy27-reviews-media`: average + count, customer photos filtered by colour, "+N" expand, pop-up viewer with the review, "On social" videos. **B.** Existing Reviews.io app block underneath, restyled with CSS in `wave-pdp-v2.css` | A: Reviews.io public product-review API (photos, rating, colour/size from SKU), fetched client-side when the section nears the viewport; videos from existing `custom.ugc_1–5`. B: the app as today. Mock: "Reviews · Hybrid" tab |
+
+Open: EnergySave "worth up to" figure. The cart says £300 / $400 / €400; running cost and the mockup say £200.
