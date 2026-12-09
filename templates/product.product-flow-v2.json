@@ -584,11 +584,19 @@
             "title": "Reviews",
             "target_id": "rich_text_XazzCf,custom_liquid_YwqJMM,174653922467a5c413"
           }
+        },
+        "nav_item_spa_tour": {
+          "type": "nav_item",
+          "settings": {
+            "title": "Features",
+            "target_id": "spa_tour"
+          }
         }
       },
       "block_order": [
         "back_to_top_jnb8cL",
         "nav_item_yXJLBm",
+        "nav_item_spa_tour",
         "nav_item_pM68Hf",
         "nav_item_running_costs",
         "nav_item_whatfits",
@@ -1306,6 +1314,20 @@
         "narrow": false,
         "rounded": false
       }
+    },
+    "spa_tour": {
+      "type": "wave-fy27-spa-tour",
+      "settings": {
+        "nav_label": "Features",
+        "heading": "Every detail, designed in.",
+        "lede": "Pick a point on the spa to see what is built in.",
+        "fixed_options": "Edition",
+        "crop_top": 24,
+        "aspect": "100/52",
+        "start_idle": false,
+        "dot_style": "default",
+        "colour_label": "Colour"
+      }
     }
   },
   "order": [
@@ -1315,6 +1337,7 @@
     "scroll_spy_aPhVjp",
     "image_with_text_overlay_CLQmcN",
     "collage",
+    "spa_tour",
     "product-details",
     "wave_fy27_running_cost_AG9ek3",
     "compatible_accessories",
