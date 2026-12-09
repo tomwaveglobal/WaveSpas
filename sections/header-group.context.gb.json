@@ -23,10 +23,10 @@
             "icon": "none",
             "text": "Welcome to our store",
             "link": "",
-            "header-2662e473b8ead835c9e3cbd9fbe2ca3f": null,
+            "header-d6e6d639358e310500f7045f666b08bd": null,
             "hide_icon_mobile": true,
             "text_mobile": "",
-            "header-a0cdd839f0f671d8ac3250f74a14aee5": null,
+            "header-7b86289e05e2e928ff2d8937741ea0c9": null,
             "highlighted_text": "none",
             "highlighted_scribble": "circle"
           }
@@ -36,7 +36,7 @@
           "settings": {
             "icon": "gift",
             "text": "<em><strong>&nbsp;Free headrest & drink holder</strong></em> with every inflatable spa.",
-            "link": "https://wavespas.com/collections/hot-tub-full-range",
+            "link": "shopify://collections/inflatable-hot-tubs",
             "text_mobile": "<em><strong>&nbsp;Free headrest & drink holder</strong></em> with every inflatable spa.",
             "highlighted_text": "text"
           }
