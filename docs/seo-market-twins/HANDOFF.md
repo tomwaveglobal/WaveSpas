@@ -50,9 +50,28 @@ carries its own handle in both; one market only = blank; a value pointing at a c
 - Rerun: `python3 docs/seo-market-twins/hreflang_check.py 195552018819 --limit-articles 12` (writes report.json).
   wavespas.com 429s this Mac after about 100 fast requests; the script spaces requests 4 s apart.
 
+## Done 9 Dec 2026 (afternoon, WaveSpas session)
+- Tom approved items 1 and 2 (confident matches only). 149 override values written with `metafieldsSet`
+  (`compareDigest: null`, so create-only): the 73 in `metafields-proposed.csv` + 19 `match` rows of
+  `hand-pairs-proposed.csv` x 4. Every target field was empty beforehand; no userErrors; read back per owner.
+  NOT written: the `match-after-fix` alkalinity pair, the 6 `tom-to-decide` rows, the `skip` row.
+- These fields are also read by the live country selector, so UK<->US switching on those products now lands on
+  the twin (live since the write). Hreflang itself is still preview-only.
+- Check rerun on the Development preview: 100/180 product pages carry theme tags, 78/78 non-product pages
+  identical. 26 UK pages looked tagless because the script reused a stale `pages_cache.json`; refetched with a
+  cache-buster, all 26 correct and reciprocal. Delete `pages_cache.json` before any rerun.
+- Redirects written (Tom approved): all 47 updates done (`-etl` at the root -> UK twin; old targets are the
+  `current target` column of `redirects-proposed.csv`). Of the 26 creates only `/products/aromatherapy-scent-crystals`
+  worked: Shopify rejects the other 25 with "Target can't redirect to another redirect", because each target
+  (`/products/<h>-etl`) is itself the path of one of the 47 rows, whatever the market. Those 25 `/en-us/products/<uk>`
+  URLs keep Shopify's own 301 to the UK homepage; only fixable by giving up the matching `-etl` row.
+- Tom switched off Automatic hreflang tags; branch merged to `main` the same minute.
+- Only problems left: 2 "not reciprocal", the root copies of `aromatherapy-scent-crystals-etl` and
+  `chlorine-granules-1kg-etl` (item 4 below, catalog fix).
+
 ## Waiting on Tom
-1. Approve `metafields-proposed.csv`: 73 values, all filling empty fields (26 live pairs + 17 shared).
-2. `hand-pairs-proposed.csv`: 20 confident matches; 6 for Tom to decide; 1 to skip.
+1. ~~Approve `metafields-proposed.csv`~~ done.
+2. `hand-pairs-proposed.csv`: ~~19 confident matches~~ done; alkalinity pair after its catalog fix; 6 for Tom to decide; 1 to skip.
 3. Approve `redirects-proposed.csv`: 47 updates (`-etl` rows → UK twin) and 26 creates (UK handle → `-etl`), all relative.
 4. Admin fixes (Tom): take `chlorine-granules-1kg-etl` and `aromatherapy-scent-crystals-etl` out of the UK catalogs
    (both are live at the root next to the UK version); `alkalinity-increaser-1kg-50-water-test-strips-etl` is in the UK
