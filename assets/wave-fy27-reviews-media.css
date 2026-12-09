@@ -1,0 +1,80 @@
+/* FY27 Reviews media (PDP V2, Reviews hybrid part A): rating, customer photos by colour, pop-up review,
+   social videos. Ported from the "Reviews · Hybrid" mockup (zone A, .mk-rv / .mk-ph / .mk-soc / .mk-lb). */
+.wf-rvm-sec[data-rvm-empty] { height: 0; overflow: hidden; }
+.wf-rvm-sec[data-rvm-empty] .wf-rvm-sec__inner { display: none; }
+.wf-rvm-sec .wf-rvm-sec__inner { padding-top: var(--rvm-pt, 40px); padding-bottom: var(--rvm-pb, 40px); }
+.wf-rvm__head { margin-bottom: clamp(24px, 3vw, 40px); }
+
+.wf-rvm {
+  --rvm-ink: #171717;
+  --rvm-ink-2: #3f3f46;
+  --rvm-muted: #71717a;
+  --rvm-line: rgb(23 23 23 / .1);
+  display: grid;
+  gap: clamp(24px, 3vw, 40px);
+  color: var(--rvm-ink);
+}
+.wf-rvm [hidden] { display: none !important; }
+
+/* rating row */
+.wf-rvm__top { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
+.wf-rvm__avg { font-family: var(--font-heading-family); font-size: var(--title-sm); font-weight: var(--font-heading-weight); letter-spacing: -.03em; line-height: 1; }
+.wf-rvm__stars { display: inline-flex; gap: 2px; color: var(--rvm-ink); }
+.wf-rvm__stars svg { width: 18px; height: 18px; }
+.wf-rvm__stars .off { color: rgb(23 23 23 / .15); }
+.wf-rvm__count { margin: 0; font-size: var(--text-base); color: var(--rvm-muted); }
+.wf-rvm__h { margin: 0; font-family: var(--font-heading-family); font-size: var(--title-xxs); font-weight: var(--font-heading-weight); letter-spacing: -.01em; line-height: 1.25; }
+
+/* photos */
+.wf-rvm__ph { display: grid; gap: clamp(16px, 2vw, 24px); }
+.wf-rvm__ph-hd { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px 24px; }
+.wf-rvm__ph-hd p { margin: 6px 0 0; }
+.wf-rvm__chips { display: inline-flex; flex-wrap: wrap; gap: 4px; padding: 4px; border-radius: 999px; background: #fff; box-shadow: inset 0 0 0 1px var(--rvm-line); }
+.wf-rvm-sec:not(.wf--soft) .wf-rvm__chips { background: #fafafa; }
+.wf-rvm__chips button { min-height: 40px; padding: 0 16px; border: 0; border-radius: 999px; font: 500 14px/1 var(--font-body-family); color: inherit; background: none; cursor: pointer; }
+.wf-rvm__chips button span { margin-left: 4px; color: var(--rvm-muted); }
+.wf-rvm__chips button[aria-pressed="true"] { color: #fff; background: var(--rvm-ink); }
+.wf-rvm__chips button[aria-pressed="true"] span { color: rgb(255 255 255 / .6); }
+.wf-rvm__grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }
+.wf-rvm__grid li { aspect-ratio: 1; border-radius: var(--rounded-card, 16px); overflow: hidden; background: #f4f4f4; }
+.wf-rvm__grid button { position: relative; display: block; width: 100%; height: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
+.wf-rvm__grid img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.wf-rvm__grid button:focus-visible { outline: 2px solid var(--rvm-ink); outline-offset: -2px; }
+.wf-rvm__more button { cursor: pointer; }
+.wf-rvm__more span { position: absolute; inset: 0; display: grid; place-items: center; font-family: var(--font-heading-family); font-size: var(--title-xs); font-weight: var(--font-heading-weight); letter-spacing: -.02em; color: #fff; background: rgb(23 23 23 / .55); }
+
+/* social videos */
+.wf-rvm__soc { display: grid; gap: clamp(16px, 2vw, 24px); }
+.wf-rvm__ph:not([hidden]) ~ .wf-rvm__soc { padding-top: clamp(24px, 3vw, 40px); border-top: 1px solid var(--rvm-line); }
+.wf-rvm__soc p { margin: 6px 0 0; }
+.wf-rvm__soc-row { display: flex; flex-wrap: wrap; gap: 16px; margin: 0; padding: 0; list-style: none; }
+.wf-rvm__soc-row li { flex: 0 1 220px; aspect-ratio: 9 / 16; border-radius: var(--rounded-card, 16px); overflow: hidden; background: var(--rvm-ink); }
+.wf-rvm__soc-row video { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+@media (max-width: 989px) {
+  .wf-rvm__grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (max-width: 649px) {
+  .wf-rvm__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .wf-rvm__chips { border-radius: 20px; }
+  .wf-rvm__soc-row { flex-wrap: nowrap; overflow-x: auto; scroll-snap-type: x mandatory; margin-inline: calc(var(--page-padding, 20px) * -1); padding-inline: var(--page-padding, 20px); scrollbar-width: none; }
+  .wf-rvm__soc-row::-webkit-scrollbar { display: none; }
+  .wf-rvm__soc-row li { flex: 0 0 58%; scroll-snap-align: center; }
+}
+
+/* pop-up viewer */
+.wf-rvm__lb { width: min(960px, calc(100vw - 32px)); max-width: none; max-height: calc(100vh - 32px); padding: 0; border: 0; border-radius: var(--rounded-block, 20px); background: #fff; color: var(--rvm-ink); overflow: hidden; }
+.wf-rvm__lb::backdrop { background: rgb(23 23 23 / .6); }
+.wf-rvm__lb-in { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); max-height: calc(100vh - 32px); }
+.wf-rvm__lb-in > img { display: block; width: 100%; height: 100%; max-height: calc(100vh - 32px); object-fit: cover; background: #f4f4f4; }
+.wf-rvm__lb-txt { display: flex; flex-direction: column; gap: 12px; padding: clamp(24px, 3vw, 40px); overflow: auto; }
+.wf-rvm__lb-txt h3 { margin: 0; font-family: var(--font-heading-family); font-size: var(--title-xs); font-weight: var(--font-heading-weight); letter-spacing: -.02em; line-height: 1.15; }
+.wf-rvm__lb-txt h3:empty { display: none; }
+.wf-rvm__lb-txt p { margin: 0; font-size: var(--text-base); line-height: 1.6; color: var(--rvm-ink-2); white-space: pre-line; }
+.wf-rvm__who { display: flex; flex-wrap: wrap; gap: 4px 10px; margin-top: auto; padding-top: 4px; font-size: var(--text-sm); color: var(--rvm-muted); }
+.wf-rvm__who b { font-weight: 600; color: var(--rvm-ink); }
+.wf-rvm__lb-x { position: absolute; top: 12px; right: 12px; z-index: 1; width: 40px; height: 40px; padding: 0; border: 0; border-radius: 50%; font-size: 22px; line-height: 1; color: var(--rvm-ink); background: #fff; box-shadow: 0 0 0 1px var(--rvm-line); cursor: pointer; }
+@media (max-width: 749px) {
+  .wf-rvm__lb-in { grid-template-columns: 1fr; overflow: auto; }
+  .wf-rvm__lb-in > img { height: auto; max-height: 50vh; }
+}

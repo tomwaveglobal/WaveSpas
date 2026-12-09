@@ -582,7 +582,7 @@
           "type": "nav_item",
           "settings": {
             "title": "Reviews",
-            "target_id": "rich_text_XazzCf,custom_liquid_YwqJMM,174653922467a5c413"
+            "target_id": "rich_text_XazzCf,reviews_media,custom_liquid_YwqJMM,174653922467a5c413"
           }
         },
         "nav_item_spa_tour": {
@@ -590,6 +590,13 @@
           "settings": {
             "title": "Features",
             "target_id": "spa_tour"
+          }
+        },
+        "nav_item_app": {
+          "type": "nav_item",
+          "settings": {
+            "title": "App",
+            "target_id": "app"
           }
         }
       },
@@ -599,6 +606,7 @@
         "nav_item_spa_tour",
         "nav_item_pM68Hf",
         "nav_item_running_costs",
+        "nav_item_app",
         "nav_item_whatfits",
         "nav_item_setup",
         "nav_item_QUgAC3",
@@ -825,7 +833,7 @@
       }
     },
     "product-details": {
-      "type": "product-details",
+      "type": "product-details-v2",
       "blocks": {
         "specification_g7Fp6A": {
           "type": "specification",
@@ -894,7 +902,7 @@
       "settings": {
         "style": "with-border",
         "open_first_row": true,
-        "specifications_heading": "Included In The Box",
+        "specifications_heading": "Included in the box",
         "heading": "Product details",
         "heading_size": "title-md",
         "heading_alignment": "text-left md:items-end md:flex-row",
@@ -920,20 +928,19 @@
         "padding_bottom": 72,
         "divider": false,
         "full_width": false,
-        "rounded": true
+        "rounded": true,
+        "box_image": "{{ product.metafields.custom.product_image_2.value }}"
       }
     },
     "wave_fy27_running_cost_AG9ek3": {
-      "type": "wave-fy27-running-cost",
-      "name": "FY27 running cost",
+      "type": "wave-fy27-running-cost-v2",
+      "name": "FY27 running cost v2",
       "settings": {
         "nav_label": "Running costs",
-        "layout": "focus",
         "eyebrow": "",
         "heading": "Running costs",
         "lede": "See what it costs to run, before you buy.",
         "lede_es": "See what it costs to run, and what EnergySave™ saves you.",
-        "bundle_line": "EnergySave™ adds a thermal cover and insulated floor mats, worth up to £200.",
         "size_label": "Size",
         "usage_label": "How often you'll use it",
         "usage_1": "Weekends",
@@ -944,27 +951,42 @@
         "rate_eur": 30,
         "rate_usd": 17,
         "standard_label": "Standard",
-        "energysave_label": "EnergySave™ bundle",
-        "edition_label": "Edition",
-        "estimate_label": "Estimated running cost",
         "es_flag": "[pct]% less energy",
         "energysave_saving": 30,
-        "per_month": "a month",
         "per_year": "a year",
         "save_prefix": "Save around",
         "save_suffix": "a year with EnergySave™.",
-        "show_payback": false,
-        "payback_prefix": "",
-        "payback_middle": "",
-        "payback_suffix": "",
         "cta_label": "Choose EnergySave™",
         "basis_prefix": "Based on",
         "basis_middle": "days a month at",
         "basis_es": "",
         "calculator_link": "",
-        "calculator_label": "",
-        "show_notes": false
-      }
+        "calculator_label": ""
+      },
+      "blocks": {
+        "es_cover": {
+          "type": "es_item",
+          "settings": {
+            "label": "Energy Save Thermal Cover",
+            "text": "Locks the heat in overnight",
+            "product": "energy-save-thermal-cover",
+            "glyph": "heat"
+          }
+        },
+        "es_mats": {
+          "type": "es_item",
+          "settings": {
+            "label": "Insulated floor mats",
+            "text": "Stops heat escaping into the ground",
+            "product": "insulating-floor-mat",
+            "glyph": "floor"
+          }
+        }
+      },
+      "block_order": [
+        "es_cover",
+        "es_mats"
+      ]
     },
     "compatible_accessories": {
       "type": "compatible-accessories-v2",
@@ -1328,10 +1350,130 @@
         "dot_style": "default",
         "colour_label": "Colour"
       }
+    },
+    "reviews_media": {
+      "type": "wave-fy27-reviews-media",
+      "settings": {
+        "nav_label": "",
+        "heading": "",
+        "lede": "",
+        "background": "soft",
+        "padding_top": 40,
+        "padding_bottom": 40,
+        "photos_heading": "Customer photos",
+        "photos_text": "[count] photos from customers",
+        "photo_limit": 11,
+        "store": "wave-spas",
+        "show_social": true,
+        "social_heading": "On social",
+        "social_text": "Videos from creators and customers"
+      }
+    },
+    "v2_styles": {
+      "type": "custom-liquid",
+      "settings": {
+        "liquid": "{% render 'wave-pdp-v2-styles' %}",
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    },
+    "app": {
+      "type": "wave-fy27-app",
+      "blocks": {
+        "feature_1": {
+          "type": "feature",
+          "settings": {
+            "icon": "clock",
+            "title": "Ready by",
+            "text": "Pick a time; it heats to be ready."
+          }
+        },
+        "feature_2": {
+          "type": "feature",
+          "settings": {
+            "icon": "leaf",
+            "title": "Smart warm",
+            "text": "Heats on cheap-rate electricity."
+          }
+        },
+        "feature_3": {
+          "type": "feature",
+          "settings": {
+            "icon": "sliders",
+            "title": "Modes",
+            "text": "Keep warm, Weekender and Away."
+          }
+        },
+        "feature_4": {
+          "type": "feature",
+          "settings": {
+            "icon": "calendar",
+            "title": "Schedules",
+            "text": "Bubbles and heat on a timetable."
+          }
+        },
+        "feature_5": {
+          "type": "feature",
+          "settings": {
+            "icon": "bell",
+            "title": "Alerts with fixes",
+            "text": "Plain-English steps, not error codes."
+          }
+        },
+        "feature_6": {
+          "type": "feature",
+          "settings": {
+            "icon": "drop",
+            "title": "Water care",
+            "text": "Filter and chemical reminders."
+          }
+        },
+        "feature_7": {
+          "type": "feature",
+          "settings": {
+            "icon": "watch",
+            "title": "Apple Watch & widgets",
+            "text": "Plus Live Activities and Siri."
+          }
+        },
+        "feature_8": {
+          "type": "feature",
+          "settings": {
+            "icon": "people",
+            "title": "Family sharing",
+            "text": "Invite the household in a tap."
+          }
+        }
+      },
+      "block_order": [
+        "feature_1",
+        "feature_2",
+        "feature_3",
+        "feature_4",
+        "feature_5",
+        "feature_6",
+        "feature_7",
+        "feature_8"
+      ],
+      "settings": {
+        "nav_label": "App",
+        "icon": "shopify://shop_images/spa-v2-app-icon-wifi.png",
+        "ipad_video": "shopify://files/videos/spa-v2-app-ipad.mp4",
+        "ipad_poster": "shopify://shop_images/spa-v2-app-poster-ipad.jpg",
+        "ipad_bezel": "shopify://shop_images/spa-v2-app-bezel-ipad.png",
+        "iphone_video": "shopify://files/videos/spa-v2-app-iphone.mp4",
+        "iphone_poster": "shopify://shop_images/spa-v2-app-poster-iphone.jpg",
+        "iphone_bezel": "shopify://shop_images/spa-v2-app-bezel-iphone.png",
+        "watch_video": "shopify://files/videos/spa-v2-app-watch.mp4",
+        "watch_poster": "shopify://shop_images/spa-v2-app-poster-watch.jpg",
+        "watch_bezel": "shopify://shop_images/spa-v2-app-bezel-watch.png",
+        "rb_image": "shopify://shop_images/spa-v2-app-readyby-chart.png"
+      }
     }
   },
   "order": [
     "main-product",
+    "v2_styles",
     "17840224521f0f53e5",
     "help-drawer",
     "scroll_spy_aPhVjp",
@@ -1340,10 +1482,12 @@
     "spa_tour",
     "product-details",
     "wave_fy27_running_cost_AG9ek3",
+    "app",
     "compatible_accessories",
     "wave_fy27_tiers_GqR9DN",
     "wave_fy27_questions_zCr8mk",
     "rich_text_XazzCf",
+    "reviews_media",
     "custom_liquid_YwqJMM",
     "174653922467a5c413",
     "product-recommendations",

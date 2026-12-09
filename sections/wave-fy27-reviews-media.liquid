@@ -1,0 +1,174 @@
+{%- comment -%}
+  FY27 Reviews media (PDP V2, Reviews hybrid part A): average rating + review count, customer photos
+  filterable by colour with a "+N" tile to show them all, a pop-up with the photo's review, and an
+  "On social" row of videos from the product metafields custom.ugc_1 to custom.ugc_5.
+  Reviews and photos come from the public REVIEWS.io product API (same store id and variant-SKU lookup
+  as snippets/wave-product-rating.liquid), fetched in the browser when the section nears the viewport.
+  If the API fails or there are no photos, the rating and photo part stay hidden; if there are also no
+  videos the whole section stays collapsed (no heading, no space). The Reviews.io app widget is separate.
+{%- endcomment -%}
+{%- liquid
+  assign skus = product.variants | map: 'sku' | compact | uniq | join: ';'
+
+  assign videos = ''
+  assign video_count = 0
+  if section.settings.show_social
+    for n in (1..5)
+      assign key = 'ugc_' | append: n
+      assign vid = product.metafields.custom[key].value
+      if vid != blank and vid.media_type == 'video'
+        assign video_count = video_count | plus: 1
+        capture video_li
+          echo '<li>'
+          echo vid | video_tag: image_size: '600x', controls: true, playsinline: true, muted: false, preload: 'none', aria-label: 'Social video'
+          echo '</li>'
+        endcapture
+        assign videos = videos | append: video_li
+      endif
+    endfor
+  endif
+
+  assign colour_idx = -1
+  assign size_idx = -1
+  for opt in product.options_with_values
+    assign opt_lc = opt.name | downcase
+    if colour_idx < 0 and opt_lc contains 'colo'
+      assign colour_idx = forloop.index0
+      assign colour_opt = opt
+    elsif size_idx < 0 and opt_lc contains 'size'
+      assign size_idx = forloop.index0
+      assign size_opt = opt
+    endif
+  endfor
+
+  assign bg_class = ''
+  if section.settings.background == 'soft'
+    assign bg_class = ' wf--soft'
+  endif
+-%}
+{%- if skus != blank or video_count > 0 -%}
+{{ 'wave-fy27.css' | asset_url | stylesheet_tag }}
+{{ 'wave-fy27-reviews-media.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'wave-fy27.js' | asset_url }}" defer></script>
+<script src="{{ 'wave-fy27-reviews-media.js' | asset_url }}" defer></script>
+
+<wf-section
+  class="wf wf-rvm-sec{{ bg_class }}"
+  id="wf-{{ section.id }}"
+  {% if section.settings.nav_label != blank %}data-wf-nav="{{ section.settings.nav_label | escape }}"{% endif %}
+  {% if video_count == 0 %}data-rvm-empty{% endif %}
+  style="--rvm-pt: {{ section.settings.padding_top }}px; --rvm-pb: {{ section.settings.padding_bottom }}px;"
+>
+  <div class="wf__inner wf-rvm-sec__inner">
+    {%- if section.settings.heading != blank or section.settings.lede != blank -%}
+      <div class="wf-head wf-rvm__head">
+        {%- if section.settings.heading != blank -%}<h2 class="wf-h2">{{ section.settings.heading | escape }}</h2>{%- endif -%}
+        {%- if section.settings.lede != blank -%}<p class="wf-lede">{{ section.settings.lede | escape }}</p>{%- endif -%}
+      </div>
+    {%- endif -%}
+    <wf-reviews-media
+      class="wf-rvm"
+      data-store="{{ section.settings.store | default: 'wave-spas' | escape }}"
+      data-skus="{{ skus | escape }}"
+      data-limit="{{ section.settings.photo_limit }}"
+      data-photos-text="{{ section.settings.photos_text | escape }}"
+    >
+      <div class="wf-rvm__top" data-rvm-rating hidden>
+        <span class="wf-rvm__avg" data-rvm-avg></span>
+        <span class="wf-rvm__stars" data-rvm-stars role="img"></span>
+        <span class="wf-rvm__count" data-rvm-count></span>
+      </div>
+
+      <div class="wf-rvm__ph" data-rvm-photos hidden>
+        <div class="wf-rvm__ph-hd">
+          <div>
+            <h3 class="wf-rvm__h">{{ section.settings.photos_heading | escape }}</h3>
+            <p class="wf-rvm__count" data-rvm-ph-count></p>
+          </div>
+          <div class="wf-rvm__chips" role="group" aria-label="Filter photos by {{ colour_opt.name | default: 'colour' | downcase | escape }}" data-rvm-chips hidden></div>
+        </div>
+        <ul class="wf-rvm__grid" data-rvm-grid></ul>
+      </div>
+
+      {%- if video_count > 0 -%}
+        <div class="wf-rvm__soc">
+          <div>
+            <h3 class="wf-rvm__h">{{ section.settings.social_heading | escape }}</h3>
+            {%- if section.settings.social_text != blank -%}<p class="wf-rvm__count">{{ section.settings.social_text | escape }}</p>{%- endif -%}
+          </div>
+          <ul class="wf-rvm__soc-row">{{ videos }}</ul>
+        </div>
+      {%- endif -%}
+
+      <dialog class="wf-rvm__lb" aria-label="Customer photo and review" data-rvm-lb>
+        <button type="button" class="wf-rvm__lb-x" aria-label="Close" data-rvm-close>&times;</button>
+        <div class="wf-rvm__lb-in">
+          <img alt="" width="960" height="960" data-rvm-lb-img>
+          <div class="wf-rvm__lb-txt">
+            <span class="wf-rvm__stars" role="img" data-rvm-lb-stars></span>
+            <h3 data-rvm-lb-title></h3>
+            <p data-rvm-lb-text></p>
+            <div class="wf-rvm__who" data-rvm-lb-who></div>
+          </div>
+        </div>
+      </dialog>
+
+      <script type="application/json" data-rvm-data>
+        {
+          "colours": [{%- if colour_idx >= 0 -%}{%- for value in colour_opt.values -%}{{ value.name | json }}{% unless forloop.last %},{% endunless %}{%- endfor -%}{%- endif -%}],
+          "sizes": [{%- if size_idx >= 0 -%}{%- for value in size_opt.values -%}{{ value.name | json }}{% unless forloop.last %},{% endunless %}{%- endfor -%}{%- endif -%}],
+          "skus": {
+            {%- for v in product.variants -%}
+              {%- if v.sku != blank -%}
+                {%- liquid
+                  assign v_colour = ''
+                  assign v_size = ''
+                  if colour_idx >= 0
+                    assign v_colour = v.options[colour_idx]
+                  endif
+                  if size_idx >= 0
+                    assign v_size = v.options[size_idx]
+                  endif
+                -%}
+                {{ v.sku | json }}: [{{ v_colour | json }}, {{ v_size | json }}]{% unless forloop.last %},{% endunless %}
+              {%- endif -%}
+            {%- endfor -%}
+          }
+        }
+      </script>
+    </wf-reviews-media>
+  </div>
+</wf-section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "FY27 reviews media",
+  "enabled_on": { "templates": ["product"] },
+  "settings": [
+    { "type": "text", "id": "nav_label", "label": "Nav label", "info": "Leave blank when the heading section above already has the nav link." },
+    { "type": "text", "id": "heading", "label": "Heading", "info": "Leave blank when a heading section (e.g. \"What people say.\") sits above this one." },
+    { "type": "textarea", "id": "lede", "label": "Intro" },
+    {
+      "type": "select", "id": "background", "label": "Background", "default": "soft",
+      "options": [
+        { "value": "white", "label": "White" },
+        { "value": "soft", "label": "Light grey" }
+      ]
+    },
+    { "type": "range", "id": "padding_top", "label": "Top padding", "min": 0, "max": 96, "step": 4, "unit": "px", "default": 40 },
+    { "type": "range", "id": "padding_bottom", "label": "Bottom padding", "min": 0, "max": 96, "step": 4, "unit": "px", "default": 40 },
+    { "type": "header", "content": "Customer photos" },
+    { "type": "paragraph", "content": "Rating and photos come from REVIEWS.io (all of this product's variant SKUs), loaded as the section scrolls into view. Colour filters come from each review's SKU. Hidden if REVIEWS.io has no photos." },
+    { "type": "text", "id": "photos_heading", "label": "Heading", "default": "Customer photos" },
+    { "type": "text", "id": "photos_text", "label": "Line under the heading", "default": "[count] photos from customers", "info": "[count] is replaced by the number of photos." },
+    { "type": "range", "id": "photo_limit", "label": "Photos before \"+N\"", "min": 3, "max": 23, "step": 1, "default": 11, "info": "The +N tile adds one more square, so 11 fills two rows of six on desktop." },
+    { "type": "text", "id": "store", "label": "REVIEWS.io store ID", "default": "wave-spas" },
+    { "type": "header", "content": "On social" },
+    { "type": "checkbox", "id": "show_social", "label": "Show social videos", "default": true, "info": "Videos from the product metafields custom.ugc_1 to custom.ugc_5." },
+    { "type": "text", "id": "social_heading", "label": "Heading", "default": "On social" },
+    { "type": "text", "id": "social_text", "label": "Line under the heading", "default": "Videos from creators and customers" }
+  ],
+  "presets": [{ "name": "FY27 reviews media" }]
+}
+{% endschema %}
