@@ -25,6 +25,15 @@
       endif
     -%}
     <link rel="canonical" href="{{ page_canonical }}">
+    {%- comment -%}
+      Theme-built hreflang (see snippets/market-hreflang). Shopify's automatic
+      tags (Online Store > Preferences) must be OFF while this setting is on;
+      to roll back, untick Theme settings > SEO > Market hreflang and turn the
+      automatic tags back on.
+    {%- endcomment -%}
+    {%- if settings.market_hreflang -%}
+      {%- render 'market-hreflang', self_canonical: page_canonical -%}
+    {%- endif -%}
     <link rel="preconnect" href="https://cdn.shopify.com" crossorigin>
     <link rel="preconnect" href="https://fonts.shopifycdn.com" crossorigin>
     {%- comment %}theme-check-disable RemoteAsset{% endcomment %}

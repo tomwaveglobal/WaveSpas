@@ -1,0 +1,28 @@
+us_handle,uk_handle,confidence,note
+20cm-connector-rigid-spas-etl,20cm-connector-rigid-spas-ukca,match,
+3-in-1-cleaning-kit-etl,wave-3-in-1-cleaning-kit,match,
+3-in-1-test-strips-50-pack-etl,water-test-strips-50,match,same title
+air-valve-cap-etl,air-valve-cap-ukca,match,
+algaecide-etl,hot-tub-algaecide-1l,match,
+alkalinity-increaser-1kg-etl,total-alkalinity-increaser-1kg,match,
+chemical-measuring-kit-6-pieces-etl,chemical-measuring-kit,match,
+cleaning-sponge-oil-absorbing-star-eraser-etl,cleaning-sponge-ukca,match,
+comfort-pack-3-etl,luxury-comfort-pack-3,match,
+energy-saving-floating-eco-liner-etl,eco-liner,match,same title
+filter-sock-etl,filter-cover,match,UK title is Filter Sock
+handheld-wifi-controller-etl,handheld-wifi-controller-ukca,match,
+inflatable-chair-and-double-sofa-set-etl,chair-and-double-sofa-set-ukca,match,
+insulating-foam-mat-etl,insulating-floor-mat,match,UK title is Insulating Foam Mat
+kids-changing-robe-etl,kids-robe,match,same title
+magic-foam-cleaning-sponge-3-pack-etl,hot-tub-magic-foam-cleaning-sponge-3-pack,match,
+multifunctional-tablet-dispenser-etl,floating-tablet-dispenser,match,same title
+professional-heavy-duty-skimmer-etl,hot-tub-pool-skimmer,match,same title
+sparkle-clarifier-etl,sparkle-clarifier-1l,match,
+alkalinity-increaser-1kg-50-water-test-strips-etl,alkalinity-increaser-1kg-test-strips-50,match-after-fix,US product is in UK catalog not US; fix catalog first
+cover-atlantic-black-etl,,tom-to-decide,no UK twin found
+cover-atlantic-plus-blue-etl,hot-tub-cover-atlantic-plus-tropical,tom-to-decide,same model different colour
+cover-osaka-gray-etl,,tom-to-decide,no UK twin found
+led-light-strip-remote-control-etl,smart-outdoor-led-strip-light,tom-to-decide,probably different product
+replacement-filter-cover-housing-etl,,tom-to-decide,no UK twin found
+thermally-efficient-inflatable-cover-round-4-person-white-etl,inflatable-cover,tom-to-decide,inflatable-cover already sold in both markets
+dual-action-hand-pump-black-etl,dual-action-hand-pump-black-ukca,skip,watersports; not on wavespas.com Online Store

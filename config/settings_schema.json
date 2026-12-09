@@ -2526,5 +2526,17 @@
         "info": "Turn off to hide the Trustpilot logo that sits next to the Reviews.io star rating on product pages."
       }
     ]
+  },
+  {
+    "name": "SEO",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "market_hreflang",
+        "label": "Market hreflang",
+        "default": true,
+        "info": "Outputs hreflang from the theme, linking each UK product to its US twin through the product's UK/US override URL metafields. Turn Shopify's automatic hreflang tags OFF (Online Store > Preferences) while this is on. To roll back: untick this and turn the automatic tags back on."
+      }
+    ]
   }
 ]
