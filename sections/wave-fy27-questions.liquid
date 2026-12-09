@@ -76,6 +76,7 @@
     {%- for block in section.blocks -%}
       {%- if block.settings.only_tag != blank and product.tags contains block.settings.only_tag -%}{%- elsif block.settings.only_tag != blank -%}{%- continue -%}{%- endif -%}
       {%- if use_collection_faqs and block.settings.hide_with_collection_faqs -%}{%- continue -%}{%- endif -%}
+      {%- if block.settings.question == blank or block.settings.answer == blank -%}{%- continue -%}{%- endif -%}
       {
         "@type": "Question",
         "name": {{ block.settings.question | strip_html | json }},

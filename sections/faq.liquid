@@ -78,6 +78,10 @@
                   </div>
     
                 {%- when 'question' -%}
+                  {%- comment -%} Skip questions whose title/answer is blank (e.g. an empty dynamic-source metafield), outside the editor. {%- endcomment -%}
+                  {%- unless request.design_mode -%}
+                    {%- if block.settings.title == blank or block.settings.text == blank -%}{%- continue -%}{%- endif -%}
+                  {%- endunless -%}
                   <div class="accordion">
                     <details class="details" is="accordion-details" {{ block.shopify_attributes }}>
                       <summary class="details__summary flex items-center justify-between gap-2 cursor-pointer">
@@ -213,24 +217,27 @@
   </div>
 </div>
 
-{%- assign question_blocks = section.blocks | where: 'type', 'question' -%}
-{%- if question_blocks.size > 0 -%}
+{%- comment -%} FAQPage JSON-LD: only questions with both a question and an answer (Google requires a name on every Question). {%- endcomment -%}
+{%- capture faq_entities -%}
+  {%- for block in section.blocks -%}
+    {%- if block.type != 'question' or block.settings.title == blank or block.settings.text == blank -%}{%- continue -%}{%- endif -%}
+    ,{
+      "@type": "Question",
+      "name": {{ block.settings.title | strip_html | strip | json }},
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": {{ block.settings.text | json }}
+      }
+    }
+  {%- endfor -%}
+{%- endcapture -%}
+{%- assign faq_entities = faq_entities | remove_first: ',' -%}
+{%- if faq_entities != blank -%}
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@type": "FAQPage",
-      "mainEntity": [
-        {%- for block in question_blocks -%}
-          {
-            "@type": "Question",
-            "name": {{ block.settings.title | json }},
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": {{ block.settings.text | json }}
-            }
-          }{% unless forloop.last %},{% endunless %}
-        {% endfor -%}
-      ]
+      "mainEntity": [{{ faq_entities }}]
     }
   </script>
 {%- endif -%}
