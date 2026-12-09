@@ -23,21 +23,21 @@
             "icon": "none",
             "text": "Welcome to our store",
             "link": "",
-            "header-5aabc115ae8f7bb4d87e727886b5be36": null,
+            "header-2662e473b8ead835c9e3cbd9fbe2ca3f": null,
             "hide_icon_mobile": true,
             "text_mobile": "",
-            "header-6e8b64b359f1148745de59f480134f9f": null,
+            "header-a0cdd839f0f671d8ac3250f74a14aee5": null,
             "highlighted_text": "none",
             "highlighted_scribble": "circle"
           }
         },
         "announcement-2": {
-          "disabled": true,
+          "disabled": false,
           "settings": {
-            "icon": "sale",
-            "text": "<em><strong>Black Friday: </strong></em>20% off selected hot tubs",
+            "icon": "gift",
+            "text": "<em><strong>&nbsp;Free headrest & drink holder</strong></em> with every inflatable spa.",
             "link": "https://wavespas.com/collections/hot-tub-full-range",
-            "text_mobile": "&nbsp;<em><strong>Black Friday: </strong></em>20% off selected hot tubs&nbsp;",
+            "text_mobile": "<em><strong>&nbsp;Free headrest & drink holder</strong></em> with every inflatable spa.",
             "highlighted_text": "text"
           }
         },
