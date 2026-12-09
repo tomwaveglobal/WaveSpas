@@ -82,10 +82,12 @@
 
   assign current_market = localization.country.market.handle
   assign current_language = localization.language.iso_code
-  assign self_url = url_origin | append: base_path
-  if base_path == '/'
-    assign self_url = url_origin | append: '/'
-  endif
+  comment
+    The page's own URL, market prefix included. Built from base_path it would
+    lose /en-us and read as a different page, which output a lone self tag on
+    US pages of single-market products (caught on the preview, 2026-12-09).
+  endcomment
+  assign self_url = canonical_url
 
   assign tags = ''
   assign others = 0
