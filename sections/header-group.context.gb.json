@@ -23,10 +23,10 @@
             "icon": "none",
             "text": "Welcome to our store",
             "link": "",
-            "header-d6e6d639358e310500f7045f666b08bd": null,
+            "header-51db86bbadcf22f3698c589af41550d7": null,
             "hide_icon_mobile": true,
             "text_mobile": "",
-            "header-7b86289e05e2e928ff2d8937741ea0c9": null,
+            "header-882dbb19794a518411ec679c2b0397c8": null,
             "highlighted_text": "none",
             "highlighted_scribble": "circle"
           }
@@ -35,9 +35,9 @@
           "disabled": false,
           "settings": {
             "icon": "gift",
-            "text": "<em><strong>&nbsp;Free headrest & drink holder</strong></em> with every inflatable spa.",
+            "text": "<em><strong>&nbsp;Free headrest & drink holder</strong></em> with inflatable spas.",
             "link": "shopify://collections/inflatable-hot-tubs",
-            "text_mobile": "<em><strong>&nbsp;Free headrest & drink holder</strong></em> with every inflatable spa.",
+            "text_mobile": "<em><strong>&nbsp;Free headrest & drink holder</strong></em> with inflatable spas.",
             "highlighted_text": "text"
           }
         },
