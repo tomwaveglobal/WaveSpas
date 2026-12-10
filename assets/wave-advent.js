@@ -3,7 +3,7 @@
    - live countdown, doors that end while the page is open are marked ended
    - when a locked door's start time passes (or the page came from a stale cache) the section is
      re-fetched through the Section Rendering API so its offer appears without a reload
-   - "open a door early" dialog posting Shopify's customer form with door tags
+   - "open a door early" dialog: subscribes in Klaviyo and posts the customer form in the background, success shown in place
    All times are Unix seconds rendered by Liquid in the shop's time zone. */
 (function () {
   'use strict';
@@ -40,25 +40,8 @@
     }
   }
 
-  /* ---------------- open a door early (naughty elf) ----------------
-     mode page/both: the door's offer (base64 JSON in script[data-wadv-early-data]) opens on the page.
-     mode email: the page only collects the details; a Shopify Flow / Klaviyo flow sends the offer.
-     One door per browser, remembered in localStorage under data-key (section + start date). */
-  function decode(b64) {
-    try {
-      var bin = atob(b64.trim()), bytes = new Uint8Array(bin.length);
-      for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-      return JSON.parse(new TextDecoder().decode(bytes));
-    } catch (e) { return null; }
-  }
-  function store(key, val) {
-    try { if (val == null) localStorage.removeItem(key); else localStorage.setItem(key, JSON.stringify(val)); } catch (e) {}
-  }
-  function load(key) {
-    try { return JSON.parse(localStorage.getItem(key) || 'null'); } catch (e) { return null; }
-  }
-
-  function earlyInit(dlg, root, api) {
+  /* ---------------- open a door early ---------------- */
+  function earlyInit(dlg, root) {
     var D = dlg.dataset;
     var form = dlg.querySelector('form');
     var wrap = dlg.querySelector('[data-wadv-early-form-wrap]');
@@ -69,12 +52,8 @@
     var hp = dlg.querySelector('[data-wadv-early-hp]');
     var tags = dlg.querySelector('[data-wadv-early-tags]');
     var msg = dlg.querySelector('[data-wadv-early-msg]');
-    var see = dlg.querySelector('[data-wadv-early-see]');
-    var mode = D.mode || 'email';
-    var onPage = mode === 'page' || mode === 'both';
-    var key = D.key || 'wadv-early';
     var opener = null;
-    if (!form || !door) return { used: function () { return null; } };
+    if (!form || !door) return;
     form.noValidate = true;
 
     function say(t) { if (msg) msg.textContent = t || ''; }
@@ -85,7 +64,6 @@
       document.documentElement.classList.add('wadv-locked');
     }
     function open(e) {
-      if (used()) return;
       var n = e && e.currentTarget && e.currentTarget.getAttribute('data-door');
       opener = e && e.currentTarget;
       if (n && door.querySelector('option[value="' + +n + '"]')) door.value = String(+n);
@@ -94,16 +72,6 @@
       (door.value ? nameIn : door).focus();
     }
     function close() { if (dlg.close) dlg.close(); else dlg.removeAttribute('open'); }
-    function used() { var u = load(key); return u && u.n ? u : null; }
-
-    /* hide every "open early" control once this browser has used its door */
-    function markUsed(u) {
-      each(root.querySelectorAll('[data-wadv-early-open]'), function (b) {
-        if (b.classList.contains('wadv-naughty__btn')) b.hidden = true;
-      });
-      var note = root.querySelector('[data-wadv-early-used]');
-      if (note) { note.textContent = (note.getAttribute('data-t') || '').replace('{n}', u.n); note.hidden = false; }
-    }
 
     dlg.addEventListener('close', function () {
       document.documentElement.classList.remove('wadv-locked');
@@ -112,49 +80,97 @@
     dlg.addEventListener('click', function (e) { if (e.target === dlg) close(); });
     each(root.querySelectorAll('[data-wadv-early-open]'), function (b) { b.addEventListener('click', open); });
     each(dlg.querySelectorAll('[data-wadv-early-close]'), function (b) { b.addEventListener('click', close); });
-    if (see) see.addEventListener('click', function () {
-      var u = used();
-      if (u && onPage) setTimeout(function () { api.go(u.n, true); }, 50);
-    });
+
+
+    var btn = form.querySelector('[type="submit"]');
+    var busy = false;
+
+    /* Klaviyo: profile details + subscribe to the single opt-in list, so no confirmation email */
+    function klaviyo(first, em, n) {
+      if (!D.kCo || !D.kList || !window.fetch) return Promise.resolve(false);
+      var q = '?company_id=' + encodeURIComponent(D.kCo);
+      var H = { 'Content-Type': 'application/json', revision: '2024-10-15' };
+      var post = function (path, body) {
+        return fetch('https://a.klaviyo.com/client/' + path + '/' + q, { method: 'POST', headers: H, body: JSON.stringify(body) });
+      };
+      return post('profiles', { data: { type: 'profile', attributes: {
+          email: em, first_name: first,
+          properties: { 'Advent Early Door': +n, 'Advent Early Door Date': new Date().toISOString() } } } })
+        .catch(function () {})
+        .then(function () {
+          return post('subscriptions', { data: { type: 'subscription', attributes: {
+              custom_source: 'Advent calendar - Naughty Elf',
+              profile: { data: { type: 'profile', attributes: { email: em } } } },
+            relationships: { list: { data: { type: 'list', id: D.kList } } } } });
+        })
+        .then(function (r) { return !!(r && r.ok); })
+        .catch(function () { return false; });
+    }
+
+    /* Shopify: post the customer form in the background (keeps the door tag), no page change */
+    function shopify() {
+      if (!window.fetch || !window.FormData) return Promise.resolve(false);
+      var fd = new FormData(form);
+      fd.set('form_type', 'customer');
+      fd.set('utf8', '✓');
+      return fetch(form.getAttribute('data-shop-action') || '/contact', { method: 'POST', body: fd, credentials: 'same-origin', headers: { Accept: 'text/html' } })
+        .then(function (r) { return r.ok && !/\/challenge/.test(r.url || ''); })
+        .catch(function () { return false; });
+    }
+
+    function success(n, em) {
+      var t = ok.querySelector('[data-wadv-early-ok-text]');
+      if (t) t.textContent = (t.getAttribute('data-t') || '').replace('{n}', n).replace('{email}', em);
+      show(true);
+      ok.focus();
+    }
+
+    /* never wait forever: anything slower than 15s, or that fails, counts as not sent */
+    function within(p) {
+      return Promise.race([
+        Promise.resolve(p).catch(function () { return false; }),
+        new Promise(function (r) { setTimeout(function () { r(false); }, 15000); })
+      ]);
+    }
 
     form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (busy) return;
       var n = door.value;
       var first = (nameIn.value || '').trim().replace(/\s+/g, ' ');
       var em = (email.value || '').trim();
-      if (hp && hp.value) { e.preventDefault(); return; }
-      if (!n) { e.preventDefault(); say(D.lDoor); door.focus(); return; }
-      if (!first) { e.preventDefault(); say(D.lName); nameIn.focus(); return; }
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)) { e.preventDefault(); say(D.lEmail); email.focus(); return; }
+      if (hp && hp.value) return;
+      if (!n) { say(D.lDoor); door.focus(); return; }
+      if (!first) { say(D.lName); nameIn.focus(); return; }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)) { say(D.lEmail); email.focus(); return; }
       nameIn.value = first;
-      if (tags) tags.value = (tags.getAttribute('data-base') || '') + ',' + (D.prefix || 'advent-early-door-') + n;
-      try { sessionStorage.setItem(EARLY_KEY, JSON.stringify({ n: +n, email: em, key: key })); } catch (err) {}
+      if (tags) tags.value = (tags.getAttribute('data-base') || '') + ',advent-early-door-' + n;
+      busy = true;
+      if (btn) btn.disabled = true;
       say(D.lSending);
-      /* the browser posts Shopify's customer form for real, so Shopify's own spam check can run */
+      Promise.all([within(klaviyo(first, em, n)), within(shopify())]).then(function (r) {
+        busy = false;
+        if (btn) btn.disabled = false;
+        if (r[0] || r[1]) { say(''); success(+n, em); form.reset(); }
+        else { say(D.lFail || 'Something went wrong. Please try again.'); if (btn) btn.focus(); }
+      });
     });
 
-    /* back from Shopify after a successful post: remember the door for this browser */
-    var pending = null;
-    try { pending = JSON.parse(sessionStorage.getItem(EARLY_KEY) || 'null'); } catch (err) {}
-    var justDone = false;
-    if (pending && pending.key === key && /[?&]customer_posted=true/.test(location.search)) {
+    /* back from Shopify after a successful post */
+    var saved = null;
+    try { saved = JSON.parse(sessionStorage.getItem(EARLY_KEY) || 'null'); } catch (err) {}
+    if (saved && /[?&]customer_posted=true/.test(location.search)) {
       try { sessionStorage.removeItem(EARLY_KEY); } catch (err) {}
-      store(key, { n: pending.n });
-      justDone = true;
       var t = ok.querySelector('[data-wadv-early-ok-text]');
-      if (t) t.textContent = (t.getAttribute('data-t') || '').replace('{n}', pending.n).replace('{email}', pending.email);
+      if (t) t.textContent = (t.getAttribute('data-t') || '').replace('{n}', saved.n).replace('{email}', saved.email);
       var signOk = root.querySelector('[data-wadv-signup-ok]');
       if (signOk) signOk.hidden = true;
+      setTimeout(function () { show(true); ok.focus(); }, 300);
+    } else if (dlg.hasAttribute('data-has-errors')) {
+      setTimeout(function () { show(false); }, 300);
+    } else if (location.hash === '#unlock-early') {
+      setTimeout(open, 400);
     }
-
-    var u = used();
-    if (u) {
-      markUsed(u);
-      if (onPage) api.unlock(u.n);
-    }
-    if (justDone) setTimeout(function () { show(true); ok.focus(); }, 300);
-    else if (!u && location.hash === '#unlock-early') setTimeout(open, 400);
-
-    return { used: used };
   }
 
   /* ---------------- calendar ---------------- */
@@ -178,7 +194,12 @@
       k: root.querySelector('[data-wadv-bar-k]'),
       t: root.querySelector('[data-wadv-bar-title]'),
       l: root.querySelector('[data-wadv-bar-line]'),
-      code: root.querySelector('[data-wadv-code]'),
+      code: root.querySelector('[data-wadv-codes]'),
+      c1l: root.querySelector('[data-wadv-c1-l]'),
+      c2: root.querySelector('[data-wadv-c2]'),
+      c2l: root.querySelector('[data-wadv-c2-l]'),
+      code2V: root.querySelector('[data-wadv-code2-v]'),
+      copy2: root.querySelector('[data-wadv-copy2]'),
       codeV: root.querySelector('[data-wadv-code-v]'),
       copy: root.querySelector('[data-wadv-copy]'),
       cta: root.querySelector('[data-wadv-bar-cta]'),
@@ -188,7 +209,7 @@
     var none = root.querySelector('[data-wadv-panel-none]');
     var noneText = root.querySelector('[data-wadv-none-text]');
     var dlg = root.querySelector('[data-wadv-early]');
-    var earlyApi = null;
+    if (dlg) earlyInit(dlg, root);
     if (!cards.length || !track) return;
 
     var cur = Math.max(1, Math.min(cards.length, parseInt(L.cur, 10) || 1));
@@ -225,7 +246,6 @@
       dots.forEach(function (d, i) {
         d.setAttribute('aria-current', i + 1 === sel ? 'true' : 'false');
         d.setAttribute('data-state', cards[i].dataset.state);
-        d.toggleAttribute('data-past', cards[i].hasAttribute('data-past') || cards[i].hasAttribute('data-early-open'));
       });
       if (prev) prev.disabled = sel <= 1;
       if (next) next.disabled = sel >= cards.length;
@@ -237,10 +257,9 @@
 
     function fill() {
       var c = cards[sel - 1], st = c.dataset.state;
-      var stLabel = st === 'done' ? L.lDone : st === 'locked' ? L.lLocked
-        : c.hasAttribute('data-early-open') ? L.lEarlyBadge : c.hasAttribute('data-past') ? L.lStill : L.lOpen;
+      var stLabel = st === 'open' ? L.lOpen : st === 'done' ? L.lDone : L.lLocked;
       bar.k.textContent = (L.lDoor || 'Door') + ' ' + n2(c) + ' · ' + stLabel;
-      var early = st === 'locked' && c.hasAttribute('data-early') && !!dlg && !(earlyApi && earlyApi.used());
+      var early = st === 'locked' && !!dlg;
       var lockedText = early ? L.lBarEarly || L.lBarLocked || '' : L.lBarLocked || '';
       if (st === 'locked') {
         bar.t.textContent = (L.lLockedTitle || 'Opens') + ' ' + c.dataset.opens;
@@ -249,10 +268,8 @@
         bar.t.textContent = c.dataset.title || '';
         bar.l.textContent = st === 'done' ? (c.dataset.line ? c.dataset.line + '. ' : '') + doneText(c) : c.dataset.line || '';
       }
-      var code = st === 'open' ? c.dataset.code : '';
-      bar.code.hidden = !code;
-      if (code) { bar.codeV.textContent = code; bar.copy.textContent = labels.copy; }
-      bar.cta.hidden = !(st === 'open' && c.dataset.panel);
+      if (bar.code) bar.code.hidden = true;
+      bar.cta.hidden = !c.dataset.panel;
       if (c.dataset.panel) bar.cta.setAttribute('href', '#' + c.dataset.panel);
       bar.today.hidden = sel === cur;
       if (bar.early) { bar.early.hidden = !early; bar.early.setAttribute('data-door', c.dataset.num); }
@@ -292,7 +309,8 @@
     if (prev) prev.addEventListener('click', function () { go(sel - 1); });
     if (next) next.addEventListener('click', function () { go(sel + 1); });
     bar.today.addEventListener('click', function () { go(cur, true); });
-    bar.copy.addEventListener('click', function () { copyText(bar.codeV.textContent, bar.copy, labels); });
+    if (bar.copy) bar.copy.addEventListener('click', function () { copyText(bar.codeV.textContent, bar.copy, labels); });
+    if (bar.copy2) bar.copy2.addEventListener('click', function () { copyText(bar.code2V.textContent, bar.copy2, labels); });
     each(root.querySelectorAll('[data-wadv-copy-v]'), function (b) {
       b.addEventListener('click', function () { copyText(b.getAttribute('data-wadv-copy-v'), b, labels); });
     });
@@ -347,7 +365,7 @@
           if (!html) return;
           var fresh = new DOMParser().parseFromString(html, 'text/html').querySelector('[data-wadv]');
           if (!fresh) return;
-          var count = function (el) { return el.querySelectorAll('[data-wadv-card][data-state=open]:not([data-early-open]),[data-wadv-card][data-state=done]').length; };
+          var count = function (el) { return el.querySelectorAll('[data-wadv-card][data-state=open],[data-wadv-card][data-state=done]').length; };
           if (count(fresh) > count(root)) {
             root.replaceWith(fresh);
             stop();
@@ -368,13 +386,7 @@
       });
 
       var c = cards[sel - 1], txt = '', left = 0;
-      if (c.dataset.state === 'open') {
-        /* past doors stay open for days: point at the next door to open instead, if one is coming */
-        var nxt = null;
-        for (var j = 0; j < cards.length; j++) { if (cards[j].dataset.state === 'locked' || +cards[j].dataset.start > t) { nxt = cards[j]; break; } }
-        if (nxt && +nxt.dataset.start < +c.dataset.end) { c = nxt; txt = L.lOpens; left = +nxt.dataset.start - t; }
-        else { txt = L.lEnds; left = +c.dataset.end - t; }
-      }
+      if (c.dataset.state === 'open') { txt = L.lEnds; left = +c.dataset.end - t; }
       else if (c.dataset.state === 'locked') { txt = L.lOpens; left = +c.dataset.start - t; }
       else {
         var nx = null;
@@ -392,44 +404,6 @@
 
     var timer = setInterval(function () { if (!document.hidden) tick(); }, 1000);
     function stop() { clearInterval(timer); }
-
-    /* a door the naughty elf opened early for this browser */
-    function unlock(n) {
-      var c = null;
-      cards.forEach(function (x) { if (+x.dataset.num === +n) c = x; });
-      var src = root.querySelector('[data-wadv-early-data="' + +n + '"]');
-      if (!c || !src || c.dataset.state !== 'locked') return;
-      var d = decode(src.textContent);
-      if (!d) return;
-      var holder = document.createElement('div');
-      holder.innerHTML = d.p;
-      var panel = holder.firstElementChild;
-      var sec = root.querySelector('#wadv-offer');
-      if (panel && sec) {
-        panel.hidden = true;
-        sec.insertBefore(panel, none || null);
-        each(panel.querySelectorAll('[data-wadv-copy-v]'), function (b) {
-          b.addEventListener('click', function () { copyText(b.getAttribute('data-wadv-copy-v'), b, labels); });
-        });
-        c.dataset.panel = panel.id;
-      }
-      c.dataset.state = 'open';
-      c.setAttribute('data-early-open', '');
-      c.dataset.title = d.t || '';
-      c.dataset.line = d.l || '';
-      if (d.c) c.dataset.code = d.c;
-      var tag = c.querySelector('[data-wadv-tag]');
-      if (tag) tag.textContent = L.lEarlyBadge || '';
-      var body = c.querySelector('.wadv-card__b');
-      if (body) {
-        body.innerHTML = '';
-        var bt = document.createElement('b'); bt.textContent = d.t || ''; body.appendChild(bt);
-        if (d.l) { var bl = document.createElement('span'); bl.textContent = d.l; body.appendChild(bl); }
-      }
-      c.setAttribute('aria-label', (L.lDoor || 'Door') + ' ' + n + ', ' + (L.lEarlyBadge || ''));
-    }
-
-    if (dlg) earlyApi = earlyInit(dlg, root, { unlock: unlock, go: function (n, f) { go(+n, f); fill(); } });
 
     layout();
     fill();
