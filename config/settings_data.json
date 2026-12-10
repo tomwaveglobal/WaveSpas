@@ -303,11 +303,6 @@
         "disabled": false,
         "settings": {}
       },
-      "14724428607702905366": {
-        "type": "shopify://apps/webrex-ai-seo-optimizer/blocks/webrexSeoEmbed/b26797ad-bb4d-48f5-8ef3-7c561521049c",
-        "disabled": false,
-        "settings": {}
-      },
       "8764476057892802672": {
         "type": "shopify://apps/stoq/blocks/main/4bb73be2-b7c2-4870-949f-c528145452a3",
         "disabled": false,
@@ -367,6 +362,11 @@
           "fallback_skin": "classic",
           "fallback_accent": "#0f172a"
         }
+      },
+      "14724428607702905366": {
+        "type": "shopify://apps/webrex-ai-seo-optimizer/blocks/webrexSeoEmbed/b26797ad-bb4d-48f5-8ef3-7c561521049c",
+        "disabled": true,
+        "settings": {}
       }
     }
   },
