@@ -76,14 +76,14 @@
           "settings": {
             "door": 3,
             "runs_for": 1,
-            "card_title": "Como up to 30% off",
+            "card_title": "Como over 20% off",
             "card_line": "Plus free next working day delivery",
             "code": "",
             "code_label": "",
             "code_2": "",
             "code_2_label": "",
-            "title": "Up to 30% off the Como, plus free next working day delivery",
-            "text": "<p>Our 6-person octagonal foam hot tub in <strong>Charcoal Black or Pebble White</strong>, now <strong>up to 30% off</strong>, today only. <strong>Free next working day delivery</strong> is applied automatically at checkout. No code needed.</p>",
+            "title": "Over 20% off the Como, plus free next working day delivery",
+            "text": "<p>Our 6-person octagonal foam hot tub, now <strong>over 20% off</strong> in every colour. <strong>Free next working day delivery</strong> is applied automatically at checkout. No code needed.</p>",
             "products_heading": "In this offer",
             "products": [
               "como-hot-tub"
@@ -91,7 +91,7 @@
             "variant_ids": "56280365367683,40853958557769",
             "show_prices": false,
             "discount_heading": "",
-            "discount_text": "<p>The discount applies to the Charcoal Black and Pebble White 6-person and shows at checkout.</p>",
+            "discount_text": "<p>Price already reduced. No code needed.</p>",
             "button_label": "Shop Como",
             "button_link": "shopify://products/como-hot-tub",
             "button_2_label": "",
@@ -163,14 +163,14 @@
           "settings": {
             "door": 6,
             "runs_for": 1,
-            "card_title": "Half-price bundle",
+            "card_title": "60% off bundle",
             "card_line": "Relax and Refresh",
             "code": "",
             "code_label": "",
             "code_2": "",
             "code_2_label": "",
-            "title": "Half-price Relax and Refresh bundle",
-            "text": "<p>Three drinks holders and six head rests: kit out the whole family at half price, today only.</p>",
+            "title": "The Relax and Refresh bundle, now 60% off",
+            "text": "<p>Three drinks holders and six head rests: kit out the whole family for £72 (was £180).</p>",
             "products_heading": "In this offer",
             "products": [
               "relax-and-refresh-bundle"
@@ -178,7 +178,7 @@
             "variant_ids": "",
             "show_prices": true,
             "discount_heading": "",
-            "discount_text": "<p>Taken off automatically in your basket. No code needed.</p>",
+            "discount_text": "<p>Price already reduced. No code needed.</p>",
             "button_label": "Shop the bundle",
             "button_link": "shopify://products/relax-and-refresh-bundle",
             "button_2_label": "",
