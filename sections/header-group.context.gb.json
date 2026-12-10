@@ -31,7 +31,7 @@
             "highlighted_scribble": "circle"
           }
         },
-        "announcement-2": {
+        "announcement_advent": {"type": "announcement", "disabled": false, "settings": {"icon": "none", "text": "<strong>🎄 12 Days of Wave:</strong> a new offer behind every door →", "link": "shopify://pages/advent-calendar", "text_mobile": "<strong>🎄 12 Days of Wave:</strong> a new offer behind every door →", "highlighted_text": "none"}}, "announcement-2": {
           "disabled": false,
           "settings": {
             "icon": "gift",
@@ -57,7 +57,7 @@
         }
       },
       "block_order": [
-        "announcement_iKatL",
+        "announcement_iKatL", "announcement_advent",
         "announcement-2",
         "announcement_mnCMPh",
         "announcement-1"
