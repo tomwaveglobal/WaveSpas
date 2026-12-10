@@ -35,54 +35,13 @@
 
   assign door_blocks = section.blocks | where: 'type', 'door'
   assign faq_blocks = section.blocks | where: 'type', 'faq'
-
-  comment
-    early_mode: off | page (opens on the page) | email (only collects details) | both
-  endcomment
-  assign early_mode = ss.early_mode | default: 'off'
-  assign early_on = false
-  assign early_page = false
-  if early_mode != 'off'
-    assign early_on = true
-  endif
-  if early_mode == 'page' or early_mode == 'both'
-    assign early_page = true
-  endif
-  case early_mode
-    when 'page'
-      assign early_ok_text = ss.early_ok_text_page
-      assign early_ok_button = ss.early_ok_button_page
-    when 'both'
-      assign early_ok_text = ss.early_ok_text_both
-      assign early_ok_button = ss.early_ok_button_page
-    else
-      assign early_ok_text = ss.early_ok_text
-      assign early_ok_button = ss.early_ok_button
-  endcase
-
-  comment
-    the calendar's last moment: the latest end of any door (used when past doors stay open)
-  endcomment
-  assign cal_end = start_ts
-  for i in (1..days)
-    assign runs = 1
-    for b in door_blocks
-      assign bn = b.settings.door | plus: 0
-      if bn == i
-        assign runs = b.settings.runs_for | plus: 0
-        break
-      endif
-    endfor
-    assign e = i | minus: 1 | plus: runs | times: day | plus: start_ts | minus: 1
-    if e > cal_end
-      assign cal_end = e
-    endif
-  endfor
+  assign early_on = ss.early_enable
 
   comment
     current door = the latest door whose start has passed
   endcomment
   assign cur = 1
+  assign last_end = start_ts
   for i in (1..days)
     assign ds = i | minus: 1 | times: day | plus: start_ts
     if ds <= now_ts
@@ -103,7 +62,6 @@
   assign dots_html = ''
   assign panels_html = ''
   assign options_html = ''
-  assign early_html = ''
   assign cur_panel = false
 -%}
 {%- for i in (1..days) -%}
@@ -123,8 +81,8 @@
       assign runs = blk.settings.runs_for | plus: 0
     endif
     assign d_end = runs | times: day | plus: d_start | minus: 1
-    if ss.past_open and d_end < cal_end
-      assign d_end = cal_end
+    if d_end > last_end
+      assign last_end = d_end
     endif
 
     if now_ts < d_start
@@ -133,9 +91,6 @@
     elsif now_ts <= d_end
       assign state = 'open'
       assign state_label = ss.l_open
-      if i < cur
-        assign state_label = ss.l_still_open
-      endif
     else
       assign state = 'done'
       assign state_label = ss.l_done
@@ -149,42 +104,28 @@
     assign opens = d_start | date: '%a %-d %b'
     assign opens_short = d_start | date: '%-d %b'
 
-    assign b_title = ss.empty_title
-    assign b_line = ss.empty_line
-    assign b_code = ''
-    if blk
-      assign b_title = blk.settings.card_title | default: blk.settings.title
-      assign b_line = blk.settings.card_line
-      assign b_code = blk.settings.code | strip
-    endif
-
-    comment
-      can_early: a locked door with a block that allows it; its offer is only put in the page
-      (encoded) when the early mode opens doors on the page
-    endcomment
-    assign can_early = false
-    if state == 'locked' and early_on and blk and blk.settings.allow_early
-      assign can_early = true
-    endif
-
     assign card_title = ''
     assign card_line = ''
     assign code = ''
     assign has_panel = false
-    assign make_panel = false
     if state != 'locked'
-      assign card_title = b_title
-      assign card_line = b_line
-      assign code = b_code
-      if state == 'open' and blk
-        assign has_panel = true
-        assign make_panel = true
-        if i == cur
-          assign cur_panel = true
+      if blk
+        assign card_title = blk.settings.card_title | default: blk.settings.title
+        assign card_line = blk.settings.card_line
+        assign code = blk.settings.code | strip
+        if state == 'done'
+          assign code = ''
         endif
+        if state != 'locked'
+          assign has_panel = true
+          if i == cur
+            assign cur_panel = true
+          endif
+        endif
+      else
+        assign card_title = ss.empty_title
+        assign card_line = ss.empty_line
       endif
-    elsif can_early and early_page
-      assign make_panel = true
     endif
   -%}
 
@@ -192,10 +133,9 @@
     <button type="button" class="wadv-card" data-wadv-card="{{ i }}" data-num="{{ i }}" data-state="{{ state }}"
       data-start="{{ d_start }}" data-end="{{ d_end }}" data-opens="{{ opens | escape }}"
       {%- if state != 'locked' %} data-title="{{ card_title | escape }}" data-line="{{ card_line | escape }}"{% endif -%}
-      {%- if state == 'open' and code != blank %} data-code="{{ code | escape }}"{% endif -%}
-      {%- if has_panel %} data-panel="door-{{ i }}"{% endif -%}
-      {%- if state == 'open' and i < cur %} data-past{% endif -%}
-      {%- if can_early %} data-early{% endif %}
+      {%- if state == 'open' and code != blank %} data-code="{{ code | escape }}" data-code-l="{{ blk.settings.code_label | escape }}"{% endif -%}
+      {%- if state == 'open' and blk.settings.code_2 != blank %} data-code2="{{ blk.settings.code_2 | strip | escape }}" data-code2-l="{{ blk.settings.code_2_label | escape }}"{% endif -%}
+      {%- if has_panel %} data-panel="door-{{ i }}"{% endif %}
       aria-label="{{ ss.l_door | escape }} {{ i }}, {{ state_label | escape }}{% if state == 'locked' %}, {{ ss.l_locked_title | escape }} {{ opens_short }}{% endif %}">
       {%- if blk and state != 'locked' and blk.settings.card_image != blank -%}
         <span class="wadv-card__img">{{ blk.settings.card_image | image_url: width: 600 | image_tag: loading: 'lazy', alt: '' }}</span>
@@ -205,13 +145,13 @@
       <span class="wadv-card__b">
         {%- if state == 'locked' -%}
           <b>{{ ss.l_locked_title }} {{ opens_short }}</b>
-          <span>{% if can_early %}{{ ss.l_card_early }}{% else %}{{ ss.l_card_locked }}{% endif %}</span>
+          <span>{% if early_on %}{{ ss.l_card_early }}{% else %}{{ ss.l_card_locked }}{% endif %}</span>
         {%- else -%}
           <b>{{ card_title }}</b>
           {%- if card_line != blank %}<span>{{ card_line }}</span>{% endif -%}
         {%- endif -%}
       </span>
-      {%- if state == 'open' and i == cur %}{{ bow }}{% endif -%}
+      {%- if state == 'open' %}{{ bow }}{% endif -%}
     </button>
   {%- endcapture -%}
   {%- assign cards_html = cards_html | append: card -%}
@@ -219,47 +159,74 @@
   {%- capture dot -%}<button type="button" data-wadv-dot="{{ i }}" data-state="{{ state }}" aria-label="{{ ss.l_door | escape }} {{ i }}">{{ i }}</button>{%- endcapture -%}
   {%- assign dots_html = dots_html | append: dot -%}
 
-  {%- if can_early -%}
+  {%- if state == 'locked' -%}
     {%- capture opt -%}<option value="{{ i }}">{{ ss.l_door }} {{ i }} · {{ opens }}</option>{%- endcapture -%}
     {%- assign options_html = options_html | append: opt -%}
   {%- endif -%}
 
-  {%- if make_panel -%}
+  {%- if has_panel -%}
     {%- liquid
       assign bs = blk.settings
-      assign badge = ss.l_open
-      if state == 'locked'
-        assign badge = ss.l_early_badge
-      elsif i < cur
-        assign badge = ss.l_still_open
-      endif
       assign t_start = d_start | date: ss.date_format
       assign t_end = d_end | date: ss.date_format
       assign dates = ss.dates_text | replace: '{start}', t_start | replace: '{end}', t_end | replace: '{tz}', tz
     -%}
     {%- capture panel -%}
-      <article class="wadv-panel" id="door-{{ i }}" data-wadv-panel="{{ i }}" aria-labelledby="wadv-ph-{{ section.id }}-{{ i }}"{% unless i == cur and state == 'open' %} hidden{% endunless %}{% if state == 'open' %} {{ blk.shopify_attributes }}{% endif %}>
+      <article class="wadv-panel{% if state == 'done' %} is-ended{% endif %}" id="door-{{ i }}" data-wadv-panel="{{ i }}" aria-labelledby="wadv-ph-{{ section.id }}-{{ i }}"{% unless i == cur %} hidden{% endunless %} {{ blk.shopify_attributes }}>
         <div class="wadv-panel__h">
           <div>
-            <p class="wadv-tagline"><span class="wadv-eyebrow">{{ ss.l_door }} {{ i }}</span><span class="wadv-badge" data-wadv-pstate>{{ badge }}</span></p>
-            <h2 class="wadv-h2" id="wadv-ph-{{ section.id }}-{{ i }}">{{ bs.title | default: b_title }}</h2>
+            <p class="wadv-tagline"><span class="wadv-eyebrow">{{ ss.l_door }} {{ i }}</span><span class="wadv-badge" data-wadv-pstate>{% if state == 'done' %}{{ ss.l_done }}{% else %}{{ ss.l_open }}{% endif %}</span></p>
+            <h2 class="wadv-h2" id="wadv-ph-{{ section.id }}-{{ i }}">{{ bs.title | default: card_title }}</h2>
             {%- if ss.dates_text != blank %}<p class="wadv-dates">{{ dates }}</p>{% endif -%}
           </div>
           {%- if ss.show_panel_countdown -%}
             <p class="wadv-pcd" data-wadv-live-only><span>{{ ss.l_panel_ends }}</span> <b data-wadv-cdto="{{ d_end }}">--:--:--</b></p>
           {%- endif -%}
         </div>
-        <p class="wadv-ended-note" data-wadv-ended-note hidden>{{ ss.l_bar_done }}</p>
+        <p class="wadv-ended-note" data-wadv-ended-note{% unless state == 'done' %} hidden{% endunless %}>{{ ss.l_bar_done }}</p>
         <div class="wadv-offer{% if bs.image != blank %} has-img{% endif %}">
           {%- if bs.image != blank -%}
             <div class="wadv-offer__img">{{ bs.image | image_url: width: 1000 | image_tag: loading: 'lazy', widths: '440, 700, 1000', sizes: '(min-width: 760px) 440px, 100vw' }}</div>
           {%- endif -%}
           <div class="wadv-offer__t">
             {%- if bs.text != blank %}<div class="wadv-rte wadv-lede">{{ bs.text }}</div>{% endif -%}
+            {%- if state == 'open' -%}{%- if code != blank or bs.code_2 != blank -%}
+              <div class="wadv-codes" data-wadv-live-only>
+                {%- if code != blank -%}<div class="wadv-code-row">{%- if bs.code_label != blank %}<span class="wadv-code-l">{{ bs.code_label }}</span>{% endif -%}<div class="wadv-code"><b>{{ code }}</b><button type="button" data-wadv-copy-v="{{ code | escape }}">{{ ss.l_copy }}</button></div></div>{%- endif -%}
+                {%- if bs.code_2 != blank -%}{%- assign code2 = bs.code_2 | strip -%}<div class="wadv-code-row">{%- if bs.code_2_label != blank %}<span class="wadv-code-l">{{ bs.code_2_label }}</span>{% endif -%}<div class="wadv-code"><b>{{ code2 }}</b><button type="button" data-wadv-copy-v="{{ code2 | escape }}">{{ ss.l_copy }}</button></div></div>{%- endif -%}
+              </div>
+            {%- endif -%}{%- endif -%}
             {%- if bs.products != blank -%}
               {%- if bs.products_heading != blank %}<h3 class="wadv-h3">{{ bs.products_heading }}</h3>{% endif -%}
               <ul class="wadv-pics" role="list">
+                {%- assign vid_list = bs.variant_ids | remove: ' ' | split: ',' -%}
                 {%- for p in bs.products -%}
+                  {%- assign shown_v = false -%}
+                  {%- if bs.variant_ids != blank -%}
+                    {%- for want in vid_list -%}
+                      {%- for v in p.variants -%}
+                        {%- assign vid_s = v.id | append: '' -%}
+                        {%- if vid_s == want -%}
+                          {%- assign shown_v = true -%}
+                          {%- assign v_img = v.featured_media | default: p.featured_media -%}
+                          {%- assign v_size = '' -%}
+                          {%- assign v_rest = '' -%}
+                          {%- for o in v.options -%}
+                            {%- if o contains 'Person' -%}{%- assign v_size = o | split: ' |' | first -%}{%- elsif o != 'Standard' and o != 'Default Title' -%}{%- assign v_rest = v_rest | append: ', ' | append: o -%}{%- endif -%}
+                          {%- endfor -%}
+                          {%- if v_size == '' -%}{%- assign v_label = v_rest | remove_first: ', ' -%}{%- else -%}{%- assign v_label = v_size | append: v_rest -%}{%- endif -%}
+                          <li>
+                            <a href="{{ v.url }}">
+                              <span class="wadv-pic">{%- if v_img -%}{{ v_img | image_url: width: 400 | image_tag: loading: 'lazy', widths: '200, 300, 400', sizes: '160px', alt: v_label }}{%- endif -%}</span>
+                              <span class="wadv-pic-n">{{ p.title | split: ' |' | first }}: {{ v_label }}</span>
+                              {%- if bs.show_prices %}<span class="wadv-pic-p">{{ v.price | money }}</span>{% endif -%}
+                            </a>
+                          </li>
+                        {%- endif -%}
+                      {%- endfor -%}
+                    {%- endfor -%}
+                  {%- endif -%}
+                  {%- unless shown_v -%}
                   <li>
                     <a href="{{ p.url }}">
                       <span class="wadv-pic">{%- if p.featured_media -%}{{ p.featured_media | image_url: width: 400 | image_tag: loading: 'lazy', widths: '200, 300, 400', sizes: '160px', alt: p.title }}{%- endif -%}</span>
@@ -267,18 +234,16 @@
                       {%- if bs.show_prices %}<span class="wadv-pic-p">{{ p.price | money }}</span>{% endif -%}
                     </a>
                   </li>
+                  {%- endunless -%}
                 {%- endfor -%}
               </ul>
             {%- endif -%}
-            {%- if bs.discount_heading != blank or bs.discount_text != blank -%}
+            {%- if state == 'open' and bs.discount_heading != blank or state == 'open' and bs.discount_text != blank -%}<div class="wadv-discount" data-wadv-live-only>
               {%- if bs.discount_heading != blank %}<h3 class="wadv-h3">{{ bs.discount_heading }}</h3>{% endif -%}
               {%- if bs.discount_text != blank %}<div class="wadv-rte">{{ bs.discount_text }}</div>{% endif -%}
-            {%- endif -%}
-            {%- if b_code != blank or bs.button_label != blank or bs.button_2_label != blank -%}
+            </div>{%- endif -%}
+            {%- if code != blank or bs.button_label != blank or bs.button_2_label != blank -%}
               <div class="wadv-actions" data-wadv-live-only>
-                {%- if b_code != blank -%}
-                  <div class="wadv-code"><b>{{ b_code }}</b><button type="button" data-wadv-copy-v="{{ b_code | escape }}">{{ ss.l_copy }}</button></div>
-                {%- endif -%}
                 {%- if bs.button_label != blank -%}
                   <a class="button button--primary" href="{{ bs.button_link | default: '#' }}"><span class="btn-fill" data-fill></span><span class="btn-text">{{ bs.button_label }}{{ arrow }}</span></a>
                 {%- endif -%}
@@ -297,14 +262,7 @@
         {%- endif -%}
       </article>
     {%- endcapture -%}
-    {%- if state == 'locked' -%}
-      {%- comment -%} A future door's offer travels encoded and is only shown once this visitor opens it early. {%- endcomment -%}
-      {%- capture early_json -%}{"t":{{ b_title | json }},"l":{{ b_line | json }},"c":{{ b_code | json }},"p":{{ panel | json }}}{%- endcapture -%}
-      {%- capture early_tag -%}<script type="text/plain" data-wadv-early-data="{{ i }}">{{ early_json | base64_encode }}</script>{%- endcapture -%}
-      {%- assign early_html = early_html | append: early_tag -%}
-    {%- else -%}
-      {%- assign panels_html = panels_html | append: panel -%}
-    {%- endif -%}
+    {%- assign panels_html = panels_html | append: panel -%}
   {%- endif -%}
 {%- endfor -%}
 
@@ -317,7 +275,6 @@
   data-l-bar-done="{{ ss.l_bar_done | escape }}" data-l-bar-closed="{{ ss.l_bar_closed | escape }}"
   data-l-bar-locked="{{ ss.l_bar_locked | escape }}" data-l-bar-early="{{ ss.l_bar_early | escape }}"
   data-l-copy="{{ ss.l_copy | escape }}" data-l-copied="{{ ss.l_copied | escape }}"
-  data-l-still="{{ ss.l_still_open | escape }}" data-l-early-badge="{{ ss.l_early_badge | escape }}"
   style="{{ hero_style }}">
 
   {%- if request.design_mode -%}
@@ -357,7 +314,6 @@
 
       {%- if early_on and options_html != blank -%}
         <div class="wadv-naughty">
-          <p class="wadv-early-used" data-wadv-early-used hidden data-t="{{ ss.early_used_text | escape }}"></p>
           <button type="button" class="wadv-naughty__btn" data-wadv-early-open>
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12v9H4v-9M2 7h20v5H2zM12 21V7M12 7H7.5a2.5 2.5 0 1 1 0-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 1 0 0-5C13 2 12 7 12 7z"/></svg>
             {{ ss.early_button }}
@@ -371,9 +327,8 @@
           <b data-wadv-bar-title>&nbsp;</b>
           <span data-wadv-bar-line></span>
         </div>
-        <div class="wadv-code" data-wadv-code hidden><b data-wadv-code-v></b><button type="button" data-wadv-copy>{{ ss.l_copy }}</button></div>
         <a class="button button--primary" href="#door-{{ cur }}" data-wadv-bar-cta hidden><span class="btn-fill" data-fill></span><span class="btn-text">{{ ss.l_see_offer }}{{ arrow }}</span></a>
-        {%- if early_on and options_html != blank -%}
+        {%- if early_on -%}
           <button type="button" class="button button--primary" data-wadv-early-open hidden><span class="btn-fill" data-fill></span><span class="btn-text">{{ ss.l_unlock }}{{ arrow }}</span></button>
         {%- endif -%}
         <button type="button" class="button button--secondary" data-wadv-today hidden><span class="btn-fill" data-fill></span><span class="btn-text">{{ ss.l_back_today }}</span></button>
@@ -382,11 +337,9 @@
     </div>
   </section>
 
-  {{ early_html }}
-  {%- if early_on and options_html != blank -%}
+  {%- if early_on -%}
     <dialog class="wadv-dlg" data-wadv-early aria-labelledby="wadv-eh-{{ section.id }}"
-      data-mode="{{ early_mode }}" data-key="wadv-early:{{ section.id }}:{{ ss.start_date | strip | handleize }}" data-prefix="{{ ss.early_door_tag | strip | escape }}"
-      data-l-sending="{{ ss.early_sending | escape }}" data-l-name="{{ ss.early_err_name | escape }}" data-l-email="{{ ss.early_err_email | escape }}" data-l-door="{{ ss.early_err_door | escape }}">
+      data-l-sending="{{ ss.early_sending | escape }}" data-l-name="{{ ss.early_err_name | escape }}" data-l-email="{{ ss.early_err_email | escape }}" data-l-door="{{ ss.early_err_door | escape }}" data-l-fail="{{ ss.early_err_send | escape }}" data-k-co="{{ ss.early_klaviyo_company | strip | escape }}" data-k-list="{{ ss.early_klaviyo_list | strip | escape }}">
       <div class="wadv-dlg__in">
         {%- if ss.snow_dialog %}{% render 'wave-advent-snow', count: 30, height: '800px' %}{% endif -%}
         <button type="button" class="wadv-dlg__x" data-wadv-early-close aria-label="{{ ss.l_close | escape }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
@@ -394,7 +347,7 @@
           {%- if ss.early_eyebrow != blank %}<p class="wadv-eyebrow">{{ ss.early_eyebrow }}</p>{% endif -%}
           <h2 class="wadv-h2" id="wadv-eh-{{ section.id }}">{{ ss.early_heading }}</h2>
           {%- if ss.early_text != blank %}<div class="wadv-dlg__p">{{ ss.early_text }}</div>{% endif -%}
-          {%- form 'customer', id: 'wadv-early-form', class: 'wadv-dlg__f' -%}
+          <form id="wadv-early-form" class="wadv-dlg__f" action="javascript:void(0)" method="post" novalidate data-wadv-nosubmit data-shop-action="{{ routes.root_url | append: '/contact' | replace: '//', '/' }}">
             <input type="hidden" name="contact[tags]" value="{{ ss.early_tags | escape }}" data-base="{{ ss.early_tags | escape }}" data-wadv-early-tags>
             <label class="wadv-dlg__l" for="wadv-ed-{{ section.id }}">{{ ss.l_door }}</label>
             <select id="wadv-ed-{{ section.id }}" data-wadv-early-door required>
@@ -412,19 +365,20 @@
               </div>
             </div>
             <div class="wadv-hp" aria-hidden="true"><label>Website <input type="text" tabindex="-1" autocomplete="off" data-wadv-early-hp></label></div>
-            <button type="submit" class="button button--primary"><span class="btn-fill" data-fill></span><span class="btn-text">{{ ss.early_submit }}{{ arrow }}</span></button>
+            <button type="submit" class="button button--primary wadv-dlg__go" style="--color-button-gradient: none; --color-button-background: {{ ss.accent_color | color_extract: 'red' }} {{ ss.accent_color | color_extract: 'green' }} {{ ss.accent_color | color_extract: 'blue' }}; --color-button-border: {{ ss.accent_color | color_extract: 'red' }} {{ ss.accent_color | color_extract: 'green' }} {{ ss.accent_color | color_extract: 'blue' }}; --color-button-text: {{ ss.accent_text_color | color_extract: 'red' }} {{ ss.accent_text_color | color_extract: 'green' }} {{ ss.accent_text_color | color_extract: 'blue' }};"><span class="btn-fill" data-fill></span><span class="btn-text">{{ ss.early_submit }}{{ arrow }}</span></button>
             <p class="wadv-dlg__msg" role="alert" data-wadv-early-msg></p>
             {%- if ss.early_small != blank %}<div class="wadv-dlg__s">{{ ss.early_small }}</div>{% endif -%}
-          {%- endform -%}
+          </form>
         </div>
         <div class="wadv-dlg__b wadv-dlg__ok" data-wadv-early-ok hidden tabindex="-1">
           {%- if ss.early_eyebrow != blank %}<p class="wadv-eyebrow">{{ ss.early_eyebrow }}</p>{% endif -%}
           <h2 class="wadv-h2">{{ ss.early_ok_heading }}</h2>
-          <p class="wadv-dlg__p" data-wadv-early-ok-text data-t="{{ early_ok_text | escape }}"></p>
-          <button type="button" class="button button--primary" data-wadv-early-close data-wadv-early-see><span class="btn-fill" data-fill></span><span class="btn-text">{{ early_ok_button }}</span></button>
+          <p class="wadv-dlg__p" data-wadv-early-ok-text data-t="{{ ss.early_ok_text | escape }}"></p>
+          <button type="button" class="button button--primary" data-wadv-early-close><span class="btn-fill" data-fill></span><span class="btn-text">{{ ss.early_ok_button }}</span></button>
         </div>
       </div>
     </dialog>
+    <script>/* backup: the naughty elf form never leaves the page, even if wave-advent.js fails to load */document.querySelectorAll("form[data-wadv-nosubmit]").forEach(function(f){f.addEventListener("submit",function(e){e.preventDefault();},true);});</script>
   {%- endif -%}
 
   <div class="wadv-body">
@@ -584,7 +538,6 @@
     { "type": "text", "id": "start_date", "label": "First door opens on", "default": "2026-12-01", "info": "Year-month-day, e.g. 2026-12-01. Times use the store's time zone (Settings > General)." },
     { "type": "text", "id": "open_time", "label": "Doors open at", "default": "00:00", "info": "24-hour time, e.g. 00:00 or 09:00." },
     { "type": "range", "id": "days", "label": "Number of doors", "min": 1, "max": 50, "step": 1, "default": 24, "info": "One door a day from the start date. Add a Door block for each door's offer." },
-    { "type": "checkbox", "id": "past_open", "label": "Past doors stay open", "default": true, "info": "Each door's offer stays open from its day until the calendar ends, so shoppers can go back and order from earlier days. Off: each door closes when its own run ends." },
     { "type": "text", "id": "time_label", "label": "Time zone name", "default": "UK time", "info": "Shown in each offer's dates." },
     { "type": "text", "id": "preview_date", "label": "Preview as date (editor only)", "info": "Test the calendar on any day, e.g. 2026-12-07 10:00. Only works in the theme editor; shoppers always see the real date. Leave empty when done." },
 
@@ -617,43 +570,29 @@
     { "type": "text", "id": "empty_title", "label": "Door with no offer: title", "default": "More treats inside" },
     { "type": "text", "id": "empty_line", "label": "Door with no offer: line", "default": "Check back tomorrow" },
 
-    { "type": "header", "content": "Open a door early (naughty elf)" },
-    { "type": "paragraph", "content": "Shoppers pick a locked door and give their first name and email. They become Shopify customers (subscribed to emails) with the customer tags below plus the door tag + door number, e.g. advent-early-door-8. One door per browser." },
-    {
-      "type": "select",
-      "id": "early_mode",
-      "label": "When someone opens a door early",
-      "options": [
-        { "value": "off", "label": "Off" },
-        { "value": "page", "label": "Show it on the page" },
-        { "value": "email", "label": "Email it to them" },
-        { "value": "both", "label": "Both: on the page and by email" }
-      ],
-      "default": "both",
-      "info": "Email needs a Shopify Flow or Klaviyo flow that sends the door's offer when the door tag is added. On the page: a future door's offer is in the page, encoded, so its code must be one you're happy to have used early."
-    },
-    { "type": "text", "id": "early_door_tag", "label": "Door tag", "default": "advent-early-door-", "info": "The door number is added on the end. Change it for each campaign, e.g. summer-early-door-." },
-    { "type": "text", "id": "early_tags", "label": "Customer tags", "default": "newsletter,advent-calendar,advent-early" },
-    { "type": "text", "id": "early_button", "label": "Button under the doors", "default": "Feeling naughty? Let the elf open a door early" },
-    { "type": "text", "id": "early_eyebrow", "label": "Pop-up small heading", "default": "The naughty elf" },
-    { "type": "text", "id": "early_heading", "label": "Pop-up heading", "default": "Sneak a peek behind a door" },
-    { "type": "richtext", "id": "early_text", "label": "Pop-up text", "default": "<p>Our naughty elf will open one locked door for you right now, before everyone else. Pick a door and tell the elf who you are. One door per person, so choose wisely.</p>" },
+    { "type": "header", "content": "Open a door early" },
+    { "type": "paragraph", "content": "Visitors pick a locked door and leave their name and email. They're added as Shopify customers (subscribed to emails) with the tags below plus advent-early-door-N. Send them that door's code with Shopify Flow or your email app." },
+    { "type": "checkbox", "id": "early_enable", "label": "Turn on open a door early", "default": false },
+    { "type": "text", "id": "early_button", "label": "Button under the doors", "default": "Feeling naughty? Open a door early" },
+    { "type": "text", "id": "early_eyebrow", "label": "Pop-up small heading", "default": "The Naughty List" },
+    { "type": "text", "id": "early_heading", "label": "Pop-up heading", "default": "Open a door early" },
+    { "type": "richtext", "id": "early_text", "label": "Pop-up text", "default": "<p>Pick one locked door and we'll email you its offer, so you can use it before everyone else. One door per person.</p>" },
     { "type": "text", "id": "early_choose", "label": "Door picker placeholder", "default": "Choose a door" },
     { "type": "text", "id": "early_name_label", "label": "Name label", "default": "First name" },
     { "type": "text", "id": "early_email_label", "label": "Email label", "default": "Email address" },
-    { "type": "text", "id": "early_submit", "label": "Submit button", "default": "Open my door" },
-    { "type": "richtext", "id": "early_small", "label": "Small print", "default": "<p>By opening a door you agree to get Wave Spas emails. Unsubscribe anytime. <a href=\"/policies/privacy-policy\">Privacy policy</a></p>" },
-    { "type": "text", "id": "early_sending", "label": "Sending message", "default": "The elf is picking the lock…" },
+    { "type": "text", "id": "early_submit", "label": "Submit button", "default": "Unlock my door" },
+    { "type": "richtext", "id": "early_small", "label": "Small print", "default": "<p>By unlocking a door you agree to get Wave Spas emails. Unsubscribe anytime. <a href=\"/policies/privacy-policy\">Privacy policy</a></p>" },
+    { "type": "text", "id": "early_tags", "label": "Customer tags", "default": "newsletter,advent-calendar,advent-early" },
+    { "type": "text", "id": "early_klaviyo_company", "label": "Klaviyo public API key (site ID)", "default": "W3h873" },
+    { "type": "text", "id": "early_klaviyo_list", "label": "Klaviyo list ID", "default": "Sn8ydm", "info": "Use a single opt-in list so people get the door email straight away, with no confirm email." },
+    { "type": "text", "id": "early_sending", "label": "Sending message", "default": "Unlocking your door…" },
     { "type": "text", "id": "early_err_door", "label": "Error: no door", "default": "Please choose a door." },
     { "type": "text", "id": "early_err_name", "label": "Error: no name", "default": "Please enter your first name." },
     { "type": "text", "id": "early_err_email", "label": "Error: bad email", "default": "Please enter a valid email address." },
-    { "type": "text", "id": "early_ok_heading", "label": "Success heading", "default": "The elf did it!" },
-    { "type": "text", "id": "early_ok_text_page", "label": "Success text: on the page", "default": "Door {n} is open, just for you. Your offer is waiting below.", "info": "{n} is the door and {email} the address." },
-    { "type": "text", "id": "early_ok_text", "label": "Success text: email", "default": "Door {n} is open, just for you. We'll email its offer to {email} shortly." },
-    { "type": "text", "id": "early_ok_text_both", "label": "Success text: both", "default": "Door {n} is open, just for you. Your offer is below, and we'll email it to {email} too." },
-    { "type": "text", "id": "early_ok_button_page", "label": "Success button: on the page", "default": "Show me my door" },
-    { "type": "text", "id": "early_ok_button", "label": "Success button: email", "default": "Back to the calendar" },
-    { "type": "text", "id": "early_used_text", "label": "Already used", "default": "The elf has opened door {n} for you. The rest open on their day.", "info": "Shown instead of the button once this browser has opened a door early." },
+    { "type": "text", "id": "early_err_send", "label": "Error: could not send", "default": "Oops! The elf tripped and your door didn't open. Your details weren't sent, so please try again." },
+    { "type": "text", "id": "early_ok_heading", "label": "Success heading", "default": "The naughty elf has been busy" },
+    { "type": "text", "id": "early_ok_text", "label": "Success text", "default": "The naughty elf has sent something to your inbox. Check {email} for the offer behind door {n}.", "info": "{n} is the door and {email} the address." },
+    { "type": "text", "id": "early_ok_button", "label": "Success button", "default": "Back to the calendar" },
 
     { "type": "header", "content": "FAQ" },
     { "type": "text", "id": "faq_eyebrow", "label": "FAQ small heading", "default": "Good to know" },
@@ -665,11 +604,9 @@
     { "type": "text", "id": "l_open", "label": "Open now", "default": "Open now" },
     { "type": "text", "id": "l_done", "label": "Ended", "default": "Ended" },
     { "type": "text", "id": "l_locked", "label": "Coming soon", "default": "Coming soon" },
-    { "type": "text", "id": "l_still_open", "label": "Still open (past doors)", "default": "Still open" },
-    { "type": "text", "id": "l_early_badge", "label": "Opened early", "default": "Opened early" },
     { "type": "text", "id": "l_locked_title", "label": "Opens", "default": "Opens" },
     { "type": "text", "id": "l_card_locked", "label": "Locked door line", "default": "Behind this door soon" },
-    { "type": "text", "id": "l_card_early", "label": "Locked door line (open early on)", "default": "Or let the elf open it" },
+    { "type": "text", "id": "l_card_early", "label": "Locked door line (open early on)", "default": "Or unlock it early" },
     { "type": "text", "id": "l_cd_opens", "label": "Countdown: opens", "default": "Door {n} opens in" },
     { "type": "text", "id": "l_cd_ends", "label": "Countdown: ends", "default": "Door {n} ends in" },
     { "type": "text", "id": "l_cd_over", "label": "Calendar over", "default": "The calendar has ended. Thank you for joining in." },
@@ -678,9 +615,9 @@
     { "type": "text", "id": "l_bar_done", "label": "Offer ended", "default": "This offer has ended." },
     { "type": "text", "id": "l_bar_closed", "label": "Door closed", "default": "This door has closed. Open today's door to see what's on." },
     { "type": "text", "id": "l_bar_locked", "label": "Door locked", "default": "This door is still locked. Come back on the day." },
-    { "type": "text", "id": "l_bar_early", "label": "Door locked (open early on)", "default": "Still locked. Can't wait? Our naughty elf can open it for you." },
+    { "type": "text", "id": "l_bar_early", "label": "Door locked (open early on)", "default": "This door is still locked. Can't wait? Open it early." },
     { "type": "text", "id": "l_see_offer", "label": "See the offer", "default": "See the offer" },
-    { "type": "text", "id": "l_unlock", "label": "Open it early", "default": "Let the elf open it" },
+    { "type": "text", "id": "l_unlock", "label": "Unlock it early", "default": "Unlock it early" },
     { "type": "text", "id": "l_back_today", "label": "Back to today", "default": "Back to today's door" },
     { "type": "text", "id": "l_copy", "label": "Copy", "default": "Copy" },
     { "type": "text", "id": "l_copied", "label": "Copied", "default": "Copied" },
@@ -696,19 +633,22 @@
       "name": "Door",
       "settings": [
         { "type": "range", "id": "door", "label": "Door number", "min": 1, "max": 50, "step": 1, "default": 1 },
-        { "type": "range", "id": "runs_for", "label": "Offer runs for", "min": 1, "max": 31, "step": 1, "unit": "d", "default": 1, "info": "Days from the door's opening time. With \"Past doors stay open\" on, the offer stays open until the calendar ends anyway." },
-        { "type": "checkbox", "id": "allow_early", "label": "Can be opened early", "default": true, "info": "Lets the naughty elf open this door before its day, when \"open a door early\" is on." },
+        { "type": "range", "id": "runs_for", "label": "Offer runs for", "min": 1, "max": 31, "step": 1, "unit": "d", "default": 1, "info": "Days from the door's opening time." },
         { "type": "header", "content": "Door card" },
         { "type": "text", "id": "card_title", "label": "Card title", "default": "Free filter set", "info": "Short, e.g. \"Extra 10% off\". Hidden until the door opens." },
         { "type": "text", "id": "card_line", "label": "Card line", "default": "With any hot tub" },
         { "type": "image_picker", "id": "card_image", "label": "Card background image" },
-        { "type": "text", "id": "code", "label": "Discount code", "info": "Optional. Shown with a Copy button while the door is open." },
+        { "type": "text", "id": "code", "label": "Discount code", "info": "Optional. Shown with a Copy button while the door is open, and hidden once the door ends. Keep codes out of the offer text and terms, which stay visible after the door ends." },
+        { "type": "text", "id": "code_label", "label": "Discount code label", "info": "Optional, e.g. Extra £30 off." },
+        { "type": "text", "id": "code_2", "label": "Second discount code", "info": "Optional. Shown under the first code while the door is open, hidden once it ends." },
+        { "type": "text", "id": "code_2_label", "label": "Second code label", "info": "Optional, e.g. Free next day delivery." },
         { "type": "header", "content": "Offer" },
         { "type": "text", "id": "title", "label": "Offer title", "default": "Free filter set with any hot tub" },
         { "type": "richtext", "id": "text", "label": "Offer text", "default": "<p>Buy any Wave hot tub today and we'll add a spare filter set free.</p>" },
         { "type": "image_picker", "id": "image", "label": "Offer image" },
         { "type": "text", "id": "products_heading", "label": "Products heading", "default": "Included in this offer" },
         { "type": "product_list", "id": "products", "label": "Products", "limit": 8 },
+        { "type": "text", "id": "variant_ids", "label": "Show only these variants", "info": "Optional. Comma-separated variant IDs. For those products, shows each variant with its own photo, price and link instead of the main photo." },
         { "type": "checkbox", "id": "show_prices", "label": "Show product prices", "default": false },
         { "type": "text", "id": "discount_heading", "label": "Discount heading", "default": "Your discount" },
         { "type": "richtext", "id": "discount_text", "label": "Discount text", "default": "<p>Taken off automatically in your basket. No code needed.</p>" },
