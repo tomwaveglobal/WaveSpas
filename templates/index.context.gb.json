@@ -14,8 +14,28 @@
   "parent": "index.json",
   "sections": {
     "slideshow_aYCGKX": {
-      "settings": {},
+      "settings": {
+        "color_button_background": "#f59e0b"
+      },
       "blocks": {
+        "image_9rd3Vt": {
+          "disabled": false,
+          "settings": {
+            "image": "shopify://shop_images/Desktop_slide_1920x720_1x_1.png",
+            "image_tablet": null,
+            "image_mobile": "shopify://shop_images/Mobile_slide_1080x1350_1x_2.png",
+            "heading": "The 12 Days of <span style=\"color: #f59e0b;\">Wave</span>",
+            "heading_size": "title-lg tracking-heading",
+            "secondary_heading": "Hot tub deals, accessory offers and something hot and steamy. A new door every day!",
+            "secondary_heading_size": "title-xxs",
+            "secondary_heading_weight": "font-normal",
+            "button_position": "below",
+            "button_label": "Open Today's Door",
+            "button_link": "https://wavespas.com/pages/advent-calendar",
+            "button_style": "primary",
+            "button_icon": true
+          }
+        },
         "image_YL8tbf": {
           "type": "image",
           "disabled": false,
@@ -23,11 +43,11 @@
             "image": "shopify://shop_images/Carousel_Home_page_14.jpg",
             "image_tablet": "shopify://shop_images/Tablet_8.jpg",
             "image_mobile": "shopify://shop_images/Mobile_9.jpg",
-            "header-f5ee5d868d901b9296f607e62c26d9fe": null,
-            "heading": "Christmas Sale",
+            "header-ec84cc653dcbd1ef0f1f821e81a69613": null,
+            "heading": "Christmas Sale <br> Up to 30% OFF Spas.",
             "heading_size": "title-md",
             "heading_tag": "h1",
-            "secondary_heading": "Give the gift of relaxation with up to 30% OFF spas. Make more time for special moments together.",
+            "secondary_heading": "Give the gift of relaxation this season. Discover the perfect hot tub for slow evenings, special moments and year-round enjoyment.",
             "secondary_heading_size": "title-xxs",
             "secondary_heading_weight": "font-normal",
             "button_position": "below",
@@ -36,23 +56,6 @@
             "button_style": "primary",
             "button_external": false,
             "button_icon": false
-          }
-        },
-        "image_9rd3Vt": {
-          "disabled": true,
-          "settings": {
-            "image": "shopify://shop_images/US_Seasonal-transition-2_f51373ad-ce36-48d6-b7cb-bf03603ac57d.jpg",
-            "image_tablet": "shopify://shop_images/US_Seasonal-transition-22_f9931515-33ce-403e-ac88-bbd4e37c6f30.jpg",
-            "image_mobile": "shopify://shop_images/US_Seasonal-transition-222_1c158cad-1812-4556-879a-69f9bc67cc35.jpg",
-            "heading": "Bring the spa experience home.",
-            "heading_size": "title-lg tracking-heading",
-            "secondary_heading": "A little warmth goes a long way. Your perfect end to the day starts here.",
-            "secondary_heading_size": "title-xxs",
-            "secondary_heading_weight": "font-normal",
-            "button_position": "below",
-            "button_label": "Explore The Range",
-            "button_link": "https://wavespas.com/collections/hot-tub-full-range",
-            "button_style": "secondary"
           }
         },
         "image_EUEdiE": {
@@ -90,8 +93,8 @@
         }
       },
       "block_order": [
-        "image_YL8tbf",
         "image_9rd3Vt",
+        "image_YL8tbf",
         "image_EUEdiE",
         "image_JUM7dH",
         "image_rmPQY4"
