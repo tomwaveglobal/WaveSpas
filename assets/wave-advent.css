@@ -191,12 +191,6 @@
 .wadv-card[data-state='open'] .wadv-card__num { font-weight: 800; }
 .wadv-card[data-state='open'] .wadv-card__img { opacity: 0.18; mix-blend-mode: multiply; }
 .wadv-card:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
-/* earlier doors that are still open: dark card, amber number and edge, so today's door stays the bright one */
-.wadv-card[data-state='open'][data-past], .wadv-card[data-state='open'][data-early-open] { background: var(--wadv-card); color: var(--wadv-mute); box-shadow: inset 0 0 0 1.5px var(--wadv-accent); }
-.wadv-card[data-state='open'][data-past] .wadv-card__num, .wadv-card[data-state='open'][data-early-open] .wadv-card__num { color: var(--wadv-accent); }
-.wadv-card[data-state='open'][data-past] .wadv-card__b b, .wadv-card[data-state='open'][data-early-open] .wadv-card__b b { color: var(--wadv-text); }
-.wadv-card[data-state='open'][data-past] .wadv-card__top [data-wadv-tag], .wadv-card[data-state='open'][data-early-open] .wadv-card__top [data-wadv-tag] { color: var(--wadv-accent); }
-.wadv-card[data-state='open'][data-past] .wadv-card__img, .wadv-card[data-state='open'][data-early-open] .wadv-card__img { mix-blend-mode: normal; opacity: 0.32; }
 
 /* 3D carousel once JS runs */
 .wadv.is-js .wadv-track {
@@ -261,13 +255,11 @@
 }
 .wadv-dots button[data-state='done'] { color: var(--wadv-mute); }
 .wadv-dots button[data-state='open'] { background: var(--wadv-accent); color: var(--wadv-on-accent); box-shadow: none; }
-.wadv-dots button[data-state='open'][data-past] { background: none; color: var(--wadv-accent); box-shadow: inset 0 0 0 1.5px var(--wadv-accent); }
 .wadv-dots button[aria-current='true'] { background: #fff; color: #000; box-shadow: none; }
 .wadv-dots button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
 
 /* Early-unlock button */
-.wadv-naughty { display: flex; flex-direction: column; align-items: center; gap: 10px; padding-top: 22px; }
-.wadv-early-used { margin: 0; padding: 10px 18px; border-radius: 999px; border: 1.5px dashed var(--wadv-accent); color: var(--wadv-accent); font-size: 14px; font-weight: 600; text-align: center; }
+.wadv-naughty { display: flex; justify-content: center; padding-top: 22px; }
 .wadv-naughty__btn {
   min-height: 52px;
   padding: 0 24px !important;
@@ -562,3 +554,20 @@ html.wadv-locked { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) {
   .wadv.is-js .wadv-card { transition: none; }
 }
+
+/* Open-a-door-early submit button in the accent colour */
+.wadv-dlg .wadv-dlg__go { --color-button-gradient: none; background: var(--wadv-accent, #f59e0b); border-color: var(--wadv-accent, #f59e0b); color: var(--wadv-on-accent, #000); }
+
+/* door codes: shown while a door is open, hidden once it ends */
+.wadv-codes { display: grid; gap: 12px; margin: 4px 0 26px; }
+.wadv-code-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+.wadv-code-l { flex: 0 0 100%; font-size: 14px; font-weight: 600; color: var(--wadv-ink); }
+.wadv-codes .wadv-code { display: inline-flex; }
+
+/* bar: show every code for the selected door, each with its label */
+.wadv-bar-codes { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px 16px; }
+.wadv-bar-codes[hidden], .wadv-bar-code[hidden] { display: none !important; }
+.wadv-bar-code { display: flex; flex-direction: column; gap: 6px; }
+.wadv-bar-code-l { font-size: 12px; font-weight: 600; color: var(--wadv-steel); }
+.wadv-bar-code-l:empty { display: none; }
+@media (max-width: 640px) { .wadv-bar-codes, .wadv-bar-code { width: 100%; } }
