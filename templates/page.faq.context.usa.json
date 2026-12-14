@@ -34,6 +34,11 @@
           "settings": {
             "text": "<p>Shipping is free on orders of $50 or more ($100 or more in California). Orders under that ship for $10.</p>"
           }
+        },
+        "question_7eLJhY": {
+          "settings": {
+            "text": "<p>A Wave foam spa uses about 8 kWh of electricity a day, and an inflatable spa about 16 kWh. At 30¢ per kWh, that's roughly $2.40 a day for a foam spa and $4.80 a day for an inflatable.</p><p>From cold, foam spas take about 27 hours to reach their maximum temperature of 104°F (40°C), and inflatable spas about 40 hours. Foam spas cost less to run because they're better insulated.</p><p>The bubble function can't run at the same time as the heater, so use it in short bursts to keep the water warm. If you often get cold weather, a cover and an insulating bubble mat help hold the heat.</p><p>These figures are estimates. Your cost depends on your electricity rate and the weather where you live, so check your rate with your provider.</p>"
+          }
         }
       }
     }
