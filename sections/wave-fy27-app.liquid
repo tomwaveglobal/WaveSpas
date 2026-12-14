@@ -1,0 +1,348 @@
+{%- comment -%}
+  FY27 App + Ready by (PDP V2): the Wave Spas app panel (iPad, iPhone and Apple Watch playing the app,
+  feature rows, store badges) and the "Ready by" panel that prices a 10 → 40 °C warm-up for the selected size.
+  Content is section settings (the same for every Wi-Fi foam spa). Numbers come from the selected variant:
+    litres     = variant specs.water_litres, else the "Water Capacity" line in custom.tech_specs matched by
+                 the variant's Size label (the same parsing as wave-fy27-running-cost), else unknown.
+    heat rate  = variant specs.heat_rate_c_per_hour, else the section's fallback (1.5 °C/h).
+  Ready by maths (done in assets/wave-fy27-app.js, re-run on variant:change):
+    warm-up kWh   = litres × 4.186 × 30 / 3600            (825 L → 28.8 kWh; 30 = the 10 → 40 °C rise)
+    standard cost = kWh × standard rate
+    nights        = 4, the plan the day chips show (fill day, four nights on the cheap rate, ready day)
+    net gain      = heat rate × off-peak window hours − 2 °C a night
+                    (the 2 °C is what the app's own plan shows the spa losing over the ~19 h heater-off day
+                    with the cover on; 1.5 °C/h × 5 h − 2 = 5.5 °C a night)
+    cheap share   = min(30, nights × net gain) / 30        (Garda: 22 / 30 = 73 % of the rise on the cheap rate)
+    smart cost    = kWh × (cheap share × off-peak rate + (1 − cheap share) × standard rate)
+    % saved       = round((1 − smart / standard) × 100), kept between 1 and 99
+    day chips     = 10° after the fill, then 10 + n × net gain after night n, then 40° on the ready day.
+  The savings block (stat, bars, fine print) hides when the litres are unknown or the shopper's currency has
+  no off-peak rate set. US visitors see °F.
+{%- endcomment -%}
+{%- liquid
+  assign cur_iso = cart.currency.iso_code
+  assign rate = section.settings.rate_gbp
+  assign offpeak = section.settings.offpeak_gbp
+  assign sym = '£'
+  assign unit = 'p'
+  case cur_iso
+    when 'USD'
+      assign rate = section.settings.rate_usd
+      assign offpeak = section.settings.offpeak_usd
+      assign sym = '$'
+      assign unit = '¢'
+    when 'EUR'
+      assign rate = section.settings.rate_eur
+      assign offpeak = section.settings.offpeak_eur
+      assign sym = '€'
+      assign unit = 'c'
+  endcase
+  assign is_us = false
+  if localization.country.iso_code == 'US'
+    assign is_us = true
+  endif
+
+  assign size_option = product.options_by_name['Size']
+  assign cap_text = ''
+  assign spec_text = product.metafields.custom.tech_specs | metafield_tag | replace: '<', ' <' | strip_html | replace: '&nbsp;', ' ' | downcase
+  if spec_text contains 'water capacity'
+    assign cap_parts = spec_text | split: 'water capacity'
+    assign cap_text = cap_parts[1] | slice: 0, 160
+  endif
+  assign heat_fallback = section.settings.heat_rate_fallback | default: 1.5
+  assign cv = product.selected_or_first_available_variant
+-%}
+{{ 'wave-fy27.css' | asset_url | stylesheet_tag }}
+{{ 'wave-fy27-app.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'wave-fy27.js' | asset_url }}" defer></script>
+<script src="{{ 'wave-fy27-app.js' | asset_url }}" defer></script>
+
+<wf-section class="wf wf--soft" id="wf-{{ section.id }}" data-wf-nav="{{ section.settings.nav_label | escape }}">
+  <div class="wf__inner">
+    <wf-app class="wf-app">
+      <div class="wf-app__panel">
+        <div class="wf-app__media">
+          <div class="wf-app__scene" role="img" aria-label="{{ section.settings.scene_alt | escape }}">
+            {%- for dev in (1..3) -%}
+              {%- liquid
+                case dev
+                  when 1
+                    assign key = 'ipad'
+                    assign vid = section.settings.ipad_video
+                    assign poster = section.settings.ipad_poster
+                    assign bezel = section.settings.ipad_bezel
+                    assign scr = 'left:5.478%;top:4.161%;width:89.043%;height:91.678%'
+                  when 2
+                    assign key = 'iphone'
+                    assign vid = section.settings.iphone_video
+                    assign poster = section.settings.iphone_poster
+                    assign bezel = section.settings.iphone_bezel
+                    assign scr = 'left:5.333%;top:2.5%;width:89.333%;height:95%'
+                  else
+                    assign key = 'watch'
+                    assign vid = section.settings.watch_video
+                    assign poster = section.settings.watch_poster
+                    assign bezel = section.settings.watch_bezel
+                    assign scr = 'left:12.857%;top:21.818%;width:74.286%;height:56.364%'
+                endcase
+                if poster == blank and vid != blank
+                  assign poster = vid.preview_image
+                endif
+                assign mp4 = ''
+                assign best_w = 0
+                assign small_w = 99999
+                assign small_mp4 = ''
+                if vid != blank
+                  comment
+                    The largest MP4 no wider than 720px (the devices are drawn well under that); else the smallest.
+                  endcomment
+                  for s in vid.sources
+                    if s.format == 'mp4'
+                      if s.width > best_w and s.width <= 720
+                        assign mp4 = s.url
+                        assign best_w = s.width
+                      endif
+                      if s.width < small_w
+                        assign small_mp4 = s.url
+                        assign small_w = s.width
+                      endif
+                    endif
+                  endfor
+                endif
+                if mp4 == ''
+                  assign mp4 = small_mp4
+                endif
+              -%}
+              {%- if bezel != blank -%}
+                <div class="wf-app__dev wf-app__dev--{{ key }}">
+                  <div class="wf-app__scr" style="{{ scr }}">
+                    {%- if mp4 != '' -%}
+                      <video muted loop playsinline preload="none"{% if poster != blank %} poster="{{ poster | image_url: width: 900 }}"{% endif %} data-src="{{ mp4 }}" aria-hidden="true"></video>
+                    {%- elsif poster != blank -%}
+                      {{ poster | image_url: width: 900 | image_tag: loading: 'lazy', alt: '' }}
+                    {%- endif -%}
+                  </div>
+                  {{ bezel | image_url: width: 1000 | image_tag: class: 'wf-app__bz', loading: 'lazy', alt: '' }}
+                </div>
+              {%- endif -%}
+            {%- endfor -%}
+          </div>
+        </div>
+        <div class="wf-app__txt">
+          {%- if section.settings.icon != blank -%}
+            {{ section.settings.icon | image_url: width: 120 | image_tag: class: 'wf-app__ic', width: 40, height: 40, loading: 'lazy', alt: '' }}
+          {%- endif -%}
+          {%- if section.settings.heading != blank -%}<h2 class="wf-app__h">{{ section.settings.heading }}</h2>{%- endif -%}
+          {%- if section.settings.body != blank -%}<p class="wf-app__p">{{ section.settings.body }}</p>{%- endif -%}
+          {%- if section.blocks.size > 0 -%}
+            <ul class="wf-app__feat">
+              {%- for block in section.blocks -%}
+                <li {{ block.shopify_attributes }}>
+                  {%- case block.settings.icon -%}
+                    {%- when 'leaf' -%}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19c0-8 5-14 15-14 0 10-6 15-14 15"/><path d="M5 19l7-7"/></svg>
+                    {%- when 'sliders' -%}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>
+                    {%- when 'calendar' -%}<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>
+                    {%- when 'bell' -%}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg>
+                    {%- when 'drop' -%}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></svg>
+                    {%- when 'watch' -%}<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="3.5"/><path d="M9 6l.5-3h5l.5 3M9 18l.5 3h5l.5-3M12 10v2.5l1.5 1"/></svg>
+                    {%- when 'people' -%}<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6"/><circle cx="17" cy="9" r="2.3"/><path d="M16 14c3 0 5 2 5 5"/></svg>
+                    {%- else -%}<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></svg>
+                  {%- endcase -%}
+                  <div><b>{{ block.settings.title }}</b>{%- if block.settings.text != blank -%}<span>{{ block.settings.text }}</span>{%- endif -%}</div>
+                </li>
+              {%- endfor -%}
+            </ul>
+          {%- endif -%}
+          <div class="wf-app__stores">
+            {%- if section.settings.app_store_url != blank -%}
+              <a class="wf-app__badge" href="{{ section.settings.app_store_url }}" target="_blank" rel="noopener" aria-label="Download on the App Store">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.37 12.7c-.03-2.6 2.12-3.85 2.22-3.91-1.21-1.77-3.09-2.01-3.76-2.04-1.6-.16-3.12.94-3.93.94-.81 0-2.06-.92-3.39-.89-1.74.03-3.35 1.01-4.25 2.57-1.81 3.14-.46 7.8 1.3 10.35.86 1.25 1.89 2.65 3.24 2.6 1.3-.05 1.79-.84 3.36-.84s2.01.84 3.39.81c1.4-.02 2.29-1.27 3.14-2.53.99-1.45 1.4-2.86 1.42-2.93-.03-.01-2.72-1.05-2.74-4.13ZM13.79 5.05c.72-.87 1.2-2.08 1.07-3.28-1.03.04-2.28.69-3.02 1.55-.66.77-1.24 2-1.09 3.18 1.15.09 2.32-.58 3.04-1.45Z"/></svg>
+                <span><small>Download on the</small>App Store</span>
+              </a>
+            {%- endif -%}
+            {%- if section.settings.play_store_url != blank -%}
+              <a class="wf-app__badge" href="{{ section.settings.play_store_url }}" target="_blank" rel="noopener" aria-label="Get it on Google Play">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#00d7fe" d="M3.6 1.8 13.5 12 3.6 22.2c-.4-.2-.6-.6-.6-1.1V2.9c0-.5.2-.9.6-1.1Z"/><path fill="#ffce00" d="m16.8 8.6 3.4 2c.9.5.9 1.3 0 1.8l-3.4 2-3.3-2.4 3.3-3.4Z"/><path fill="#ff3a44" d="M16.8 15.4 13.5 12 3.6 22.2c.4.2.9.1 1.4-.2l11.8-6.6Z"/><path fill="#00f076" d="M16.8 8.6 5 2c-.5-.3-1-.4-1.4-.2L13.5 12l3.3-3.4Z"/></svg>
+                <span><small>GET IT ON</small>Google Play</span>
+              </a>
+            {%- endif -%}
+          </div>
+          {%- if section.settings.compat_ios != blank or section.settings.compat_android != blank -%}
+            <p class="wf-app__compat">
+              {%- if section.settings.compat_ios != blank -%}
+                <span><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.37 12.7c-.03-2.6 2.12-3.85 2.22-3.91-1.21-1.77-3.09-2.01-3.76-2.04-1.6-.16-3.12.94-3.93.94-.81 0-2.06-.92-3.39-.89-1.74.03-3.35 1.01-4.25 2.57-1.81 3.14-.46 7.8 1.3 10.35.86 1.25 1.89 2.65 3.24 2.6 1.3-.05 1.79-.84 3.36-.84s2.01.84 3.39.81c1.4-.02 2.29-1.27 3.14-2.53.99-1.45 1.4-2.86 1.42-2.93-.03-.01-2.72-1.05-2.74-4.13ZM13.79 5.05c.72-.87 1.2-2.08 1.07-3.28-1.03.04-2.28.69-3.02 1.55-.66.77-1.24 2-1.09 3.18 1.15.09 2.32-.58 3.04-1.45Z"/></svg>{{ section.settings.compat_ios }}</span>
+              {%- endif -%}
+              {%- if section.settings.compat_android != blank -%}
+                <span><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.6 9.48 19.44 6.3a.38.38 0 0 0-.66-.38l-1.87 3.23A11.5 11.5 0 0 0 12 8.1c-1.76 0-3.42.38-4.91 1.05L5.22 5.92a.38.38 0 1 0-.66.38L6.4 9.48C3.24 11.2 1.08 14.4.78 18.1h22.44c-.3-3.7-2.46-6.9-5.62-8.62ZM7 15.25a.94.94 0 1 1 0-1.88.94.94 0 0 1 0 1.88Zm10 0a.94.94 0 1 1 0-1.88.94.94 0 0 1 0 1.88Z"/></svg>{{ section.settings.compat_android }}</span>
+              {%- endif -%}
+            </p>
+          {%- endif -%}
+        </div>
+      </div>
+
+      {%- if section.settings.rb_heading != blank -%}
+        {%- assign day_labels = section.settings.rb_days | split: ',' -%}
+        <div class="wf-app__rb">
+          <div class="wf-app__rb-txt">
+            {%- if section.settings.rb_tag != blank -%}<span class="wf-app__tag"><i></i>{{ section.settings.rb_tag }}</span>{%- endif -%}
+            <h3 class="wf-app__h wf-app__rb-h">{{ section.settings.rb_heading }}</h3>
+            {%- if section.settings.rb_body != blank -%}<p class="wf-app__p" data-rb-body>{{ section.settings.rb_body }}</p>{%- endif -%}
+            <div class="wf-app__stat" data-rb-save hidden>
+              <div class="wf-app__big"><span data-rb="pct"></span><small>{{ section.settings.rb_pct_label }}</small></div>
+              <div class="wf-app__cmp">
+                <div class="wf-app__bar"><span>{{ section.settings.rb_std_label }}</span><s style="width:100%"></s><b data-rb="std"></b></div>
+                <div class="wf-app__bar wf-app__bar--eco"><span>{{ section.settings.rb_eco_label }}</span><s data-rb="bar"></s><b data-rb="eco"></b></div>
+              </div>
+            </div>
+            <div class="wf-app__days" data-rb-days aria-label="{{ section.settings.rb_days_label | escape }}">
+              {%- for i in (0..5) -%}
+                {%- assign lab = day_labels[i] | default: '' | strip -%}
+                <div class="wf-app__day{% if forloop.last %} wf-app__day--go{% endif %}">{{ lab }}<b data-c="{% if forloop.first %}10{% elsif forloop.last %}40{% endif %}">{% if forloop.first %}10°{% elsif forloop.last %}40°{% endif %}</b></div>
+              {%- endfor -%}
+            </div>
+            {%- if section.settings.fine_print != blank -%}
+              <details class="wf-app__fine" data-rb-save hidden><summary>{{ section.settings.fine_label }}</summary><p data-rb="fine"></p></details>
+            {%- endif -%}
+          </div>
+          {%- if section.settings.rb_image != blank -%}
+            <div class="wf-app__rb-media">
+              <div class="wf-app__ph">
+                {{ section.settings.rb_image | image_url: width: 700 | image_tag: loading: 'lazy', widths: '350, 500, 700', sizes: '(min-width: 990px) 232px, 190px' }}
+              </div>
+            </div>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+
+      <script type="application/json" data-app-data>
+        {
+          "current": {{ cv.id | json }},
+          "currency": {{ cur_iso | json }},
+          "sym": {{ sym | json }},
+          "unit": {{ unit | json }},
+          "rate": {{ rate | default: 0 | json }},
+          "offpeak": {% if offpeak != blank %}{{ offpeak | json }}{% else %}null{% endif %},
+          "window": {{ section.settings.offpeak_window | json }},
+          "us": {{ is_us }},
+          "fine": {{ section.settings.fine_print | json }},
+          "variants": [
+            {%- for v in product.variants -%}
+              {%- liquid
+                assign litres = 0
+                if v.metafields.specs.water_litres.value != blank
+                  assign litres = v.metafields.specs.water_litres.value | plus: 0
+                elsif cap_text != blank
+                  assign after = cap_text
+                  if size_option
+                    assign size_index = size_option.position | minus: 1
+                    assign label = v.options[size_index] | split: '|' | first | strip | downcase
+                    if cap_text contains label
+                      assign label_parts = cap_text | split: label
+                      assign after = label_parts[1]
+                    endif
+                  endif
+                  assign litres = after | split: 'l' | first | split: ' ' | last | remove: ',' | plus: 0
+                endif
+                if litres < 100 or litres > 5000
+                  assign litres = 0
+                endif
+                assign hr = v.metafields.specs.heat_rate_c_per_hour.value | default: heat_fallback
+              -%}
+              {"id": {{ v.id }}, "l": {{ litres | json }}, "hr": {{ hr | plus: 0 | json }}}{% unless forloop.last %},{% endunless %}
+            {%- endfor -%}
+          ]
+        }
+      </script>
+    </wf-app>
+  </div>
+</wf-section>
+
+{% schema %}
+{
+  "name": "FY27 app + Ready by",
+  "enabled_on": { "templates": ["product"] },
+  "settings": [
+    { "type": "text", "id": "nav_label", "label": "Nav label", "default": "App" },
+    { "type": "header", "content": "App panel" },
+    { "type": "image_picker", "id": "icon", "label": "Icon" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Your spa, in an app." },
+    { "type": "textarea", "id": "body", "label": "Text", "default": "Built-in Wi-Fi as standard. The free Wave Spas app runs the heater, bubbles and filter pump from your phone or your wrist, so it's warm the moment you walk through the door." },
+    { "type": "text", "id": "app_store_url", "label": "App Store link", "default": "https://apps.apple.com/gb/app/wave-spa/id6477339416" },
+    { "type": "text", "id": "play_store_url", "label": "Google Play link", "default": "https://play.google.com/store/apps/details?id=com.shanghaixintu.wavespa" },
+    { "type": "text", "id": "compat_ios", "label": "Compatibility: Apple", "default": "iPhone & Apple Watch" },
+    { "type": "text", "id": "compat_android", "label": "Compatibility: Android", "default": "Android" },
+    { "type": "header", "content": "Devices" },
+    { "type": "paragraph", "content": "Each device shows its video (played only while on screen, poster frame for Reduce Motion) inside its bezel. A device without a bezel is left out." },
+    { "type": "text", "id": "scene_alt", "label": "Scene description (alt text)", "default": "The Wave Spas app heating a spa, on iPad, iPhone and Apple Watch" },
+    { "type": "video", "id": "ipad_video", "label": "iPad video" },
+    { "type": "image_picker", "id": "ipad_poster", "label": "iPad poster" },
+    { "type": "image_picker", "id": "ipad_bezel", "label": "iPad bezel" },
+    { "type": "video", "id": "iphone_video", "label": "iPhone video" },
+    { "type": "image_picker", "id": "iphone_poster", "label": "iPhone poster" },
+    { "type": "image_picker", "id": "iphone_bezel", "label": "iPhone bezel" },
+    { "type": "video", "id": "watch_video", "label": "Apple Watch video" },
+    { "type": "image_picker", "id": "watch_poster", "label": "Apple Watch poster" },
+    { "type": "image_picker", "id": "watch_bezel", "label": "Apple Watch bezel" },
+    { "type": "header", "content": "Ready by panel" },
+    { "type": "text", "id": "rb_tag", "label": "Tag", "default": "Ready by · Smart warm" },
+    { "type": "text", "id": "rb_heading", "label": "Heading", "default": "Tell it when. It heats for less.", "info": "Blank hides the Ready by panel." },
+    { "type": "textarea", "id": "rb_body", "label": "Text", "default": "Pick when you want to get in. The app heats a little each night on cheap-rate electricity, so the spa is at [t40] on time.", "info": "[t40] shows 40°C (104°F in the US)." },
+    { "type": "image_picker", "id": "rb_image", "label": "Phone image" },
+    { "type": "text", "id": "rb_pct_label", "label": "Saving label", "default": "less to warm up" },
+    { "type": "text", "id": "rb_std_label", "label": "Standard bar label", "default": "Standard rate" },
+    { "type": "text", "id": "rb_eco_label", "label": "Cheap-rate bar label", "default": "Smart warm" },
+    { "type": "text", "id": "rb_days", "label": "Day chip labels", "default": "Fill,Wed,Thu,Fri,Sat,Sun 6pm", "info": "Six labels, comma separated: fill day, four nights, ready day." },
+    { "type": "text", "id": "rb_days_label", "label": "Day chips description", "default": "Heating plan from a tap-water fill" },
+    { "type": "header", "content": "Ready by maths" },
+    { "type": "paragraph", "content": "Warm-up energy uses the selected size's specs.water_litres (else the Water Capacity in Technical Specs). The saving, bars and fine print hide when the litres are unknown or the shopper's currency has no off-peak price." },
+    { "type": "number", "id": "rate_gbp", "label": "Standard price, GBP (pence)", "default": 28 },
+    { "type": "number", "id": "offpeak_gbp", "label": "Off-peak price, GBP (pence)", "default": 8 },
+    { "type": "number", "id": "rate_usd", "label": "Standard price, USD (cents)", "default": 17 },
+    { "type": "number", "id": "offpeak_usd", "label": "Off-peak price, USD (cents)", "info": "Blank hides the saving for USD shoppers." },
+    { "type": "number", "id": "rate_eur", "label": "Standard price, EUR (cents)", "default": 30 },
+    { "type": "number", "id": "offpeak_eur", "label": "Off-peak price, EUR (cents)", "info": "Blank hides the saving for EUR shoppers." },
+    { "type": "text", "id": "offpeak_window", "label": "Off-peak hours", "default": "23:30–04:30" },
+    { "type": "number", "id": "heat_rate_fallback", "label": "Heat-up rate if not set (°C per hour)", "default": 1.5, "info": "Used when the variant has no specs.heat_rate_c_per_hour." },
+    { "type": "text", "id": "fine_label", "label": "Fine print link", "default": "How this is worked out" },
+    { "type": "textarea", "id": "fine_print", "label": "Fine print", "default": "App estimate for a [litres] fill from the tap at [t10], heated to [t40] over 4 nights on a [rate]/kWh tariff with a cheap rate of [offpeak] from [window]. Your saving depends on your tariff, the weather and using the cover.", "info": "Placeholders: [rate], [offpeak], [litres], [window], [kwh], [t10], [t40]." }
+  ],
+  "blocks": [
+    {
+      "type": "feature",
+      "name": "Feature",
+      "settings": [
+        {
+          "type": "select", "id": "icon", "label": "Icon", "default": "clock",
+          "options": [
+            { "value": "clock", "label": "Clock" },
+            { "value": "leaf", "label": "Leaf" },
+            { "value": "sliders", "label": "Sliders" },
+            { "value": "calendar", "label": "Calendar" },
+            { "value": "bell", "label": "Bell" },
+            { "value": "drop", "label": "Drop" },
+            { "value": "watch", "label": "Watch" },
+            { "value": "people", "label": "People" }
+          ]
+        },
+        { "type": "text", "id": "title", "label": "Title", "default": "Ready by" },
+        { "type": "text", "id": "text", "label": "Text", "default": "Pick a time; it heats to be ready." }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "FY27 app + Ready by",
+      "blocks": [
+        { "type": "feature", "settings": { "icon": "clock", "title": "Ready by", "text": "Pick a time; it heats to be ready." } },
+        { "type": "feature", "settings": { "icon": "leaf", "title": "Smart warm", "text": "Heats on cheap-rate electricity." } },
+        { "type": "feature", "settings": { "icon": "sliders", "title": "Modes", "text": "Keep warm, Weekender and Away." } },
+        { "type": "feature", "settings": { "icon": "calendar", "title": "Schedules", "text": "Bubbles and heat on a timetable." } },
+        { "type": "feature", "settings": { "icon": "bell", "title": "Alerts with fixes", "text": "Plain-English steps, not error codes." } },
+        { "type": "feature", "settings": { "icon": "drop", "title": "Water care", "text": "Filter and chemical reminders." } },
+        { "type": "feature", "settings": { "icon": "watch", "title": "Apple Watch & widgets", "text": "Plus Live Activities and Siri." } },
+        { "type": "feature", "settings": { "icon": "people", "title": "Family sharing", "text": "Invite the household in a tap." } }
+      ]
+    }
+  ]
+}
+{% endschema %}

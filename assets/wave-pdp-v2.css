@@ -1,0 +1,397 @@
+/* ==========================================================================
+   Spa PDP V2: page-wide look (spec §12 "Page rhythm" + Reviews hybrid, part B)
+   Loaded only by the v2 product template (snippets/wave-pdp-v2-styles.liquid,
+   rendered from a Custom Liquid section). Every rule is scoped to a template
+   section by its KEY, so it survives swapping a section for its v2 version:
+   section ids are "shopify-section-template--<n>__<key>".
+   Grounds: #fafafa grey and white alternate down the page; grey sections get
+   the theme's rounded top; 72px section padding (the theme scales it to 54px
+   below 768px).
+   ========================================================================== */
+
+/* The loader section itself takes no space */
+body .shopify-section:has(link[href*="/wave-pdp-v2.css"]) { display: none !important; }
+
+/* ---------- Ground helpers -------------------------------------------------
+   Theme sections paint their ground on .section and its ::before, both from
+   --color-background; FY27 sections paint it on wf-section.wf. */
+body [id$="__product-details"] > .section,
+body [id$="__app"] > .section,
+body [id$="__reviews_media"] > .section,
+body [id$="__rich_text_XazzCf"] > .section,
+body [id$="__custom_liquid_YwqJMM"] > .section,
+body [id$="__174653922467a5c413"] > .section {
+  --color-background: 250 250 250;
+  --gradient-background: none;
+  background-color: #fafafa;
+}
+body [id$="__app"] > .wf,
+body [id$="__reviews_media"] > .wf,
+body [id*="__wave_fy27_tiers"] > .wf {
+  background: #fafafa;
+}
+body [id$="__compatible_accessories"] > .section {
+  --color-background: 255 255 255;
+  --gradient-background: none;
+  background-color: #fff;
+  border-radius: 0;
+}
+body [id*="__wave_fy27_questions"] > .wf,
+body [id$="__spa_tour"] > .wf,
+body [id*="__wave_fy27_running_cost"] > .wf {
+  background: #fff;
+}
+body [id$="__product-recommendations"] .section {
+  --color-background: 255 255 255;
+  --gradient-background: none;
+  background-color: #fff;
+}
+
+/* Rounded tops on the first grey section of each grey run */
+body [id$="__product-details"] > .section,
+body [id$="__app"] > :is(.section, .wf),
+body [id*="__wave_fy27_tiers"] > .wf,
+body [id$="__reviews_media"] > :is(.section, .wf),
+body [id$="__rich_text_XazzCf"] > .section {
+  border-start-start-radius: var(--border-radius);
+  border-start-end-radius: var(--border-radius);
+}
+/* the reviews run starts with the photos section when it is there */
+body [id$="__reviews_media"] ~ [id$="__rich_text_XazzCf"] > .section { border-radius: 0; }
+
+/* ---------- Without the accessories section (disabled in the v2 template),
+   app (grey) would sit on tiers (grey). Shift the rest of the page by one so
+   the grounds keep alternating: tiers white, FAQs grey, reviews white,
+   "You may also like" grey. */
+body:not(:has([id$="__compatible_accessories"])) [id*="__wave_fy27_tiers"] > .wf {
+  background: #fff;
+  border-radius: 0;
+}
+body:not(:has([id$="__compatible_accessories"])) [id*="__wave_fy27_questions"] > .wf {
+  background: #fafafa;
+  border-start-start-radius: var(--border-radius);
+  border-start-end-radius: var(--border-radius);
+}
+body:not(:has([id$="__compatible_accessories"])) [id$="__reviews_media"] > .section,
+body:not(:has([id$="__compatible_accessories"])) [id$="__rich_text_XazzCf"] > .section,
+body:not(:has([id$="__compatible_accessories"])) [id$="__custom_liquid_YwqJMM"] > .section,
+body:not(:has([id$="__compatible_accessories"])) [id$="__174653922467a5c413"] > .section {
+  --color-background: 255 255 255;
+  background-color: #fff;
+  border-radius: 0;
+}
+body:not(:has([id$="__compatible_accessories"])) [id$="__reviews_media"] > .wf {
+  background: #fff;
+  border-radius: 0;
+}
+body:not(:has([id$="__compatible_accessories"])) [id$="__product-recommendations"] .section {
+  --color-background: 250 250 250;
+  background-color: #fafafa;
+}
+
+/* ---------- Even padding: 72px top and bottom on content sections ---------- */
+body [id$="__main-product"] { --section-padding-bottom: 72px !important; }
+body [id*="__image_with_text_overlay"] { --section-padding-top: 72px !important; }
+body [id$="__174653922467a5c413"] { --section-padding-bottom: 72px !important; }
+
+/* ---------- Main product ---------- */
+/* Main gallery photo: show the whole spa in the tall tile instead of cropping its sides */
+body [id$="__main-product"] .product__preview .product__media > img { object-fit: contain; }
+
+/* Product Highlights: six equal boxes on one grid instead of content-width tiles */
+@media (min-width: 990px) {
+  body [id$="__main-product"] .product-card__icons {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+  }
+  body [id$="__main-product"] .product-card__icon {
+    width: auto !important;
+    max-width: none !important;
+    margin: 0 !important;
+    height: 100%;
+  }
+  body [id$="__main-product"] .product-card__icon > div { height: 100%; }
+}
+
+/* ---------- Product details: sub-headings such as "Heating System" in black ---------- */
+body [id$="__product-details"] .metafield-rich_text_field :is(h1, h2, h3, h4, h5, h6),
+body [id$="__product-details"] .metafield-rich_text_field :is(h1, h2, h3, h4, h5, h6) * {
+  color: #171717 !important;
+  opacity: 1 !important;
+}
+
+/* ---------- Three ways to soak: heading left aligned like every other section ---------- */
+body [id*="__wave_fy27_tiers"] .wf-head--center { margin-inline: 0; text-align: left; }
+body [id*="__wave_fy27_tiers"] .wf-head--center .wf-lede { margin-inline: 0; }
+
+/* ---------- Wave black (#171717, the theme's foreground) in the FY27 sections ---------- */
+body [id^="shopify-section-template"] .wf.wf { --wf-ink: #171717; color: #171717; }
+body [id^="shopify-section-template"] .wf:not(.wf--dark) { --wf-accent: #171717; --wf-accent-ink: #171717; }
+body [id^="shopify-section-template"] .wf .wf-seg button[aria-pressed="true"] { background: #171717; }
+body [id^="shopify-section-template"] .wf-qa details[open] summary i { background: #171717; }
+body [id^="shopify-section-template"] .wf .wf-tier.is-current:not([data-tier]) { box-shadow: inset 0 0 0 2px #171717; }
+body [id^="shopify-section-template"] .wf:not(.wf--dark) .button--primary {
+  --color-button-background: 23 23 23;
+  --color-button-border: 23 23 23;
+}
+body [id^="shopify-section-template"] .wf--dark { background: #171717; }
+
+/* ==========================================================================
+   Reviews hybrid, part B: the Reviews.io app widget, restyled with CSS only
+   (mock: "Reviews · Hybrid", zone B). The app's own markup and behaviour
+   (search, sort, filters, paging, helpful votes, Write a review) are kept.
+   ========================================================================== */
+body [id$="__174653922467a5c413"] { --v2rv-card: #fff; }
+body:not(:has([id$="__compatible_accessories"])) [id$="__174653922467a5c413"] { --v2rv-card: #fafafa; }
+
+/* the app's own settings, re-pointed at the theme's tokens */
+body [id$="__174653922467a5c413"] .ElementsWidget-prefix .ElementsWidget {
+  --base-font-size: 16px;
+  --common-button-font-family: var(--font-body-family);
+  --common-button-font-size: 15px;
+  --common-button-font-weight: 500;
+  --common-button-vertical-padding: 14px;
+  --common-button-horizontal-padding: 28px;
+  --common-button-border-width: 1px;
+  --common-button-border-radius: 999px;
+  --primary-button-bg-color: #171717;
+  --primary-button-border-color: #171717;
+  --primary-button-text-color: #fff;
+  --secondary-button-bg-color: #fff;
+  --secondary-button-border-color: rgb(23 23 23 / 0.15);
+  --secondary-button-text-color: #171717;
+  --common-star-color: #171717;
+  --common-star-disabled-color: rgb(23 23 23 / 0.15);
+  --medium-star-size: 18px;
+  --small-star-size: 16px;
+  --heading-text-color: #171717;
+  --heading-text-font-family: var(--font-heading-family);
+  --heading-text-font-weight: var(--font-heading-weight);
+  --body-text-color: #3f3f46;
+  --body-text-font-family: var(--font-body-family);
+  --body-text-line-height: 1.6;
+  --inputfield-text-font-family: var(--font-body-family);
+  --input-text-font-size: 16px;
+  --inputfield-text-color: #171717;
+  --inputfield-border-color: rgb(23 23 23 / 0.15);
+  --inputfield-background-color: #fff;
+  --inputfield-border-radius: 999px;
+  --common-border-color: rgb(23 23 23 / 0.1);
+  --badge-icon-color: #171717;
+  --badge-text-color: #71717a;
+  --avatar-thumbnail-text-color: #171717;
+  --avatar-thumbnail-bg-color: #fff;
+  --photo-video-thumbnail-size: 72px;
+  --photo-video-thumbnail-border-radius: 10px;
+  --mediaslider-item-size: 120px;
+  --pagination-tab-text-color: #71717a;
+  --pagination-tab-active-text-color: #171717;
+  --pagination-tab-active-border-color: transparent;
+  --pagination-tab-border-width: 0px;
+  font-family: var(--font-body-family);
+  color: #171717;
+}
+
+/* header: average + count on the left, Write a review on the right */
+body [id$="__174653922467a5c413"] .ElementsWidget-prefix .ElementsWidget .ElementsWidget__header .header__inner {
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 24px;
+  margin-inline: 0;
+  padding-bottom: 24px;
+  border-bottom: 1px solid rgb(23 23 23 / 0.1);
+}
+body [id$="__174653922467a5c413"] .ElementsWidget-prefix .ElementsWidget .ElementsWidget__header .header__group {
+  margin-bottom: 0;
+  padding-inline: 0;
+}
+body [id$="__174653922467a5c413"] .ElementsWidget-prefix .ElementsWidget .ElementsWidget__header .header__group--left {
+  flex: 1 1 auto;
+  width: auto;
+}
+body [id$="__174653922467a5c413"] .ElementsWidget-prefix .ElementsWidget .ElementsWidget__header .header__group--center { display: none !important; }
+body [id$="__174653922467a5c413"] .ElementsWidget-prefix .ElementsWidget .ElementsWidget__header .header__group--right {
+  flex: 0 0 auto;
+  width: auto;
+}
+body [id$="__174653922467a5c413"] .ElementsWidget-prefix .ElementsWidget .ElementsWidget__header .header__group .R-Button { margin-bottom: 0 !important; }
+body [id$="__174653922467a5c413"] .ElementsWidget-prefix .ElementsWidget .ElementsWidget__header .R-TextHeading--md {
+  font-family: var(--font-heading-family);
+  font-size: var(--title-sm);
+  font-weight: var(--font-heading-weight);
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+body [id$="__174653922467a5c413"] .ElementsWidget-prefix .ElementsWidget .ElementsWidget__header .R-TextBody--xs {
+  margin-top: 6px;
+  font-size: var(--text-base);
+  color: #71717a;
+}
+body [id$="__174653922467a5c413"] .ElementsWidget-prefix .ElementsWidget .R-Button {
+  min-height: 48px;
+  border-radius: 999px;
+  font-family: var(--font-body-family);
+}
+
+/* customer photos already lead the reviews in the new photos section above */
+body:has([id$="__reviews_media"] > :is(.wf, .section)) [id$="__174653922467a5c413"] .ElementsWidget-prefix .ElementsWidget .ElementsWidget__media { display: none; }
+body [id$="__174653922467a5c413"] .ElementsWidget-prefix .ElementsWidget .R-MediaSlider__item { border-radius: var(--rounded-card, 16px); overflow: hidden; }
+
+/* tools row: sort + search as pills */
+body [id$="__174653922467a5c413"] .ElementsWidget-prefix .ElementsWidget .ElementsWidget__subheader {
+  gap: 12px 16px;
+  margin: 24px 0;
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+body [id$="__174653922467a5c413"] .ElementsWidget-prefix .ElementsWidget .c-searchFilters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+body [id$="__174653922467a5c413"] .ElementsWidget-prefix .ElementsWidget .c-searchFilters .R-TabControls__item { margin: 0; padding: 0; }
+body [id$="__174653922467a5c413"] .ElementsWidget-prefix .ElementsWidget .c-filters__triggerButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  margin: 0 !important;
+  padding: 0 18px;
+  border: 1px solid rgb(23 23 23 / 0.15);
+  border-radius: 999px;
+  background: #fff;
+  font: 500 14px/1 var(--font-body-family);
+  color: #171717;
+}
+body [id$="__174653922467a5c413"] .ElementsWidget-prefix .ElementsWidget .ElementsWidget__search .R-Field__input {
+  min-width: min(320px, 70vw);
+  min-height: 44px;
+  padding: 0 18px 0 40px;
+  border-color: rgb(23 23 23 / 0.15);
+  font-size: 16px;
+}
+body [id$="__174653922467a5c413"] .ElementsWidget-prefix .ElementsWidget .ElementsWidget__search .R-Field__icon { left: 16px; }
+body [id$="__174653922467a5c413"] .ElementsWidget-prefix .ElementsWidget .subheader__group--tabs { display: none; }
+body [id$="__174653922467a5c413"] .ElementsWidget-prefix .ElementsWidget .R-DropUpDownMenu {
+  border-radius: var(--rounded-card, 16px);
+  box-shadow: 0 12px 32px rgb(23 23 23 / 0.12);
+}
+
+/* review list: cards on a three-column grid */
+body [id$="__174653922467a5c413"] .ElementsWidget-prefix .ElementsWidget .R-ContentList {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  min-width: 0;
+}
+body [id$="__174653922467a5c413"] .ElementsWidget-prefix .ElementsWidget .R-ContentList .R-ContentList__item {
+  flex-direction: column;
+  gap: 12px;
+  width: auto;
+  min-width: 0;
+  margin: 0;
+  padding: clamp(18px, 2vw, 24px);
+  border: 0;
+  border-radius: var(--rounded-card, 16px);
+  background: var(--v2rv-card);
+}
+body [id$="__174653922467a5c413"] .ElementsWidget-prefix .ElementsWidget .R-ContentList .R-ContentList__item .item__review {
+  order: 1;
+  flex: 0 0 auto;
+  padding: 0;
+  min-width: 0;
+}
+body [id$="__174653922467a5c413"] .ElementsWidget-prefix .ElementsWidget .R-ContentList .R-ContentList__item .item__meta {
+  order: 2;
+  flex: 0 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+  width: auto;
+  margin-top: auto;
+  padding: 12px 0 0;
+  border: 0;
+  border-top: 1px solid rgb(23 23 23 / 0.1);
+}
+body [id$="__174653922467a5c413"] .ElementsWidget-prefix .ElementsWidget .R-ContentList__item .item__meta > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+  margin: 0 !important;
+}
+body [id$="__174653922467a5c413"] .ElementsWidget-prefix .ElementsWidget .R-ContentList__item .R-AvatarThumbnail { display: none; }
+body [id$="__174653922467a5c413"] .ElementsWidget-prefix .ElementsWidget .R-ContentList__item .c-meta__authorName {
+  order: -1;
+  font-family: var(--font-body-family);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: #171717;
+}
+body [id$="__174653922467a5c413"] .ElementsWidget-prefix .ElementsWidget .R-ContentList__item :is(.c-meta__authorLocation, .R-BadgeElement__text) {
+  font-size: var(--text-sm);
+  color: #71717a;
+}
+body [id$="__174653922467a5c413"] .ElementsWidget-prefix .ElementsWidget .R-ContentList__item .c-meta__authorAttributes:empty,
+body [id$="__174653922467a5c413"] .ElementsWidget-prefix .ElementsWidget .R-ContentList__item .c-meta__authorRecommends { display: none !important; }
+body [id$="__174653922467a5c413"] .ElementsWidget-prefix .ElementsWidget .R-ContentList__item .item__review .R-TextHeading--xxxs {
+  font-family: var(--font-body-family);
+  font-size: var(--text-base);
+  font-weight: 600;
+  line-height: 1.3;
+  color: #171717;
+}
+body [id$="__174653922467a5c413"] .ElementsWidget-prefix .ElementsWidget .R-ContentList__item .item__review .R-TextBody--xs {
+  font-size: var(--text-base);
+  line-height: 1.6;
+  color: #3f3f46;
+}
+body [id$="__174653922467a5c413"] .ElementsWidget-prefix .ElementsWidget .R-ContentList__item .R-TextBody--xxxs {
+  font-size: 13px;
+  color: #71717a;
+}
+body [id$="__174653922467a5c413"] .ElementsWidget-prefix .ElementsWidget .R-ContentList__item .item__review .R-flex-between-xxs {
+  flex-wrap: wrap;
+  gap: 4px 12px;
+}
+
+/* paging: plain numbers, the current page in a black pill */
+body [id$="__174653922467a5c413"] .ElementsWidget-prefix .ElementsWidget .R-PaginationControls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px;
+  margin-top: 32px;
+}
+body [id$="__174653922467a5c413"] .ElementsWidget-prefix .R-PaginationControls .R-PaginationControls__item {
+  align-items: center;
+  justify-content: center;
+  min-width: 40px;
+  min-height: 40px;
+  margin: 0;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 999px;
+}
+body [id$="__174653922467a5c413"] .ElementsWidget-prefix .R-PaginationControls .R-PaginationControls__item > .R-TextHeading { margin: 0; }
+body [id$="__174653922467a5c413"] .ElementsWidget-prefix .R-PaginationControls .R-PaginationControls__item.isActive {
+  color: #fff;
+  background: #171717;
+}
+body [id$="__174653922467a5c413"] .ElementsWidget-prefix .ElementsWidget__footer { margin-top: 16px; opacity: 0.6; }
+
+@media (max-width: 989px) {
+  body [id$="__174653922467a5c413"] .ElementsWidget-prefix .ElementsWidget .R-ContentList { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 649px) {
+  body [id$="__174653922467a5c413"] .ElementsWidget-prefix .ElementsWidget .R-ContentList { grid-template-columns: minmax(0, 1fr); }
+  body [id$="__174653922467a5c413"] .ElementsWidget-prefix .ElementsWidget .ElementsWidget__header .header__group--right { flex-basis: 100%; }
+  body [id$="__174653922467a5c413"] .ElementsWidget-prefix .ElementsWidget .ElementsWidget__header .R-Button { width: 100%; }
+  body [id$="__174653922467a5c413"] .ElementsWidget-prefix .ElementsWidget .ElementsWidget__search .R-Field__input { min-width: 0; width: 100%; }
+  body [id$="__174653922467a5c413"] .ElementsWidget-prefix .ElementsWidget .c-searchFilters,
+  body [id$="__174653922467a5c413"] .ElementsWidget-prefix .ElementsWidget .subheader__group--filters { width: 100%; }
+  body [id$="__174653922467a5c413"] .ElementsWidget-prefix .ElementsWidget .c-searchFilters__search { flex: 1 1 auto; }
+}

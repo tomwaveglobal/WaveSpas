@@ -1,0 +1,291 @@
+{%- comment -%}
+  FY27 Spa tour: the spa photo with numbered hotspots and a card for each feature (PDP V2).
+  Data: product.metafields.hotspots.list (product_hotspot entries, in display order),
+  hotspots.image (optional main photo), hotspots.crop_top_percent / crop_bottom_percent.
+  Outputs nothing when the product has no hotspots.list.
+  The photo follows the buy box colour: the "photo variant" is the selected variant with every option in
+  "Options that don't change the photo" set to its first value (Edition → Standard), so size and edition
+  never change the photo. Picking a swatch here selects that colour in the buy box, and the buy box's
+  variant:change event updates this section.
+{%- endcomment -%}
+{%- liquid
+  assign tour_ok = true
+  assign entries = product.metafields.hotspots.list.value
+  if entries == blank or entries.size == 0
+    assign tour_ok = false
+  endif
+
+  assign fixed_list = section.settings.fixed_options | split: ','
+  assign fixed_names = ''
+  for f in fixed_list
+    assign f_clean = f | strip | downcase
+    assign fixed_names = fixed_names | append: '|' | append: f_clean
+  endfor
+  assign fixed_names = fixed_names | append: '|'
+
+  assign colour_idx = -1
+  for opt in product.options_with_values
+    assign opt_lc = opt.name | downcase
+    if opt_lc contains 'colo'
+      assign colour_idx = forloop.index0
+      assign colour_opt = opt
+      break
+    endif
+  endfor
+
+  assign cv = product.selected_or_first_available_variant
+  assign pv = nil
+  for v in product.variants
+    assign ok = true
+    for opt in product.options_with_values
+      assign idx = forloop.index0
+      assign want = cv.options[idx]
+      assign opt_key = opt.name | strip | downcase | prepend: '|' | append: '|'
+      if fixed_names contains opt_key
+        assign want = opt.values.first.name
+      endif
+      if v.options[idx] != want
+        assign ok = false
+        break
+      endif
+    endfor
+    if ok
+      assign pv = v
+      break
+    endif
+  endfor
+  if pv == nil
+    assign pv = cv
+  endif
+
+  assign main_media = product.metafields.hotspots.image.value
+  assign has_main = true
+  if main_media == blank
+    assign has_main = false
+    assign main_media = pv.featured_media | default: product.featured_media
+  endif
+  if main_media == blank
+    assign tour_ok = false
+  endif
+
+  assign crop_top = product.metafields.hotspots.crop_top_percent.value | default: section.settings.crop_top
+  assign photo_w = main_media.preview_image.width | default: 1600
+  assign photo_h = main_media.preview_image.height | default: 1600
+  assign hr = photo_h | times: 1.0 | divided_by: photo_w
+  assign margin_top = crop_top | times: hr
+  assign crop_bottom = product.metafields.hotspots.crop_bottom_percent.value
+  if crop_bottom != blank
+    assign visible = 100 | minus: crop_top | minus: crop_bottom | times: hr
+    assign aspect = '100 / ' | append: visible
+  else
+    assign aspect = section.settings.aspect | default: '100/52' | replace: '/', ' / '
+  endif
+
+  assign tour_edit = false
+  if request.design_mode
+    assign tour_edit = true
+  endif
+
+  assign dot_class = ''
+  if section.settings.dot_style == 'orange'
+    assign dot_class = ' wf-tour--orange'
+  endif
+-%}
+{%- if tour_ok -%}
+{{ 'wave-fy27.css' | asset_url | stylesheet_tag }}
+{{ 'wave-fy27-spa-tour.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'wave-fy27.js' | asset_url }}" defer></script>
+<script src="{{ 'wave-fy27-spa-tour.js' | asset_url }}" defer></script>
+
+<wf-section class="wf" id="wf-{{ section.id }}" data-wf-nav="{{ section.settings.nav_label | escape }}">
+  <div class="wf__inner">
+    <wf-spa-tour class="wf-tour{{ dot_class }}"{% if tour_edit %} data-edit{% endif %}{% if section.settings.start_idle %} data-idle{% endif %}>
+      <div class="wf-tour__hd">
+        <div class="wf-head">
+          {%- if section.settings.heading != blank -%}<h2 class="wf-h2" data-wf-reveal>{{ section.settings.heading }}</h2>{%- endif -%}
+          {%- if section.settings.lede != blank -%}<p class="wf-lede" data-wf-reveal style="--wf-delay: .08s">{{ section.settings.lede }}</p>{%- endif -%}
+        </div>
+        {%- if colour_idx >= 0 and colour_opt.values.size > 1 -%}
+          {%- assign cv_colour = pv.options[colour_idx] -%}
+          <div class="wf-tour__sw">
+            <p>{{ section.settings.colour_label | default: colour_opt.name }}: <b data-tour-colour>{{ cv_colour }}</b></p>
+            <div class="wf-tour__sw-r" role="group" aria-label="{{ colour_opt.name | escape }}">
+              {%- for value in colour_opt.values -%}
+                {%- liquid
+                  assign sw_img = ''
+                  assign sw_bg = ''
+                  if value.swatch.image
+                    assign sw_img = value.swatch.image | image_url: width: 96
+                  elsif value.swatch.color
+                    assign sw_bg = value.swatch.color
+                  endif
+                  if sw_img == '' and sw_bg == ''
+                    for v in product.variants
+                      if v.options[colour_idx] == value.name and v.featured_media
+                        assign sw_img = v.featured_media | image_url: width: 160
+                        break
+                      endif
+                    endfor
+                  endif
+                -%}
+                <button type="button" data-colour="{{ value.name | escape }}" aria-pressed="{% if value.name == cv_colour %}true{% else %}false{% endif %}" aria-label="{{ value.name | escape }}">
+                  <span style="{% if sw_img != '' %}background-image:url('{{ sw_img }}');{% endif %}{% if sw_bg != '' %}background-color:{{ sw_bg }};{% endif %}"></span>
+                </button>
+              {%- endfor -%}
+            </div>
+          </div>
+        {%- endif -%}
+      </div>
+
+      <div class="wf-tour__grid">
+        <svg class="wf-tour__lines" aria-hidden="true"></svg>
+        {%- assign cards_left = '' -%}
+        {%- assign cards_right = '' -%}
+        {%- for entry in entries -%}
+          {%- liquid
+            assign n = forloop.index0
+            assign title = entry.title.value
+            assign img = entry.image.value
+            assign thumb = entry.thumbnail.value
+            assign wide = false
+            assign media_src = ''
+            assign media_fit = ''
+            if img != blank
+              assign img_ratio = img.preview_image.width | times: 1.0 | divided_by: img.preview_image.height
+              if img_ratio >= 2.4
+                assign wide = true
+              endif
+              if img_ratio >= 1
+                assign media_src = img | image_url: width: 900
+                if img_ratio < 1.5
+                  assign media_fit = 'contain'
+                endif
+              endif
+            endif
+            if media_src == '' and thumb != blank
+              assign media_src = thumb | image_url: width: 600
+            endif
+            assign from_opt = entry.image_from_option.value | default: ''
+          -%}
+          {%- capture card -%}
+            <li>
+              <button type="button" class="wf-tour__card{% if wide %} wf-tour__card--wide{% endif %}" data-i="{{ n }}" data-x="{{ entry.x_percent.value }}" data-y="{{ entry.y_percent.value }}" data-side="{{ entry.side.value | default: 'left' }}"{% if from_opt != '' %} data-from-option="{{ from_opt | escape }}"{% endif %}>
+                {%- if from_opt != '' -%}
+                  <span class="wf-tour__card-media" data-opt-img></span>
+                {%- elsif media_src != '' -%}
+                  <span class="wf-tour__card-media{% if media_fit == 'contain' %} wf-tour__card-media--contain{% endif %}" style="background-image:url('{{ media_src }}')"></span>
+                {%- else -%}
+                  <span class="wf-tour__card-media" data-zoom></span>
+                {%- endif -%}
+                <span class="wf-tour__card-tile">
+                  {%- if entry.icon.value != blank -%}
+                    <img class="wf-tour__card-ic" src="{{ entry.icon.value | image_url: width: 96 }}" width="24" height="24" alt="" loading="lazy">
+                  {%- endif -%}
+                </span>
+                <span class="wf-tour__card-t">
+                  <b><span class="wf-tour__card-n">{{ n | plus: 1 }}</span>{{ title | escape }}</b>
+                  <span>{{ entry.description.value | escape }}</span>
+                </span>
+                {%- if from_opt != '' -%}
+                  <img class="wf-tour__card-im" data-opt-img alt="" width="72" height="72" hidden>
+                {%- elsif wide -%}
+                  <img class="wf-tour__card-im" src="{{ img | image_url: width: 700 }}" width="{{ img.preview_image.width }}" height="{{ img.preview_image.height }}" alt="{{ img.alt | escape }}" loading="lazy">
+                {%- elsif thumb != blank -%}
+                  <img class="wf-tour__card-im" src="{{ thumb | image_url: width: 144 }}" width="72" height="72" alt="" loading="lazy">
+                {%- endif -%}
+              </button>
+            </li>
+          {%- endcapture -%}
+          {%- if entry.side.value == 'right' -%}
+            {%- assign cards_right = cards_right | append: card -%}
+          {%- else -%}
+            {%- assign cards_left = cards_left | append: card -%}
+          {%- endif -%}
+        {%- endfor -%}
+        <ul class="wf-tour__col" data-side="left">{{ cards_left }}</ul>
+        <div class="wf-tour__stage">
+          <div class="wf-tour__crop" style="aspect-ratio: {{ aspect }}">
+            <div class="wf-tour__photo" style="margin-top: -{{ margin_top }}%">
+              {%- assign photo_alt = main_media.alt | default: product.title -%}
+              {{ main_media.preview_image | image_url: width: 1600 | image_tag:
+                widths: '800, 1200, 1600',
+                sizes: '(min-width: 990px) 60vw, 100vw',
+                alt: photo_alt,
+                class: 'wf-tour__img',
+                loading: 'lazy'
+              }}
+              {%- render 'wave-water-fx', product: product, media: main_media, water_fx: 'on', water_fx_steam: 80 -%}
+              {%- for entry in entries -%}
+                <button type="button" class="wf-tour__dot" data-i="{{ forloop.index0 }}" style="left:{{ entry.x_percent.value }}%;top:{{ entry.y_percent.value }}%" aria-label="{{ entry.title.value | escape }}"><i></i></button>
+              {%- endfor -%}
+            </div>
+          </div>
+        </div>
+        <ul class="wf-tour__col" data-side="right">{{ cards_right }}</ul>
+      </div>
+      <ul class="wf-tour__rail"></ul>
+      <div class="wf-tour__pager">
+        <span data-tour-count>1 / {{ entries.size }}</span>
+        <div>
+          <button type="button" data-tour-prev aria-label="Previous feature"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+          <button type="button" data-tour-next aria-label="Next feature"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+        </div>
+      </div>
+
+      <script type="application/json" data-tour-data>
+        {
+          "colour": {{ colour_idx }},
+          "hasMain": {{ has_main }},
+          "current": {{ cv.id }},
+          "options": [
+            {%- for opt in product.options_with_values -%}
+              {%- assign opt_key = opt.name | strip | downcase | prepend: '|' | append: '|' -%}
+              {"name": {{ opt.name | json }}, "first": {{ opt.values.first.name | json }}, "fixed": {% if fixed_names contains opt_key %}true{% else %}false{% endif %}}{% unless forloop.last %},{% endunless %}
+            {%- endfor -%}
+          ],
+          "variants": [
+            {%- for v in product.variants -%}
+              {%- assign vm = v.featured_media -%}
+              {"id": {{ v.id }}, "o": {{ v.options | json }}
+              {%- if vm -%}
+                {%- assign vm_file = vm.preview_image.src | split: '/' | last -%}
+                , "s8": {{ vm | image_url: width: 800 | json }}, "s16": {{ vm | image_url: width: 1600 | json }}, "th": {{ vm | image_url: width: 600 | json }}, "file": {{ vm_file | json }}, "alt": {{ vm.alt | default: product.title | json }}
+              {%- endif -%}
+              }{% unless forloop.last %},{% endunless %}
+            {%- endfor -%}
+          ]
+        }
+      </script>
+    </wf-spa-tour>
+  </div>
+</wf-section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "FY27 spa tour",
+  "enabled_on": { "templates": ["product"] },
+  "settings": [
+    { "type": "text", "id": "nav_label", "label": "Nav label", "default": "Features" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Every detail, designed in." },
+    { "type": "textarea", "id": "lede", "label": "Intro", "default": "Pick a point on the spa to see what is built in." },
+    { "type": "text", "id": "colour_label", "label": "Colour label", "default": "Colour", "info": "Shown before the swatches. Blank uses the product's option name." },
+    { "type": "header", "content": "Photo" },
+    { "type": "paragraph", "content": "Hotspots, card copy and pictures come from the product's hotspots.list metafield (Spa hotspot entries). The section hides when it is empty." },
+    { "type": "text", "id": "fixed_options", "label": "Options that don't change the photo", "default": "Edition", "info": "Comma separated. These options are set to their first value when choosing the photo, so e.g. the EnergySave edition still shows the standard packshot in the chosen colour." },
+    { "type": "range", "id": "crop_top", "label": "Crop from the top (%)", "min": 0, "max": 40, "step": 1, "default": 24, "info": "Used when the product has no hotspots.crop_top_percent." },
+    { "type": "text", "id": "aspect", "label": "Visible shape (width/height)", "default": "100/52", "info": "Used when the product has no hotspots.crop_bottom_percent." },
+    { "type": "header", "content": "Behaviour" },
+    { "type": "checkbox", "id": "start_idle", "label": "Desktop: nothing selected until hover", "default": false },
+    {
+      "type": "select", "id": "dot_style", "label": "Hotspot colour", "default": "default",
+      "options": [
+        { "value": "default", "label": "White" },
+        { "value": "orange", "label": "Wave orange" }
+      ]
+    },
+    { "type": "paragraph", "content": "To place a hotspot: open the page in the theme editor (or add ?hotspots=edit to the URL) and click the photo. It shows the x% and y% to put on the entry." }
+  ],
+  "presets": [{ "name": "FY27 spa tour" }]
+}
+{% endschema %}

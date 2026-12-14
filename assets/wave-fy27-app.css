@@ -1,0 +1,105 @@
+/* FY27 App + Ready by (PDP V2). Ported from the PDP V2 mockup, tab F (f.html#part-app: white panels on the
+   grey section ground) and its app-kit (device scene, store badges). Desktop from 990px. */
+.wf-app {
+  --a-ink: #171717;
+  --a-ink-2: #3f3f46;
+  --a-ink-6: #71717a;
+  --a-line: rgba(0, 0, 0, .1);
+  --a-accent: #f59e0b;
+  --a-accent-ink: #b45309;
+  --a-r: clamp(10px, 1.053vw, 20px);
+  --a-title: clamp(28px, 2.6vw, 36px);
+  display: block;
+  color: var(--a-ink);
+}
+.wf-app p, .wf-app h2, .wf-app h3, .wf-app ul { margin: 0; padding: 0; }
+
+/* app panel: device scene left, copy right */
+.wf-app__panel { display: grid; grid-template-columns: 1fr 1fr; border-radius: var(--a-r); background: #fff; overflow: hidden; }
+.wf-app__media { position: relative; display: flex; align-items: center; justify-content: center; padding: 48px 40px; }
+.wf-app__txt { padding: clamp(24px, 3.4vw, 44px); align-self: center; }
+.wf-app__ic { display: block; width: 40px; height: 40px; object-fit: contain; margin-bottom: 24px; }
+.wf-app .wf-app__h { font-family: var(--font-heading-family); font-size: var(--a-title); font-weight: 700; letter-spacing: -.03em; line-height: 1.05; color: var(--a-ink); text-transform: none; }
+.wf-app .wf-app__p { margin-top: 20px; font-size: 16px; line-height: 1.6; max-width: 46ch; color: var(--a-ink-2); }
+.wf-app__feat { list-style: none; margin-top: 24px !important; display: grid; grid-template-columns: 1fr 1fr; gap: 6px 24px; }
+.wf-app__feat li { display: flex; gap: 12px; align-items: flex-start; color: var(--a-ink); }
+.wf-app__feat svg { flex: none; width: 20px; height: 20px; margin-top: 1px; stroke: var(--a-ink); fill: none; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.wf-app__feat b { display: block; font-size: 14px; font-weight: 500; line-height: 1.4; }
+.wf-app__feat span { display: block; font-size: 12px; line-height: 1.5; color: var(--a-ink-6); }
+
+/* device scene: fixed aspect so it scales cleanly; screen rects are the bezels' measured cut-outs */
+.wf-app__scene { position: relative; width: 100%; max-width: 620px; aspect-ratio: 600 / 520; margin: 0 auto; }
+.wf-app__dev { position: absolute; filter: drop-shadow(0 22px 30px rgba(0, 0, 0, .16)) drop-shadow(0 3px 6px rgba(0, 0, 0, .08)); }
+.wf-app__bz { position: relative; display: block; width: 100%; height: auto; pointer-events: none; }
+.wf-app__scr { position: absolute; overflow: hidden; background: #000; border-radius: 4%; }
+.wf-app__scr video, .wf-app__scr > img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.wf-app__dev--ipad { left: 0; top: 2%; width: 57%; }
+.wf-app__dev--ipad .wf-app__scr { border-radius: 3%; }
+.wf-app__dev--iphone { left: 47.5%; top: 13%; width: 27.5%; z-index: 1; }
+.wf-app__dev--iphone .wf-app__scr { border-radius: 12% / 5.6%; }
+.wf-app__dev--watch { right: 0; bottom: 0; width: 21%; z-index: 2; }
+.wf-app__dev--watch .wf-app__scr { border-radius: 26% / 22%; }
+
+/* store badges + compatibility line */
+.wf-app__stores { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 32px; }
+.wf-app__badge { display: inline-flex; align-items: center; gap: 8px; height: 48px; padding: 0 16px 0 12px; border-radius: 10px; background: #000; color: #fff; text-decoration: none; border: 1px solid #a6a6a6; font: 500 19px/1 -apple-system, Inter, system-ui, sans-serif; letter-spacing: -.01em; }
+.wf-app__badge:hover { color: #fff; }
+.wf-app__badge svg { width: 26px; height: 26px; flex: none; }
+.wf-app__badge span { display: flex; flex-direction: column; gap: 2px; }
+.wf-app__badge small { font-size: 10px; font-weight: 500; letter-spacing: .02em; }
+.wf-app .wf-app__compat { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 14px; font-size: 13px; color: rgba(23, 23, 23, .6); }
+.wf-app__compat span { display: inline-flex; align-items: center; gap: 6px; }
+.wf-app__compat svg { width: 15px; height: 15px; color: #171717; }
+.wf-app__compat span:last-child svg { color: #3ddc84; }
+
+/* Ready by panel: copy + maths left, phone right */
+.wf-app__rb { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); margin-top: 16px; border-radius: var(--a-r); background: #fff; overflow: hidden; }
+.wf-app__rb-txt { padding: clamp(24px, 3.4vw, 44px); align-self: center; }
+.wf-app__tag { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--a-accent-ink); }
+.wf-app__tag i { width: 8px; height: 8px; border-radius: 50%; background: var(--a-accent); }
+.wf-app .wf-app__rb-h { margin-top: 16px; }
+.wf-app__rb .wf-app__p { max-width: 48ch; }
+.wf-app__stat { display: flex; align-items: center; gap: 20px; margin-top: 28px; padding: 20px 24px; background: #fafafa; border-radius: var(--a-r); box-shadow: inset 0 0 0 1px var(--a-line); }
+.wf-app__stat[hidden], .wf-app__fine[hidden] { display: none; }
+.wf-app__big { font-size: 56px; font-weight: 700; letter-spacing: -.04em; line-height: .9; }
+.wf-app__big small { display: block; margin-top: 6px; font-size: 12px; font-weight: 500; letter-spacing: 0; color: var(--a-ink-6); }
+.wf-app__cmp { flex: 1; display: grid; gap: 8px; }
+.wf-app__bar { display: grid; grid-template-columns: 84px 1fr auto; align-items: center; gap: 10px; font-size: 12px; color: var(--a-ink-6); }
+.wf-app__bar s { display: block; height: 8px; border-radius: 4px; background: rgba(23, 23, 23, .14); text-decoration: none; transition: width .5s cubic-bezier(.22, 1, .36, 1); }
+.wf-app__bar--eco s { background: var(--a-accent); }
+.wf-app__bar b { font-size: 14px; font-weight: 600; color: var(--a-ink); font-variant-numeric: tabular-nums; }
+.wf-app__days { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; margin-top: 20px; }
+.wf-app__day { position: relative; padding: 10px 0 8px; border-radius: 10px; background: #fafafa; box-shadow: inset 0 0 0 1px var(--a-line); text-align: center; font-size: 12px; line-height: normal; color: var(--a-ink-6); }
+.wf-app__day b { display: block; margin-top: 2px; font-size: 16px; font-weight: 600; color: var(--a-ink); }
+.wf-app__day--go { background: var(--a-ink); color: rgba(255, 255, 255, .7); }
+.wf-app__day--go b { color: #fff; }
+.wf-app__fine { margin-top: 16px; font-size: 12px; line-height: 1.5; color: var(--a-ink-6); max-width: 60ch; }
+.wf-app__fine summary { display: inline-block; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; list-style: none; }
+.wf-app__fine summary::-webkit-details-marker { display: none; }
+.wf-app .wf-app__fine p { margin-top: 8px; }
+.wf-app__rb-media { position: relative; display: flex; align-items: center; justify-content: center; padding: 48px 32px; }
+.wf-app__ph { position: relative; width: min(72%, 232px); filter: drop-shadow(0 22px 30px rgba(0, 0, 0, .16)) drop-shadow(0 3px 6px rgba(0, 0, 0, .08)); }
+.wf-app__ph img { display: block; width: 100%; height: auto; }
+
+@media (max-width: 989px) {
+  .wf-app__panel { grid-template-columns: 1fr; }
+  .wf-app__media { padding: 32px 20px 28px; }
+  .wf-app__txt { padding: 24px 20px 32px; }
+  .wf-app__badge { height: 44px; font-size: 17px; }
+  .wf-app__rb { grid-template-columns: 1fr; }
+  .wf-app__rb-txt { padding: 24px 20px 32px; order: 2; }
+  .wf-app__rb-media { height: min(58vw, 230px); overflow: hidden; align-items: flex-start; padding: 28px 0 0; -webkit-mask-image: linear-gradient(#000 70%, #0000); mask-image: linear-gradient(#000 70%, #0000); }
+  .wf-app__ph { width: min(48%, 190px); }
+  .wf-app__stat { flex-direction: column; align-items: stretch; gap: 14px; padding: 18px; }
+  .wf-app__big { font-size: 48px; }
+  .wf-app__days { grid-template-columns: repeat(3, 1fr); }
+  .wf-app__day { font-size: 11px; }
+  .wf-app__day b { font-size: 14px; }
+}
+@media (max-width: 559px) { .wf-app__feat { grid-template-columns: 1fr; } }
+@media (max-width: 480px) {
+  .wf-app__stores { gap: 8px; }
+  .wf-app__badge { height: 42px; padding: 0 11px 0 9px; font-size: 16px; gap: 7px; }
+  .wf-app__badge svg { width: 22px; height: 22px; }
+  .wf-app__badge small { font-size: 9px; }
+}

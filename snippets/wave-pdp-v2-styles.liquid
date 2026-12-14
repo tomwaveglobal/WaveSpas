@@ -1,0 +1,6 @@
+{%- comment -%}
+  Spa PDP V2 page look (alternating grounds, Wave black, Reviews.io restyle).
+  Loaded only by the v2 product template, from a Custom Liquid section:
+  {% render 'wave-pdp-v2-styles' %}
+{%- endcomment -%}
+{{ 'wave-pdp-v2.css' | asset_url | stylesheet_tag }}

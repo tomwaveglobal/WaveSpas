@@ -1,0 +1,483 @@
+{{ 'wave-fy27.css' | asset_url | stylesheet_tag }}
+{{ 'wave-fy27-running-cost-v2.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'wave-fy27.js' | asset_url }}" defer></script>
+<script src="{{ 'wave-fy27-running-cost-v2.js' | asset_url }}" defer></script>
+{%- liquid
+  assign kwh_day = product.metafields.specs.kwh_per_day.value
+  assign size_option = product.options_by_name['Size']
+  assign edition_option = product.options_by_name['Edition']
+  assign has_es = false
+  if edition_option
+    for v in edition_option.values
+      if v contains 'EnergySave'
+        assign has_es = true
+      endif
+    endfor
+  endif
+
+  assign rate = section.settings.rate_gbp
+  assign unit = 'p'
+  case cart.currency.iso_code
+    when 'EUR'
+      assign rate = section.settings.rate_eur
+      assign unit = 'c'
+    when 'USD'
+      assign rate = section.settings.rate_usd
+      assign unit = 'c'
+  endcase
+  assign rate_decimal = rate | divided_by: 100.0
+-%}
+{%- liquid
+  comment
+    EnergySave card: mapped like the cart upgrade (sections/main-cart.liquid, "ENERGY BUNDLE UPGRADE MODULE").
+    For each "EnergySave Bundle" Edition variant, the variant with the same other options (Color + Size) and a
+    different Edition is its Standard twin. Photo = the bundle variant's image; price = bundle price - Standard
+    price, formatted like the cart. Unlike the cart, sold-out bundles still map (the buy box shows them as sold out).
+  endcomment
+  assign es_value = 'EnergySave Bundle'
+  assign es_entries = ''
+  assign es_count = 0
+  assign es_start = nil
+  assign es_start_chosen = false
+  assign current_variant = product.selected_or_first_available_variant
+  if edition_option
+    assign edition_index = edition_option.position | minus: 1
+    for es_variant in product.variants
+      if es_variant.options[edition_index] != es_value
+        continue
+      endif
+      assign es_key = ''
+      for opt in es_variant.options
+        unless forloop.index0 == edition_index
+          assign es_key = es_key | append: opt | append: '||'
+        endunless
+      endfor
+      assign twin = nil
+      for std_variant in product.variants
+        if std_variant.options[edition_index] == es_value
+          continue
+        endif
+        assign std_key = ''
+        for opt in std_variant.options
+          unless forloop.index0 == edition_index
+            assign std_key = std_key | append: opt | append: '||'
+          endunless
+        endfor
+        if std_key == es_key
+          assign twin = std_variant
+          break
+        endif
+      endfor
+      if twin == nil
+        continue
+      endif
+      assign es_diff = es_variant.price | minus: twin.price
+      if settings.currency_code_enabled
+        assign es_diff_text = es_diff | money_with_currency
+      else
+        assign es_diff_text = es_diff | money
+      endif
+      assign es_img = es_variant.featured_image | default: twin.featured_image
+      assign es_img_url = ''
+      if es_img
+        assign es_img_url = es_img | image_url: width: 900
+      endif
+      assign es_img_json = es_img_url | json
+      assign es_diff_json = es_diff_text | json
+      capture es_entry
+        echo '{"std":' | append: twin.id | append: ',"es":' | append: es_variant.id
+        echo ',"img":' | append: es_img_json | append: ',"diff":' | append: es_diff_json
+        echo ',"cents":' | append: es_diff | append: ',"available":' | append: es_variant.available | append: '}'
+      endcapture
+      if es_count > 0
+        assign es_entries = es_entries | append: ','
+      endif
+      assign es_entries = es_entries | append: es_entry
+      assign es_count = es_count | plus: 1
+      if es_start == nil
+        if current_variant.id == es_variant.id or current_variant.id == twin.id
+          assign es_start = es_variant
+          assign es_start_img = es_img
+          assign es_start_diff = es_diff_text
+          if current_variant.id == es_variant.id
+            assign es_start_chosen = true
+          endif
+        endif
+      endif
+    endfor
+  endif
+  assign show_card = false
+  if es_count > 0 and section.settings.show_card
+    assign show_card = true
+  endif
+
+  assign energy_info = section.settings.energysave_eco_line
+  if section.settings.energysave_show_saving
+    case cart.currency.iso_code
+      when 'USD'
+        assign energy_info = section.settings.energysave_saving_usd
+      when 'EUR'
+        assign energy_info = section.settings.energysave_saving_eur
+      else
+        assign energy_info = section.settings.energysave_saving_gbp
+    endcase
+  endif
+-%}
+{%- if kwh_day != blank -%}
+<wf-section class="wf" id="wf-{{ section.id }}" data-wf-nav="{{ section.settings.nav_label | escape }}">
+  <div class="wf__inner">
+    <div class="wf-head">
+      {%- if section.settings.eyebrow != blank -%}<p class="wf-eyebrow" data-wf-reveal>{{ section.settings.eyebrow }}</p>{%- endif -%}
+      <h2 class="wf-h2" data-wf-reveal style="--wf-delay: .08s">{{ section.settings.heading }}</h2>
+      <p class="wf-lede" data-wf-reveal style="--wf-delay: .16s">{% if has_es %}{{ section.settings.lede_es }}{% else %}{{ section.settings.lede }}{% endif %}</p>
+    </div>
+
+    <wf-cost-v2
+      class="rc2{% unless show_card %} rc2--single{% endunless %}{% unless has_es %} rc2--std-only{% endunless %}"
+      data-currency="{{ cart.currency.iso_code }}"
+      data-saving="{% if has_es %}{{ section.settings.energysave_saving }}{% else %}0{% endif %}"
+      data-days="15"
+      data-rate="{{ rate_decimal }}"
+      data-unit="{{ unit }}"
+    >
+      {%- liquid
+        comment
+          The calculator page gives one kWh a day per spa type, which matches the largest size.
+          Smaller sizes scale by water capacity when it's known (see above), otherwise by footprint
+          area (the same rule used for the variant kWh metafields), unless the variant has its own
+          specs.kwh_per_day. Each size lists its variant ids so the calculator follows the size chosen in
+          the buy box, and it opens on the selected variant's size.
+        endcomment
+        assign current_variant = product.selected_or_first_available_variant
+        assign start_size = 0
+        assign max_w = 0
+        for value in size_option.values
+          if value contains '|'
+            assign w = value | split: '|' | last | strip | split: 'x' | first | plus: 0
+            if w > max_w
+              assign max_w = w
+            endif
+          endif
+        endfor
+
+        comment
+          Water capacity per size, in litres: the variant's specs.water_litres if set, else the
+          "Water Capacity" line in the Technical Specs text ("4 Person | 650L (171GAL) | 6 Person | 985L"),
+          matched by the size's label, or its first figure when the product has one size.
+        endcomment
+        assign cap_text = ''
+        assign spec_text = product.metafields.custom.tech_specs | metafield_tag | replace: '<', ' <' | strip_html | replace: '&nbsp;', ' ' | downcase
+        if spec_text contains 'water capacity'
+          assign cap_parts = spec_text | split: 'water capacity'
+          assign cap_text = cap_parts[1] | slice: 0, 160
+        endif
+        assign litres_csv = ''
+        assign max_litres = 0
+        if size_option
+          for value in size_option.values
+            assign litres = 0
+            assign size_index = size_option.position | minus: 1
+            for variant in product.variants
+              if variant.options[size_index] == value and variant.metafields.specs.water_litres.value != blank
+                assign litres = variant.metafields.specs.water_litres.value | plus: 0
+                break
+              endif
+            endfor
+            if litres == 0 and cap_text != blank
+              assign label = value | split: '|' | first | strip | downcase
+              assign after = cap_text
+              if cap_text contains label
+                assign label_parts = cap_text | split: label
+                assign after = label_parts[1]
+              endif
+              assign litres = after | split: 'l' | first | split: ' ' | last | remove: ',' | plus: 0
+            endif
+            if litres < 100 or litres > 5000
+              assign litres = 0
+            endif
+            if litres > max_litres
+              assign max_litres = litres
+            endif
+            assign litres_csv = litres_csv | append: litres | append: ','
+          endfor
+        endif
+        assign litres_arr = litres_csv | split: ','
+      -%}
+      <script type="application/json" data-sizes>
+        [
+          {%- if size_option -%}
+            {%- for value in size_option.values -%}
+              {%- liquid
+                assign this_size = forloop.index0
+                assign size_index = size_option.position | minus: 1
+                assign std_price = 0
+                assign es_price = 0
+                assign size_variant = nil
+                assign size_ids = ''
+                for variant in product.variants
+                  if variant.options[size_index] == value
+                    assign size_ids = size_ids | append: variant.id | append: ','
+                    if variant.id == current_variant.id
+                      assign start_size = this_size
+                    endif
+                    if size_variant == nil
+                      assign size_variant = variant
+                    endif
+                    if variant.title contains 'EnergySave'
+                      if es_price == 0 or variant.price < es_price
+                        assign es_price = variant.price
+                      endif
+                    else
+                      if std_price == 0 or variant.price < std_price
+                        assign std_price = variant.price
+                      endif
+                    endif
+                  endif
+                endfor
+                assign litres = litres_arr[this_size] | plus: 0
+                assign size_kwh = size_variant.metafields.specs.kwh_per_day.value
+                if size_kwh == blank
+                  assign size_kwh = kwh_day
+                  if litres > 0 and max_litres > 0
+                    if litres < max_litres
+                      assign size_kwh = kwh_day | times: litres | divided_by: max_litres | round: 1
+                    endif
+                  elsif value contains '|' and max_w > 0
+                    assign w = value | split: '|' | last | strip | split: 'x' | first | plus: 0
+                    if w > 0 and w < max_w
+                      assign size_kwh = w | times: w | times: kwh_day | divided_by: max_w | divided_by: max_w | round: 1
+                    endif
+                  endif
+                endif
+              -%}
+              {"label": {{ value | split: '|' | first | strip | json }}, "price": {{ std_price | json }}, "es": {{ es_price | json }}, "kwh": {{ size_kwh | json }}, "litres": {{ litres | json }}, "variants": [{{ size_ids | split: ',' | join: ',' }}]}{% unless forloop.last %},{% endunless %}
+            {%- endfor -%}
+          {%- else -%}
+            {"label": "", "price": {{ product.price | json }}, "es": 0, "kwh": {{ kwh_day | json }}, "litres": 0}
+          {%- endif -%}
+        ]
+      </script>
+      <div class="rc2__calc" data-wf-reveal>
+        <div class="rc2__controls">
+          {%- if size_option.values.size > 1 -%}
+            <div class="rc2__choice">
+              <span class="rc2__label" id="RcSize-{{ section.id }}">{{ section.settings.size_label }}</span>
+              <div class="wf-seg" role="group" aria-labelledby="RcSize-{{ section.id }}">
+                {%- for value in size_option.values -%}
+                  <button type="button" data-size="{{ forloop.index0 }}" aria-pressed="{% if forloop.index0 == start_size %}true{% else %}false{% endif %}">{{ value | split: '|' | first | strip }}</button>
+                {%- endfor -%}
+              </div>
+            </div>
+          {%- endif -%}
+          <div class="rc2__choice">
+            <span class="rc2__label" id="RcUse-{{ section.id }}">{{ section.settings.usage_label }}</span>
+            <div class="wf-seg" role="group" aria-labelledby="RcUse-{{ section.id }}">
+              <button type="button" data-days="6" aria-pressed="false">{{ section.settings.usage_1 }}</button>
+              <button type="button" data-days="15" aria-pressed="true">{{ section.settings.usage_2 }}</button>
+              <button type="button" data-days="30" aria-pressed="false">{{ section.settings.usage_3 }}</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="rc2__result" aria-live="polite">
+          <div class="rc2__col rc2__col--std">
+            <span class="rc2__label">{{ section.settings.standard_label }}</span>
+            <p class="rc2__fig"><span data-out="std-month">—</span><small>/month</small></p>
+            <p class="rc2__sub"><span data-out="std-year">—</span> {{ section.settings.per_year }}</p>
+            {%- if has_es -%}<div class="rc2__bar" aria-hidden="true"><i></i></div>{%- endif -%}
+          </div>
+          {%- if has_es -%}
+            <div class="rc2__col rc2__col--es">
+              <span class="rc2__label">{{ section.settings.energysave_label }}</span>
+              <p class="rc2__fig"><span data-out="es-month">—</span><small>/month</small></p>
+              <p class="rc2__sub">
+                <span><span data-out="es-year">—</span> {{ section.settings.per_year }}</span>
+                {%- if section.settings.es_flag != blank -%}<em class="rc2__flag">{{ section.settings.es_flag | replace: '[pct]', section.settings.energysave_saving }}</em>{%- endif -%}
+              </p>
+              <div class="rc2__bar rc2__bar--es" aria-hidden="true"><i></i></div>
+            </div>
+          {%- endif -%}
+        </div>
+
+        {%- if has_es -%}
+          <div class="rc2__saving">
+            <p class="rc2__save">{{ section.settings.save_prefix }} <strong data-out="save-year">—</strong> {{ section.settings.save_suffix }}</p>
+            {%- if section.settings.show_trio -%}
+              <dl class="rc2__trio">
+                <div><dt>{{ section.settings.trio_month }}</dt><dd data-out="save-month">—</dd></div>
+                <div><dt>{{ section.settings.trio_year }}</dt><dd data-out="save-year">—</dd></div>
+                <div><dt>{{ section.settings.trio_2yr }}</dt><dd data-out="save-2yr">—</dd></div>
+              </dl>
+            {%- endif -%}
+          </div>
+        {%- endif -%}
+
+        <details class="wf-rcf__basis rc2__basis">
+          <summary>
+            {{ section.settings.basis_prefix }} <span data-litres hidden><span data-out="litres"></span>, about </span><span data-out="kwh">{{ kwh_day }}</span> kWh a day × <span data-out="days">15</span> {{ section.settings.basis_middle }} <span data-out="rate">{{ rate }}{{ unit }}</span> per kWh.
+            <span class="wf-rcf__change">{{ section.settings.change_label }}</span>
+          </summary>
+          <div class="wf-rcf__rate">
+            <label class="wf-rc__label" for="WfRate-{{ section.id }}">{{ section.settings.rate_label }}</label>
+            <div class="wf-rc__rate">
+              <input id="WfRate-{{ section.id }}" type="range" min="10" max="60" step="1" value="{{ rate }}">
+              <output data-out="rate">{{ rate }}{{ unit }}</output>
+            </div>
+          </div>
+          {%- if has_es and section.settings.basis_es != blank -%}<p>{{ section.settings.basis_es | replace: '[pct]', section.settings.energysave_saving }}</p>{%- endif -%}
+          {%- if section.settings.calculator_link != blank -%}<p><a class="wf-link" href="{{ section.settings.calculator_link }}">{{ section.settings.calculator_label }}</a></p>{%- endif -%}
+        </details>
+      </div>
+
+      {%- if show_card -%}
+        <wf-es-card
+          class="rc2__bundle wf--dark{% if es_start_chosen %} is-chosen{% endif %}"
+          data-wf-reveal
+          style="--wf-delay: .1s"
+          data-variant="{{ current_variant.id }}"
+          data-es-value="{{ es_value | escape }}"
+          {% if es_start == nil %}hidden{% endif %}
+        >
+          <script type="application/json" data-es-map>[{{ es_entries }}]</script>
+          {%- if section.settings.card_label != blank -%}<span class="rc2__label">{{ section.settings.card_label }}</span>{%- endif -%}
+          {%- if section.settings.card_heading != blank -%}<h3 class="rc2__h">{{ section.settings.card_heading }}</h3>{%- endif -%}
+
+          <div class="rc2__photo">
+            {%- if es_start_img -%}
+              <img src="{{ es_start_img | image_url: width: 900 }}" alt="{{ es_start_img.alt | default: product.title | escape }}" width="900" height="{{ 900 | divided_by: es_start_img.aspect_ratio | round }}" loading="lazy" data-es-img>
+            {%- else -%}
+              <img alt="{{ product.title | escape }}" width="900" height="675" loading="lazy" data-es-img hidden>
+            {%- endif -%}
+          </div>
+
+          {%- if section.settings.energysave_benefit != blank -%}<p class="rc2__benefit">{{ section.settings.energysave_benefit }}</p>{%- endif -%}
+
+          {%- if section.blocks.size > 0 -%}
+            <ul class="rc2__items" role="list">
+              {%- for block in section.blocks -%}
+                {%- liquid
+                  assign item_product = block.settings.product
+                  assign item_label = block.settings.label | default: item_product.title
+                  assign item_img = block.settings.icon | default: item_product.featured_image
+                -%}
+                {%- if item_label != blank -%}
+                  <li {{ block.shopify_attributes }}>
+                    <span class="rc2__im">
+                      {%- if item_img -%}
+                        {{- item_img | image_url: width: 200 | image_tag: loading: 'lazy', alt: '', width: 84, height: 84 -}}
+                      {%- else -%}
+                        {%- render 'wave-fy27-glyph', name: block.settings.glyph, class: 'rc2__glyph' -%}
+                      {%- endif -%}
+                    </span>
+                    <div>
+                      <b>{%- if item_product != blank and block.settings.link -%}<a href="{{ item_product.url }}">{{ item_label | escape }}</a>{%- else -%}{{ item_label | escape }}{%- endif -%}</b>
+                      {%- if block.settings.text != blank -%}<span>{{ block.settings.text | escape }}</span>{%- endif -%}
+                    </div>
+                  </li>
+                {%- endif -%}
+              {%- endfor -%}
+            </ul>
+          {%- endif -%}
+
+          <dl class="rc2__sum">
+            <div>
+              <dt>{{ section.settings.price_label }}</dt>
+              <dd data-es-diff>{{ es_start_diff }}</dd>
+            </div>
+          </dl>
+          {%- if energy_info != blank -%}<p class="rc2__pay">{{ energy_info }}</p>{%- endif -%}
+
+          <button type="button" class="button button--primary rc2__cta" data-es-choose aria-pressed="{{ es_start_chosen }}">
+            <span class="btn-fill" data-fill></span>
+            <span class="btn-text" data-es-cta>{% if es_start_chosen %}{{ section.settings.chosen_label }}{% else %}{{ section.settings.cta_label }}{% endif %}</span>
+          </button>
+          <template data-es-labels><span data-choose>{{ section.settings.cta_label }}</span><span data-chosen>{{ section.settings.chosen_label }}</span></template>
+        </wf-es-card>
+      {%- endif -%}
+    </wf-cost-v2>
+  </div>
+</wf-section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "FY27 running cost v2",
+  "settings": [
+    { "type": "text", "id": "nav_label", "label": "Nav label", "default": "Running costs" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Running costs" },
+    { "type": "textarea", "id": "lede", "label": "Intro", "default": "See what it costs to run, before you buy." },
+    { "type": "textarea", "id": "lede_es", "label": "Intro (EnergySave available)", "default": "See what it costs to run, and what EnergySave™ saves you." },
+    { "type": "header", "content": "Calculator" },
+    { "type": "text", "id": "size_label", "label": "Size label", "default": "Size" },
+    { "type": "text", "id": "usage_label", "label": "Usage label", "default": "How often you'll use it" },
+    { "type": "text", "id": "usage_1", "label": "6 days a month", "default": "Weekends" },
+    { "type": "text", "id": "usage_2", "label": "15 days a month", "default": "Most days" },
+    { "type": "text", "id": "usage_3", "label": "30 days a month", "default": "Every day" },
+    { "type": "text", "id": "rate_label", "label": "Rate label", "default": "Your electricity price, per kWh" },
+    { "type": "number", "id": "rate_gbp", "label": "Default price, GBP (pence)", "default": 28 },
+    { "type": "number", "id": "rate_eur", "label": "Default price, EUR (cents)", "default": 30 },
+    { "type": "number", "id": "rate_usd", "label": "Default price, USD (cents)", "default": 17 },
+    { "type": "text", "id": "standard_label", "label": "Standard label", "default": "Standard" },
+    { "type": "text", "id": "energysave_label", "label": "EnergySave label", "default": "With EnergySave™" },
+    { "type": "text", "id": "es_flag", "label": "EnergySave tag", "info": "[pct] becomes the saving. Leave blank to hide.", "default": "[pct]% less energy" },
+    { "type": "range", "id": "energysave_saving", "label": "EnergySave saving", "min": 5, "max": 60, "step": 1, "unit": "%", "default": 30 },
+    { "type": "text", "id": "per_year", "label": "Per year", "default": "a year" },
+    { "type": "text", "id": "save_prefix", "label": "Saving text before", "default": "Save around" },
+    { "type": "text", "id": "save_suffix", "label": "Saving text after", "default": "a year with EnergySave™." },
+    { "type": "checkbox", "id": "show_trio", "label": "Show month / year / two-year boxes", "default": true },
+    { "type": "text", "id": "trio_month", "label": "Box 1 label", "default": "Each month" },
+    { "type": "text", "id": "trio_year", "label": "Box 2 label", "default": "Each year" },
+    { "type": "text", "id": "trio_2yr", "label": "Box 3 label", "default": "Over two years" },
+    { "type": "text", "id": "basis_prefix", "label": "Basis text 1", "default": "Based on" },
+    { "type": "text", "id": "basis_middle", "label": "Basis text 2", "default": "days a month at" },
+    { "type": "text", "id": "change_label", "label": "Change link", "default": "Change" },
+    { "type": "text", "id": "basis_es", "label": "Basis (EnergySave)", "info": "[pct] becomes the saving.", "default": "EnergySave assumes [pct]% less energy. Your bill depends on weather and use." },
+    { "type": "url", "id": "calculator_link", "label": "Calculator page link" },
+    { "type": "text", "id": "calculator_label", "label": "Calculator link label", "default": "Full calculator" },
+    { "type": "header", "content": "EnergySave card" },
+    { "type": "paragraph", "content": "Shows when the product has an 'EnergySave Bundle' Edition. Photo and price come from the bundle variant matching the chosen Colour and Size (bundle price minus Standard), like the cart upgrade." },
+    { "type": "checkbox", "id": "show_card", "label": "Show the EnergySave card", "default": true },
+    { "type": "text", "id": "card_label", "label": "Card label", "default": "The EnergySave™ bundle" },
+    { "type": "text", "id": "card_heading", "label": "Card heading", "default": "Two upgrades that keep the heat in." },
+    { "type": "inline_richtext", "id": "energysave_benefit", "label": "Benefit line", "default": "Save up to <strong>30% on running costs</strong> annually" },
+    { "type": "checkbox", "id": "energysave_show_saving", "label": "Show bundle saving", "info": "Turn on only while the EnergySave bundle is genuinely discounted against buying the cover and mats separately. Off shows the eco line instead.", "default": false },
+    { "type": "inline_richtext", "id": "energysave_saving_gbp", "label": "Saving line (£)", "default": "Bundle includes EnergySave™ Cover & Floor Mats worth up to £300" },
+    { "type": "inline_richtext", "id": "energysave_saving_usd", "label": "Saving line ($)", "default": "Bundle includes EnergySave™ Cover & Floor Mats worth up to $400" },
+    { "type": "inline_richtext", "id": "energysave_saving_eur", "label": "Saving line (€)", "default": "Bundle includes EnergySave™ Cover & Floor Mats worth up to €400" },
+    { "type": "inline_richtext", "id": "energysave_eco_line", "label": "Eco line (when saving is off)", "default": "Thermal cover & insulated floor mats keep the heat in" },
+    { "type": "text", "id": "price_label", "label": "Price label", "default": "Added to your spa as a bundle" },
+    { "type": "text", "id": "cta_label", "label": "Button label", "default": "Choose EnergySave™" },
+    { "type": "text", "id": "chosen_label", "label": "Button label when chosen", "default": "EnergySave™ chosen" }
+  ],
+  "blocks": [
+    {
+      "type": "es_item",
+      "name": "Bundle item",
+      "limit": 6,
+      "settings": [
+        { "type": "text", "id": "label", "label": "Label", "info": "Leave blank to use the product's title." },
+        { "type": "text", "id": "text", "label": "Small text" },
+        { "type": "image_picker", "id": "icon", "label": "Icon or photo", "info": "Leave blank to use the product's photo." },
+        { "type": "product", "id": "product", "label": "Product (optional)" },
+        { "type": "checkbox", "id": "link", "label": "Link to the product", "default": false },
+        {
+          "type": "select", "id": "glyph", "label": "Icon when there's no photo",
+          "options": [ { "value": "heat", "label": "Heat" }, { "value": "floor", "label": "Floor" }, { "value": "foam", "label": "Foam" }, { "value": "shield", "label": "Shield" }, { "value": "check", "label": "Tick" } ],
+          "default": "check"
+        }
+      ]
+    }
+  ],
+  "enabled_on": { "templates": ["product"] },
+  "presets": [
+    {
+      "name": "FY27 running cost v2",
+      "blocks": [
+        { "type": "es_item", "settings": { "label": "Energy Save Thermal Cover", "text": "Locks the heat in overnight", "glyph": "heat" } },
+        { "type": "es_item", "settings": { "label": "Insulated floor mats", "text": "Stops heat escaping into the ground", "glyph": "floor" } }
+      ]
+    }
+  ]
+}
+{% endschema %}
