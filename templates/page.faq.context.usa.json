@@ -22,12 +22,17 @@
         },
         "question-4": {
           "settings": {
-            "text": "<p>5 Business Days Delivery Service with UPS Ground from our US Warehouse.</p><p>Rigid Foam Spas will be delivered using LTL with tailgate service. <br/>Rest assured, we will reach out to you to confirm the delivery date, ensuring a seamless experience. Tracking will be provided within 5 business days also. </p><p>For orders up to $99.99, the postage fee is $19.99.</p><p>FREE postage on orders $100 and over.</p>"
+            "text": "<p>Orders of $50 or more ship free via FedEx Ground ($100 or more in California). Orders under that ship via USPS for $10.</p><p>Inflatable spas usually arrive within 3–5 business days. Foam spas are delivered by freight with tailgate service, usually within 5 business days, and we'll contact you to confirm the delivery date.</p><p>We ship from our US warehouse to the US mainland.</p>"
           }
         },
         "question_c3x4na": {
           "settings": {
             "text": "<p>Wave products are designed in Newcastle in the North East of England and are shipped from our US warehouse</p>"
+          }
+        },
+        "question-8": {
+          "settings": {
+            "text": "<p>Shipping is free on orders of $50 or more ($100 or more in California). Orders under that ship for $10.</p>"
           }
         }
       }
