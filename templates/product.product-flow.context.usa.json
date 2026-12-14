@@ -47,6 +47,16 @@
           }
         }
       }
+    },
+    "help-drawer": {
+      "settings": {},
+      "blocks": {
+        "content-1": {
+          "settings": {
+            "text": "<p>Orders over $100 ship free via FedEx or UPS, usually within 3–5 business days, with tracking. Orders under $100 have a $19.99 shipping fee.</p>"
+          }
+        }
+      }
     }
   }
 }
