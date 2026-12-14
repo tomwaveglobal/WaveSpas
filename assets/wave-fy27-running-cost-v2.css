@@ -59,6 +59,17 @@
 .rc2__sum dd { margin: 0; font-family: var(--font-heading-family); font-size: var(--title-xs); font-weight: var(--font-heading-weight); letter-spacing: -.02em; line-height: 1; font-variant-numeric: tabular-nums; }
 .rc2__pay { margin: 12px 0 0; font-size: var(--text-sm); line-height: 1.5; color: rgb(255 255 255 / .6); }
 .rc2__cta { width: 100%; margin-top: clamp(24px, 3vw, 32px) !important; }
+/* white button on the dark card (the theme's primary is #171717 on #171717 here) */
+.rc2__bundle .rc2__cta {
+  --color-button-background: 255 255 255;
+  --color-button-border: 255 255 255;
+  --color-button-text: 23 23 23;
+  color: #171717;
+  transition: background-color .3s, color .3s;
+}
+.rc2__bundle .rc2__cta .btn-text { color: inherit; }
+.rc2__bundle:not(.is-chosen) .rc2__cta:is(:hover, :focus-visible) { color: #171717; background-color: #e8e8e8; }
+.rc2__bundle.is-chosen .rc2__cta { color: #fff; }
 .rc2__bundle.is-chosen .rc2__cta { --color-button-background: 23 23 23; --color-button-text: 255 255 255; box-shadow: inset 0 0 0 1px rgb(255 255 255 / .5); }
 
 @media (max-width: 989px) { .rc2 { grid-template-columns: 1fr; } }
