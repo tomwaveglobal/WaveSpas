@@ -3,7 +3,7 @@
    - live countdown, doors that end while the page is open are marked ended
    - when a locked door's start time passes (or the page came from a stale cache) the section is
      re-fetched through the Section Rendering API so its offer appears without a reload
-   - "open a door early" dialog posting Shopify's customer form with door tags
+   - "open a door early" dialog: subscribes in Klaviyo and posts the customer form in the background, success shown in place
    All times are Unix seconds rendered by Liquid in the shop's time zone. */
 (function () {
   'use strict';
@@ -81,19 +81,79 @@
     each(root.querySelectorAll('[data-wadv-early-open]'), function (b) { b.addEventListener('click', open); });
     each(dlg.querySelectorAll('[data-wadv-early-close]'), function (b) { b.addEventListener('click', close); });
 
+
+    var btn = form.querySelector('[type="submit"]');
+    var busy = false;
+
+    /* Klaviyo: profile details + subscribe to the single opt-in list, so no confirmation email */
+    function klaviyo(first, em, n) {
+      if (!D.kCo || !D.kList || !window.fetch) return Promise.resolve(false);
+      var q = '?company_id=' + encodeURIComponent(D.kCo);
+      var H = { 'Content-Type': 'application/json', revision: '2024-10-15' };
+      var post = function (path, body) {
+        return fetch('https://a.klaviyo.com/client/' + path + '/' + q, { method: 'POST', headers: H, body: JSON.stringify(body) });
+      };
+      return post('profiles', { data: { type: 'profile', attributes: {
+          email: em, first_name: first,
+          properties: { 'Advent Early Door': +n, 'Advent Early Door Date': new Date().toISOString() } } } })
+        .catch(function () {})
+        .then(function () {
+          return post('subscriptions', { data: { type: 'subscription', attributes: {
+              custom_source: 'Advent calendar - Naughty Elf',
+              profile: { data: { type: 'profile', attributes: { email: em } } } },
+            relationships: { list: { data: { type: 'list', id: D.kList } } } } });
+        })
+        .then(function (r) { return !!(r && r.ok); })
+        .catch(function () { return false; });
+    }
+
+    /* Shopify: post the customer form in the background (keeps the door tag), no page change */
+    function shopify() {
+      if (!window.fetch || !window.FormData) return Promise.resolve(false);
+      var fd = new FormData(form);
+      fd.set('form_type', 'customer');
+      fd.set('utf8', '✓');
+      return fetch(form.getAttribute('data-shop-action') || '/contact', { method: 'POST', body: fd, credentials: 'same-origin', headers: { Accept: 'text/html' } })
+        .then(function (r) { return r.ok && !/\/challenge/.test(r.url || ''); })
+        .catch(function () { return false; });
+    }
+
+    function success(n, em) {
+      var t = ok.querySelector('[data-wadv-early-ok-text]');
+      if (t) t.textContent = (t.getAttribute('data-t') || '').replace('{n}', n).replace('{email}', em);
+      show(true);
+      ok.focus();
+    }
+
+    /* never wait forever: anything slower than 15s, or that fails, counts as not sent */
+    function within(p) {
+      return Promise.race([
+        Promise.resolve(p).catch(function () { return false; }),
+        new Promise(function (r) { setTimeout(function () { r(false); }, 15000); })
+      ]);
+    }
+
     form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (busy) return;
       var n = door.value;
       var first = (nameIn.value || '').trim().replace(/\s+/g, ' ');
       var em = (email.value || '').trim();
-      if (hp && hp.value) { e.preventDefault(); return; }
-      if (!n) { e.preventDefault(); say(D.lDoor); door.focus(); return; }
-      if (!first) { e.preventDefault(); say(D.lName); nameIn.focus(); return; }
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)) { e.preventDefault(); say(D.lEmail); email.focus(); return; }
+      if (hp && hp.value) return;
+      if (!n) { say(D.lDoor); door.focus(); return; }
+      if (!first) { say(D.lName); nameIn.focus(); return; }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)) { say(D.lEmail); email.focus(); return; }
       nameIn.value = first;
       if (tags) tags.value = (tags.getAttribute('data-base') || '') + ',advent-early-door-' + n;
-      try { sessionStorage.setItem(EARLY_KEY, JSON.stringify({ n: +n, email: em })); } catch (err) {}
+      busy = true;
+      if (btn) btn.disabled = true;
       say(D.lSending);
-      /* let the browser post Shopify's customer form for real, so Shopify's own spam check can run */
+      Promise.all([within(klaviyo(first, em, n)), within(shopify())]).then(function (r) {
+        busy = false;
+        if (btn) btn.disabled = false;
+        if (r[0] || r[1]) { say(''); success(+n, em); form.reset(); }
+        else { say(D.lFail || 'Something went wrong. Please try again.'); if (btn) btn.focus(); }
+      });
     });
 
     /* back from Shopify after a successful post */
@@ -134,7 +194,12 @@
       k: root.querySelector('[data-wadv-bar-k]'),
       t: root.querySelector('[data-wadv-bar-title]'),
       l: root.querySelector('[data-wadv-bar-line]'),
-      code: root.querySelector('[data-wadv-code]'),
+      code: root.querySelector('[data-wadv-codes]'),
+      c1l: root.querySelector('[data-wadv-c1-l]'),
+      c2: root.querySelector('[data-wadv-c2]'),
+      c2l: root.querySelector('[data-wadv-c2-l]'),
+      code2V: root.querySelector('[data-wadv-code2-v]'),
+      copy2: root.querySelector('[data-wadv-copy2]'),
       codeV: root.querySelector('[data-wadv-code-v]'),
       copy: root.querySelector('[data-wadv-copy]'),
       cta: root.querySelector('[data-wadv-bar-cta]'),
@@ -203,10 +268,8 @@
         bar.t.textContent = c.dataset.title || '';
         bar.l.textContent = st === 'done' ? (c.dataset.line ? c.dataset.line + '. ' : '') + doneText(c) : c.dataset.line || '';
       }
-      var code = st === 'open' ? c.dataset.code : '';
-      bar.code.hidden = !code;
-      if (code) { bar.codeV.textContent = code; bar.copy.textContent = labels.copy; }
-      bar.cta.hidden = !(st === 'open' && c.dataset.panel);
+      if (bar.code) bar.code.hidden = true;
+      bar.cta.hidden = !c.dataset.panel;
       if (c.dataset.panel) bar.cta.setAttribute('href', '#' + c.dataset.panel);
       bar.today.hidden = sel === cur;
       if (bar.early) { bar.early.hidden = !early; bar.early.setAttribute('data-door', c.dataset.num); }
@@ -246,7 +309,8 @@
     if (prev) prev.addEventListener('click', function () { go(sel - 1); });
     if (next) next.addEventListener('click', function () { go(sel + 1); });
     bar.today.addEventListener('click', function () { go(cur, true); });
-    bar.copy.addEventListener('click', function () { copyText(bar.codeV.textContent, bar.copy, labels); });
+    if (bar.copy) bar.copy.addEventListener('click', function () { copyText(bar.codeV.textContent, bar.copy, labels); });
+    if (bar.copy2) bar.copy2.addEventListener('click', function () { copyText(bar.code2V.textContent, bar.copy2, labels); });
     each(root.querySelectorAll('[data-wadv-copy-v]'), function (b) {
       b.addEventListener('click', function () { copyText(b.getAttribute('data-wadv-copy-v'), b, labels); });
     });

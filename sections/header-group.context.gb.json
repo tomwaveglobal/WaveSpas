@@ -23,21 +23,21 @@
             "icon": "none",
             "text": "Welcome to our store",
             "link": "",
-            "header-5aabc115ae8f7bb4d87e727886b5be36": null,
+            "header-51db86bbadcf22f3698c589af41550d7": null,
             "hide_icon_mobile": true,
             "text_mobile": "",
-            "header-6e8b64b359f1148745de59f480134f9f": null,
+            "header-882dbb19794a518411ec679c2b0397c8": null,
             "highlighted_text": "none",
             "highlighted_scribble": "circle"
           }
         },
-        "announcement-2": {
-          "disabled": true,
+        "announcement_advent": {"type": "announcement", "disabled": false, "settings": {"icon": "none", "text": "<strong>🎄 12 Days of Wave:</strong> a new offer behind every door →", "link": "shopify://pages/advent-calendar", "text_mobile": "<strong>🎄 12 Days of Wave:</strong> a new offer behind every door →", "highlighted_text": "none"}}, "announcement-2": {
+          "disabled": false,
           "settings": {
-            "icon": "sale",
-            "text": "<em><strong>Black Friday: </strong></em>20% off selected hot tubs",
-            "link": "https://wavespas.com/collections/hot-tub-full-range",
-            "text_mobile": "&nbsp;<em><strong>Black Friday: </strong></em>20% off selected hot tubs&nbsp;",
+            "icon": "gift",
+            "text": "<em><strong>&nbsp;Free headrest & drink holder</strong></em> with inflatable spas.",
+            "link": "shopify://collections/inflatable-hot-tubs",
+            "text_mobile": "<em><strong>&nbsp;Free headrest & drink holder</strong></em> with inflatable spas.",
             "highlighted_text": "text"
           }
         },
@@ -57,7 +57,7 @@
         }
       },
       "block_order": [
-        "announcement_iKatL",
+        "announcement_iKatL", "announcement_advent",
         "announcement-2",
         "announcement_mnCMPh",
         "announcement-1"

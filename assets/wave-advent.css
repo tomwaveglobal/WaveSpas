@@ -554,3 +554,20 @@ html.wadv-locked { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) {
   .wadv.is-js .wadv-card { transition: none; }
 }
+
+/* Open-a-door-early submit button in the accent colour */
+.wadv-dlg .wadv-dlg__go { --color-button-gradient: none; background: var(--wadv-accent, #f59e0b); border-color: var(--wadv-accent, #f59e0b); color: var(--wadv-on-accent, #000); }
+
+/* door codes: shown while a door is open, hidden once it ends */
+.wadv-codes { display: grid; gap: 12px; margin: 4px 0 26px; }
+.wadv-code-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+.wadv-code-l { flex: 0 0 100%; font-size: 14px; font-weight: 600; color: var(--wadv-ink); }
+.wadv-codes .wadv-code { display: inline-flex; }
+
+/* bar: show every code for the selected door, each with its label */
+.wadv-bar-codes { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px 16px; }
+.wadv-bar-codes[hidden], .wadv-bar-code[hidden] { display: none !important; }
+.wadv-bar-code { display: flex; flex-direction: column; gap: 6px; }
+.wadv-bar-code-l { font-size: 12px; font-weight: 600; color: var(--wadv-steel); }
+.wadv-bar-code-l:empty { display: none; }
+@media (max-width: 640px) { .wadv-bar-codes, .wadv-bar-code { width: 100%; } }

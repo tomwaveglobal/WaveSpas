@@ -113,7 +113,10 @@
         assign card_title = blk.settings.card_title | default: blk.settings.title
         assign card_line = blk.settings.card_line
         assign code = blk.settings.code | strip
-        if state == 'open'
+        if state == 'done'
+          assign code = ''
+        endif
+        if state != 'locked'
           assign has_panel = true
           if i == cur
             assign cur_panel = true
@@ -130,7 +133,8 @@
     <button type="button" class="wadv-card" data-wadv-card="{{ i }}" data-num="{{ i }}" data-state="{{ state }}"
       data-start="{{ d_start }}" data-end="{{ d_end }}" data-opens="{{ opens | escape }}"
       {%- if state != 'locked' %} data-title="{{ card_title | escape }}" data-line="{{ card_line | escape }}"{% endif -%}
-      {%- if state == 'open' and code != blank %} data-code="{{ code | escape }}"{% endif -%}
+      {%- if state == 'open' and code != blank %} data-code="{{ code | escape }}" data-code-l="{{ blk.settings.code_label | escape }}"{% endif -%}
+      {%- if state == 'open' and blk.settings.code_2 != blank %} data-code2="{{ blk.settings.code_2 | strip | escape }}" data-code2-l="{{ blk.settings.code_2_label | escape }}"{% endif -%}
       {%- if has_panel %} data-panel="door-{{ i }}"{% endif %}
       aria-label="{{ ss.l_door | escape }} {{ i }}, {{ state_label | escape }}{% if state == 'locked' %}, {{ ss.l_locked_title | escape }} {{ opens_short }}{% endif %}">
       {%- if blk and state != 'locked' and blk.settings.card_image != blank -%}
@@ -168,10 +172,10 @@
       assign dates = ss.dates_text | replace: '{start}', t_start | replace: '{end}', t_end | replace: '{tz}', tz
     -%}
     {%- capture panel -%}
-      <article class="wadv-panel" id="door-{{ i }}" data-wadv-panel="{{ i }}" aria-labelledby="wadv-ph-{{ section.id }}-{{ i }}"{% unless i == cur %} hidden{% endunless %} {{ blk.shopify_attributes }}>
+      <article class="wadv-panel{% if state == 'done' %} is-ended{% endif %}" id="door-{{ i }}" data-wadv-panel="{{ i }}" aria-labelledby="wadv-ph-{{ section.id }}-{{ i }}"{% unless i == cur %} hidden{% endunless %} {{ blk.shopify_attributes }}>
         <div class="wadv-panel__h">
           <div>
-            <p class="wadv-tagline"><span class="wadv-eyebrow">{{ ss.l_door }} {{ i }}</span><span class="wadv-badge" data-wadv-pstate>{{ ss.l_open }}</span></p>
+            <p class="wadv-tagline"><span class="wadv-eyebrow">{{ ss.l_door }} {{ i }}</span><span class="wadv-badge" data-wadv-pstate>{% if state == 'done' %}{{ ss.l_done }}{% else %}{{ ss.l_open }}{% endif %}</span></p>
             <h2 class="wadv-h2" id="wadv-ph-{{ section.id }}-{{ i }}">{{ bs.title | default: card_title }}</h2>
             {%- if ss.dates_text != blank %}<p class="wadv-dates">{{ dates }}</p>{% endif -%}
           </div>
@@ -179,17 +183,50 @@
             <p class="wadv-pcd" data-wadv-live-only><span>{{ ss.l_panel_ends }}</span> <b data-wadv-cdto="{{ d_end }}">--:--:--</b></p>
           {%- endif -%}
         </div>
-        <p class="wadv-ended-note" data-wadv-ended-note hidden>{{ ss.l_bar_done }}</p>
+        <p class="wadv-ended-note" data-wadv-ended-note{% unless state == 'done' %} hidden{% endunless %}>{{ ss.l_bar_done }}</p>
         <div class="wadv-offer{% if bs.image != blank %} has-img{% endif %}">
           {%- if bs.image != blank -%}
             <div class="wadv-offer__img">{{ bs.image | image_url: width: 1000 | image_tag: loading: 'lazy', widths: '440, 700, 1000', sizes: '(min-width: 760px) 440px, 100vw' }}</div>
           {%- endif -%}
           <div class="wadv-offer__t">
             {%- if bs.text != blank %}<div class="wadv-rte wadv-lede">{{ bs.text }}</div>{% endif -%}
+            {%- if state == 'open' -%}{%- if code != blank or bs.code_2 != blank -%}
+              <div class="wadv-codes" data-wadv-live-only>
+                {%- if code != blank -%}<div class="wadv-code-row">{%- if bs.code_label != blank %}<span class="wadv-code-l">{{ bs.code_label }}</span>{% endif -%}<div class="wadv-code"><b>{{ code }}</b><button type="button" data-wadv-copy-v="{{ code | escape }}">{{ ss.l_copy }}</button></div></div>{%- endif -%}
+                {%- if bs.code_2 != blank -%}{%- assign code2 = bs.code_2 | strip -%}<div class="wadv-code-row">{%- if bs.code_2_label != blank %}<span class="wadv-code-l">{{ bs.code_2_label }}</span>{% endif -%}<div class="wadv-code"><b>{{ code2 }}</b><button type="button" data-wadv-copy-v="{{ code2 | escape }}">{{ ss.l_copy }}</button></div></div>{%- endif -%}
+              </div>
+            {%- endif -%}{%- endif -%}
             {%- if bs.products != blank -%}
               {%- if bs.products_heading != blank %}<h3 class="wadv-h3">{{ bs.products_heading }}</h3>{% endif -%}
               <ul class="wadv-pics" role="list">
+                {%- assign vid_list = bs.variant_ids | remove: ' ' | split: ',' -%}
                 {%- for p in bs.products -%}
+                  {%- assign shown_v = false -%}
+                  {%- if bs.variant_ids != blank -%}
+                    {%- for want in vid_list -%}
+                      {%- for v in p.variants -%}
+                        {%- assign vid_s = v.id | append: '' -%}
+                        {%- if vid_s == want -%}
+                          {%- assign shown_v = true -%}
+                          {%- assign v_img = v.featured_media | default: p.featured_media -%}
+                          {%- assign v_size = '' -%}
+                          {%- assign v_rest = '' -%}
+                          {%- for o in v.options -%}
+                            {%- if o contains 'Person' -%}{%- assign v_size = o | split: ' |' | first -%}{%- elsif o != 'Standard' and o != 'Default Title' -%}{%- assign v_rest = v_rest | append: ', ' | append: o -%}{%- endif -%}
+                          {%- endfor -%}
+                          {%- if v_size == '' -%}{%- assign v_label = v_rest | remove_first: ', ' -%}{%- else -%}{%- assign v_label = v_size | append: v_rest -%}{%- endif -%}
+                          <li>
+                            <a href="{{ v.url }}">
+                              <span class="wadv-pic">{%- if v_img -%}{{ v_img | image_url: width: 400 | image_tag: loading: 'lazy', widths: '200, 300, 400', sizes: '160px', alt: v_label }}{%- endif -%}</span>
+                              <span class="wadv-pic-n">{{ p.title | split: ' |' | first }}: {{ v_label }}</span>
+                              {%- if bs.show_prices %}<span class="wadv-pic-p">{{ v.price | money }}</span>{% endif -%}
+                            </a>
+                          </li>
+                        {%- endif -%}
+                      {%- endfor -%}
+                    {%- endfor -%}
+                  {%- endif -%}
+                  {%- unless shown_v -%}
                   <li>
                     <a href="{{ p.url }}">
                       <span class="wadv-pic">{%- if p.featured_media -%}{{ p.featured_media | image_url: width: 400 | image_tag: loading: 'lazy', widths: '200, 300, 400', sizes: '160px', alt: p.title }}{%- endif -%}</span>
@@ -197,18 +234,16 @@
                       {%- if bs.show_prices %}<span class="wadv-pic-p">{{ p.price | money }}</span>{% endif -%}
                     </a>
                   </li>
+                  {%- endunless -%}
                 {%- endfor -%}
               </ul>
             {%- endif -%}
-            {%- if bs.discount_heading != blank or bs.discount_text != blank -%}
+            {%- if state == 'open' and bs.discount_heading != blank or state == 'open' and bs.discount_text != blank -%}<div class="wadv-discount" data-wadv-live-only>
               {%- if bs.discount_heading != blank %}<h3 class="wadv-h3">{{ bs.discount_heading }}</h3>{% endif -%}
               {%- if bs.discount_text != blank %}<div class="wadv-rte">{{ bs.discount_text }}</div>{% endif -%}
-            {%- endif -%}
+            </div>{%- endif -%}
             {%- if code != blank or bs.button_label != blank or bs.button_2_label != blank -%}
               <div class="wadv-actions" data-wadv-live-only>
-                {%- if code != blank -%}
-                  <div class="wadv-code"><b>{{ code }}</b><button type="button" data-wadv-copy-v="{{ code | escape }}">{{ ss.l_copy }}</button></div>
-                {%- endif -%}
                 {%- if bs.button_label != blank -%}
                   <a class="button button--primary" href="{{ bs.button_link | default: '#' }}"><span class="btn-fill" data-fill></span><span class="btn-text">{{ bs.button_label }}{{ arrow }}</span></a>
                 {%- endif -%}
@@ -292,7 +327,6 @@
           <b data-wadv-bar-title>&nbsp;</b>
           <span data-wadv-bar-line></span>
         </div>
-        <div class="wadv-code" data-wadv-code hidden><b data-wadv-code-v></b><button type="button" data-wadv-copy>{{ ss.l_copy }}</button></div>
         <a class="button button--primary" href="#door-{{ cur }}" data-wadv-bar-cta hidden><span class="btn-fill" data-fill></span><span class="btn-text">{{ ss.l_see_offer }}{{ arrow }}</span></a>
         {%- if early_on -%}
           <button type="button" class="button button--primary" data-wadv-early-open hidden><span class="btn-fill" data-fill></span><span class="btn-text">{{ ss.l_unlock }}{{ arrow }}</span></button>
@@ -305,7 +339,7 @@
 
   {%- if early_on -%}
     <dialog class="wadv-dlg" data-wadv-early aria-labelledby="wadv-eh-{{ section.id }}"
-      data-l-sending="{{ ss.early_sending | escape }}" data-l-name="{{ ss.early_err_name | escape }}" data-l-email="{{ ss.early_err_email | escape }}" data-l-door="{{ ss.early_err_door | escape }}">
+      data-l-sending="{{ ss.early_sending | escape }}" data-l-name="{{ ss.early_err_name | escape }}" data-l-email="{{ ss.early_err_email | escape }}" data-l-door="{{ ss.early_err_door | escape }}" data-l-fail="{{ ss.early_err_send | escape }}" data-k-co="{{ ss.early_klaviyo_company | strip | escape }}" data-k-list="{{ ss.early_klaviyo_list | strip | escape }}">
       <div class="wadv-dlg__in">
         {%- if ss.snow_dialog %}{% render 'wave-advent-snow', count: 30, height: '800px' %}{% endif -%}
         <button type="button" class="wadv-dlg__x" data-wadv-early-close aria-label="{{ ss.l_close | escape }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
@@ -313,7 +347,7 @@
           {%- if ss.early_eyebrow != blank %}<p class="wadv-eyebrow">{{ ss.early_eyebrow }}</p>{% endif -%}
           <h2 class="wadv-h2" id="wadv-eh-{{ section.id }}">{{ ss.early_heading }}</h2>
           {%- if ss.early_text != blank %}<div class="wadv-dlg__p">{{ ss.early_text }}</div>{% endif -%}
-          {%- form 'customer', id: 'wadv-early-form', class: 'wadv-dlg__f' -%}
+          <form id="wadv-early-form" class="wadv-dlg__f" action="javascript:void(0)" method="post" novalidate data-wadv-nosubmit data-shop-action="{{ routes.root_url | append: '/contact' | replace: '//', '/' }}">
             <input type="hidden" name="contact[tags]" value="{{ ss.early_tags | escape }}" data-base="{{ ss.early_tags | escape }}" data-wadv-early-tags>
             <label class="wadv-dlg__l" for="wadv-ed-{{ section.id }}">{{ ss.l_door }}</label>
             <select id="wadv-ed-{{ section.id }}" data-wadv-early-door required>
@@ -331,10 +365,10 @@
               </div>
             </div>
             <div class="wadv-hp" aria-hidden="true"><label>Website <input type="text" tabindex="-1" autocomplete="off" data-wadv-early-hp></label></div>
-            <button type="submit" class="button button--primary"><span class="btn-fill" data-fill></span><span class="btn-text">{{ ss.early_submit }}{{ arrow }}</span></button>
+            <button type="submit" class="button button--primary wadv-dlg__go" style="--color-button-gradient: none; --color-button-background: {{ ss.accent_color | color_extract: 'red' }} {{ ss.accent_color | color_extract: 'green' }} {{ ss.accent_color | color_extract: 'blue' }}; --color-button-border: {{ ss.accent_color | color_extract: 'red' }} {{ ss.accent_color | color_extract: 'green' }} {{ ss.accent_color | color_extract: 'blue' }}; --color-button-text: {{ ss.accent_text_color | color_extract: 'red' }} {{ ss.accent_text_color | color_extract: 'green' }} {{ ss.accent_text_color | color_extract: 'blue' }};"><span class="btn-fill" data-fill></span><span class="btn-text">{{ ss.early_submit }}{{ arrow }}</span></button>
             <p class="wadv-dlg__msg" role="alert" data-wadv-early-msg></p>
             {%- if ss.early_small != blank %}<div class="wadv-dlg__s">{{ ss.early_small }}</div>{% endif -%}
-          {%- endform -%}
+          </form>
         </div>
         <div class="wadv-dlg__b wadv-dlg__ok" data-wadv-early-ok hidden tabindex="-1">
           {%- if ss.early_eyebrow != blank %}<p class="wadv-eyebrow">{{ ss.early_eyebrow }}</p>{% endif -%}
@@ -344,6 +378,7 @@
         </div>
       </div>
     </dialog>
+    <script>/* backup: the naughty elf form never leaves the page, even if wave-advent.js fails to load */document.querySelectorAll("form[data-wadv-nosubmit]").forEach(function(f){f.addEventListener("submit",function(e){e.preventDefault();},true);});</script>
   {%- endif -%}
 
   <div class="wadv-body">
@@ -548,12 +583,15 @@
     { "type": "text", "id": "early_submit", "label": "Submit button", "default": "Unlock my door" },
     { "type": "richtext", "id": "early_small", "label": "Small print", "default": "<p>By unlocking a door you agree to get Wave Spas emails. Unsubscribe anytime. <a href=\"/policies/privacy-policy\">Privacy policy</a></p>" },
     { "type": "text", "id": "early_tags", "label": "Customer tags", "default": "newsletter,advent-calendar,advent-early" },
+    { "type": "text", "id": "early_klaviyo_company", "label": "Klaviyo public API key (site ID)", "default": "W3h873" },
+    { "type": "text", "id": "early_klaviyo_list", "label": "Klaviyo list ID", "default": "Sn8ydm", "info": "Use a single opt-in list so people get the door email straight away, with no confirm email." },
     { "type": "text", "id": "early_sending", "label": "Sending message", "default": "Unlocking your door…" },
     { "type": "text", "id": "early_err_door", "label": "Error: no door", "default": "Please choose a door." },
     { "type": "text", "id": "early_err_name", "label": "Error: no name", "default": "Please enter your first name." },
     { "type": "text", "id": "early_err_email", "label": "Error: bad email", "default": "Please enter a valid email address." },
-    { "type": "text", "id": "early_ok_heading", "label": "Success heading", "default": "Check your inbox" },
-    { "type": "text", "id": "early_ok_text", "label": "Success text", "default": "Door {n} is open, just for you. We'll email its offer to {email} shortly.", "info": "{n} is the door and {email} the address." },
+    { "type": "text", "id": "early_err_send", "label": "Error: could not send", "default": "Oops! The elf tripped and your door didn't open. Your details weren't sent, so please try again." },
+    { "type": "text", "id": "early_ok_heading", "label": "Success heading", "default": "The naughty elf has been busy" },
+    { "type": "text", "id": "early_ok_text", "label": "Success text", "default": "The naughty elf has sent something to your inbox. Check {email} for the offer behind door {n}.", "info": "{n} is the door and {email} the address." },
     { "type": "text", "id": "early_ok_button", "label": "Success button", "default": "Back to the calendar" },
 
     { "type": "header", "content": "FAQ" },
@@ -600,13 +638,17 @@
         { "type": "text", "id": "card_title", "label": "Card title", "default": "Free filter set", "info": "Short, e.g. \"Extra 10% off\". Hidden until the door opens." },
         { "type": "text", "id": "card_line", "label": "Card line", "default": "With any hot tub" },
         { "type": "image_picker", "id": "card_image", "label": "Card background image" },
-        { "type": "text", "id": "code", "label": "Discount code", "info": "Optional. Shown with a Copy button while the door is open." },
+        { "type": "text", "id": "code", "label": "Discount code", "info": "Optional. Shown with a Copy button while the door is open, and hidden once the door ends. Keep codes out of the offer text and terms, which stay visible after the door ends." },
+        { "type": "text", "id": "code_label", "label": "Discount code label", "info": "Optional, e.g. Extra £30 off." },
+        { "type": "text", "id": "code_2", "label": "Second discount code", "info": "Optional. Shown under the first code while the door is open, hidden once it ends." },
+        { "type": "text", "id": "code_2_label", "label": "Second code label", "info": "Optional, e.g. Free next day delivery." },
         { "type": "header", "content": "Offer" },
         { "type": "text", "id": "title", "label": "Offer title", "default": "Free filter set with any hot tub" },
         { "type": "richtext", "id": "text", "label": "Offer text", "default": "<p>Buy any Wave hot tub today and we'll add a spare filter set free.</p>" },
         { "type": "image_picker", "id": "image", "label": "Offer image" },
         { "type": "text", "id": "products_heading", "label": "Products heading", "default": "Included in this offer" },
         { "type": "product_list", "id": "products", "label": "Products", "limit": 8 },
+        { "type": "text", "id": "variant_ids", "label": "Show only these variants", "info": "Optional. Comma-separated variant IDs. For those products, shows each variant with its own photo, price and link instead of the main photo." },
         { "type": "checkbox", "id": "show_prices", "label": "Show product prices", "default": false },
         { "type": "text", "id": "discount_heading", "label": "Discount heading", "default": "Your discount" },
         { "type": "richtext", "id": "discount_text", "label": "Discount text", "default": "<p>Taken off automatically in your basket. No code needed.</p>" },

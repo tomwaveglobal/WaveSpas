@@ -1,0 +1,137 @@
+uk_handle,us_handle,match,uk_title,us_title,existing_us_override,existing_uk_override,uk_live,us_live
+20cm-connector-rigid-spas-ukca,20cm-connector-rigid-spas-etl,CANDIDATE - confirm by hand,20cm Connector (Rigid Spas) | UKCA,20cm Connector (Rigid Spas) | ETL,,,True,True
+wave-3-in-1-cleaning-kit,3-in-1-cleaning-kit-etl,CANDIDATE - confirm by hand,"3-in-1 Cleaning Kit | Cleaning Mitt, Net & Brush | UKCA","3-in-1 Cleaning Kit | Cleaning Mitt, Net & Brush",,,True,True
+ph-increaser-1kg-test-strips-50,3-in-1-test-strips-50-pack-etl,CANDIDATE - confirm by hand,pH Increaser 1KG + 50 Water Test Strips | UKCA,"3-in-1 Test Strips | Chlorine, pH and Total Alkalinity | 50 Pack | ETL",,,True,True
+adriatic-hot-tub,adriatic-hot-tub-etl,exact -etl,Adriatic | 6 Person Square Modular Hot Tub | Black Wood | UKCA,Adriatic | 6 Person Square Aluminium Modular Hot Tub | Black Wood | ETL,products/adriatic-hot-tub-etl,products/adriatic-hot-tub,True,True
+aegean-hot-tub,aegean-hot-tub-etl,exact -etl,Aegean | 6-Person Inflatable Hot Tub | Integrated Heater | UKCA,Aegean | 6-Person Inflatable Hot Tub | Integrated Heater | ETL,products/aegean-hot-tub-etl,products/aegean-hot-tub,True,True
+air-valve-cap-ukca,air-valve-cap-etl,CANDIDATE - confirm by hand,Air Valve Cap (2020 Model) | UKCA,Air Valve Cap (2020 Model),,,True,True
+hot-tub-algaecide-1l,algaecide-etl,CANDIDATE - confirm by hand,Algaecide | Pool or Spa Chemicals | 1L | UKCA,Algaecide | Pool or Spa Chemicals | 1L,,,True,True
+alkalinity-increaser-1kg-test-strips-50,alkalinity-increaser-1kg-50-water-test-strips-etl,CANDIDATE - confirm by hand,Alkalinity Increaser 1KG + 50 Water Test Strips | UKCA,Alkalinity Increaser 1KG + 50 Water Test Strips,,,True,False
+total-alkalinity-increaser-1kg,alkalinity-increaser-1kg-etl,CANDIDATE - confirm by hand,Alkalinity Increaser | 1KG | UKCA,Alkalinity Increaser | 1KG | ETL,,,True,True
+aromatherapy-scent-crystals,aromatherapy-scent-crystals-etl,exact -etl,Aromatherapy Scent Crystals | 500g,Aromatherapy Scent Crystals | 500g,,,True,True
+atlantic-hot-tub,atlantic-hot-tub-etl,exact -etl,Atlantic | 4/6-Person Inflatable Hot Tub | Integrated Heater | UKCA,Atlantic | 4/6-Person Inflatable Hot Tub | Integrated Heater | ETL,products/atlantic-hot-tub-etl,products/atlantic-hot-tub,True,True
+booster-seat,booster-seat-etl,exact -etl,Inflatable Seat Cushion/Floating Tray | White | UKCA,Inflatable Seat Cushion/Floating Tray | White | ETL,,,False,True
+cartridge-filter,cartridge-filter-etl,exact -etl,Replacement Filter | Cartridge/Non-Threaded | UKCA,Replacement Filter | Cartridge/Non-Threaded | ETL,,,True,True
+chemical-measuring-kit,chemical-measuring-kit-6-pieces-etl,CANDIDATE - confirm by hand,Chemical Measuring Kit | 6 Pieces | UKCA,Chemical Measuring Kit | 6 Pieces | ETL,,,True,True
+chlorine-granules-1kg,chlorine-granules-1kg-etl,exact -etl,Chlorine Granules | 1KG | UKCA,Chlorine Granules | 1KG,,,True,True
+cleaning-sponge-ukca,cleaning-sponge-oil-absorbing-star-eraser-etl,CANDIDATE - confirm by hand,Cleaning Sponge | Oil-Absorbing Star Eraser | UKCA,Cleaning Sponge | Oil-Absorbing Star Eraser,,,True,True
+luxury-comfort-pack-3,comfort-pack-3-etl,CANDIDATE - confirm by hand,"Comfort Pack | Drinks Holder, 2 Head Rests | UKCA","Comfort Pack | Drinks Holder, 2 Head Rests | ETL",,,True,True
+como-hot-tub,como-hot-tub-etl,exact -etl,Como | 6-Person Eco Foam Hot Tub | Built-In Integrated Heater | UKCA,Como | 6-Person Eco Foam Hot Tub | Built-In Integrated Heater | ETL,products/como-hot-tub-etl,products/como-hot-tub,True,True
+cover-pacific-black,cover-atlantic-black-etl,CANDIDATE - confirm by hand,Cover | Pacific | Black,Cover | Atlantic | Black | ETL,,,True,True
+hot-tub-cover-atlantic-plus-tropical,cover-atlantic-plus-blue-etl,CANDIDATE - confirm by hand,Cover | Atlantic Plus | Tropical,Cover | Atlantic Plus | Blue | ETL,,,True,True
+cobar-sauna,cover-osaka-gray-etl,CANDIDATE - confirm by hand,Cobar Outdoor Barrel Sauna | 2-6 Person | Thermo Spruce | Black,Cover | Osaka | Gray | ETL,,,True,True
+drain-hose-cap-2020-spas,drain-hose-cap-2020-spas-etl,exact -etl,Drain Hose Cap (2020 Spas) | UKCA,Drain Hose Cap (2020 Spas) | ETL,,,True,True
+drinks-holder,drinks-holder-etl,exact -etl,Drinks Holder | UKCA,Drinks Holder | ETL,,,True,True
+dual-action-hand-pump-black-ukca,dual-action-hand-pump-black-etl,CANDIDATE - confirm by hand,Dual-Action Hand Pump | Black | UKCA,Dual-Action Hand Pump | Black | ETL,,,False,False
+solar-floating-pool-lights,energy-saving-floating-eco-liner-etl,CANDIDATE - confirm by hand,Solar Floating Pool Lights,Energy-Saving Floating Eco Liner,,,True,True
+filter-cartridge-cleaner-1l,filter-cartridge-cleaner-1l-etl,exact -etl,Filter Cartridge Cleaner | 1L | UKCA,Filter Cartridge Cleaner | 1L,,,True,False
+filter-cover,filter-sock-etl,CANDIDATE - confirm by hand,Filter Sock | Screw-On/Threaded Filters | UKCA,Filter Sock | Screw-On/Threaded Filters,,,True,True
+garda-hot-tub,garda-hot-tub-etl,exact -etl,Garda | 4/6-Person Eco Foam Hot Tub | Built-In Integrated Heater | UKCA,Garda | 4/6-Person Eco Foam Hot Tub | Built-In Integrated Heater | ETL,products/garda-hot-tub-etl,products/garda-hot-tub,True,True
+handheld-wifi-controller-ukca,handheld-wifi-controller-etl,CANDIDATE - confirm by hand,Handheld Wi-Fi Controller Update | UKCA,Handheld WIFI Controller | ETL,,,True,True
+chair-and-double-sofa-set-ukca,inflatable-chair-and-double-sofa-set-etl,CANDIDATE - confirm by hand,Inflatable Chair and Double Sofa Set | UKCA,Inflatable Chair and Double Sofa Set | ETL,,,True,True
+inlet-outlet-cap-2020-spas,inlet-outlet-cap-2020-spas-etl,exact -etl,Inlet/Outlet Cap (2020 Spas) | UKCA,Inlet/Outlet Cap (2020 Spas),,,True,True
+insulating-floor-mat,insulating-foam-mat-etl,CANDIDATE - confirm by hand,Insulating Foam Mat | UKCA,Insulating Foam Mat | ETL,,,True,True
+changing-robe,kids-changing-robe-etl,CANDIDATE - confirm by hand,Fleece-Lined Changing Robe | Unisex,Kids Changing Robe | ETL,,,False,True
+handheld-without-wifi-controller,led-light-strip-remote-control-etl,CANDIDATE - confirm by hand,Wave Handheld Controller (Without Wifi),LED Light Strip & Remote Control | ETL,,,True,True
+lite-atlantic-hot-tub,lite-atlantic-hot-tub-etl,exact -etl,Atlantic Lite | 4-Person Round Inflatable Hot Tub | Integrated Heater | UKCA,Atlantic Lite | 4-Person Round Inflatable Hot Tub | Integrated Heater | ETL,,products/lite-atlantic-hot-tub,True,True
+lite-pacific-hot-tub,lite-pacific-hot-tub-etl,exact -etl,Pacific Lite | 6-Person Square Inflatable Hot Tub | Integrated Heater | UKCA,Pacific Lite | 6-Person Square Inflatable Hot Tub | Integrated Heater | ETL,,products/lite-pacific-hot-tub,True,True
+lite-tahoe-hot-tub,lite-tahoe-hot-tub-etl,exact -etl,Tahoe Lite | 4/6-Person Round Eco Foam Hot Tub | Integrated Heater | UKCA,Tahoe Lite | 4/6-Person Round Foam Hot Tub | Integrated Heater | ETL,,products/lite-tahoe-hot-tub,True,True
+lush-adriatic-hot-tub,lush-adriatic-hot-tub-etl,exact -etl,Adriatic Lush | 6-Person Square Frame Hot Tub | External Heater | UKCA,Adriatic Lush | 6-Person Square Frame Hot Tub | External Heater | ETL,,products/lush-adriatic-hot-tub,True,True
+lush-aegean-hot-tub,lush-aegean-hot-tub-etl,exact -etl,Aegean Lush | 6-Person Octagonal Inflatable Hot Tub | Integrated Heater | UKCA,Aegean Lush | 6-Person Octagonal Inflatable Hot Tub | Integrated Heater | ETL,,products/lush-aegean-hot-tub,True,True
+lush-atlantic-hot-tub,lush-atlantic-hot-tub-etl,exact -etl,Atlantic Lush | 6-Person Round Inflatable Hot Tub | Integrated Heater | UKCA,Atlantic Lush | 6-Person Round Inflatable Hot Tub | Integrated Heater | ETL,,products/lush-atlantic-hot-tub,True,True
+lush-caspian-hot-tub,lush-caspian-hot-tub-etl,exact -etl,Caspian Lush | 4/6-Person Square Drop Stitch Hot Tub | Herringbone | UKCA,Caspian Lush | 4/6-Person Square Drop Stitch Hot Tub | Herringbone | ETL,,products/lush-caspian-hot-tub,True,True
+lush-como-hot-tub,lush-como-hot-tub-etl,exact -etl,Como Lush | 6-Person Octagonal Eco Foam Hot Tub | Integrated Heater | UKCA,Como Lush | 6-Person Octagonal Foam Hot Tub | Integrated Heater | ETL,,products/lush-como-hot-tub,True,True
+lush-garda-hot-tub,lush-garda-hot-tub-etl,exact -etl,Garda Lush | 4/6-Person Square Eco Foam Hot Tub | Integrated Heater | UKCA,Garda Lush | 4/6-Person Square Foam Hot Tub | Integrated Heater | ETL,,products/lush-garda-hot-tub,True,True
+lush-ontario-hot-tub,lush-ontario-hot-tub-etl,exact -etl,Ontario Lush | 6-Person Round Drop Stitch Hot Tub | Herringbone | UKCA,Ontario Lush | 6-Person Round Drop Stitch Hot Tub | Herringbone | ETL,,products/lush-ontario-hot-tub,True,True
+lush-pacific-hot-tub,lush-pacific-hot-tub-etl,exact -etl,Pacific Lush | 4/6-Person Square Inflatable Hot Tub | Integrated Heater | UKCA,Pacific Lush | 4/6-Person Square Inflatable Hot Tub | Integrated Heater | ETL,,products/lush-pacific-hot-tub,True,True
+hot-tub-magic-foam-cleaning-sponge-3-pack,magic-foam-cleaning-sponge-3-pack-etl,CANDIDATE - confirm by hand,Magic Foam Cleaning Sponge | 3 Pack | UKCA,Magic Foam Cleaning Sponge | 3 Pack | ETL,,,True,True
+floating-tablet-dispenser,multifunctional-tablet-dispenser-etl,CANDIDATE - confirm by hand,Multifunctional Tablet Dispenser | UKCA,Multifunctional Tablet Dispenser | ETL,,,True,True
+o-ring,o-ring-etl,exact -etl,O-Ring | UKCA,O-Ring | ETL,,,True,True
+ontario-hot-tub,ontario-hot-tub-etl,exact -etl,Ontario | 4/6 Person Round Drop Stitch Hot Tub | Herringbone | UKCA,Ontario | 4/6 Person Round Drop Stitch Hot Tub | Herringbone | ETL,products/ontario-hot-tub-etl,products/ontario-hot-tub,True,True
+pacific-hot-tub,pacific-hot-tub-etl,exact -etl,Pacific | 4/6-Person Inflatable Hot Tub | Integrated Heater | UKCA,Pacific | 4/6-Person Inflatable Hot Tub | Integrated Heater | ETL,products/pacific-hot-tub-etl,products/pacific-hot-tub,True,True
+,professional-heavy-duty-skimmer-etl,NO CANDIDATE,,Professional Heavy Duty Skimmer,,,,True
+replacement-heater-unit-external-heater,replacement-filter-cover-housing-etl,CANDIDATE - confirm by hand,Replacement Heater Unit | External Heater,Replacement Filter Cover & Housing | Cartridge/Non-Threaded Filter | ETL,,,False,True
+sparkle-clarifier-1l,sparkle-clarifier-etl,CANDIDATE - confirm by hand,Sparkle Clarifier | Pool and Spa | 1L | UKCA,Sparkle Clarifier | Pool and Spa | 1L,,,True,True
+tahoe-hot-tub,tahoe-hot-tub-etl,exact -etl,Tahoe | 4/6-Person Eco Foam Hot Tub | Built-In Integrated Heater | UKCA,Tahoe | 4/6-Person Eco Foam Hot Tub | Built-In Integrated Heater | ETL,products/tahoe-hot-tub-etl,products/tahoe-hot-tub,True,True
+,thermally-efficient-inflatable-cover-round-4-person-white-etl,NO CANDIDATE,,Thermally Efficient Inflatable Cover | Round | 4 Person | White | ETL,,,,True
+20cm-connector-rigid-spas-ukca,,UK only (no -etl twin),20cm Connector (Rigid Spas) | UKCA,,,,True,
+3-in-1-changing-robe,,"SHARED (same handle, both markets)",Wave 3 in 1 Hot Tub Changing Robe | Waterproof & Windproof | Unisex,,,,True,
+air-valve-cap-ukca,,UK only (no -etl twin),Air Valve Cap (2020 Model) | UKCA,,,,True,
+alkalinity-increaser-1kg-test-strips-50,,UK only (no -etl twin),Alkalinity Increaser 1KG + 50 Water Test Strips | UKCA,,,,True,
+antarctic-ice-bath,,"SHARED (same handle, both markets)",Antarctic | Drop Stitch Ice Bath | Black,,,,True,
+chair-and-double-sofa-set-ukca,,UK only (no -etl twin),Inflatable Chair and Double Sofa Set | UKCA,,,,True,
+chemical-measuring-kit,,UK only (no -etl twin),Chemical Measuring Kit | 6 Pieces | UKCA,,,,True,
+chemical-starter-kit,,UK only (no -etl twin),Chemical Starter Kit & Cartridge/ Non Threaded Filters,,,,True,
+chemical-starter-kit-500g,,UK only (no -etl twin),Chemical Starter Kit | The 500g Collection,,,,True,
+chemical-starter-kit-kilo-collection,,UK only (no -etl twin),Chemical Starter Kit | The Kilo Collection | UKCA,,,,True,
+chlorine-granules-1kg-test-strips-50,,UK only (no -etl twin),Chlorine Granules 1KG + 50 Water Test Strips | UKCA,,,,True,
+chlorine-granules-5kg,,UK only (no -etl twin),Chlorine Granules | 5 KG,,,,True,
+chlorine-tablets-1kg,,UK only (no -etl twin),Multifunctional Chlorine Tablets | 1KG,,collections/hot-tub-chemicals,,True,
+chlorine-tablets-5kg,,"SHARED (same handle, both markets)",Multifunctional Chlorine Tablets | 5 KG,,,,True,
+cleaning-sponge-ukca,,UK only (no -etl twin),Cleaning Sponge | Oil-Absorbing Star Eraser | UKCA,,,,True,
+cobar-sauna,,UK only (no -etl twin),Cobar Outdoor Barrel Sauna | 2-6 Person | Thermo Spruce | Black,,,,True,
+como-replacement-spa-liner,,UK only (no -etl twin),Como Replacement Spa Liner,,,,True,
+cover-pacific-black,,UK only (no -etl twin),Cover | Pacific | Black,,,,True,
+drain-plug,,"SHARED (same handle, both markets)",Drain Plug,,,,True,
+eco-liner,,UK only (no -etl twin),Energy-Saving Floating Eco Liner | UKCA,,,,True,
+energy-save-thermal-cover,,"SHARED (same handle, both markets)",Energy Save Thermal Hot Tub Cover,,,,True,
+filter-cover,,UK only (no -etl twin),Filter Sock | Screw-On/Threaded Filters | UKCA,,,,True,
+floating-tablet-dispenser,,UK only (no -etl twin),Multifunctional Tablet Dispenser | UKCA,,,,True,
+garda-replacement-spa-liner,,UK only (no -etl twin),Garda Replacement Spa Liner,,,,True,
+garden-hose-adapter,,"SHARED (same handle, both markets)",Garden Hose Adapter,,,,True,
+groundsheet,,UK only (no -etl twin),Protective Ground Sheet,,,,True,
+hair-stopper,,"SHARED (same handle, both markets)",Hair Stopper,,,,True,
+handheld-wifi-controller-ukca,,UK only (no -etl twin),Handheld Wi-Fi Controller Update | UKCA,,,,True,
+handheld-without-wifi-controller,,UK only (no -etl twin),Wave Handheld Controller (Without Wifi),,,,True,
+harvia-vega-sauna-stove,,UK only (no -etl twin),"Harvia Vega Sauna Stove | 4.5kW, 8kW or 9kW | Electric",,,,True,
+head-rest-pillow,,"SHARED (same handle, both markets)",Head Rest Pillow | White,,,,True,
+hot-tub-algaecide-1l,,UK only (no -etl twin),Algaecide | Pool or Spa Chemicals | 1L | UKCA,,,,True,
+hot-tub-chemical-starter-kit-screw-on-threaded-filters,,UK only (no -etl twin),Chemical Starter Kit & Screw-On/ Threaded Filters,,,,True,
+hot-tub-cover-atlantic-plus-tropical,,UK only (no -etl twin),Cover | Atlantic Plus | Tropical,,,,True,
+hot-tub-cover-swift-rigid-foam,,UK only (no -etl twin),Cover | Swift | Black,,,,True,
+hot-tub-magic-foam-cleaning-sponge-3-pack,,UK only (no -etl twin),Magic Foam Cleaning Sponge | 3 Pack | UKCA,,,,True,
+hot-tub-no-foam-1l,,UK only (no -etl twin),No Foam | Pool and Spa Foam Remover | 1L | UKCA,,,,True,
+hot-tub-pool-skimmer,,UK only (no -etl twin),Professional Heavy Duty Skimmer | UKCA,,,,True,
+hot-tub-spa-air-inflation-hose-low-pressure-2020-onwards,,UK only (no -etl twin),Low Pressure Air Inflation Hose,,,,True,
+hot-tub-vacuum,,"SHARED (same handle, both markets)",Cordless Pool Vacuum Cleaner,,,,True,
+indoor-infrared-sauna-carbon-ruby,,UK only (no -etl twin),Tularosa Indoor Infrared Sauna | 1-4 Person | Carbon & Ruby Heaters | Hemlock,,,,True,
+inflatable-air-tent,,UK only (no -etl twin),Wave Inflatable Air Gazebo with Removable Sides,,collections/air-gazebos-tents,,True,
+inflatable-cover,,"SHARED (same handle, both markets)",Thermally Efficient Inflatable Cover,,,,True,
+inflate-and-elevate-bundle-4,,UK only (no -etl twin),"Inflate and Elevate Bundle | 4 Head Rests, 4 Cushions",,,,True,
+inflate-and-elevate-bundle-6,,UK only (no -etl twin),"Inflate and Elevate Bundle | 6 Head Rests, 6 Cushions",,,,True,
+inflation-hose,,UK only (no -etl twin),Inflation Hose For 2024 Integrated Heater,,,,True,
+insulating-floor-mat,,UK only (no -etl twin),Insulating Foam Mat | UKCA,,,,True,
+kids-robe,,UK only (no -etl twin),Kids Changing Robe | UKCA,,,,True,
+luxe-adriatic-hot-tub,,UK only (no -etl twin),Adriatic Luxe | 4/6-Person Square Frame Hot Tub | Hydro-Jets | UKCA,,,,True,
+luxe-garda-hot-tub,,UK only (no -etl twin),Garda Luxe | 4/6-Person Square Eco Foam Hot Tub | Hydro-Jets | UKCA,,,,True,
+luxury-comfort-pack-3,,UK only (no -etl twin),"Comfort Pack | Drinks Holder, 2 Head Rests | UKCA",,,,True,
+luxury-comfort-pack-6,,"SHARED (same handle, both markets)","Comfort Pack | 2 Drinks Holders, 4 Head Rests",,,,True,
+luxury-head-rest,,"SHARED (same handle, both markets)",Luxury Head Rest,,,,True,
+one-tier-step-with-drawer,,UK only (no -etl twin),One Tier Step with Drawer,,,,True,
+,osaka-head-rest-drinks-holder,"US only (no -etl suffix, no UK twin)",Hot Tub Head Rest & Drinks Holder | 2-in-1 | Osaka | Black,,,,False,
+outdoor-cube-sauna-thermo-spruce-black,,UK only (no -etl twin),Jama Outdoor Cube Sauna | 4-6 Person | Thermo Spruce | Black,,,,True,
+pacific-tropical-square-hot-tub-cover-green,,"SHARED (same handle, both markets)",Hot Tub Cover | Pacific | Tropical,,,,True,
+ph-increaser-1kg-test-strips-50,,UK only (no -etl twin),pH Increaser 1KG + 50 Water Test Strips | UKCA,,,,True,
+ph-increaser-1kg-ukca,,UK only (no -etl twin),pH Increaser | Pool and Spa | 1 KG | UKCA,,,,True,
+ph-reducer-1kg,,UK only (no -etl twin),pH Reducer | Pool and Spa | 1 KG | UKCA,,,,True,
+ph-reducer-1kg-test-strips-50-ukca,,UK only (no -etl twin),pH Reducer 1KG + 50 Water Test Strips | UKCA,,,,True,
+pop-up-tent,,UK only (no -etl twin),Wave Premium Quick-Pitch Spa Shelter,,collections/air-gazebos-tents,,True,
+premium-all-weather-hot-tub-cover,,"SHARED (same handle, both markets)",Premium All Weather Hot Tub Cover,,,,True,
+rechargeable-pool-fountain-with-lights,,UK only (no -etl twin),Rechargeable Pool Fountain with Lights,,,,True,
+relax-and-refresh-bundle,,UK only (no -etl twin),"Relax and Refresh Bundle | 3 Drinks Holders, 6 Head Rests",,,,True,
+,replacement-heater-unit-external-heater,"US only (no -etl suffix, no UK twin)",Replacement Heater Unit | External Heater,,,,False,
+sauna-stones-16kg,,UK only (no -etl twin),Sauna Stones | 16kg,,,,True,
+sauna-stones-black-vulcanite-20kg,,UK only (no -etl twin),Black Vulcanite Sauna Stones | 20kg,,,,True,
+screw-on-filter,,"SHARED (same handle, both markets)",Replacement Filter | Screw-On/Threaded,,,,True,
+smart-outdoor-led-strip-light,,UK only (no -etl twin),Smart Outdoor LED Strip Light | 10m,,,,True,
+solar-floating-pool-lights,,"SHARED (same handle, both markets)",Solar Floating Pool Lights,,,,True,
+sparkle-clarifier-1l,,UK only (no -etl twin),Sparkle Clarifier | Pool and Spa | 1L | UKCA,,,,True,
+submersible-led-hot-tub-light,,"SHARED (same handle, both markets)",Submersible LED Hot Tub Light,,,,True,
+tahoe-replacement-spa-liner,,UK only (no -etl twin),Tahoe Replacement Spa Liner,,,,True,
+total-alkalinity-increaser-1kg,,UK only (no -etl twin),Alkalinity Increaser | 1KG | UKCA,,,,True,
+towel-robe-navy,,UK only (no -etl twin),Towel Robe | Navy,,,,True,
+warranty-heater-unit-repair,,UK only (no -etl twin),Warranty Heater Unit Repair *CAN ONLY BE PURCHASED FOLLOWING A CONSULTATION WITH CUSTOMER SERVICES,,,,True,
+water-test-strips-25,,UK only (no -etl twin),"3-in-1 Test Strips | Chlorine, pH and Total Alkalinity | 25 Pack",,,,True,
+water-test-strips-50,,UK only (no -etl twin),"3-in-1 Test Strips | Chlorine, pH and Total Alkalinity | 50 Pack | UKCA",,,,True,
+wave-3-in-1-cleaning-kit,,UK only (no -etl twin),"3-in-1 Cleaning Kit | Cleaning Mitt, Net & Brush | UKCA",,,,True,
+wave-spa-air-valve-pre-2020,,UK only (no -etl twin),Wave Spa Air Valve | Pre-2020,,,,True,

@@ -1,0 +1,74 @@
+action,id,path,current target,proposed target,note
+update,gid://shopify/UrlRedirect/1602027291011,/products/adriatic-hot-tub-etl,/collections/hot-tub-full-range,/products/adriatic-hot-tub,fires at the root only (US product not live there)
+update,gid://shopify/UrlRedirect/1602027258243,/products/aegean-hot-tub-etl,/collections/hot-tub-full-range,/products/aegean-hot-tub,fires at the root only (US product not live there)
+update,gid://shopify/UrlRedirect/1602014544259,/products/atlantic-hot-tub-etl,/collections/hot-tub-full-range,/products/atlantic-hot-tub,fires at the root only (US product not live there)
+update,gid://shopify/UrlRedirect/1602045542787,/products/atlantic-hot-tub-etl?variant=56631879696771,/collections/hot-tub-full-range,/products/atlantic-hot-tub,fires at the root only (US product not live there)
+update,gid://shopify/UrlRedirect/1634915844483,/products/atlantic-hot-tub-etl?variant=56631879532931,https://wavespas.com/collections/hot-tub-full-range,/products/atlantic-hot-tub,fires at the root only (US product not live there)
+update,gid://shopify/UrlRedirect/1634915975555,/products/cartridge-filter-etl,https://wavespas.com/collections/hot-tub-accessories,/products/cartridge-filter,fires at the root only (US product not live there)
+update,gid://shopify/UrlRedirect/1634916663683,/products/cartridge-filter-etl?variant=56640914784643,https://wavespas.com/collections/hot-tub-accessories,/products/cartridge-filter,fires at the root only (US product not live there)
+update,gid://shopify/UrlRedirect/1602024767875,/products/chlorine-granules-1kg-etl,/collections/hot-tub-chemicals,/products/chlorine-granules-1kg,fires at the root only (US product not live there)
+update,gid://shopify/UrlRedirect/1602017034627,/products/como-hot-tub-etl,/collections/hot-tub-full-range,/products/como-hot-tub,fires at the root only (US product not live there)
+update,gid://shopify/UrlRedirect/1602014019971,/products/como-hot-tub-etl?variant=56630708633987,/collections/hot-tub-full-range,/products/como-hot-tub,fires at the root only (US product not live there)
+update,gid://shopify/UrlRedirect/1602032697731,/products/como-hot-tub-etl?variant=56630708568451,https://wavespas.com/collections/hot-tub-full-range,/products/como-hot-tub,fires at the root only (US product not live there)
+update,gid://shopify/UrlRedirect/1634908111235,/products/drain-hose-cap-2020-spas-etl,https://wavespas.com/collections/hot-tub-accessories,/products/drain-hose-cap-2020-spas,fires at the root only (US product not live there)
+update,gid://shopify/UrlRedirect/1602012053891,/products/drain-hose-cap-2020-spas-etl?variant=56640541458819,/collections/hot-tub-filters,/products/drain-hose-cap-2020-spas,fires at the root only (US product not live there)
+update,gid://shopify/UrlRedirect/1602022900099,/products/drinks-holder-etl,/collections/hot-tub-head-rests-drink-holders,/products/drinks-holder,fires at the root only (US product not live there)
+update,gid://shopify/UrlRedirect/1602013135235,/products/drinks-holder-etl?variant=56641915715971,https://wavespas.com/collections/hot-tub-accessories,/products/drinks-holder,fires at the root only (US product not live there)
+update,gid://shopify/UrlRedirect/1602017001859,/products/drinks-holder-etl?variant=56641915683203,/collections/hot-tub-head-rests-drink-holders,/products/drinks-holder,fires at the root only (US product not live there)
+update,gid://shopify/UrlRedirect/1602022965635,/products/garda-hot-tub-etl,/collections/hot-tub-full-range,/products/garda-hot-tub,fires at the root only (US product not live there)
+update,gid://shopify/UrlRedirect/1602012283267,/products/garda-hot-tub-etl?variant=56630623994243,/collections/hot-tub-full-range,/products/garda-hot-tub,fires at the root only (US product not live there)
+update,gid://shopify/UrlRedirect/1602015035779,/products/garda-hot-tub-etl?variant=56630624256387,/collections/hot-tub-full-range,/products/garda-hot-tub,fires at the root only (US product not live there)
+update,gid://shopify/UrlRedirect/1602024112515,/products/garda-hot-tub-etl?variant=56630624158083,/collections/hot-tub-full-range,/products/garda-hot-tub,fires at the root only (US product not live there)
+update,gid://shopify/UrlRedirect/1602043838851,/products/garda-hot-tub-etl?variant=56630624223619,/collections/hot-tub-full-range,/products/garda-hot-tub,fires at the root only (US product not live there)
+update,gid://shopify/UrlRedirect/1602027651459,/products/inlet-outlet-cap-2020-spas-etl,/collections/hot-tub-accessories,/products/inlet-outlet-cap-2020-spas,fires at the root only (US product not live there)
+update,gid://shopify/UrlRedirect/1602013888899,/products/inlet-outlet-cap-2020-spas-etl?variant=56642382758275,/collections/hot-tub-spare-parts,/products/inlet-outlet-cap-2020-spas,fires at the root only (US product not live there)
+update,gid://shopify/UrlRedirect/1777860149635,/products/lite-atlantic-hot-tub-etl,/,/products/lite-atlantic-hot-tub,fires at the root only (US product not live there)
+update,gid://shopify/UrlRedirect/1777923457411,/products/lite-pacific-hot-tub-etl,/,/products/lite-pacific-hot-tub,fires at the root only (US product not live there)
+update,gid://shopify/UrlRedirect/1777813684611,/products/lite-tahoe-hot-tub-etl,/,/products/lite-tahoe-hot-tub,fires at the root only (US product not live there)
+update,gid://shopify/UrlRedirect/1777809129859,/products/lush-adriatic-hot-tub-etl,/,/products/lush-adriatic-hot-tub,fires at the root only (US product not live there)
+update,gid://shopify/UrlRedirect/1777908908419,/products/lush-aegean-hot-tub-etl,/,/products/lush-aegean-hot-tub,fires at the root only (US product not live there)
+update,gid://shopify/UrlRedirect/1777787896195,/products/lush-atlantic-hot-tub-etl,/,/products/lush-atlantic-hot-tub,fires at the root only (US product not live there)
+update,gid://shopify/UrlRedirect/1777811980675,/products/lush-caspian-hot-tub-etl,/,/products/lush-caspian-hot-tub,fires at the root only (US product not live there)
+update,gid://shopify/UrlRedirect/1777850614147,/products/lush-como-hot-tub-etl,/,/products/lush-como-hot-tub,fires at the root only (US product not live there)
+update,gid://shopify/UrlRedirect/1777860411779,/products/lush-garda-hot-tub-etl,/,/products/lush-garda-hot-tub,fires at the root only (US product not live there)
+update,gid://shopify/UrlRedirect/1777811882371,/products/lush-ontario-hot-tub-etl,/,/products/lush-ontario-hot-tub,fires at the root only (US product not live there)
+update,gid://shopify/UrlRedirect/1778016584067,/products/lush-pacific-hot-tub-etl,/,/products/lush-pacific-hot-tub,fires at the root only (US product not live there)
+update,gid://shopify/UrlRedirect/1602016969091,/products/o-ring-etl,/collections/hot-tub-full-range,/products/o-ring,fires at the root only (US product not live there)
+update,gid://shopify/UrlRedirect/1634909421955,/products/ontario-hot-tub-etl,https://wavespas.com/collections/hot-tub-full-range,/products/ontario-hot-tub,fires at the root only (US product not live there)
+update,gid://shopify/UrlRedirect/1602014085507,/products/pacific-hot-tub-etl,/collections/hot-tub-full-range,/products/pacific-hot-tub,fires at the root only (US product not live there)
+update,gid://shopify/UrlRedirect/1602011758979,/products/pacific-hot-tub-etl?variant=56631972004227,/collections/hot-tub-full-range,/products/pacific-hot-tub,fires at the root only (US product not live there)
+update,gid://shopify/UrlRedirect/1602013757827,/products/pacific-hot-tub-etl?variant=56631972200835,/collections/hot-tub-full-range,/products/pacific-hot-tub,fires at the root only (US product not live there)
+update,gid://shopify/UrlRedirect/1602044428675,/products/pacific-hot-tub-etl?variant=56631971807619,/collections/hot-tub-full-range,/products/pacific-hot-tub,fires at the root only (US product not live there)
+update,gid://shopify/UrlRedirect/1602014642563,/products/tahoe-hot-tub-etl,/collections/hot-tub-full-range,/products/tahoe-hot-tub,fires at the root only (US product not live there)
+update,gid://shopify/UrlRedirect/1602015003011,/products/tahoe-hot-tub-etl?variant=56631214375299,/collections/hot-tub-full-range,/products/tahoe-hot-tub,fires at the root only (US product not live there)
+update,gid://shopify/UrlRedirect/1602035745155,/products/tahoe-hot-tub-etl?variant=56631214047619,/collections/hot-tub-full-range,/products/tahoe-hot-tub,fires at the root only (US product not live there)
+update,gid://shopify/UrlRedirect/1602040004995,/products/tahoe-hot-tub-etl?variant=56631214080387,/collections/hot-tub-full-range,/products/tahoe-hot-tub,fires at the root only (US product not live there)
+update,gid://shopify/UrlRedirect/1602045018499,/products/tahoe-hot-tub-etl?variant=56631214211459,/collections/hot-tub-full-range,/products/tahoe-hot-tub,fires at the root only (US product not live there)
+update,gid://shopify/UrlRedirect/1634915910019,/products/tahoe-hot-tub-etl?variant=56631214244227,https://wavespas.com/collections/hot-tub-full-range,/products/tahoe-hot-tub,fires at the root only (US product not live there)
+update,gid://shopify/UrlRedirect/1634916467075,/products/tahoe-hot-tub-etl?variant=56631214408067,https://wavespas.com/collections/hot-tub-full-range,/products/tahoe-hot-tub,fires at the root only (US product not live there)
+create,,/products/adriatic-hot-tub,(Shopify: 301 to UK homepage),/products/adriatic-hot-tub-etl,fires under /en-us only (UK product not live there); relative target keeps /en-us
+create,,/products/aegean-hot-tub,(Shopify: 301 to UK homepage),/products/aegean-hot-tub-etl,fires under /en-us only (UK product not live there); relative target keeps /en-us
+create,,/products/aromatherapy-scent-crystals,(Shopify: 301 to UK homepage),/products/aromatherapy-scent-crystals-etl,fires under /en-us only (UK product not live there); relative target keeps /en-us
+create,,/products/atlantic-hot-tub,(Shopify: 301 to UK homepage),/products/atlantic-hot-tub-etl,fires under /en-us only (UK product not live there); relative target keeps /en-us
+create,,/products/cartridge-filter,(Shopify: 301 to UK homepage),/products/cartridge-filter-etl,fires under /en-us only (UK product not live there); relative target keeps /en-us
+create,,/products/chlorine-granules-1kg,(Shopify: 301 to UK homepage),/products/chlorine-granules-1kg-etl,fires under /en-us only (UK product not live there); relative target keeps /en-us
+create,,/products/como-hot-tub,(Shopify: 301 to UK homepage),/products/como-hot-tub-etl,fires under /en-us only (UK product not live there); relative target keeps /en-us
+create,,/products/drain-hose-cap-2020-spas,(Shopify: 301 to UK homepage),/products/drain-hose-cap-2020-spas-etl,fires under /en-us only (UK product not live there); relative target keeps /en-us
+create,,/products/drinks-holder,(Shopify: 301 to UK homepage),/products/drinks-holder-etl,fires under /en-us only (UK product not live there); relative target keeps /en-us
+create,,/products/garda-hot-tub,(Shopify: 301 to UK homepage),/products/garda-hot-tub-etl,fires under /en-us only (UK product not live there); relative target keeps /en-us
+create,,/products/inlet-outlet-cap-2020-spas,(Shopify: 301 to UK homepage),/products/inlet-outlet-cap-2020-spas-etl,fires under /en-us only (UK product not live there); relative target keeps /en-us
+create,,/products/lite-atlantic-hot-tub,(Shopify: 301 to UK homepage),/products/lite-atlantic-hot-tub-etl,fires under /en-us only (UK product not live there); relative target keeps /en-us
+create,,/products/lite-pacific-hot-tub,(Shopify: 301 to UK homepage),/products/lite-pacific-hot-tub-etl,fires under /en-us only (UK product not live there); relative target keeps /en-us
+create,,/products/lite-tahoe-hot-tub,(Shopify: 301 to UK homepage),/products/lite-tahoe-hot-tub-etl,fires under /en-us only (UK product not live there); relative target keeps /en-us
+create,,/products/lush-adriatic-hot-tub,(Shopify: 301 to UK homepage),/products/lush-adriatic-hot-tub-etl,fires under /en-us only (UK product not live there); relative target keeps /en-us
+create,,/products/lush-aegean-hot-tub,(Shopify: 301 to UK homepage),/products/lush-aegean-hot-tub-etl,fires under /en-us only (UK product not live there); relative target keeps /en-us
+create,,/products/lush-atlantic-hot-tub,(Shopify: 301 to UK homepage),/products/lush-atlantic-hot-tub-etl,fires under /en-us only (UK product not live there); relative target keeps /en-us
+create,,/products/lush-caspian-hot-tub,(Shopify: 301 to UK homepage),/products/lush-caspian-hot-tub-etl,fires under /en-us only (UK product not live there); relative target keeps /en-us
+create,,/products/lush-como-hot-tub,(Shopify: 301 to UK homepage),/products/lush-como-hot-tub-etl,fires under /en-us only (UK product not live there); relative target keeps /en-us
+create,,/products/lush-garda-hot-tub,(Shopify: 301 to UK homepage),/products/lush-garda-hot-tub-etl,fires under /en-us only (UK product not live there); relative target keeps /en-us
+create,,/products/lush-ontario-hot-tub,(Shopify: 301 to UK homepage),/products/lush-ontario-hot-tub-etl,fires under /en-us only (UK product not live there); relative target keeps /en-us
+create,,/products/lush-pacific-hot-tub,(Shopify: 301 to UK homepage),/products/lush-pacific-hot-tub-etl,fires under /en-us only (UK product not live there); relative target keeps /en-us
+create,,/products/o-ring,(Shopify: 301 to UK homepage),/products/o-ring-etl,fires under /en-us only (UK product not live there); relative target keeps /en-us
+create,,/products/ontario-hot-tub,(Shopify: 301 to UK homepage),/products/ontario-hot-tub-etl,fires under /en-us only (UK product not live there); relative target keeps /en-us
+create,,/products/pacific-hot-tub,(Shopify: 301 to UK homepage),/products/pacific-hot-tub-etl,fires under /en-us only (UK product not live there); relative target keeps /en-us
+create,,/products/tahoe-hot-tub,(Shopify: 301 to UK homepage),/products/tahoe-hot-tub-etl,fires under /en-us only (UK product not live there); relative target keeps /en-us

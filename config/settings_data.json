@@ -94,6 +94,7 @@
     "product_vendor": true,
     "product_secondary_image": false,
     "product_multiple_images": false,
+    "card_rating_position": "below_title",
     "product_rating": true,
     "product_countdown": false,
     "product_quick_view": false,
@@ -119,8 +120,8 @@
     "advanced_badge_map_1_override_text": "",
     "advanced_badge_map_1_override_show_text": false,
     "advanced_badge_map_1_override_show_both": false,
-    "advanced_badge_map_2_text": "Cyber Monday Sale",
-    "advanced_badge_map_2_image": "shopify://shop_images/Cyber_Monday.png",
+    "advanced_badge_map_2_text": "Christmas Sale",
+    "advanced_badge_map_2_image": "shopify://shop_images/Xmas_sale.png",
     "advanced_badge_map_2_show_text": false,
     "advanced_badge_map_3_text": "Black Friday Sale",
     "advanced_badge_map_3_image": "shopify://shop_images/Black_Friday.png",
@@ -150,7 +151,6 @@
     "product_icon_list": true,
     "product_icon_list_max": 4,
     "product_icon_list_carousel": false,
-    "card_rating_position": "below_title",
     "product_disable_collection_portion": true,
     "cart_type": "page",
     "cart_icon": "bag",
@@ -303,11 +303,6 @@
         "disabled": false,
         "settings": {}
       },
-      "14724428607702905366": {
-        "type": "shopify://apps/webrex-ai-seo-optimizer/blocks/webrexSeoEmbed/b26797ad-bb4d-48f5-8ef3-7c561521049c",
-        "disabled": false,
-        "settings": {}
-      },
       "8764476057892802672": {
         "type": "shopify://apps/stoq/blocks/main/4bb73be2-b7c2-4870-949f-c528145452a3",
         "disabled": false,
@@ -367,6 +362,11 @@
           "fallback_skin": "classic",
           "fallback_accent": "#0f172a"
         }
+      },
+      "14724428607702905366": {
+        "type": "shopify://apps/webrex-ai-seo-optimizer/blocks/webrexSeoEmbed/b26797ad-bb4d-48f5-8ef3-7c561521049c",
+        "disabled": true,
+        "settings": {}
       }
     }
   },
