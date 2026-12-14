@@ -45,7 +45,17 @@
   <meta property="og:image:width" content="{{ page_image.width }}">
   <meta property="og:image:height" content="{{ page_image.height }}">
 {%- endif -%}
-<meta name="twitter:site" content="{{ settings.social_twitter_link | split: 'twitter.com/' | last | prepend: '@' }}">
+{%- comment -%}
+  Only name an X/Twitter account when Theme settings > Social media has one. With the
+  link empty this printed a bare "@" on every page (SEO audit, Dec 2026). Takes the last
+  part of a twitter.com or x.com link, so either form works.
+{%- endcomment -%}
+{%- if settings.social_twitter_link != blank -%}
+  {%- assign twitter_handle = settings.social_twitter_link | split: '?' | first | split: '/' | last | remove: '@' -%}
+  {%- if twitter_handle != blank -%}
+    <meta name="twitter:site" content="@{{ twitter_handle }}">
+  {%- endif -%}
+{%- endif -%}
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{{ og_title }}">
 <meta name="twitter:description" content="{{ og_description | strip_html }}">
