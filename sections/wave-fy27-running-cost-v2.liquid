@@ -339,6 +339,21 @@
           {% if es_start == nil %}hidden{% endif %}
         >
           <script type="application/json" data-es-map>[{{ es_entries }}]</script>
+          {%- liquid
+            assign size_pos = 0
+            for opt in product.options_with_values
+              assign opt_lc = opt.name | downcase
+              if opt_lc contains 'size'
+                assign size_idx = forloop.index0
+                assign size_pos = forloop.index
+              endif
+            endfor
+          -%}
+          <script type="application/json" data-es-spa>{"model":{{ product.title | split: ' ' | first | downcase | json }},"variants":{
+            {%- for v in product.variants -%}
+              "{{ v.id }}":{"sku":{{ v.sku | json }},"size":{% if size_pos > 0 %}{{ v.options[size_idx] | json }}{% else %}null{% endif %}}{% unless forloop.last %},{% endunless %}
+            {%- endfor -%}
+          }}</script>
           {%- if section.settings.card_label != blank -%}<span class="rc2__label">{{ section.settings.card_label }}</span>{%- endif -%}
           {%- if section.settings.card_heading != blank -%}<h3 class="rc2__h">{{ section.settings.card_heading }}</h3>{%- endif -%}
 
@@ -361,7 +376,39 @@
                   assign item_img = block.settings.icon | default: item_product.featured_image
                 -%}
                 {%- if item_label != blank -%}
-                  <li {{ block.shopify_attributes }}>
+                  {%- liquid
+                    assign item_alt = block.settings.product_2
+                    assign item_count = 0
+                    if item_product != blank
+                      assign item_count = item_product.variants.size
+                    endif
+                    if item_alt != blank
+                      assign item_count = item_count | plus: item_alt.variants.size
+                    endif
+                  -%}
+                  <li {{ block.shopify_attributes }}
+                    {%- if item_product != blank and item_count > 1 %}
+                      data-es-item
+                      data-sku-map="{{ block.settings.sku_match_map | escape }}"
+                      data-sku-prefix="{{ block.settings.sku_prefix_length }}"
+                      data-size-map="{{ block.settings.variant_match_map | escape }}"
+                      data-own-icon="{% if block.settings.icon != blank %}1{% endif %}"
+                    {%- endif -%}
+                  >
+                    {%- if item_product != blank and item_count > 1 -%}
+                      <script type="application/json" data-item-variants>[
+                        {%- for v in item_product.variants -%}
+                          {%- assign v_img = v.featured_image | default: item_product.featured_image -%}
+                          {"id":{{ v.id }},"sku":{{ v.sku | json }},"title":{{ v.title | json }},"available":{{ v.available | json }},"img":{% if v_img %}{{ v_img | image_url: width: 200 | json }}{% else %}null{% endif %},"url":{{ v.url | json }}}{% unless forloop.last %},{% endunless %}
+                        {%- endfor -%}
+                        {%- if item_alt != blank -%}
+                          {%- for v in item_alt.variants -%}
+                            {%- assign v_img = v.featured_image | default: item_alt.featured_image -%}
+                            ,{"id":{{ v.id }},"sku":{{ v.sku | json }},"title":{{ v.title | json }},"available":{{ v.available | json }},"img":{% if v_img %}{{ v_img | image_url: width: 200 | json }}{% else %}null{% endif %},"url":{{ v.url | json }}}
+                          {%- endfor -%}
+                        {%- endif -%}
+                      ]</script>
+                    {%- endif -%}
                     <span class="rc2__im">
                       {%- if item_img -%}
                         {{- item_img | image_url: width: 200 | image_tag: loading: 'lazy', alt: '', width: 84, height: 84 -}}
@@ -370,8 +417,9 @@
                       {%- endif -%}
                     </span>
                     <div>
-                      <b>{%- if item_product != blank and block.settings.link -%}<a href="{{ item_product.url }}">{{ item_label | escape }}</a>{%- else -%}{{ item_label | escape }}{%- endif -%}</b>
+                      <b>{%- if item_product != blank and block.settings.link -%}<a href="{{ item_product.url }}" data-item-link>{{ item_label | escape }}</a>{%- else -%}{{ item_label | escape }}{%- endif -%}</b>
                       {%- if block.settings.text != blank -%}<span>{{ block.settings.text | escape }}</span>{%- endif -%}
+                      {%- if item_product != blank and block.settings.show_variant -%}<span class="rc2__fit" data-item-fit hidden></span>{%- endif -%}
                     </div>
                   </li>
                 {%- endif -%}
@@ -461,6 +509,13 @@
         { "type": "image_picker", "id": "icon", "label": "Icon or photo", "info": "Leave blank to use the product's photo." },
         { "type": "product", "id": "product", "label": "Product (optional)" },
         { "type": "checkbox", "id": "link", "label": "Link to the product", "default": false },
+        { "type": "product", "id": "product_2", "label": "Second product (optional)", "info": "Another version of the item, such as the US (ETL) floor mats. Its variants join the matching below; the first product is shown when nothing matches." },
+        { "type": "header", "content": "Match to the spa" },
+        { "type": "paragraph", "content": "Works like the buy box's Optional Add-ons: picks the product's variant for the spa being viewed, tried in order: explicit SKU map, then SKU prefix, then size keywords. With no match, the item shows the product as a whole." },
+        { "type": "checkbox", "id": "show_variant", "label": "Show the matched variant under the text", "info": "For example \"Garda / 4 Person\".", "default": true },
+        { "type": "textarea", "id": "sku_match_map", "label": "Explicit SKU map", "info": "One per line: spa SKU prefix: item variant SKU. Longest wins. Use * for any characters, e.g. GAR4*US: 5060959543312US for US Garda 4P. Example: GAR4: GAR4TCVBLKWW" },
+        { "type": "range", "id": "sku_prefix_length", "label": "SKU prefix length", "info": "Matches item variants whose SKU starts with the same characters as the spa's SKU, trying this many characters down to 3. 0 turns it off.", "min": 0, "max": 8, "step": 1, "default": 4 },
+        { "type": "textarea", "id": "variant_match_map", "label": "Size → keywords", "info": "One per line: spa Size value: keyword, keyword. Matched against the item variant titles, as on the add-ons. Example: 4 Person | 160x70cm: 4 Person, 160" },
         {
           "type": "select", "id": "glyph", "label": "Icon when there's no photo",
           "options": [ { "value": "heat", "label": "Heat" }, { "value": "floor", "label": "Floor" }, { "value": "foam", "label": "Foam" }, { "value": "shield", "label": "Shield" }, { "value": "check", "label": "Tick" } ],
