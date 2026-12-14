@@ -18,7 +18,15 @@
         {%- if section.settings.contact_text != blank -%}
           <p class="wf-body" data-wf-reveal style="--wf-delay: .24s;margin-top:28px">
             {{ section.settings.contact_text }}
-            {%- if section.settings.contact_link != blank %}<br><a class="wf-link" href="{{ section.settings.contact_link }}">{{ section.settings.contact_label }}</a>{% endif %}
+            {%- if section.settings.contact_link != blank -%}
+              {%- comment -%} Root-relative links need the market prefix (/en-us) or US visitors land on the UK page. {%- endcomment -%}
+              {%- assign contact_href = section.settings.contact_link -%}
+              {%- assign contact_first = contact_href | slice: 0 -%}
+              {%- assign contact_second = contact_href | slice: 1 -%}
+              {%- if contact_first == '/' and contact_second != '/' and routes.root_url != '/' -%}
+                {%- unless contact_href contains routes.root_url -%}{%- assign contact_href = routes.root_url | append: contact_href -%}{%- endunless -%}
+              {%- endif %}<br><a class="wf-link" href="{{ contact_href }}">{{ section.settings.contact_label }}</a>
+            {%- endif %}
           </p>
         {%- endif -%}
       </div>
