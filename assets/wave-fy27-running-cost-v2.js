@@ -53,7 +53,7 @@
     const sku = (spa.sku || '').toUpperCase();
     if (sku.length >= 3) {
       for (const key of item.skuKeys) {
-        if (sku.indexOf(key) !== 0) continue;
+        if (!item.skuTests[key](sku)) continue;
         const hit = list.find((v) => v.sku && v.sku.toUpperCase() === item.skuMap[key]);
         if (hit) return hit;
       }
@@ -136,6 +136,14 @@
           variants,
           skuMap,
           skuKeys: Object.keys(skuMap).sort((a, b) => b.length - a.length),
+          /* a plain key is a prefix, as in the picker; * matches any characters (GAR4*US) */
+          skuTests: Object.fromEntries(
+            Object.keys(skuMap).map((k) => {
+              if (k.indexOf('*') < 0) return [k, (s) => s.indexOf(k) === 0];
+              const re = new RegExp('^' + k.split('*').map((p) => p.replace(/[.+?^${}()|[\]\\]/g, '\\$&')).join('.*'));
+              return [k, (s) => re.test(s)];
+            })
+          ),
           prefix: parseInt(el.dataset.skuPrefix, 10) || 0,
           sizeMap: parseSizeMap(el.dataset.sizeMap),
           ownIcon: el.dataset.ownIcon === '1',

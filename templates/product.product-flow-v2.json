@@ -985,9 +985,10 @@
             "product": "insulating-floor-mat",
             "glyph": "floor",
             "show_variant": true,
-            "sku_match_map": "GAR4: SMASQUMAT9PCS\nGAR6: LGSQUMAT49PCS\nTAH4: 5060959543336\nTAH6: 5060959543329\nCOM6: LGSQUMAT49PCS",
+            "sku_match_map": "GAR4: SMASQUMAT9PCS\nGAR6: LGSQUMAT49PCS\nCOM6: LGSQUMAT49PCS\nTAH4: 5060959543336\nTAH6: 5060959543329\nGAR4*US: 5060959543312US\nGAR6*US: 5060959543312US\nCOM6*US: 5060959543312US\nTAH4*US: 5060959543336US\nTAH6*US: 5060959543329US\nGAR4*EU: LGSQUMAT49PCS\nGAR6*EU: LGSQUMAT49PCS\nCOM6*EU: LGSQUMAT49PCS",
             "sku_prefix_length": 0,
-            "variant_match_map": ""
+            "variant_match_map": "",
+            "product_2": "insulating-foam-mat-etl"
           }
         }
       },
