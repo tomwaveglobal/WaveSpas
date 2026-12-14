@@ -1,7 +1,9 @@
 /* FY27 running cost v2 (sections/wave-fy27-running-cost-v2.liquid).
    <wf-cost-v2>: the <wf-cost> calculator from wave-fy27.js plus the month / two-year boxes and the rc2 bars.
    <wf-es-card>: the EnergySave card. Follows the buy box (variant:change) and shows the bundle variant that
-   matches the chosen Colour + Size: its photo and the bundle - Standard price, both mapped in Liquid. */
+   matches the chosen Colour + Size: its photo and the bundle - Standard price, both mapped in Liquid.
+   Bundle items ([data-es-item]) pick their product's variant for the spa variant in view with the same
+   cascade as the buy box's Optional Add-ons (wave-picker-v3.js): explicit SKU map → SKU prefix → size keywords. */
 (() => {
   if (window.WaveRcV2) return;
   window.WaveRcV2 = true;
@@ -19,6 +21,71 @@
       return amount.toFixed(2);
     }
   };
+
+
+  const parseSkuMap = (raw) => {
+    const map = {};
+    (raw || '').split(/\r?\n/).forEach((line) => {
+      const i = line.indexOf(':');
+      if (i < 1) return;
+      const k = line.slice(0, i).trim().toUpperCase();
+      const v = line.slice(i + 1).trim().toUpperCase();
+      if (k && v) map[k] = v;
+    });
+    return map;
+  };
+  const parseSizeMap = (raw) => {
+    const map = {};
+    (raw || '').split(/\r?\n/).forEach((line) => {
+      const i = line.lastIndexOf(':');
+      if (i < 1) return;
+      const k = line.slice(0, i).trim().toLowerCase();
+      const v = line.slice(i + 1).split(',').map((t) => t.trim().toLowerCase()).filter(Boolean);
+      if (k && v.length) map[k] = v;
+    });
+    return map;
+  };
+
+  /* Same order and rules as the picker's pickAddonVariant. */
+  function matchItemVariant(item, spa, model) {
+    const list = item.variants;
+    if (!list || list.length < 2 || !spa) return null;
+    const sku = (spa.sku || '').toUpperCase();
+    if (sku.length >= 3) {
+      for (const key of item.skuKeys) {
+        if (sku.indexOf(key) !== 0) continue;
+        const hit = list.find((v) => v.sku && v.sku.toUpperCase() === item.skuMap[key]);
+        if (hit) return hit;
+      }
+      for (let len = Math.min(item.prefix, sku.length); len >= 3; len--) {
+        const pre = sku.slice(0, len);
+        const hit = list.find((v) => v.sku && v.sku.toUpperCase().slice(0, len) === pre);
+        if (hit) return hit;
+      }
+    }
+    const size = (spa.size || '').toLowerCase();
+    if (!size) return null;
+    const kws = item.sizeMap[size] || size.split(/[|/,—]+/).map((t) => t.trim()).filter((t) => t.length >= 2);
+    if (!kws.length) return null;
+    const anyModel = model && list.some((v) => v.title.toLowerCase().includes(model));
+    if (!anyModel && model && list.some((v) => /[/|]/.test(v.title))) return null;
+    let best = null;
+    let bestScore = 0;
+    list.forEach((v) => {
+      if (!v.available) return;
+      const t = v.title.toLowerCase();
+      const hasModel = model ? t.includes(model) : false;
+      if (anyModel && !hasModel) return;
+      const sizeScore = kws.reduce((a, k) => a + (t.includes(k) ? 1 : 0), 0);
+      if (anyModel && sizeScore === 0) return;
+      const score = sizeScore + (hasModel ? 2 : 0);
+      if (score > bestScore) {
+        bestScore = score;
+        best = v;
+      }
+    });
+    return bestScore > 0 ? best : null;
+  }
 
   customElements.whenDefined('wf-cost').then(() => {
     if (customElements.get('wf-cost-v2')) return;
@@ -50,6 +117,35 @@
         this.map = [];
       }
       this.value = this.dataset.esValue || 'EnergySave Bundle';
+      try {
+        this.spa = JSON.parse(this.querySelector('[data-es-spa]').textContent);
+      } catch (e) {
+        this.spa = { model: '', variants: {} };
+      }
+      this.model = (this.spa.model || '').length >= 3 ? this.spa.model : '';
+      this.items = [...this.querySelectorAll('[data-es-item]')].map((el) => {
+        let variants = [];
+        try {
+          variants = JSON.parse(el.querySelector('[data-item-variants]').textContent);
+        } catch (e) {}
+        const skuMap = parseSkuMap(el.dataset.skuMap);
+        const img = el.querySelector('.rc2__im img');
+        const link = el.querySelector('[data-item-link]');
+        return {
+          el,
+          variants,
+          skuMap,
+          skuKeys: Object.keys(skuMap).sort((a, b) => b.length - a.length),
+          prefix: parseInt(el.dataset.skuPrefix, 10) || 0,
+          sizeMap: parseSizeMap(el.dataset.sizeMap),
+          ownIcon: el.dataset.ownIcon === '1',
+          img,
+          baseImg: img ? img.getAttribute('src') : null,
+          link,
+          baseHref: link ? link.getAttribute('href') : null,
+          fit: el.querySelector('[data-item-fit]')
+        };
+      });
       const labels = this.querySelector('template[data-es-labels]');
       this.labels = {
         choose: labels?.content.querySelector('[data-choose]')?.textContent || '',
@@ -68,7 +164,28 @@
       this.update(Number(this.dataset.variant));
     }
 
+    updateItems(id) {
+      const spa = this.spa.variants && this.spa.variants[id];
+      this.items.forEach((item) => {
+        const v = matchItemVariant(item, spa, this.model);
+        item.el.dataset.matched = v ? v.sku || v.id : '';
+        if (item.img && !item.ownIcon) {
+          const src = (v && v.img) || item.baseImg;
+          if (src && item.img.getAttribute('src') !== src) {
+            item.img.removeAttribute('srcset');
+            item.img.src = src;
+          }
+        }
+        if (item.link) item.link.setAttribute('href', v ? v.url : item.baseHref);
+        if (item.fit) {
+          item.fit.textContent = v ? v.title : '';
+          item.fit.hidden = !v;
+        }
+      });
+    }
+
     update(id) {
+      if (this.items && this.items.length) this.updateItems(id);
       const entry = this.map.find((m) => m.es === id || m.std === id);
       this.hidden = !entry;
       if (!entry) return;

@@ -970,7 +970,11 @@
             "label": "Energy Save Thermal Cover",
             "text": "Locks the heat in overnight",
             "product": "energy-save-thermal-cover",
-            "glyph": "heat"
+            "glyph": "heat",
+            "show_variant": true,
+            "sku_match_map": "GAR4: GAR4TCVBLKWW\nGAR6: GAR6TCVBLKWW\nTAH4: TAH4TCVBLKWW\nTAH6: TAH6TCVBLKWW\nCOM6: COM6TCVBLKWW\nAEG6: AEG6TCVBLKWW\nATL4: ATL4TCVBLKWW\nATL6: ATL6TCVBLKWW\nPAC4: PAC4TCVBLKWW\nPAC6: PAC6TCVBLKWW",
+            "sku_prefix_length": 4,
+            "variant_match_map": "4 Person | 160x70cm: 4 Person\n6 Person | 180x70cm: 6 Person\n4 Person | 156x70cm: 4 Person\n6 Person | 184x70cm: 6 Person\n6 Person | 195x70cm: 6 Person"
           }
         },
         "es_mats": {
@@ -979,7 +983,11 @@
             "label": "Insulated floor mats",
             "text": "Stops heat escaping into the ground",
             "product": "insulating-floor-mat",
-            "glyph": "floor"
+            "glyph": "floor",
+            "show_variant": true,
+            "sku_match_map": "GAR4: SMASQUMAT9PCS\nGAR6: LGSQUMAT49PCS\nTAH4: 5060959543336\nTAH6: 5060959543329\nCOM6: LGSQUMAT49PCS",
+            "sku_prefix_length": 0,
+            "variant_match_map": ""
           }
         }
       },
