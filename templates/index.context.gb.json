@@ -15,7 +15,7 @@
   "sections": {
     "slideshow_aYCGKX": {
       "settings": {
-        "color_button_background": "#f59e0b"
+        "color_button_background": "#ffffff"
       },
       "blocks": {
         "image_9rd3Vt": {
@@ -43,7 +43,7 @@
             "image": "shopify://shop_images/Carousel_Home_page_14.jpg",
             "image_tablet": "shopify://shop_images/Tablet_8.jpg",
             "image_mobile": "shopify://shop_images/Mobile_9.jpg",
-            "header-ec84cc653dcbd1ef0f1f821e81a69613": null,
+            "header-40e7d95275169074e9ab842e8192e723": null,
             "heading": "Christmas Sale <br> Up to 30% OFF Spas.",
             "heading_size": "title-md",
             "heading_tag": "h1",
