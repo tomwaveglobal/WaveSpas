@@ -52,6 +52,7 @@
 <script src="{{ 'wave-fy27.js' | asset_url }}" defer></script>
 <script src="{{ 'wave-fy27-reviews-media.js' | asset_url }}" defer></script>
 
+{%- assign rail = true -%}{%- if section.settings.layout == 'grid' -%}{%- assign rail = false -%}{%- endif -%}
 <wf-section
   class="wf wf-rvm-sec{{ bg_class }}"
   id="wf-{{ section.id }}"
@@ -67,7 +68,7 @@
       </div>
     {%- endif -%}
     <wf-reviews-media
-      class="wf-rvm"
+      class="wf-rvm{% if rail %} wf-rvm--rail{% endif %}"
       data-store="{{ section.settings.store | default: 'wave-spas' | escape }}"
       data-skus="{{ skus | escape }}"
       data-limit="{{ section.settings.photo_limit }}"
@@ -85,16 +86,28 @@
             <h3 class="wf-rvm__h">{{ section.settings.photos_heading | escape }}</h3>
             <p class="wf-rvm__count" data-rvm-ph-count></p>
           </div>
-          <div class="wf-rvm__chips" role="group" aria-label="Filter photos by {{ colour_opt.name | default: 'colour' | downcase | escape }}" data-rvm-chips hidden></div>
+          <div class="wf-rvm__tools">
+            <div class="wf-rvm__chips" role="group" aria-label="Filter photos by {{ colour_opt.name | default: 'colour' | downcase | escape }}" data-rvm-chips hidden></div>
+            {% if rail %}<div class="wf-rvm__arrows" data-rail-nav hidden>
+            <button type="button" class="wf-rvm__arrow" data-rail-prev aria-label="Previous photos"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
+            <button type="button" class="wf-rvm__arrow" data-rail-next aria-label="Next photos"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button>
+          </div>{% endif %}
+          </div>
         </div>
         <ul class="wf-rvm__grid" data-rvm-grid></ul>
       </div>
 
       {%- if video_count > 0 -%}
         <div class="wf-rvm__soc">
-          <div>
-            <h3 class="wf-rvm__h">{{ section.settings.social_heading | escape }}</h3>
-            {%- if section.settings.social_text != blank -%}<p class="wf-rvm__count">{{ section.settings.social_text | escape }}</p>{%- endif -%}
+          <div class="wf-rvm__ph-hd">
+            <div>
+              <h3 class="wf-rvm__h">{{ section.settings.social_heading | escape }}</h3>
+              {%- if section.settings.social_text != blank -%}<p class="wf-rvm__count">{{ section.settings.social_text | escape }}</p>{%- endif -%}
+            </div>
+            {% if rail %}<div class="wf-rvm__arrows" data-rail-nav hidden>
+            <button type="button" class="wf-rvm__arrow" data-rail-prev aria-label="Previous videos"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
+            <button type="button" class="wf-rvm__arrow" data-rail-next aria-label="Next videos"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button>
+          </div>{% endif %}
           </div>
           <ul class="wf-rvm__soc-row">{{ videos }}</ul>
         </div>
@@ -160,9 +173,10 @@
     { "type": "range", "id": "padding_bottom", "label": "Bottom padding", "min": 0, "max": 96, "step": 4, "unit": "px", "default": 40 },
     { "type": "header", "content": "Customer photos" },
     { "type": "paragraph", "content": "Rating and photos come from REVIEWS.io (all of this product's variant SKUs), loaded as the section scrolls into view. Colour filters come from each review's SKU. Hidden if REVIEWS.io has no photos." },
+    { "type": "select", "id": "layout", "label": "Photos and videos layout", "options": [ { "value": "carousel", "label": "Carousel" }, { "value": "grid", "label": "Grid" } ], "default": "carousel", "info": "Carousel shows every photo in one swipeable row with arrows. Grid shows rows with a \"+N\" tile." },
     { "type": "text", "id": "photos_heading", "label": "Heading", "default": "Customer photos" },
     { "type": "text", "id": "photos_text", "label": "Line under the heading", "default": "[count] photos from customers", "info": "[count] is replaced by the number of photos." },
-    { "type": "range", "id": "photo_limit", "label": "Photos before \"+N\"", "min": 3, "max": 23, "step": 1, "default": 11, "info": "The +N tile adds one more square, so 11 fills two rows of six on desktop." },
+    { "type": "range", "id": "photo_limit", "label": "Photos before \"+N\"", "min": 3, "max": 23, "step": 1, "default": 11, "info": "Grid layout only. The +N tile adds one more square, so 11 fills two rows of six on desktop." },
     { "type": "text", "id": "store", "label": "REVIEWS.io store ID", "default": "wave-spas" },
     { "type": "header", "content": "On social" },
     { "type": "checkbox", "id": "show_social", "label": "Show social videos", "default": true, "info": "Videos from the product metafields custom.ugc_1 to custom.ugc_5." },
