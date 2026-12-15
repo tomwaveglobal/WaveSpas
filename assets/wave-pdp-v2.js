@@ -23,8 +23,12 @@
     const refresh = () => {
       const max = list.scrollWidth - list.clientWidth - 2;
       nav.hidden = max <= 0;
+      const had = document.activeElement;
       prev.disabled = list.scrollLeft <= 2;
       next.disabled = list.scrollLeft >= max;
+      /* a disabled button drops keyboard focus: hand it to the other arrow */
+      if (had === prev && prev.disabled && !next.disabled) next.focus();
+      if (had === next && next.disabled && !prev.disabled) prev.focus();
     };
     nav.addEventListener('click', (e) => {
       const b = e.target.closest('button');
@@ -35,14 +39,53 @@
     refresh();
   };
 
-  const scan = (root) => root.querySelectorAll('.ElementsWidget-prefix .R-ContentList').forEach(wire);
+  /* long reviews: the text is clamped in CSS (.v2rv-clamp) so one long review doesn't stretch every card
+     in the row; a Read more / Show less button sits after the text only where it is actually cut off.
+     The widget patches review text in place on paging, sorting and search, so each body is re-checked
+     whenever its text changes (the key), and skipped while it isn't laid out. */
+  const clamp = (list) => {
+    list.querySelectorAll('.R-ContentList__item .item__review .u-whiteSpace--prewrap').forEach((body) => {
+      const text = body.textContent;
+      const key = text.length + ':' + text.slice(0, 60);
+      if (body.dataset.v2clamp === key) return;
+      body.classList.add('v2rv-clamp');
+      body.classList.remove('is-open');
+      if (!body.clientHeight) return;
+      body.dataset.v2clamp = key;
+      let btn = body.nextElementSibling;
+      if (!btn || !btn.classList.contains('v2rv-more')) btn = null;
+      if (body.scrollHeight <= body.clientHeight + 2) {
+        /* fits: unclamp, so text that grows later (web fonts) is never hidden without a button */
+        body.classList.remove('v2rv-clamp');
+        if (btn) btn.remove();
+        return;
+      }
+      if (!btn) {
+        btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'v2rv-more';
+        btn.addEventListener('click', () => {
+          const b = btn.previousElementSibling;
+          if (!b) return;
+          const open = b.classList.toggle('is-open');
+          btn.textContent = open ? 'Show less' : 'Read more';
+          btn.setAttribute('aria-expanded', String(open));
+        });
+        body.after(btn);
+      }
+      btn.textContent = 'Read more';
+      btn.setAttribute('aria-expanded', 'false');
+    });
+  };
+
+  const scan = (root) => root.querySelectorAll('.ElementsWidget-prefix .R-ContentList').forEach((list) => { wire(list); clamp(list); });
   const start = () => {
     scan(document);
     let t;
     new MutationObserver(() => {
       clearTimeout(t);
       t = setTimeout(() => scan(document), 100);
-    }).observe(document.body, { childList: true, subtree: true });
+    }).observe(document.body, { childList: true, subtree: true, characterData: true });
   };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
   else start();

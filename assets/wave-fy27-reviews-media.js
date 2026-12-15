@@ -23,8 +23,12 @@
     const refresh = () => {
       const max = track.scrollWidth - track.clientWidth - 2;
       nav.hidden = max <= 0;
+      const had = document.activeElement;
       prev.disabled = track.scrollLeft <= 2;
       next.disabled = track.scrollLeft >= max;
+      /* a disabled button drops keyboard focus: hand it to the other arrow */
+      if (had === prev && prev.disabled && !next.disabled) next.focus();
+      if (had === next && next.disabled && !prev.disabled) prev.focus();
     };
     const go = (dir) => track.scrollBy({ left: dir * track.clientWidth * 0.85, behavior: reduced ? 'auto' : 'smooth' });
     prev.addEventListener('click', () => go(-1));
@@ -47,6 +51,10 @@
         const soc = this.querySelector('.wf-rvm__soc');
         if (soc) rail(soc.querySelector('.wf-rvm__soc-row'), soc.querySelector('[data-rail-nav]'));
       }
+      /* one social video at a time: starting one pauses the others (play doesn't bubble, so capture) */
+      this.addEventListener('play', (e) => {
+        this.querySelectorAll('video').forEach((v) => { if (v !== e.target && !v.paused) v.pause(); });
+      }, true);
       this.lb = this.querySelector('[data-rvm-lb]');
       this.lb.querySelector('[data-rvm-close]').addEventListener('click', () => this.lb.close());
       this.lb.addEventListener('click', (e) => { if (e.target === this.lb) this.lb.close(); });
