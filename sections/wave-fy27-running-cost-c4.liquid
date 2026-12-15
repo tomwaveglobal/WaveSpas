@@ -298,6 +298,11 @@
                 {%- endfor -%}
               }}</script>
 
+              <div class="rc4__titles">
+                {%- if section.settings.es_tag != blank -%}<p class="rc4__tag"><i aria-hidden="true"></i>{{ section.settings.es_tag }}</p>{%- endif -%}
+                {%- if section.settings.es_heading != blank -%}<h3 class="rc4__h">{{ section.settings.es_heading }}</h3>{%- endif -%}
+              </div>
+
               {%- unless section.settings.es_photo == 'hide' -%}
                 <div class="rc4__photo">
                   {%- if es_start_img -%}
@@ -307,11 +312,6 @@
                   {%- endif -%}
                 </div>
               {%- endunless -%}
-
-              <div class="rc4__titles">
-                {%- if section.settings.es_tag != blank -%}<p class="rc4__tag">{{ section.settings.es_tag }}</p>{%- endif -%}
-                {%- if section.settings.es_heading != blank -%}<h3 class="rc4__h">{{ section.settings.es_heading }}</h3>{%- endif -%}
-              </div>
 
               <div class="rc4__price" aria-live="polite">
                 <p class="rc4__fig">
@@ -396,7 +396,7 @@
 
           {%- if show_rb -%}
             <div class="rc4__card rc4__card--rb" data-wf-reveal style="--wf-delay: .1s">
-              <div class="rc4__titles rc4__titles--rb">
+              <div class="rc4__titles">
                 {%- if section.settings.rb_tag != blank -%}<p class="rc4__tag rc4__tag--rb"><i aria-hidden="true"></i>{{ section.settings.rb_tag }}</p>{%- endif -%}
                 <h3 class="rc4__h rc4__h--rb">{{ section.settings.rb_heading | escape | newline_to_br }}</h3>
               </div>
