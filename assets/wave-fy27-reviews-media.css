@@ -65,6 +65,9 @@
 /* pop-up viewer */
 .wf-rvm__lb { width: min(960px, calc(100vw - 32px)); max-width: none; max-height: calc(100vh - 32px); padding: 0; border: 0; border-radius: var(--rounded-block, 20px); background: #fff; color: var(--rvm-ink); overflow: hidden; }
 .wf-rvm__lb::backdrop { background: rgb(23 23 23 / .6); }
+/* the page stays put behind the open pop-up (phones scrolled it before) */
+html:has(.wf-rvm__lb[open]) { overflow: hidden; }
+.wf-rvm__lb { overscroll-behavior: contain; }
 .wf-rvm__lb-in { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); max-height: calc(100vh - 32px); }
 .wf-rvm__lb-in > img { display: block; width: 100%; height: 100%; max-height: calc(100vh - 32px); object-fit: cover; background: #f4f4f4; }
 .wf-rvm__lb-txt { display: flex; flex-direction: column; gap: 12px; padding: clamp(24px, 3vw, 40px); overflow: auto; }
