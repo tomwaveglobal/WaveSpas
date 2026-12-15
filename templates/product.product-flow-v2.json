@@ -578,7 +578,7 @@
           "type": "nav_item",
           "settings": {
             "title": "Running Costs",
-            "target_id": "wave_fy27_running_cost_AG9ek3"
+            "target_id": "running_costs_c4"
           }
         },
         "nav_item_app": {
@@ -1057,6 +1057,87 @@
         "price_label": "Added to your spa as a bundle",
         "cta_label": "Choose EnergySave™",
         "chosen_label": "EnergySave™ chosen"
+      },
+      "disabled": true
+    },
+    "running_costs_c4": {
+      "type": "wave-fy27-running-cost-c4",
+      "blocks": {
+        "es_cover": {
+          "type": "es_item",
+          "settings": {
+            "label": "Energy Save Thermal Cover",
+            "text": "Locks the heat in overnight",
+            "product": "energy-save-thermal-cover",
+            "link": false,
+            "product_2": "",
+            "show_variant": true,
+            "sku_match_map": "GAR4: GAR4TCVBLKWW\nGAR6: GAR6TCVBLKWW\nTAH4: TAH4TCVBLKWW\nTAH6: TAH6TCVBLKWW\nCOM6: COM6TCVBLKWW\nAEG6: AEG6TCVBLKWW\nATL4: ATL4TCVBLKWW\nATL6: ATL6TCVBLKWW\nPAC4: PAC4TCVBLKWW\nPAC6: PAC6TCVBLKWW",
+            "sku_prefix_length": 4,
+            "variant_match_map": "4 Person | 160x70cm: 4 Person\n6 Person | 180x70cm: 6 Person\n4 Person | 156x70cm: 4 Person\n6 Person | 184x70cm: 6 Person\n6 Person | 195x70cm: 6 Person",
+            "glyph": "heat"
+          }
+        },
+        "es_mats": {
+          "type": "es_item",
+          "settings": {
+            "label": "Insulated floor mats",
+            "text": "Stops heat escaping into the ground",
+            "product": "insulating-floor-mat",
+            "link": false,
+            "product_2": "insulating-foam-mat-etl",
+            "show_variant": true,
+            "sku_match_map": "GAR4: SMASQUMAT9PCS\nGAR6: LGSQUMAT49PCS\nCOM6: LGSQUMAT49PCS\nTAH4: 5060959543336\nTAH6: 5060959543329\nGAR4*US: 5060959543312US\nGAR6*US: 5060959543312US\nCOM6*US: 5060959543312US\nTAH4*US: 5060959543336US\nTAH6*US: 5060959543329US\nGAR4*EU: LGSQUMAT49PCS\nGAR6*EU: LGSQUMAT49PCS\nCOM6*EU: LGSQUMAT49PCS",
+            "sku_prefix_length": 0,
+            "variant_match_map": "",
+            "glyph": "floor"
+          }
+        }
+      },
+      "block_order": [
+        "es_cover",
+        "es_mats"
+      ],
+      "name": "FY27 running costs C4",
+      "settings": {
+        "nav_label": "Running costs",
+        "eyebrow": "Running costs",
+        "heading": "Save money two ways.",
+        "lede": "Keep the heat in with EnergySave™. Buy the heat for less with Ready by.",
+        "show_es": true,
+        "es_photo": "show",
+        "es_tag": "1 · Keep the heat in",
+        "es_heading": "EnergySave™ bundle",
+        "per_month": "a month",
+        "save_prefix": "Save around",
+        "save_suffix": "a year",
+        "es_foot": "Both added to your spa",
+        "cta_label": "Choose EnergySave™",
+        "cta_show_price": true,
+        "chosen_label": "EnergySave™ chosen",
+        "energysave_saving": 30,
+        "usage_days": "15",
+        "rate_gbp": 28,
+        "rate_usd": 17,
+        "rate_eur": 30,
+        "rb_tag": "2 · Ready by · Smart warm",
+        "rb_heading": "Tell it when.\nIt heats for less.",
+        "rb_pct_label": "less to warm up from fill",
+        "rb_compare": "[eco] instead of [std].",
+        "rb_body": "Pick when you want to get in; it heats on cheap-rate electricity.",
+        "rb_image": "shopify://shop_images/spa-v2-app-readyby-chart.png",
+        "rb_image_alt": "Wave Spas app showing the Ready by heating plan",
+        "rb_foot": "Free in the Wave Spas app",
+        "rb_cta": "See the app",
+        "rb_link": "",
+        "rb_store_url": "https://apps.apple.com/gb/app/wave-spa/id6477339416",
+        "offpeak_gbp": 8,
+        "offpeak_window": "23:30–04:30",
+        "heat_rate_fallback": 1.5,
+        "note": "Based on [litres] at [rate] per kWh. Ready by compares one warm-up from fill at the standard rate with the cheap rate.",
+        "how_label": "How this is worked out",
+        "es_basis": "Running costs: about [kwh] kWh a day, [days] days a month, at [rate] per kWh. EnergySave™ assumes [pct]% less energy. Your bill depends on the weather and how you use the spa.",
+        "fine_print": "Ready by: a [litres] fill from the tap at [t10], heated to [t40] over 4 nights on a [rate]/kWh tariff with a cheap rate of [offpeak] from [window]. Your saving depends on your tariff, the weather and using the cover."
       }
     },
     "app": {
@@ -1157,7 +1238,7 @@
         "watch_poster": "shopify://shop_images/spa-v2-app-poster-watch.jpg",
         "watch_bezel": "shopify://shop_images/spa-v2-app-bezel-watch.png",
         "rb_tag": "Ready by · Smart warm",
-        "rb_heading": "Tell it when. It heats for less.",
+        "rb_heading": "",
         "rb_body": "Pick when you want to get in. The app heats a little each night on cheap-rate electricity, so the spa is at [t40] on time.",
         "rb_image": "shopify://shop_images/spa-v2-app-readyby-chart.png",
         "rb_pct_label": "less to warm up",
@@ -1554,6 +1635,7 @@
     "spa_tour",
     "product-details",
     "wave_fy27_running_cost_AG9ek3",
+    "running_costs_c4",
     "app",
     "compatible_accessories",
     "wave_fy27_tiers_GqR9DN",
