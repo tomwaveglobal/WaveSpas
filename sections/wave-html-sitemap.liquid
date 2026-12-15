@@ -1,0 +1,383 @@
+{%- comment -%}
+  HTML sitemap for the five sitemap pages (sitemap, page-sitemap, collection-sitemap,
+  blog-sitemap, article-sitemap).
+
+  The old sitemap pages were hand-written page bodies with absolute UK links (some on
+  wavespas.myshopify.com, some wrong), so on /en-us/ they linked to UK URLs and many US pages
+  were linked from nowhere on the US site (Semrush "pages with only one internal link").
+  This section builds every list from live data, so URLs follow the visitor's market and
+  language, and a page, collection, product or article appears as soon as it is published.
+
+  What it lists depends on the page handle (or the "Show" setting):
+    sitemap            -> pages, collections and blogs
+    page-sitemap       -> pages
+    collection-sitemap -> collections and products
+    blog-sitemap       -> blogs
+    article-sitemap    -> articles of the chosen blogs
+  Every version starts with links to all five sitemap pages.
+
+  Skipped: handles in the exclude settings, anything with seo.hidden = 1, and collections
+  with no products in the current market's catalog (regional collections such as
+  clearance-usa therefore only show in their own market).
+{%- endcomment -%}
+
+{%- liquid
+  assign mode = section.settings.mode
+  if mode == 'auto'
+    case page.handle
+      when 'page-sitemap'
+        assign mode = 'pages'
+      when 'collection-sitemap'
+        assign mode = 'collections'
+      when 'blog-sitemap'
+        assign mode = 'blogs'
+      when 'article-sitemap'
+        assign mode = 'articles'
+      else
+        assign mode = 'overview'
+    endcase
+  endif
+
+  assign sitemap_handles = section.settings.sitemap_pages | strip_newlines | remove: ' ' | split: ','
+
+  assign exclude_pages = section.settings.exclude_pages | strip_newlines | remove: ' ' | prepend: ',' | append: ','
+  for handle in sitemap_handles
+    assign exclude_pages = exclude_pages | append: handle | append: ','
+  endfor
+  assign exclude_collections = section.settings.exclude_collections | strip_newlines | remove: ' ' | prepend: ',' | append: ','
+  assign exclude_products = section.settings.exclude_products | strip_newlines | remove: ' ' | prepend: ',' | append: ','
+
+  assign blogs_list = ''
+  if section.settings.blog_1 != blank
+    assign blogs_list = blogs_list | append: section.settings.blog_1.handle | append: ','
+  endif
+  if section.settings.blog_2 != blank
+    assign blogs_list = blogs_list | append: section.settings.blog_2.handle | append: ','
+  endif
+  if section.settings.blog_3 != blank
+    assign blogs_list = blogs_list | append: section.settings.blog_3.handle | append: ','
+  endif
+  assign blog_handles = blogs_list | split: ','
+-%}
+
+<style>
+  #shopify-section-{{ section.id }} {
+    --section-padding-top: {{ section.settings.padding_top }}px;
+    --section-padding-bottom: {{ section.settings.padding_bottom }}px;
+  }
+  #shopify-section-{{ section.id }} .wave-sitemap__nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 24px 0 8px;
+    padding: 0;
+    list-style: none;
+  }
+  #shopify-section-{{ section.id }} .wave-sitemap__nav a {
+    display: inline-block;
+    padding: 8px 16px;
+    border-radius: 999px;
+    background: #f7f7f7;
+    color: #171717;
+    font-size: 14px;
+    text-decoration: none;
+  }
+  #shopify-section-{{ section.id }} .wave-sitemap__nav a[aria-current='page'] {
+    background: #171717;
+    color: #ffffff;
+  }
+  #shopify-section-{{ section.id }} .wave-sitemap__group {
+    margin-top: 40px;
+  }
+  #shopify-section-{{ section.id }} .wave-sitemap__group h2 {
+    margin: 0 0 16px;
+  }
+  #shopify-section-{{ section.id }} .wave-sitemap__group h3 {
+    margin: 24px 0 12px;
+  }
+  #shopify-section-{{ section.id }} .wave-sitemap__list {
+    columns: 3 240px;
+    column-gap: 32px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  #shopify-section-{{ section.id }} .wave-sitemap__list li {
+    break-inside: avoid;
+    padding: 4px 0;
+    font-size: 15px;
+    line-height: 1.4;
+  }
+  #shopify-section-{{ section.id }} .wave-sitemap__list a {
+    color: inherit;
+  }
+  #shopify-section-{{ section.id }} .wave-sitemap__pagination {
+    margin-top: 16px;
+  }
+</style>
+
+<div class="section section--padding{% if section.settings.divider %} section--divider{% endif %}">
+  <div class="page-width relative wave-sitemap" data-sitemap-mode="{{ mode }}">
+    <div class="title-wrapper leading-none text-left">
+      <{{ section.settings.heading_tag }} class="heading title-lg tracking-heading">
+        {{- page.title | default: section.settings.heading | escape -}}
+      </{{ section.settings.heading_tag }}>
+    </div>
+
+    {%- if section.settings.intro != blank -%}
+      <div class="rte text-base">{{ section.settings.intro }}</div>
+    {%- endif -%}
+
+    <nav aria-label="{{ section.settings.nav_label | escape }}">
+      <ul class="wave-sitemap__nav">
+        {%- for handle in sitemap_handles -%}
+          {%- assign sitemap_page = pages[handle] -%}
+          {%- if sitemap_page != blank -%}
+            <li>
+              <a href="{{ sitemap_page.url }}"{% if sitemap_page.handle == page.handle %} aria-current="page"{% endif %}>
+                {{- sitemap_page.title | escape -}}
+              </a>
+            </li>
+          {%- endif -%}
+        {%- endfor -%}
+      </ul>
+    </nav>
+
+    {%- if mode == 'overview' or mode == 'pages' -%}
+      <div class="wave-sitemap__group">
+        <h2 class="heading title-sm">{{ section.settings.pages_heading | escape }}</h2>
+        <ul class="wave-sitemap__list">
+          {%- paginate pages by 250 -%}
+            {%- assign sorted_pages = pages | sort_natural: 'title' -%}
+            {%- for item in sorted_pages -%}
+              {%- assign key = ',' | append: item.handle | append: ',' -%}
+              {%- if exclude_pages contains key -%}{%- continue -%}{%- endif -%}
+              {%- if item.metafields.seo.hidden == 1 -%}{%- continue -%}{%- endif -%}
+              <li><a href="{{ item.url }}">{{ item.title | escape }}</a></li>
+            {%- endfor -%}
+          {%- endpaginate -%}
+        </ul>
+      </div>
+    {%- endif -%}
+
+    {%- if mode == 'overview' or mode == 'collections' -%}
+      <div class="wave-sitemap__group">
+        <h2 class="heading title-sm">{{ section.settings.collections_heading | escape }}</h2>
+        <ul class="wave-sitemap__list">
+          {%- paginate collections by 250 -%}
+            {%- assign sorted_collections = collections | sort_natural: 'title' -%}
+            {%- for item in sorted_collections -%}
+              {%- assign key = ',' | append: item.handle | append: ',' -%}
+              {%- if exclude_collections contains key -%}{%- continue -%}{%- endif -%}
+              {%- if item.products_count == 0 -%}{%- continue -%}{%- endif -%}
+              {%- if item.metafields.seo.hidden == 1 -%}{%- continue -%}{%- endif -%}
+              <li><a href="{{ item.url }}">{{ item.title | escape }}</a></li>
+            {%- endfor -%}
+          {%- endpaginate -%}
+        </ul>
+      </div>
+    {%- endif -%}
+
+    {%- if mode == 'collections' -%}
+      <div class="wave-sitemap__group">
+        <h2 class="heading title-sm">{{ section.settings.products_heading | escape }}</h2>
+        <ul class="wave-sitemap__list">
+          {%- paginate collections.all.products by 250 -%}
+            {%- assign sorted_products = collections.all.products | sort_natural: 'title' -%}
+            {%- for item in sorted_products -%}
+              {%- assign key = ',' | append: item.handle | append: ',' -%}
+              {%- if exclude_products contains key -%}{%- continue -%}{%- endif -%}
+              {%- if item.gift_card? -%}{%- continue -%}{%- endif -%}
+              {%- if item.metafields.seo.hidden == 1 -%}{%- continue -%}{%- endif -%}
+              <li><a href="{{ item.url }}">{{ item.title | escape }}</a></li>
+            {%- endfor -%}
+            {%- if paginate.pages > 1 -%}
+              <li class="wave-sitemap__pagination">{{ paginate | default_pagination }}</li>
+            {%- endif -%}
+          {%- endpaginate -%}
+        </ul>
+      </div>
+    {%- endif -%}
+
+    {%- if mode == 'overview' or mode == 'blogs' -%}
+      <div class="wave-sitemap__group">
+        <h2 class="heading title-sm">{{ section.settings.blogs_heading | escape }}</h2>
+        <ul class="wave-sitemap__list">
+          {%- for handle in blog_handles -%}
+            {%- assign item = blogs[handle] -%}
+            {%- if item != blank -%}
+              <li><a href="{{ item.url }}">{{ item.title | escape }}</a></li>
+            {%- endif -%}
+          {%- endfor -%}
+        </ul>
+      </div>
+    {%- endif -%}
+
+    {%- if mode == 'articles' -%}
+      {%- for handle in blog_handles -%}
+        {%- assign item_blog = blogs[handle] -%}
+        {%- if item_blog == blank -%}{%- continue -%}{%- endif -%}
+        <div class="wave-sitemap__group">
+          <h2 class="heading title-sm"><a href="{{ item_blog.url }}">{{ item_blog.title | escape }}</a></h2>
+          <ul class="wave-sitemap__list">
+            {%- paginate item_blog.articles by 250 -%}
+              {%- for item in item_blog.articles -%}
+                {%- if item.metafields.seo.hidden == 1 -%}{%- continue -%}{%- endif -%}
+                <li><a href="{{ item.url }}">{{ item.title | escape }}</a></li>
+              {%- endfor -%}
+            {%- endpaginate -%}
+          </ul>
+        </div>
+      {%- endfor -%}
+    {%- endif -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Wave: HTML sitemap",
+  "class": "wave-html-sitemap",
+  "settings": [
+    {
+      "type": "select",
+      "id": "mode",
+      "label": "Show",
+      "options": [
+        { "value": "auto", "label": "Automatic (from page handle)" },
+        { "value": "overview", "label": "Overview: pages, collections, blogs" },
+        { "value": "pages", "label": "Pages" },
+        { "value": "collections", "label": "Collections and products" },
+        { "value": "blogs", "label": "Blogs" },
+        { "value": "articles", "label": "Articles" }
+      ],
+      "default": "auto"
+    },
+    {
+      "type": "select",
+      "id": "heading_tag",
+      "label": "Heading tag",
+      "options": [
+        { "value": "h1", "label": "H1" },
+        { "value": "h2", "label": "H2" }
+      ],
+      "default": "h1"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Fallback heading",
+      "default": "Sitemap"
+    },
+    {
+      "type": "richtext",
+      "id": "intro",
+      "label": "Intro"
+    },
+    {
+      "type": "text",
+      "id": "nav_label",
+      "label": "Sitemap navigation label (screen readers)",
+      "default": "Sitemap sections"
+    },
+    {
+      "type": "textarea",
+      "id": "sitemap_pages",
+      "label": "Sitemap page handles",
+      "info": "Comma-separated. Linked at the top of every sitemap page and left out of the page list.",
+      "default": "sitemap,page-sitemap,collection-sitemap,blog-sitemap,article-sitemap"
+    },
+    {
+      "type": "header",
+      "content": "Lists"
+    },
+    {
+      "type": "text",
+      "id": "pages_heading",
+      "label": "Pages heading",
+      "default": "Pages"
+    },
+    {
+      "type": "textarea",
+      "id": "exclude_pages",
+      "label": "Pages to leave out",
+      "info": "Comma-separated page handles."
+    },
+    {
+      "type": "text",
+      "id": "collections_heading",
+      "label": "Collections heading",
+      "default": "Collections"
+    },
+    {
+      "type": "textarea",
+      "id": "exclude_collections",
+      "label": "Collections to leave out",
+      "info": "Comma-separated collection handles. Collections with no products in the visitor's market are always left out.",
+      "default": "all,frontpage"
+    },
+    {
+      "type": "text",
+      "id": "products_heading",
+      "label": "Products heading",
+      "default": "Products"
+    },
+    {
+      "type": "textarea",
+      "id": "exclude_products",
+      "label": "Products to leave out",
+      "info": "Comma-separated product handles."
+    },
+    {
+      "type": "text",
+      "id": "blogs_heading",
+      "label": "Blogs heading",
+      "default": "Blogs"
+    },
+    {
+      "type": "blog",
+      "id": "blog_1",
+      "label": "Blog 1"
+    },
+    {
+      "type": "blog",
+      "id": "blog_2",
+      "label": "Blog 2"
+    },
+    {
+      "type": "blog",
+      "id": "blog_3",
+      "label": "Blog 3"
+    },
+    {
+      "type": "header",
+      "content": "Section padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Top padding",
+      "min": 0,
+      "max": 120,
+      "step": 8,
+      "unit": "px",
+      "default": 72
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Bottom padding",
+      "min": 0,
+      "max": 120,
+      "step": 8,
+      "unit": "px",
+      "default": 120
+    },
+    {
+      "type": "checkbox",
+      "id": "divider",
+      "label": "Show divider",
+      "default": false
+    }
+  ]
+}
+{% endschema %}
