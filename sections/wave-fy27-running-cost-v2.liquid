@@ -357,6 +357,7 @@
           {%- if section.settings.card_label != blank -%}<span class="rc2__label">{{ section.settings.card_label }}</span>{%- endif -%}
           {%- if section.settings.card_heading != blank -%}<h3 class="rc2__h">{{ section.settings.card_heading }}</h3>{%- endif -%}
 
+          {%- unless section.settings.card_photo == 'hide' -%}
           <div class="rc2__photo">
             {%- if es_start_img -%}
               <img src="{{ es_start_img | image_url: width: 900 }}" alt="{{ es_start_img.alt | default: product.title | escape }}" width="900" height="{{ 900 | divided_by: es_start_img.aspect_ratio | round }}" loading="lazy" data-es-img>
@@ -364,6 +365,7 @@
               <img alt="{{ product.title | escape }}" width="900" height="675" loading="lazy" data-es-img hidden>
             {%- endif -%}
           </div>
+          {%- endunless -%}
 
           {%- if section.settings.energysave_benefit != blank -%}<p class="rc2__benefit">{{ section.settings.energysave_benefit }}</p>{%- endif -%}
 
@@ -488,6 +490,7 @@
     { "type": "checkbox", "id": "show_card", "label": "Show the EnergySave card", "default": true },
     { "type": "text", "id": "card_label", "label": "Card label", "default": "The EnergySave™ bundle" },
     { "type": "text", "id": "card_heading", "label": "Card heading", "default": "Two upgrades that keep the heat in." },
+    { "type": "select", "id": "card_photo", "label": "Card photo", "options": [ { "value": "show", "label": "Show" }, { "value": "hide", "label": "Hide" } ], "default": "show", "info": "The EnergySave bundle photo for the chosen colour and size." },
     { "type": "inline_richtext", "id": "energysave_benefit", "label": "Benefit line", "default": "Save up to <strong>30% on running costs</strong> annually" },
     { "type": "checkbox", "id": "energysave_show_saving", "label": "Show bundle saving", "info": "Turn on only while the EnergySave bundle is genuinely discounted against buying the cover and mats separately. Off shows the eco line instead.", "default": false },
     { "type": "inline_richtext", "id": "energysave_saving_gbp", "label": "Saving line (£)", "default": "Bundle includes EnergySave™ Cover & Floor Mats worth up to £300" },
