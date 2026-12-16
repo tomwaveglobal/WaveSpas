@@ -85,6 +85,17 @@
     "portfolio_6RDUDR": {
       "type": "portfolio",
       "blocks": {
+        "profile_dgVL97": {
+          "type": "profile",
+          "settings": {
+            "image": "shopify://shop_images/Garda_Lush_Charcoal_Hero.jpg",
+            "heading": "2027 Eco-Foam Spas",
+            "text": "<p>Como, Garda, Tahoe & Lugano</p>",
+            "pdf_link": "https://cdn.shopify.com/s/files/1/0058/2284/0889/files/Eco_Foam_Spas_Manual_2027.pdf",
+            "color_text": "#ffffff",
+            "color_background": "#171717"
+          }
+        },
         "profile_Fj7DGg": {
           "type": "profile",
           "settings": {
@@ -120,6 +131,7 @@
         }
       },
       "block_order": [
+        "profile_dgVL97",
         "profile_Fj7DGg",
         "profile_jNcfHJ",
         "profile_EBXzeq"
@@ -164,6 +176,17 @@
     "portfolio_QzDnFd": {
       "type": "portfolio",
       "blocks": {
+        "profile_4ePa8G": {
+          "type": "profile",
+          "settings": {
+            "image": "shopify://shop_images/Pacific_Navy_Lush_2027.webp",
+            "heading": "2027 Inflatable Spas",
+            "text": "<p>Aegean, Atlantic & Pacific</p>",
+            "pdf_link": "https://cdn.shopify.com/s/files/1/0058/2284/0889/files/Inflatable_Spas_Manual_2027.pdf",
+            "color_text": "#ffffff",
+            "color_background": "#171717"
+          }
+        },
         "profile_C6F8UR": {
           "type": "profile",
           "settings": {
@@ -210,6 +233,7 @@
         }
       },
       "block_order": [
+        "profile_4ePa8G",
         "profile_C6F8UR",
         "profile_F6UaeG",
         "profile_RRmjC7",
