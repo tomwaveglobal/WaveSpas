@@ -1,0 +1,31 @@
+{%- comment -%}
+  One device screen on the Wave vs Lay-Z-Spa page: a muted looping video (loaded when it scrolls into view
+  by assets/wave-vs.js) over its poster. {% render 'wave-vs-app-screen', video: video, poster: poster %}
+{%- endcomment -%}
+{%- liquid
+  assign still = poster | default: video.preview_image
+  assign mp4 = ''
+  assign best = 0
+  for s in video.sources
+    if s.format == 'mp4' and s.width > best and s.width <= 720
+      assign mp4 = s.url
+      assign best = s.width
+    endif
+  endfor
+  comment
+    Small videos may only come in one size: use whichever MP4 there is.
+  endcomment
+  if mp4 == ''
+    for s in video.sources
+      if s.format == 'mp4'
+        assign mp4 = s.url
+        break
+      endif
+    endfor
+  endif
+-%}
+{%- if mp4 != '' -%}
+  <video muted loop playsinline preload="none" poster="{{ still | image_url: width: 900 }}" data-src="{{ mp4 }}" aria-hidden="true" tabindex="-1"></video>
+{%- elsif still != blank -%}
+  {{- still | image_url: width: 900 | image_tag: loading: 'lazy', alt: '' -}}
+{%- endif -%}
