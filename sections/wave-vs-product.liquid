@@ -1,0 +1,187 @@
+{{ 'wave-vs.css' | asset_url | stylesheet_tag }}
+{%- assign spa = section.settings.product -%}
+<div class="wvs">
+  <div class="wvs-product">
+    <div class="wvs-product__img">
+      {%- assign pic = section.settings.image | default: spa.featured_image -%}
+      {%- if pic != blank -%}{{- pic | image_url: width: 1800 | image_tag: loading: 'lazy', sizes: '(max-width: 860px) 100vw, 54vw', widths: '400, 700, 1000, 1400, 1800', alt: section.settings.image_alt -}}{%- endif -%}
+    </div>
+    <div class="wvs-product__text">
+      {%- if section.settings.kicker != blank -%}<p class="wvs-k">{{ section.settings.kicker }}</p>{%- endif -%}
+      <h2 class="wvs-h">{{ section.settings.heading | replace: 'Lay-Z-Spa', '<span class="wvs-nb">Lay-Z-Spa</span>' }}</h2>
+      {%- if section.settings.text != blank -%}<div class="wvs-lede">{{ section.settings.text }}</div>{%- endif -%}
+      {%- if section.blocks.size > 0 -%}
+        <ul class="wvs-points" role="list">
+          {%- for block in section.blocks -%}
+            <li {{ block.shopify_attributes }}>{%- render 'wave-vs-icon', icon: block.settings.icon -%}<span>{{ block.settings.title }}</span></li>
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
+      {%- if spa != blank -%}
+        <p class="wvs-product__price">{% if spa.price_varies %}From {% endif %}{{ spa.price_min | money }}</p>
+        <div class="wvs-acts"><a class="button button--primary" href="{{ spa.url }}"><span class="btn-fill" data-fill></span><span class="btn-text">{{ section.settings.button_label }}</span></a></div>
+      {%- endif -%}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "VS product",
+  "settings": [
+    {
+      "type": "product",
+      "id": "product",
+      "label": "Product",
+      "info": "The price comes from the product and stays up to date."
+    },
+    {
+      "type": "text",
+      "id": "kicker",
+      "label": "Small heading"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Text"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label",
+      "default": "See the spa"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Photo"
+    },
+    {
+      "type": "text",
+      "id": "image_alt",
+      "label": "Photo description"
+    }
+  ],
+  "enabled_on": {
+    "templates": [
+      "page"
+    ]
+  },
+  "presets": [
+    {
+      "name": "VS product"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "point",
+      "name": "Point",
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon",
+          "options": [
+            {
+              "value": "pen",
+              "label": "Pencil"
+            },
+            {
+              "value": "award",
+              "label": "Award"
+            },
+            {
+              "value": "shield",
+              "label": "Warranty"
+            },
+            {
+              "value": "van",
+              "label": "Delivery"
+            },
+            {
+              "value": "support",
+              "label": "Support"
+            },
+            {
+              "value": "parts",
+              "label": "Parts"
+            },
+            {
+              "value": "guide",
+              "label": "Guide"
+            },
+            {
+              "value": "app",
+              "label": "App"
+            },
+            {
+              "value": "foam",
+              "label": "Foam layers"
+            },
+            {
+              "value": "heater",
+              "label": "Heater"
+            },
+            {
+              "value": "square",
+              "label": "Square spa"
+            },
+            {
+              "value": "bubbles",
+              "label": "Bubbles"
+            },
+            {
+              "value": "seat",
+              "label": "Seat"
+            },
+            {
+              "value": "lid",
+              "label": "Lid"
+            },
+            {
+              "value": "range",
+              "label": "Range"
+            },
+            {
+              "value": "drop",
+              "label": "Water"
+            },
+            {
+              "value": "star",
+              "label": "Star"
+            },
+            {
+              "value": "thumb",
+              "label": "Thumbs up"
+            },
+            {
+              "value": "check",
+              "label": "Tick"
+            },
+            {
+              "value": "calendar",
+              "label": "Calendar"
+            },
+            {
+              "value": "form",
+              "label": "Form"
+            }
+          ],
+          "default": "check"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Text"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 4
+}
+{% endschema %}
