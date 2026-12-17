@@ -79,7 +79,9 @@
 .wvs-table thead th:nth-child(2) { border-radius: var(--wvs-radius) var(--wvs-radius) 0 0; box-shadow: inset 0 4px 0 var(--wvs-accent); }
 .wvs-table tbody tr:last-child td:nth-child(2) { border-radius: 0 0 var(--wvs-radius) var(--wvs-radius); }
 .wvs-table tbody tr:last-child > * { border-bottom: 0; }
-.wvs :is(.wvs-table, .wvs-story, .wvs-scores) + .wvs-fine { margin-top: 26px; }
+.wvs :is(.wvs-table, .wvs-story, .wvs-scores, .wvs-acts) + .wvs-fine { margin-top: 26px; }
+.wvs-table__img { height: auto !important; aspect-ratio: 1 / 0.78; max-width: 360px; margin: -6px 0 10px -12px; object-fit: cover !important; }
+.wvs-table thead th { vertical-align: bottom; }
 .wvs-table__label { display: flex; gap: 14px; align-items: center; }
 .wvs-table__label svg { width: 26px; height: 26px; margin-block: -1px; }
 
@@ -100,9 +102,28 @@
 .wvs-points li { display: flex; gap: 14px; align-items: center; font-weight: 500; }
 .wvs-points svg { width: 28px; height: 28px; }
 
+/* Lush range -------------------------------------------------------------- */
+.wvs .wvs-name { position: absolute; inset: auto auto 16px 16px; max-width: calc(100% - 32px); margin: 0; padding: 7px 14px; border-radius: 99px; font-size: 14px; font-weight: 600; line-height: 1.3; color: #000; background: #fff; }
+.wvs-why { display: grid; grid-template-columns: 1.15fr 1fr; gap: 20px; }
+.wvs-why__img { position: relative; min-height: clamp(420px, 42vw, 680px); border-radius: var(--wvs-radius); background: var(--wvs-soft); overflow: hidden; }
+.wvs-why__img img { position: absolute; inset: 0; }
+.wvs-why__list { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; list-style: none; }
+.wvs-why__list li { display: flex; flex-direction: column; padding: clamp(22px, 2.2vw, 34px); border-radius: var(--wvs-radius); color: var(--wvs-ink-2); background: var(--wvs-soft); }
+.wvs-why__list svg { width: 40px; height: 40px; margin-bottom: auto; fill: none; stroke: var(--wvs-accent-ink); stroke-width: 1.800; stroke-linecap: round; stroke-linejoin: round; }
+.wvs-why__list p { min-height: 4.65em; }
+.wvs-why__list h3 { margin: 28px 0 6px !important; font-size: 20px; color: #000; }
+.wvs-model { display: flex; flex: 0 0 calc((100% - 48px) / 4); flex-direction: column; border-radius: var(--wvs-radius); color: #000; background: var(--wvs-soft); overflow: hidden; scroll-snap-align: start; }
+.wvs-model__img { display: block; aspect-ratio: 1 / 0.86; padding: 8px 16px 0; }
+.wvs-model__img img { object-fit: contain; mix-blend-mode: multiply; transition: transform .5s cubic-bezier(.22, 1, .36, 1); }
+.wvs-model:hover img { transform: scale(1.04); }
+.wvs-model__text { display: flex; flex-direction: column; gap: 2px; padding: 8px 22px 24px; font-size: 15px; line-height: 1.45; color: var(--wvs-ink-2); }
+.wvs-model__text b { font-size: 18px; font-weight: 600; letter-spacing: -0.015em; color: #000; }
+.wvs-model__text em { margin-top: 8px; font-style: normal; font-weight: 600; color: #000; }
+
 /* Design ----------------------------------------------------------------- */
-.wvs-duo { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); gap: 16px; }
-.wvs-duo > div { height: clamp(320px, 42vw, 600px); border-radius: var(--wvs-radius); overflow: hidden; background: var(--wvs-soft); }
+.wvs-gallery { display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px; }
+.wvs-gallery figure { position: relative; grid-column: span 2; height: clamp(260px, 26vw, 440px); border-radius: var(--wvs-radius); background: var(--wvs-soft); overflow: hidden; }
+.wvs-gallery figure:nth-child(-n + 2) { grid-column: span 3; height: clamp(320px, 36vw, 600px); }
 
 /* Warranty --------------------------------------------------------------- */
 .wvs-split { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 6vw, 96px); align-items: center; }
@@ -174,18 +195,20 @@ wvs-quotes { display: block; margin-top: clamp(40px, 5vw, 72px); }
 .wvs-eco + .wvs-fine { margin-top: 26px; }
 
 /* Product ---------------------------------------------------------------- */
-.wvs-product { display: grid; grid-template-columns: 1.15fr 1fr; align-items: center; margin: 20px var(--wvs-side) 0; border-radius: var(--wvs-radius); background: var(--wvs-soft); overflow: hidden; }
-.wvs-product__img { align-self: stretch; max-height: 620px; mix-blend-mode: multiply; -webkit-mask-image: linear-gradient(90deg, #000 86%, transparent); mask-image: linear-gradient(90deg, #000 86%, transparent); }
+.wvs-product { display: grid; align-items: center; margin: 0 var(--wvs-side); border-radius: var(--wvs-radius); background: var(--wvs-soft); overflow: hidden; }
 .wvs-product__text { padding: clamp(28px, 5vw, 80px); }
-.wvs .wvs-product__price { margin-top: 22px; font-size: 22px; font-weight: 600; letter-spacing: -0.02em; }
-.wvs-product__price s { margin-inline-start: 8px; font-weight: 400; color: var(--wvs-muted); }
-
-.wvs-product--flip { grid-template-columns: 1fr 1.15fr; margin-top: 0; }
+.wvs-product--flip { grid-template-columns: 1fr 1.15fr; }
 .wvs-product--flip .wvs-product__photo { position: relative; order: 2; align-self: stretch; min-height: clamp(320px, 36vw, 600px); }
 .wvs-product__photo img { position: absolute; inset: 0; object-position: 50% 78%; }
 
 /* Questions -------------------------------------------------------------- */
 .wvs-qa { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: 32px clamp(32px, 6vw, 96px); align-items: start; }
+.wvs-qa__side { position: sticky; top: 120px; }
+.wvs-qa__img { position: relative; margin-top: 36px; aspect-ratio: 1 / 0.9; border-radius: var(--wvs-radius); overflow: hidden; }
+.wvs .wvs-faq__group { display: flex; gap: 12px; align-items: center; margin-bottom: 16px; font-size: 18px; font-weight: 500; letter-spacing: -0.01em; }
+.wvs-faq + .wvs-faq__group { margin-top: 48px !important; }
+.wvs-faq__group svg { flex: none; width: 28px; height: 28px; fill: none; stroke: var(--wvs-accent-ink); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.wvs-faq__a a { text-decoration: underline; text-underline-offset: 3px; }
 .wvs-faq { border-top: 1px solid var(--wvs-line); }
 .wvs-faq details { border-bottom: 1px solid var(--wvs-line); }
 .wvs-faq summary { position: relative; padding: 24px 48px 24px 0; font-size: 19px; font-weight: 600; line-height: 1.35; letter-spacing: -0.015em; list-style: none; cursor: pointer; }
@@ -208,7 +231,11 @@ wvs-quotes { display: block; margin-top: clamp(40px, 5vw, 72px); }
   .wvs-trust div { font-size: 15px; }
   .wvs-scores, .wvs-story { grid-template-columns: 1fr; }
   .wvs-quotes__rail figure { flex-basis: 84%; padding: 26px; }
-  .wvs-product__img { aspect-ratio: 1 / 0.8; }
+  .wvs-why { grid-template-columns: 1fr; }
+  .wvs-why__img { min-height: 0; aspect-ratio: 1 / 0.9; }
+  .wvs-model { flex-basis: 72%; }
+  .wvs-qa__side { position: static; }
+  .wvs-qa__img { aspect-ratio: 4 / 3; }
 }
 @media (max-width: 640px) {
   .wvs-devs { grid-template-columns: 1fr 1fr; gap: 30px 22px; }
@@ -219,13 +246,23 @@ wvs-quotes { display: block; margin-top: clamp(40px, 5vw, 72px); }
   .wvs-apptable__f { gap: 10px; }
   .wvs-lede { font-size: 17px; }
   .wvs-trust svg { width: 26px; height: 26px; }
-  .wvs-duo { grid-template-columns: 1fr; }
-  .wvs-duo > div { height: auto; aspect-ratio: 4 / 3; }
+  .wvs-why__list { gap: 12px; }
+  .wvs-why__list li { padding: 20px 18px; font-size: 15px; }
+  .wvs-why__list p { min-height: 0; }
+  .wvs-why__list svg { margin-bottom: 0; }
+  .wvs-why__list h3 { margin-top: 20px !important; font-size: 17px; }
+  .wvs-why__list svg { width: 34px; height: 34px; }
+  .wvs-gallery { grid-template-columns: 1fr 1fr; gap: 12px; }
+  .wvs-gallery figure:nth-child(n) { grid-column: auto; height: auto; aspect-ratio: 1; }
+  .wvs-gallery figure:first-child { grid-column: 1 / -1; aspect-ratio: 4 / 3; }
+  .wvs-gallery .wvs-name { inset: auto auto 10px 10px; max-width: calc(100% - 20px); padding: 5px 11px; font-size: 12px; }
   /* each row stacks its label above the two brands */
   .wvs-table, .wvs-table tbody { display: block; }
   .wvs-table thead { display: block; }
   .wvs-table tr { display: grid; grid-template-columns: 1fr 1fr; }
+  .wvs-table thead th { align-self: end; }
   .wvs-table thead th:first-child { display: none; }
+  .wvs-table__img { width: calc(100% + 16px); max-width: none; margin: 0 -8px 8px; }
   .wvs-table thead th { padding: 18px 14px; font-size: 18px; }
   .wvs-table thead th:first-child + th { grid-column: 1; border-radius: 12px 12px 0 0; }
   .wvs-table tbody th { grid-column: 1 / -1; width: auto; padding: 16px 14px 0; border: 0; font-size: 13px; background: linear-gradient(90deg, #fff 50%, transparent 50%); }

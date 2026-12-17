@@ -7,7 +7,7 @@
     </div>
     <table class="wvs-table">
       <thead>
-        <tr><th scope="col"><span class="sr-only">{{ section.settings.col_label }}</span></th><th scope="col">{{ section.settings.col_wave }}</th><th scope="col">{{ section.settings.col_rival }}</th></tr>
+        <tr><th scope="col"><span class="sr-only">{{ section.settings.col_label }}</span></th><th scope="col">{%- if section.settings.image != blank -%}{{- section.settings.image | image_url: width: 900 | image_tag: loading: 'lazy', class: 'wvs-table__img', sizes: '(max-width: 640px) 50vw, 34vw', widths: '250, 400, 600, 900', alt: section.settings.image_alt -}}{%- endif -%}{{ section.settings.col_wave }}</th><th scope="col">{{ section.settings.col_rival }}</th></tr>
       </thead>
       <tbody>
         {%- for block in section.blocks -%}
@@ -19,6 +19,7 @@
         {%- endfor -%}
       </tbody>
     </table>
+    {%- if section.settings.button_label != blank and section.settings.button_link != blank -%}<div class="wvs-acts"><a class="button button--primary" href="{{ section.settings.button_link }}"><span class="btn-fill" data-fill></span><span class="btn-text">{{ section.settings.button_label }}</span></a></div>{%- endif -%}
     {%- if section.settings.sources != blank -%}<div class="wvs-fine">{{ section.settings.sources }}</div>{%- endif -%}
   </div>
 </div>
@@ -49,6 +50,17 @@
       "default": "Comparison"
     },
     {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Wave column photo",
+      "info": "A cut-out on a white background works best."
+    },
+    {
+      "type": "text",
+      "id": "image_alt",
+      "label": "Photo description"
+    },
+    {
       "type": "text",
       "id": "col_wave",
       "label": "Wave column title",
@@ -59,6 +71,16 @@
       "id": "col_rival",
       "label": "Other column title",
       "default": "Lay-Z-Spa"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button text"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button link"
     },
     {
       "type": "richtext",
