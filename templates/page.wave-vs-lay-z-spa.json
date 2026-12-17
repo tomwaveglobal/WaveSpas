@@ -55,67 +55,76 @@
         "row_1": {
           "type": "row",
           "settings": {
-            "icon": "pen",
-            "label": "Design",
-            "wave": "Our own, made for us to our designs",
-            "rival": "Designed and made by parent company Bestway"
+            "icon": "seat",
+            "label": "Seating",
+            "wave": "Moulded Air Foam seats, face to face",
+            "rival": "Cushioned floor with four pillows"
           }
         },
         "row_2": {
           "type": "row",
           "settings": {
-            "icon": "range",
-            "label": "Range",
-            "wave": "Inflatable, foam and frame",
-            "rival": "Inflatable, foam and rigid"
+            "icon": "bubbles",
+            "label": "Massage",
+            "wave": "VertaAir™ bubbles behind each seat",
+            "rival": "AirJet™ bubbles from the edge and centre"
           }
         },
         "row_3": {
           "type": "row",
           "settings": {
-            "icon": "bubbles",
-            "label": "Massage",
-            "wave": "Air bubbles and water jets",
-            "rival": "Air bubbles and water jets"
+            "icon": "star",
+            "label": "Colours",
+            "wave": "Five woven finishes",
+            "rival": "Black"
           }
         },
         "row_4": {
           "type": "row",
           "settings": {
-            "icon": "seat",
-            "label": "Seating",
-            "wave": "Moulded seats in the Garda Lush",
-            "rival": "Padded floor in the Stockholm"
+            "icon": "range",
+            "label": "Sizes",
+            "wave": "4 person (160cm) or 6 person (180cm)",
+            "rival": "One size for 4 to 6 (164cm)"
           }
         },
         "row_5": {
           "type": "row",
           "settings": {
-            "icon": "lid",
-            "label": "Lid and cover",
-            "wave": "Both included with the Garda Lush",
-            "rival": "Both included"
+            "icon": "square",
+            "label": "Height",
+            "wave": "70cm",
+            "rival": "65cm"
           }
         },
         "row_6": {
           "type": "row",
           "settings": {
-            "icon": "parts",
-            "label": "Spare parts",
-            "wave": "Liners, covers, filters, controllers and valves",
-            "rival": "Wide range"
+            "icon": "lid",
+            "label": "Lid and cover",
+            "wave": "Both included",
+            "rival": "Both included"
           }
         },
         "row_7": {
           "type": "row",
           "settings": {
-            "icon": "heater",
-            "label": "Heater warranty",
-            "wave": "24 months",
-            "rival": "12 months, or 24 if you register"
+            "icon": "pen",
+            "label": "Design",
+            "wave": "Designed by Wave in Newcastle",
+            "rival": "Designed by parent company Bestway"
           }
         },
         "row_8": {
+          "type": "row",
+          "settings": {
+            "icon": "heater",
+            "label": "Heater warranty",
+            "wave": "24 months, nothing to register",
+            "rival": "12 months, or 24 if you register"
+          }
+        },
+        "row_9": {
           "type": "row",
           "settings": {
             "icon": "shield",
@@ -133,29 +142,79 @@
         "row_5",
         "row_6",
         "row_7",
-        "row_8"
+        "row_8",
+        "row_9"
       ],
       "settings": {
         "kicker": "At a glance",
-        "heading": "Wave and Lay-Z-Spa, side by side",
-        "text": "<p>The details that matter when you are choosing, and what you get with each.</p>",
+        "heading": "Wave Garda Lush or Lay-Z-Spa Stockholm?",
+        "text": "<p>Both are square foam spas with a built-in heater. Here is what sets the Garda Lush apart.</p>",
         "col_label": "Comparison",
-        "col_wave": "Wave",
-        "col_rival": "Lay-Z-Spa",
-        "sources": "<p>Checked 17 December 2026 against <a href=\"https://www.lay-z-spa.co.uk/pages/lay-z-spa-vs-wave-spa\">Lay-Z-Spa's comparison page</a>, its <a href=\"https://www.lay-z-spa.co.uk/products/stockholm-airjet-hot-tub\">Stockholm product page</a> and <a href=\"/pages/knowledge-base-warranty\">our warranty terms</a>. Warranty rows cover complete spas with built-in heaters. This comparison is published by Wave Spas, not an independent reviewer.</p>"
+        "col_wave": "Wave Garda Lush",
+        "col_rival": "Lay-Z-Spa Stockholm",
+        "sources": "<p>Checked 17 December 2026 against Lay-Z-Spa's <a href=\"https://www.lay-z-spa.co.uk/products/stockholm-airjet-hot-tub\">Stockholm product page</a> and <a href=\"https://www.lay-z-spa.co.uk/pages/lay-z-spa-vs-wave-spa\">comparison page</a>, and <a href=\"/pages/knowledge-base-warranty\">our warranty terms</a>. This comparison is published by Wave Spas, not an independent reviewer.</p>",
+        "image": "shopify://shop_images/Garda_Lush_Flint_Grey_Hero_2.jpg",
+        "image_alt": "Wave Garda Lush in Flint Grey with its lid",
+        "button_label": "See the Garda Lush",
+        "button_link": "shopify://products/lush-garda-hot-tub"
       }
     },
     "design": {
       "type": "wave-vs-design",
       "settings": {
-        "kicker": "The details",
-        "heading": "Thought through, down to the last detail.",
-        "text": "<p>Our team designs every spa, from the 15cm foam walls of the Garda to the heater tucked inside them. We have it made to our designs, and we are here to help once it is in your garden.</p>",
-        "image": "shopify://shop_images/Garda_Lush_navy_Lifestyle_2.png",
-        "image_alt": "Close-up of the textured navy finish and soft black rim of a Wave Garda Lush",
-        "image_2": "shopify://shop_images/bubbles_V2.jpg",
-        "image_2_alt": "Air bubbles rising through the water in a Wave spa"
-      }
+        "kicker": "Modern by design",
+        "heading": "A hot tub you will want on show.",
+        "text": "<p>We set out to design the most modern, contemporary hot tubs you can put in a garden. Clean lines, woven textures and colours that sit happily next to your furniture.</p>"
+      },
+      "blocks": {
+        "como": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/Como_Lush_Burgundy_Lifestyle_5.jpg",
+            "image_alt": "Friends in a burgundy Wave Como Lush on an evening patio",
+            "label": "Como Lush in Burgundy"
+          }
+        },
+        "ontario": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/Ontario_Lush_Grey_Lifestyle_1.jpg",
+            "image_alt": "Four people in a white and black Wave Ontario Lush beside a modern house",
+            "label": "Ontario Lush in Grey Herringbone"
+          }
+        },
+        "aegean": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/Aegean_Lush_Cross_Hatch_Lifestyle_2.png",
+            "image_alt": "Close-up of the navy cross hatch print on a Wave Aegean Lush",
+            "label": "Aegean Lush in Navy Cross Hatch"
+          }
+        },
+        "garda": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/Garda_Lush_navy_Lifestyle_2.png",
+            "image_alt": "Close-up of the woven navy finish and soft black rim of a Wave Garda Lush",
+            "label": "Garda Lush in Navy"
+          }
+        },
+        "adriatic": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/AdriaticLushLifestyle3.jpg",
+            "image_alt": "Two people in a black wood Wave Adriatic Lush on a patio",
+            "label": "Adriatic Lush in Black Wood"
+          }
+        }
+      },
+      "block_order": [
+        "como",
+        "ontario",
+        "aegean",
+        "garda",
+        "adriatic"
+      ]
     },
     "warranty": {
       "type": "wave-vs-warranty",
@@ -308,86 +367,120 @@
         "image_alt": "Cutaway of a Wave Garda showing heat held in by its foam walls"
       }
     },
-    "product": {
-      "type": "wave-vs-product",
-      "settings": {
-        "product": "lush-garda-hot-tub",
-        "kicker": "Meet the Garda Lush",
-        "heading": "Your evenings, sorted.",
-        "text": "<p>Square, solid and quiet, with room for four or six.</p>",
-        "button_label": "See the Garda Lush",
-        "image": "shopify://shop_images/Garda_Lush_Flint_Grey_Hero_2.jpg",
-        "image_alt": "Wave Garda Lush in Flint Grey"
-      },
-      "blocks": {
-        "point_1": {
-          "type": "point",
-          "settings": {
-            "icon": "foam",
-            "title": "15cm foam walls"
-          }
-        },
-        "point_2": {
-          "type": "point",
-          "settings": {
-            "icon": "seat",
-            "title": "Moulded seats"
-          }
-        },
-        "point_3": {
-          "type": "point",
-          "settings": {
-            "icon": "lid",
-            "title": "Lid and cover included"
-          }
-        }
-      },
-      "block_order": [
-        "point_1",
-        "point_2",
-        "point_3"
-      ]
-    },
     "faq": {
       "type": "wave-vs-faq",
       "blocks": {
         "question_1": {
           "type": "question",
           "settings": {
+            "group": "Choosing your spa",
+            "icon": "award",
             "question": "Is Wave better than Lay-Z-Spa?",
-            "answer": "<p>It depends on what matters most to you. Choose Wave if you would like a spa designed in Newcastle, moulded seats in the Garda Lush, and 24 months of heater cover with nothing to register. If a longer liner warranty is your priority, Lay-Z-Spa covers it for up to 24 months once you register.</p>"
+            "answer": "<p>It depends on what matters most to you. Choose Wave for moulded seats, modern colours and finishes, app warming around cheaper electricity, and 24 months of cover on built-in heaters with nothing to register. If a longer liner warranty is your priority, Lay-Z-Spa covers it for up to 24 months once you register.</p>"
+          }
+        },
+        "question_2": {
+          "type": "question",
+          "settings": {
+            "group": "Choosing your spa",
+            "icon": "award",
+            "question": "Which is cheaper?",
+            "answer": "<p>It depends on the model. On 17 December 2026 the 4-person Garda Lush was £999.99 and the Stockholm, a similar-sized square foam spa from Lay-Z-Spa, was £1,049.99. Both brands sell lower-priced spas too.</p>"
           }
         },
         "question_3": {
           "type": "question",
           "settings": {
-            "question": "Are Wave and Lay-Z-Spa the same company?",
-            "answer": "<p>No. Wave Spas is a separate UK brand, founded in 2018. Lay-Z-Spa is owned by Bestway.</p>"
+            "group": "Choosing your spa",
+            "icon": "award",
+            "question": "Do Wave hot tubs come with a lid and cover?",
+            "answer": "<p>Every Lush spa comes with a cover. The Garda Lush, Como Lush and Adriatic Lush also come with an inflatable lid that sits under it, to help keep the heat in.</p>"
           }
         },
         "question_4": {
           "type": "question",
           "settings": {
-            "question": "Which is cheaper?",
-            "answer": "<p>It depends on the model. On 17 December 2026 the 4-person Garda Lush was £999.99 and the Stockholm, a similar-sized square foam spa from Lay-Z-Spa, was £1,049.99. Both brands sell lower-priced spas too.</p>"
+            "group": "Choosing your spa",
+            "icon": "award",
+            "question": "Which Wave spas have water jets?",
+            "answer": "<p>The Garda Luxe and Adriatic Luxe have four hydro-massage jets as well as air bubbles, and you can run them together or on their own.</p>"
           }
         },
         "question_5": {
           "type": "question",
           "settings": {
-            "question": "Which Wave spas have water jets?",
-            "answer": "<p>The Garda Luxe and Adriatic Luxe have hydro-massage jets as well as air bubbles.</p>"
+            "group": "Quality and reviews",
+            "icon": "thumb",
+            "question": "Does Wave design its own hot tubs?",
+            "answer": "<p>Yes. Our team designs our hot tubs in Newcastle, and they are manufactured for us to those designs. We launched foam walls, a built-in heater and a square foam spa before Lay-Z-Spa did.</p>"
+          }
+        },
+        "question_6": {
+          "type": "question",
+          "settings": {
+            "group": "Quality and reviews",
+            "icon": "thumb",
+            "question": "Where can I read Wave Spas reviews?",
+            "answer": "<p>On <a href=\"https://www.reviews.co.uk/company-reviews/store/wave-spas\">REVIEWS.io</a>, the platform we use to collect reviews. On 17 December 2026 it showed 4,860 company reviews with an average of 4.8 out of 5. You can read the lower scores there too.</p>"
+          }
+        },
+        "question_7": {
+          "type": "question",
+          "settings": {
+            "group": "Quality and reviews",
+            "icon": "thumb",
+            "question": "Are Wave and Lay-Z-Spa the same company?",
+            "answer": "<p>No. Wave Spas is a separate UK brand, founded in 2018. Lay-Z-Spa is owned by Bestway.</p>"
+          }
+        },
+        "question_8": {
+          "type": "question",
+          "settings": {
+            "group": "Owning a Wave",
+            "icon": "shield",
+            "question": "How long is the warranty?",
+            "answer": "<p>On spas with a built-in heater, the heater is covered for 24 months and the liner for 12. On spas with an external heater, the heater is covered for 12 months and the liner for 6. Buy from our website and your cover starts on its own. <a href=\"/pages/knowledge-base-warranty\">Read the full terms</a>.</p>"
+          }
+        },
+        "question_9": {
+          "type": "question",
+          "settings": {
+            "group": "Owning a Wave",
+            "icon": "shield",
+            "question": "Are Wave hot tubs energy efficient?",
+            "answer": "<p>They are designed to hold on to heat. The Garda Lush has 15cm foam walls, plus a lid and cover to keep warmth in, and Smart warm in our app heats your spa in cheaper electricity hours. Our testing is done in-house, so we do not quote a percentage here. Running costs depend on your tariff, the weather and how often you use it.</p>"
+          }
+        },
+        "question_10": {
+          "type": "question",
+          "settings": {
+            "group": "Owning a Wave",
+            "icon": "shield",
+            "question": "Can I get spare parts and help?",
+            "answer": "<p>Yes. We stock <a href=\"/collections/hot-tub-spare-parts\">spare parts</a> including liners, covers, filters, controllers and valves, and our UK team is <a href=\"/pages/contact-us\">here to help</a>.</p>"
           }
         }
       },
       "block_order": [
         "question_1",
+        "question_2",
         "question_3",
         "question_4",
-        "question_5"
+        "question_5",
+        "question_6",
+        "question_7",
+        "question_8",
+        "question_9",
+        "question_10"
       ],
       "settings": {
-        "heading": "Good to know"
+        "heading": "Good to know",
+        "text": "<p>Straight answers to the questions people ask when they compare Wave and Lay-Z-Spa.</p>",
+        "button_label": "Ask our team",
+        "button_link": "/pages/contact-us",
+        "image": "shopify://shop_images/Garda_Lush_navy_Lifestyle_3.png",
+        "image_alt": "Four people relaxing in a navy Wave Garda Lush, seen from above",
+        "image_label": "Garda Lush in Navy"
       }
     },
     "story": {
@@ -523,10 +616,153 @@
         "yes": "Yes",
         "sources": "<p>Lay-Z-Spa features are from its <a href=\"https://apps.apple.com/gb/app/lay-z-spa-wifi-app/id6736467418\">WiFi App listing</a>, checked 17 December 2026. The Wave Spa app works with Wave spas that have Wi-Fi. Smart warm needs an electricity tariff with cheaper hours. Apple Watch needs an iPhone.</p>"
       }
+    },
+    "range": {
+      "type": "wave-vs-range",
+      "settings": {
+        "kicker": "Why Wave",
+        "heading": "Meet the Lush range. A seat for everyone.",
+        "text": "<p>A moulded seat at just the right depth, colours you would choose for your sofa, and control from your phone. Every Wave Lush is designed to feel like part of the garden.</p>",
+        "image": "shopify://shop_images/Garda_Lush_navy_Lifestyle_1.png",
+        "image_alt": "Friends sitting in a navy Wave Garda Lush hot tub at sunset",
+        "image_label": "Garda Lush in Navy",
+        "models_heading": "Find your Lush",
+        "button_label": "See the Lush range",
+        "button_link": "shopify://collections/lush-hot-tubs"
+      },
+      "blocks": {
+        "seats": {
+          "type": "feature",
+          "settings": {
+            "icon": "seat",
+            "title": "Moulded seats",
+            "text": "Shaped Air Foam seats hold you at the right depth, shoulders under the water."
+          }
+        },
+        "air": {
+          "type": "feature",
+          "settings": {
+            "icon": "bubbles",
+            "title": "Back massage",
+            "text": "VertaAir™ sends bubbles up the inner walls of the Garda, Como and Adriatic Lush."
+          }
+        },
+        "finish": {
+          "type": "feature",
+          "settings": {
+            "icon": "pen",
+            "title": "Colour and texture",
+            "text": "Woven Teslin, marble, rattan and herringbone. Pick a finish that suits your garden."
+          }
+        },
+        "filter": {
+          "type": "feature",
+          "settings": {
+            "icon": "drop",
+            "title": "Twin filters",
+            "text": "Two filters work together to help keep the water clear in every Lush spa."
+          }
+        },
+        "garda": {
+          "type": "model",
+          "settings": {
+            "product": "lush-garda-hot-tub",
+            "image": "shopify://shop_images/Garda_Lush_navy_Hero.jpg",
+            "image_alt": "Wave Garda Lush hot tub in Navy",
+            "name": "Garda Lush",
+            "detail": "Square foam, 4 or 6 people"
+          }
+        },
+        "como": {
+          "type": "model",
+          "settings": {
+            "product": "lush-como-hot-tub",
+            "image": "shopify://shop_images/ComoLushBurgundyHero1.jpg",
+            "image_alt": "Wave Como Lush hot tub in Burgundy",
+            "name": "Como Lush",
+            "detail": "Octagonal foam, 6 people"
+          }
+        },
+        "pacific": {
+          "type": "model",
+          "settings": {
+            "product": "lush-pacific-hot-tub",
+            "image": "shopify://shop_images/PacificLushTealHero1.jpg",
+            "image_alt": "Wave Pacific Lush hot tub in Teal",
+            "name": "Pacific Lush",
+            "detail": "Square inflatable, 4 or 6 people"
+          }
+        },
+        "aegean": {
+          "type": "model",
+          "settings": {
+            "product": "lush-aegean-hot-tub",
+            "image": "shopify://shop_images/AegeanLushCrossHatchHero.jpg",
+            "image_alt": "Wave Aegean Lush hot tub in Navy Cross Hatch",
+            "name": "Aegean Lush",
+            "detail": "Octagonal inflatable, 6 people"
+          }
+        },
+        "atlantic": {
+          "type": "model",
+          "settings": {
+            "product": "lush-atlantic-hot-tub",
+            "image": "shopify://shop_images/Atlantic_Lush_Marble_Hero.jpg",
+            "image_alt": "Wave Atlantic Lush hot tub in Black Marble",
+            "name": "Atlantic Lush",
+            "detail": "Round inflatable, 6 people"
+          }
+        },
+        "ontario": {
+          "type": "model",
+          "settings": {
+            "product": "lush-ontario-hot-tub",
+            "image": "shopify://shop_images/ontario-46-person-round-drop-stitch-hot-tub-herringbone-wave-spas-uk-515203.jpg",
+            "image_alt": "Wave Ontario Lush hot tub in Grey Herringbone",
+            "name": "Ontario Lush",
+            "detail": "Round drop stitch, 6 people"
+          }
+        },
+        "caspian": {
+          "type": "model",
+          "settings": {
+            "product": "lush-caspian-hot-tub",
+            "image": "shopify://shop_images/Caspian_Lush_Grey_Hero.jpg",
+            "image_alt": "Wave Caspian Lush hot tub in Grey Herringbone",
+            "name": "Caspian Lush",
+            "detail": "Square drop stitch, 4 or 6 people"
+          }
+        },
+        "adriatic": {
+          "type": "model",
+          "settings": {
+            "product": "lush-adriatic-hot-tub",
+            "image": "shopify://shop_images/AdriaticLushBlackHero.jpg",
+            "image_alt": "Wave Adriatic Lush hot tub in Black Wood",
+            "name": "Adriatic Lush",
+            "detail": "Square frame, 6 people"
+          }
+        }
+      },
+      "block_order": [
+        "seats",
+        "air",
+        "finish",
+        "filter",
+        "garda",
+        "como",
+        "pacific",
+        "aegean",
+        "atlantic",
+        "ontario",
+        "caspian",
+        "adriatic"
+      ]
     }
   },
   "order": [
     "hero",
+    "range",
     "table",
     "story",
     "app",
@@ -534,7 +770,6 @@
     "warranty",
     "reviews",
     "energy",
-    "product",
     "faq"
   ]
 }

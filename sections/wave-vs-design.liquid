@@ -2,32 +2,16 @@
 <div class="wvs" id="design">
   <div class="wvs__in">
     <div class="wvs-head">
-      <div>{%- if section.settings.kicker != blank -%}<p class="wvs-k">{{ section.settings.kicker }}</p>{%- endif -%}<h2 class="wvs-h">{{ section.settings.heading | replace: 'Lay-Z-Spa', '<span class="wvs-nb">Lay-Z-Spa</span>' }}</h2></div>
+      <div>{%- if section.settings.kicker != blank -%}<p class="wvs-k">{{ section.settings.kicker }}</p>{%- endif -%}<h2 class="wvs-h">{{ section.settings.heading }}</h2></div>
       {%- if section.settings.text != blank -%}<div class="wvs-lede">{{ section.settings.text }}</div>{%- endif -%}
     </div>
-    <div class="wvs-duo">
-      <div>{%- if section.settings.image != blank -%}
-      {%- liquid
-        assign img = section.settings.image
-        assign alt = section.settings.image_alt | default: img.alt
-        assign img_style = ''
-        if img.presentation.focal_point != blank
-          assign img_style = 'object-position: ' | append: img.presentation.focal_point
-        endif
-      -%}
-      {{- img | image_url: width: 2000 | image_tag: loading: 'lazy', sizes: '(max-width: 640px) 100vw, 64vw', widths: '400, 700, 1000, 1400, 1800, 2000', alt: alt, style: img_style -}}
-    {%- endif -%}</div>
-      <div>{%- if section.settings.image_2 != blank -%}
-      {%- liquid
-        assign img = section.settings.image_2
-        assign alt = section.settings.image_2_alt | default: img.alt
-        assign img_style = ''
-        if img.presentation.focal_point != blank
-          assign img_style = 'object-position: ' | append: img.presentation.focal_point
-        endif
-      -%}
-      {{- img | image_url: width: 1400 | image_tag: loading: 'lazy', sizes: '(max-width: 640px) 100vw, 36vw', widths: '400, 700, 1000, 1400, 1800, 1400', alt: alt, style: img_style -}}
-    {%- endif -%}</div>
+    <div class="wvs-gallery">
+      {%- for block in section.blocks -%}
+        <figure {{ block.shopify_attributes }}>
+          {%- if block.settings.image != blank -%}{{- block.settings.image | image_url: width: 1800 | image_tag: loading: 'lazy', sizes: '(max-width: 640px) 100vw, 50vw', widths: '400, 700, 1000, 1400, 1800', alt: block.settings.image_alt -}}{%- endif -%}
+          {%- if block.settings.label != blank -%}<figcaption class="wvs-name">{{ block.settings.label }}</figcaption>{%- endif -%}
+        </figure>
+      {%- endfor -%}
     </div>
   </div>
 </div>
@@ -50,28 +34,32 @@
       "type": "richtext",
       "id": "text",
       "label": "Text"
-    },
-    {
-      "type": "image_picker",
-      "id": "image",
-      "label": "Wide photo"
-    },
-    {
-      "type": "text",
-      "id": "image_alt",
-      "label": "Wide photo description"
-    },
-    {
-      "type": "image_picker",
-      "id": "image_2",
-      "label": "Second photo"
-    },
-    {
-      "type": "text",
-      "id": "image_2_alt",
-      "label": "Second photo description"
     }
   ],
+  "blocks": [
+    {
+      "type": "photo",
+      "name": "Photo",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Photo"
+        },
+        {
+          "type": "text",
+          "id": "image_alt",
+          "label": "Photo description"
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Name shown on the photo"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 5,
   "enabled_on": {
     "templates": [
       "page"
