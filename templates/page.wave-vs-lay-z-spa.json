@@ -532,7 +532,16 @@
             "icon": "pen",
             "label": "Designed by",
             "wave": "Our own team in Newcastle",
-            "rival": "Parent company Bestway"
+            "rival": "Bestway, the brand owner"
+          }
+        },
+        "brand_owner": {
+          "type": "row",
+          "settings": {
+            "icon": "award",
+            "label": "Whose brand",
+            "wave": "Our own. We design it and sell it",
+            "rival": "Bestway's, sold in the UK by Wilton Bradley"
           }
         },
         "filters": {
@@ -695,6 +704,7 @@
       },
       "block_order": [
         "design",
+        "brand_owner",
         "filters",
         "foam",
         "heater_first",
@@ -729,7 +739,7 @@
         "spa_rival": "Lay-Z-Spa Stockholm",
         "quote": "Great customer service we love our spa we chose wave after doing a lot of research about other spas very happy with our purchase",
         "quote_who": "Jennifer, September 2021, REVIEWS.io",
-        "sources": "<p>Checked 17 December 2026 against Lay-Z-Spa's <a href=\"https://www.lay-z-spa.co.uk/products/stockholm-airjet-hot-tub\">Stockholm product page</a> and <a href=\"https://www.lay-z-spa.co.uk/pages/lay-z-spa-vs-wave-spa\">comparison page</a>, and <a href=\"/pages/knowledge-base-warranty\">our warranty terms</a>. This comparison is published by Wave Spas, not an independent reviewer. Warranty rows are for spas with a built-in heater.</p>"
+        "sources": "<p>Checked 18 December 2026 against Lay-Z-Spa's <a href=\"https://www.lay-z-spa.co.uk/policies/terms-of-service\">terms</a> (\u201coperated by Lay\u2011Z\u2011Spa UK a trading name of Wilton Bradley Limited\u201d), <a href=\"https://www.lay-z-spa.co.uk/pages/about-us\">about page</a>, <a href=\"https://www.lay-z-spa.co.uk/products/stockholm-airjet-hot-tub\">Stockholm product page</a>, <a href=\"https://www.lay-z-spa.co.uk/pages/lay-z-spa-vs-wave-spa\">comparison page</a> and <a href=\"/pages/knowledge-base-warranty\">our warranty terms</a>. This comparison is published by Wave Spas, not an independent reviewer. Warranty rows are for spas with a built-in heater.</p>"
       }
     },
     "app": {
@@ -925,7 +935,7 @@
             "group": "Quality and reviews",
             "icon": "thumb",
             "question": "Are Wave and Lay-Z-Spa the same company?",
-            "answer": "<p>No. Wave Spas is a separate UK brand, founded in 2018. Lay-Z-Spa is owned by Bestway.</p>"
+            "answer": "<p>No. Wave Spas is a separate UK brand, founded in 2018, and we design and sell our own hot tubs. Lay-Z-Spa is a Bestway brand. In the UK it is sold by Wilton Bradley Ltd, which trades as Lay-Z-Spa UK.</p>"
           }
         },
         "question_8": {
