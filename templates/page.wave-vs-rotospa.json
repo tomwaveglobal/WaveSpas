@@ -567,15 +567,6 @@
             "rival": "£3,990"
           }
         },
-        "filters": {
-          "type": "row",
-          "settings": {
-            "icon": "filter",
-            "label": "Filtration",
-            "wave": "Twin filters as standard",
-            "rival": "Filter count not stated"
-          }
-        },
         "boxes": {
           "type": "row",
           "settings": {
@@ -737,7 +728,6 @@
         "design",
         "kind",
         "price",
-        "filters",
         "boxes",
         "setup",
         "heater",
