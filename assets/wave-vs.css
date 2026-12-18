@@ -386,3 +386,6 @@ wvs-slides { position: relative; display: block; }
 .wvs-filter__list p { margin: 0; font-size: 16px; line-height: 1.5; color: var(--wvs-ink-2); }
 .wvs-filter__fine { margin-top: 26px; }
 @media (max-width: 860px) { .wvs-filter { grid-template-columns: 1fr; } .wvs-filter__icons { min-height: 70px; } }
+/* Optional: round spas in the size comparison, single-sided filter panel */
+.wvs-size__item--round .wvs-size__plan span { border-radius: 50%; }
+.wvs-filter__vs--solo { grid-template-columns: 1fr; }
