@@ -1,25 +1,50 @@
 {{ 'wave-vs.css' | asset_url | stylesheet_tag }}
 <script src="{{ 'wave-vs.js' | asset_url }}" defer></script>
-{%- assign features = section.blocks | where: 'type', 'feature' -%}
+{%- assign tiers = section.blocks | where: 'type', 'tier' -%}
 {%- assign models = section.blocks | where: 'type', 'model' -%}
 <div class="wvs" id="range">
   <div class="wvs__in">
     <div class="wvs-head">
-      <div>{%- if section.settings.kicker != blank -%}<p class="wvs-k">{{ section.settings.kicker }}</p>{%- endif -%}<h2 class="wvs-h">{{ section.settings.heading }}</h2></div>
+      <div>{%- if section.settings.kicker != blank -%}<p class="wvs-k">{{ section.settings.kicker }}</p>{%- endif -%}<h2 class="wvs-h">{{ section.settings.heading | replace: 'Lay-Z-Spa', '<span class="wvs-nb">Lay-Z-Spa</span>' }}</h2></div>
       {%- if section.settings.text != blank -%}<div class="wvs-lede">{{ section.settings.text }}</div>{%- endif -%}
     </div>
-    <div class="wvs-why">
-      <div class="wvs-why__img">
-        {%- if section.settings.image != blank -%}{{- section.settings.image | image_url: width: 1800 | image_tag: loading: 'lazy', sizes: '(max-width: 860px) 100vw, 52vw', widths: '400, 700, 1000, 1400, 1800', alt: section.settings.image_alt -}}{%- endif -%}
-        {%- if section.settings.image_label != blank -%}<span class="wvs-name">{{ section.settings.image_label }}</span>{%- endif -%}
-      </div>
-      <ul class="wvs-why__list" role="list">
-        {%- for block in features -%}
-          <li {{ block.shopify_attributes }}>{%- render 'wave-vs-icon', icon: block.settings.icon -%}<h3 class="wvs-h3">{{ block.settings.title }}</h3><p>{{ block.settings.text }}</p></li>
-        {%- endfor -%}
-      </ul>
+    <div class="wvs-story">
+      {%- for block in tiers -%}
+        <article class="wvs-card wvs-tier" {{ block.shopify_attributes }}>
+          <div class="wvs-tier__img">{%- if block.settings.image != blank -%}{{- block.settings.image | image_url: width: 1200 | image_tag: loading: 'lazy', sizes: '(max-width: 860px) 100vw, 33vw', widths: '400, 600, 900, 1200', alt: block.settings.image_alt -}}{%- endif -%}</div>
+          <div class="wvs-card__text">
+            <h3 class="wvs-h wvs-tier__name">{{ block.settings.name }}</h3>
+            <p class="wvs-tier__for">{{ block.settings.for }}</p>
+            <ul class="wvs-points" role="list">
+              {%- for n in (1..3) -%}
+                {%- assign icon_id = 'icon_' | append: n -%}
+                {%- assign point_id = 'point_' | append: n -%}
+                {%- assign icon_name = block.settings[icon_id] -%}
+                {%- if block.settings[point_id] != blank -%}<li>{%- render 'wave-vs-icon', icon: icon_name -%}<span>{{ block.settings[point_id] }}</span></li>{%- endif -%}
+              {%- endfor -%}
+            </ul>
+            {%- if block.settings.link != blank -%}<a class="wvs-link" href="{{ block.settings.link }}">{{ block.settings.link_label }}</a>{%- endif -%}
+          </div>
+        </article>
+      {%- endfor -%}
     </div>
-    {%- if models.size > 0 -%}
+    {%- capture cards -%}
+      {%- for block in models -%}
+        {%- assign spa = block.settings.product -%}
+        {%- if spa.available -%}
+          {%- liquid
+            assign pic = block.settings.image | default: spa.featured_image
+            assign ready = spa.variants | where: 'available'
+            assign low = ready | map: 'price' | sort | first
+          -%}
+          <a class="wvs-model" href="{{ spa.url }}" {{ block.shopify_attributes }}>
+            <span class="wvs-model__img">{%- if pic != blank -%}{{- pic | image_url: width: 800 | image_tag: loading: 'lazy', sizes: '(max-width: 860px) 70vw, 24vw', widths: '250, 400, 600, 800', alt: block.settings.image_alt -}}{%- endif -%}</span>
+            <span class="wvs-model__text"><b>{{ block.settings.name }}</b><span>{{ block.settings.detail }}</span><em>From {{ low | money }}</em></span>
+          </a>
+        {%- endif -%}
+      {%- endfor -%}
+    {%- endcapture -%}
+    {%- if cards != blank -%}
       <wvs-quotes>
         <div class="wvs-quotes__top">
           <h3 class="wvs-h3">{{ section.settings.models_heading }}</h3>
@@ -28,16 +53,7 @@
             <button type="button" data-next aria-label="Next hot tubs"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M7 3l6 6-6 6"/></svg></button>
           </div>
         </div>
-        <div class="wvs-quotes__rail wvs-models" data-rail tabindex="0" role="region" aria-label="{{ section.settings.models_heading | escape }}">
-          {%- for block in models -%}
-            {%- assign spa = block.settings.product -%}
-            {%- assign pic = block.settings.image | default: spa.featured_image -%}
-            <a class="wvs-model" href="{{ spa.url }}" {{ block.shopify_attributes }}>
-              <span class="wvs-model__img">{%- if pic != blank -%}{{- pic | image_url: width: 800 | image_tag: loading: 'lazy', sizes: '(max-width: 860px) 70vw, 24vw', widths: '250, 400, 600, 800', alt: block.settings.image_alt -}}{%- endif -%}</span>
-              <span class="wvs-model__text"><b>{{ block.settings.name }}</b><span>{{ block.settings.detail }}</span>{%- if spa.available -%}<em>From {{ spa.price_min | money }}</em>{%- endif -%}</span>
-            </a>
-          {%- endfor -%}
-        </div>
+        <div class="wvs-quotes__rail wvs-models" data-rail tabindex="0" role="region" aria-label="{{ section.settings.models_heading | escape }}">{{ cards }}</div>
       </wvs-quotes>
     {%- endif -%}
     {%- if section.settings.button_label != blank and section.settings.button_link != blank -%}<div class="wvs-acts"><a class="button button--primary" href="{{ section.settings.button_link }}"><span class="btn-fill" data-fill></span><span class="btn-text">{{ section.settings.button_label }}</span></a></div>{%- endif -%}
@@ -46,7 +62,7 @@
 
 {% schema %}
 {
-  "name": "VS Lush range",
+  "name": "VS range",
   "settings": [
     {
       "type": "text",
@@ -62,21 +78,6 @@
       "type": "richtext",
       "id": "text",
       "label": "Text"
-    },
-    {
-      "type": "image_picker",
-      "id": "image",
-      "label": "Main photo"
-    },
-    {
-      "type": "text",
-      "id": "image_alt",
-      "label": "Main photo description"
-    },
-    {
-      "type": "text",
-      "id": "image_label",
-      "label": "Name shown on the photo"
     },
     {
       "type": "text",
@@ -96,13 +97,34 @@
   ],
   "blocks": [
     {
-      "type": "feature",
-      "name": "Feature",
+      "type": "tier",
+      "name": "Range",
+      "limit": 3,
       "settings": [
         {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Photo"
+        },
+        {
+          "type": "text",
+          "id": "image_alt",
+          "label": "Photo description"
+        },
+        {
+          "type": "text",
+          "id": "name",
+          "label": "Name"
+        },
+        {
+          "type": "text",
+          "id": "for",
+          "label": "Who it suits"
+        },
+        {
           "type": "select",
-          "id": "icon",
-          "label": "Icon",
+          "id": "icon_1",
+          "label": "Icon 1",
           "options": [
             {
               "value": "pen",
@@ -187,19 +209,242 @@
             {
               "value": "form",
               "label": "Form"
+            },
+            {
+              "value": "leaf",
+              "label": "Leaf"
+            },
+            {
+              "value": "clock",
+              "label": "Clock"
             }
           ],
           "default": "check"
         },
         {
           "type": "text",
-          "id": "title",
-          "label": "Title"
+          "id": "point_1",
+          "label": "Point 1"
         },
         {
-          "type": "textarea",
-          "id": "text",
-          "label": "Text"
+          "type": "select",
+          "id": "icon_2",
+          "label": "Icon 2",
+          "options": [
+            {
+              "value": "pen",
+              "label": "Pencil"
+            },
+            {
+              "value": "award",
+              "label": "Award"
+            },
+            {
+              "value": "shield",
+              "label": "Warranty"
+            },
+            {
+              "value": "van",
+              "label": "Delivery"
+            },
+            {
+              "value": "support",
+              "label": "Support"
+            },
+            {
+              "value": "parts",
+              "label": "Parts"
+            },
+            {
+              "value": "guide",
+              "label": "Guide"
+            },
+            {
+              "value": "app",
+              "label": "App"
+            },
+            {
+              "value": "foam",
+              "label": "Foam layers"
+            },
+            {
+              "value": "heater",
+              "label": "Heater"
+            },
+            {
+              "value": "square",
+              "label": "Square spa"
+            },
+            {
+              "value": "bubbles",
+              "label": "Bubbles"
+            },
+            {
+              "value": "seat",
+              "label": "Seat"
+            },
+            {
+              "value": "lid",
+              "label": "Lid"
+            },
+            {
+              "value": "range",
+              "label": "Range"
+            },
+            {
+              "value": "drop",
+              "label": "Water"
+            },
+            {
+              "value": "star",
+              "label": "Star"
+            },
+            {
+              "value": "thumb",
+              "label": "Thumbs up"
+            },
+            {
+              "value": "check",
+              "label": "Tick"
+            },
+            {
+              "value": "calendar",
+              "label": "Calendar"
+            },
+            {
+              "value": "form",
+              "label": "Form"
+            },
+            {
+              "value": "leaf",
+              "label": "Leaf"
+            },
+            {
+              "value": "clock",
+              "label": "Clock"
+            }
+          ],
+          "default": "check"
+        },
+        {
+          "type": "text",
+          "id": "point_2",
+          "label": "Point 2"
+        },
+        {
+          "type": "select",
+          "id": "icon_3",
+          "label": "Icon 3",
+          "options": [
+            {
+              "value": "pen",
+              "label": "Pencil"
+            },
+            {
+              "value": "award",
+              "label": "Award"
+            },
+            {
+              "value": "shield",
+              "label": "Warranty"
+            },
+            {
+              "value": "van",
+              "label": "Delivery"
+            },
+            {
+              "value": "support",
+              "label": "Support"
+            },
+            {
+              "value": "parts",
+              "label": "Parts"
+            },
+            {
+              "value": "guide",
+              "label": "Guide"
+            },
+            {
+              "value": "app",
+              "label": "App"
+            },
+            {
+              "value": "foam",
+              "label": "Foam layers"
+            },
+            {
+              "value": "heater",
+              "label": "Heater"
+            },
+            {
+              "value": "square",
+              "label": "Square spa"
+            },
+            {
+              "value": "bubbles",
+              "label": "Bubbles"
+            },
+            {
+              "value": "seat",
+              "label": "Seat"
+            },
+            {
+              "value": "lid",
+              "label": "Lid"
+            },
+            {
+              "value": "range",
+              "label": "Range"
+            },
+            {
+              "value": "drop",
+              "label": "Water"
+            },
+            {
+              "value": "star",
+              "label": "Star"
+            },
+            {
+              "value": "thumb",
+              "label": "Thumbs up"
+            },
+            {
+              "value": "check",
+              "label": "Tick"
+            },
+            {
+              "value": "calendar",
+              "label": "Calendar"
+            },
+            {
+              "value": "form",
+              "label": "Form"
+            },
+            {
+              "value": "leaf",
+              "label": "Leaf"
+            },
+            {
+              "value": "clock",
+              "label": "Clock"
+            }
+          ],
+          "default": "check"
+        },
+        {
+          "type": "text",
+          "id": "point_3",
+          "label": "Point 3"
+        },
+        {
+          "type": "text",
+          "id": "link_label",
+          "label": "Link text"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link"
         }
       ]
     },
@@ -211,7 +456,7 @@
           "type": "product",
           "id": "product",
           "label": "Product",
-          "info": "The price shows only while the product is in stock."
+          "info": "Shows only while the product is in stock."
         },
         {
           "type": "image_picker",
@@ -237,7 +482,7 @@
       ]
     }
   ],
-  "max_blocks": 20,
+  "max_blocks": 15,
   "enabled_on": {
     "templates": [
       "page"
@@ -245,7 +490,7 @@
   },
   "presets": [
     {
-      "name": "VS Lush range"
+      "name": "VS range"
     }
   ]
 }

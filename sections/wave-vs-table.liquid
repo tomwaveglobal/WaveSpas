@@ -1,4 +1,7 @@
 {{ 'wave-vs.css' | asset_url | stylesheet_tag }}
+{%- assign brand_rows = section.blocks | where: 'type', 'row' -%}
+{%- assign spa_rows = section.blocks | where: 'type', 'spa_row' -%}
+{%- assign sizes = section.blocks | where: 'type', 'size' -%}
 <div class="wvs wvs--soft" id="compare">
   <div class="wvs__in">
     <div class="wvs-head">
@@ -6,11 +9,9 @@
       {%- if section.settings.text != blank -%}<div class="wvs-lede">{{ section.settings.text }}</div>{%- endif -%}
     </div>
     <table class="wvs-table">
-      <thead>
-        <tr><th scope="col"><span class="sr-only">{{ section.settings.col_label }}</span></th><th scope="col">{%- if section.settings.image != blank -%}{{- section.settings.image | image_url: width: 900 | image_tag: loading: 'lazy', class: 'wvs-table__img', sizes: '(max-width: 640px) 50vw, 34vw', widths: '250, 400, 600, 900', alt: section.settings.image_alt -}}{%- endif -%}{{ section.settings.col_wave }}</th><th scope="col">{{ section.settings.col_rival }}</th></tr>
-      </thead>
+      <thead><tr><th scope="col"><span class="sr-only">{{ section.settings.col_label }}</span></th><th scope="col">{{ section.settings.col_wave }}</th><th scope="col">{{ section.settings.col_rival }}</th></tr></thead>
       <tbody>
-        {%- for block in section.blocks -%}
+        {%- for block in brand_rows -%}
           <tr {{ block.shopify_attributes }}>
             <th scope="row"><span class="wvs-table__label">{%- render 'wave-vs-icon', icon: block.settings.icon -%}{{ block.settings.label }}</span></th>
             <td>{{ block.settings.wave | newline_to_br }}</td>
@@ -19,7 +20,66 @@
         {%- endfor -%}
       </tbody>
     </table>
-    {%- if section.settings.button_label != blank and section.settings.button_link != blank -%}<div class="wvs-acts"><a class="button button--primary" href="{{ section.settings.button_link }}"><span class="btn-fill" data-fill></span><span class="btn-text">{{ section.settings.button_label }}</span></a></div>{%- endif -%}
+    {%- if sizes.size > 0 -%}
+      {%- assign biggest = 1 -%}
+      {%- assign groups = '' -%}
+      {%- for block in sizes -%}
+        {%- if block.settings.cm != blank and block.settings.cm > biggest -%}{%- assign biggest = block.settings.cm -%}{%- endif -%}
+        {%- unless groups contains block.settings.group -%}{%- assign groups = groups | append: block.settings.group | append: '|' -%}{%- endunless -%}
+      {%- endfor -%}
+      {%- assign groups = groups | split: '|' -%}
+      <div class="wvs-size">
+        {%- if section.settings.size_heading != blank -%}<h3 class="wvs-size__h">{{ section.settings.size_heading }}</h3>{%- endif -%}
+        {%- if section.settings.size_text != blank -%}<p class="wvs-size__lede">{{ section.settings.size_text }}</p>{%- endif -%}
+        <div class="wvs-size__groups">
+          {%- for group in groups -%}
+            <div class="wvs-size__group">
+              {%- if group != blank -%}<p class="wvs-size__g">{{ group }}</p>{%- endif -%}
+              <ul class="wvs-size__list" role="list">
+                {%- for block in sizes -%}
+                  {%- if block.settings.group == group -%}
+                    <li class="wvs-size__item{% if block.settings.rival %} wvs-size__item--rival{% endif %}{% if block.settings.cm == blank %} wvs-size__item--none{% endif %}" {{ block.shopify_attributes }}>
+                      <div class="wvs-size__plan" aria-hidden="true">
+                        {%- if block.settings.cm != blank -%}
+                          {%- assign scale = block.settings.cm | times: 100.0 | divided_by: biggest -%}
+                          <span style="width: {{ scale }}%;"><b>{{ block.settings.cm }}cm</b></span>
+                        {%- else -%}
+                          <span class="wvs-size__empty"><b>{{ section.settings.size_none | default: 'None' }}</b></span>
+                        {%- endif -%}
+                      </div>
+                      <div>
+                        <p class="wvs-size__name">{{ block.settings.name }}</p>
+                        {%- if block.settings.cm != blank -%}<p class="wvs-size__meta">{{ block.settings.cm }}cm square{% if block.settings.price != blank %} · {{ block.settings.price }}{% endif %}</p>{%- endif -%}
+                        {%- if block.settings.note != blank -%}<p class="wvs-size__note">{{ block.settings.note }}</p>{%- endif -%}
+                      </div>
+                    </li>
+                  {%- endif -%}
+                {%- endfor -%}
+              </ul>
+            </div>
+          {%- endfor -%}
+        </div>
+        {%- if section.settings.size_fine != blank -%}<p class="wvs-size__fine">{{ section.settings.size_fine }}</p>{%- endif -%}
+      </div>
+    {%- endif -%}
+    {%- if spa_rows.size > 0 -%}
+      <details class="wvs-more">
+        <summary><span>{{ section.settings.spa_heading | replace: 'Lay-Z-Spa', '<span class="wvs-nb">Lay-Z-Spa</span>' }}</span></summary>
+        <table class="wvs-table">
+          <thead><tr><th scope="col"><span class="sr-only">{{ section.settings.col_label }}</span></th><th scope="col">{{ section.settings.spa_wave }}</th><th scope="col">{{ section.settings.spa_rival }}</th></tr></thead>
+          <tbody>
+        {%- for block in spa_rows -%}
+          <tr {{ block.shopify_attributes }}>
+            <th scope="row"><span class="wvs-table__label">{%- render 'wave-vs-icon', icon: block.settings.icon -%}{{ block.settings.label }}</span></th>
+            <td>{{ block.settings.wave | newline_to_br }}</td>
+            <td>{{ block.settings.rival | newline_to_br }}</td>
+          </tr>
+        {%- endfor -%}
+          </tbody>
+        </table>
+      </details>
+    {%- endif -%}
+    {%- render 'wave-vs-said', quote: section.settings.quote, who: section.settings.quote_who -%}
     {%- if section.settings.sources != blank -%}<div class="wvs-fine">{{ section.settings.sources }}</div>{%- endif -%}
   </div>
 </div>
@@ -50,17 +110,6 @@
       "default": "Comparison"
     },
     {
-      "type": "image_picker",
-      "id": "image",
-      "label": "Wave column photo",
-      "info": "A cut-out on a white background works best."
-    },
-    {
-      "type": "text",
-      "id": "image_alt",
-      "label": "Photo description"
-    },
-    {
       "type": "text",
       "id": "col_wave",
       "label": "Wave column title",
@@ -73,14 +122,64 @@
       "default": "Lay-Z-Spa"
     },
     {
-      "type": "text",
-      "id": "button_label",
-      "label": "Button text"
+      "type": "header",
+      "content": "Spa comparison (opens on click)"
     },
     {
-      "type": "url",
-      "id": "button_link",
-      "label": "Button link"
+      "type": "text",
+      "id": "spa_heading",
+      "label": "Heading"
+    },
+    {
+      "type": "text",
+      "id": "spa_wave",
+      "label": "Wave spa"
+    },
+    {
+      "type": "text",
+      "id": "spa_rival",
+      "label": "Other spa"
+    },
+    {
+      "type": "header",
+      "content": "Size comparison"
+    },
+    {
+      "type": "text",
+      "id": "size_heading",
+      "label": "Heading"
+    },
+    {
+      "type": "text",
+      "id": "size_text",
+      "label": "Text"
+    },
+    {
+      "type": "text",
+      "id": "size_none",
+      "label": "Text when there is no spa",
+      "default": "None"
+    },
+    {
+      "type": "text",
+      "id": "size_fine",
+      "label": "Small print",
+      "info": "Say where the sizes and prices came from, and when."
+    },
+    {
+      "type": "header",
+      "content": "Owner review"
+    },
+    {
+      "type": "textarea",
+      "id": "quote",
+      "label": "Review"
+    },
+    {
+      "type": "text",
+      "id": "quote_who",
+      "label": "Name, date and source",
+      "info": "Copy reviews word for word."
     },
     {
       "type": "richtext",
@@ -91,8 +190,20 @@
   ],
   "blocks": [
     {
+      "type": "size",
+      "name": "Size",
+      "settings": [
+        { "type": "text", "id": "group", "label": "Group", "info": "Spas with the same group sit side by side, e.g. 4 person." },
+        { "type": "text", "id": "name", "label": "Spa" },
+        { "type": "number", "id": "cm", "label": "Width (cm)", "info": "Leave empty when there is no spa to compare." },
+        { "type": "text", "id": "price", "label": "Price", "info": "Check before each launch." },
+        { "type": "text", "id": "note", "label": "Note" },
+        { "type": "checkbox", "id": "rival", "label": "Lay-Z-Spa spa", "default": false }
+      ]
+    },
+    {
       "type": "row",
-      "name": "Row",
+      "name": "Brand row",
       "settings": [
         {
           "type": "select",
@@ -182,6 +293,135 @@
             {
               "value": "form",
               "label": "Form"
+            },
+            {
+              "value": "leaf",
+              "label": "Leaf"
+            },
+            {
+              "value": "clock",
+              "label": "Clock"
+            }
+          ],
+          "default": "check"
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label"
+        },
+        {
+          "type": "textarea",
+          "id": "wave",
+          "label": "Wave"
+        },
+        {
+          "type": "textarea",
+          "id": "rival",
+          "label": "Lay-Z-Spa"
+        }
+      ]
+    },
+    {
+      "type": "spa_row",
+      "name": "Spa row",
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon",
+          "options": [
+            {
+              "value": "pen",
+              "label": "Pencil"
+            },
+            {
+              "value": "award",
+              "label": "Award"
+            },
+            {
+              "value": "shield",
+              "label": "Warranty"
+            },
+            {
+              "value": "van",
+              "label": "Delivery"
+            },
+            {
+              "value": "support",
+              "label": "Support"
+            },
+            {
+              "value": "parts",
+              "label": "Parts"
+            },
+            {
+              "value": "guide",
+              "label": "Guide"
+            },
+            {
+              "value": "app",
+              "label": "App"
+            },
+            {
+              "value": "foam",
+              "label": "Foam layers"
+            },
+            {
+              "value": "heater",
+              "label": "Heater"
+            },
+            {
+              "value": "square",
+              "label": "Square spa"
+            },
+            {
+              "value": "bubbles",
+              "label": "Bubbles"
+            },
+            {
+              "value": "seat",
+              "label": "Seat"
+            },
+            {
+              "value": "lid",
+              "label": "Lid"
+            },
+            {
+              "value": "range",
+              "label": "Range"
+            },
+            {
+              "value": "drop",
+              "label": "Water"
+            },
+            {
+              "value": "star",
+              "label": "Star"
+            },
+            {
+              "value": "thumb",
+              "label": "Thumbs up"
+            },
+            {
+              "value": "check",
+              "label": "Tick"
+            },
+            {
+              "value": "calendar",
+              "label": "Calendar"
+            },
+            {
+              "value": "form",
+              "label": "Form"
+            },
+            {
+              "value": "leaf",
+              "label": "Leaf"
+            },
+            {
+              "value": "clock",
+              "label": "Clock"
             }
           ],
           "default": "check"
@@ -204,7 +444,7 @@
       ]
     }
   ],
-  "max_blocks": 30,
+  "max_blocks": 20,
   "enabled_on": {
     "templates": [
       "page"
