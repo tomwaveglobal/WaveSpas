@@ -40,6 +40,13 @@
     <link rel="dns-prefetch" href="https://ajax.googleapis.com">
     <link rel="dns-prefetch" href="https://maps.googleapis.com">
     <link rel="dns-prefetch" href="https://maps.gstatic.com">
+    {%- comment -%}
+      The reviews.io rating-snippet app embed's dist.css @imports a stylesheet from this
+      CloudFront host; Lighthouse lists it as render-blocking (~0.8 s). Connecting early
+      removes the DNS/TLS wait from that chain. Safe to delete if the embed is turned off.
+    {%- endcomment -%}
+    <link rel="preconnect" href="https://widget.reviews.io">
+    <link rel="preconnect" href="https://d19ayerf5ehaab.cloudfront.net">
     {%- comment %}theme-check-enable RemoteAsset{% endcomment %}
 
     {%- if settings.favicon != blank -%}
