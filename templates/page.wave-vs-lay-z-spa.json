@@ -309,13 +309,38 @@
     "filter": {
       "type": "wave-vs-filter",
       "blocks": {
-        "f1": { "type": "point", "settings": { "icon": "filter", "title": "Two filters, as standard", "text": "Every Wave hot tub has twin filters. Two filters share the work, so your water stays cleaner for longer." } },
-        "f2": { "type": "point", "settings": { "icon": "drop", "title": "Cleaner, more hygienic water", "text": "WaveFlow\u2122 dual-inlet circulation draws your water through both filters, for a fresher, more hygienic soak." } },
-        "f3": { "type": "point", "settings": { "icon": "award", "title": "Award winning", "text": "WaveFlow\u2122 won a Gold Standard award for our twin filter system." } }
+        "f1": {
+          "type": "point",
+          "settings": {
+            "icon": "filter",
+            "title": "Two filters, as standard",
+            "text": "Every Wave hot tub has twin filters. Two filters share the work, so your water stays cleaner for longer."
+          }
+        },
+        "f2": {
+          "type": "point",
+          "settings": {
+            "icon": "drop",
+            "title": "Cleaner, more hygienic water",
+            "text": "WaveFlow™ dual-inlet circulation draws your water through both filters, for a fresher, more hygienic soak."
+          }
+        },
+        "f3": {
+          "type": "point",
+          "settings": {
+            "icon": "award",
+            "title": "Award winning",
+            "text": "WaveFlow™ won a Gold Standard award for our twin filter system."
+          }
+        }
       },
-      "block_order": ["f1", "f2", "f3"],
+      "block_order": [
+        "f1",
+        "f2",
+        "f3"
+      ],
       "settings": {
-        "kicker": "WaveFlow\u2122 twin filters",
+        "kicker": "WaveFlow™ twin filters",
         "heading": "Two filters. Cleaner water.",
         "text": "<p>Clean water is what makes a soak feel good. So every Wave filters it twice over, on every model we sell.</p>",
         "wave_label": "Wave",
@@ -585,8 +610,8 @@
           "settings": {
             "icon": "van",
             "label": "Delivery",
-            "wave": "Smaller boxes, easier to carry",
-            "rival": "One box, 57kg, 164cm long"
+            "wave": "Garda: 4 smaller boxes, easier to carry",
+            "rival": "Stockholm: one box, 57kg, 164cm long"
           }
         },
         "heater": {
@@ -595,15 +620,6 @@
             "icon": "heater",
             "label": "Heater warranty",
             "wave": "24 months, nothing to register",
-            "rival": "12 months, or 24 if you register"
-          }
-        },
-        "liner": {
-          "type": "row",
-          "settings": {
-            "icon": "shield",
-            "label": "Liner warranty",
-            "wave": "12 months",
             "rival": "12 months, or 24 if you register"
           }
         },
@@ -691,15 +707,6 @@
             "wave": "70cm",
             "rival": "65cm"
           }
-        },
-        "spa_6": {
-          "type": "spa_row",
-          "settings": {
-            "icon": "lid",
-            "label": "Lid and cover",
-            "wave": "Both included",
-            "rival": "Both included"
-          }
         }
       },
       "block_order": [
@@ -711,7 +718,6 @@
         "app",
         "boxes",
         "heater",
-        "liner",
         "size_4",
         "size_4_rival",
         "size_6",
@@ -720,8 +726,7 @@
         "spa_2",
         "spa_3",
         "spa_4",
-        "spa_5",
-        "spa_6"
+        "spa_5"
       ],
       "settings": {
         "kicker": "At a glance",
@@ -733,13 +738,13 @@
         "size_heading": "Their 4 to 6 is our 4. And our 6 is bigger.",
         "size_text": "Square foam spas, drawn to scale and seen from above. The Stockholm is sold as 4 to 6 person, but it is the size of our 4 person.",
         "size_none": "No square spa this size",
-        "size_fine": "Outside sizes and UK prices from wavespas.com and lay-z-spa.co.uk on 18 December 2026. Lay-Z-Spa\u2019s square foam spas are the Stockholm and the Colorado, both 164cm.",
+        "size_fine": "Outside sizes and UK prices from wavespas.com and lay-z-spa.co.uk on 18 December 2026. Lay-Z-Spa’s square foam spas are the Stockholm and the Colorado, both 164cm.",
         "spa_heading": "Compare two spas: Garda Lush and Lay-Z-Spa Stockholm",
         "spa_wave": "Wave Garda Lush",
         "spa_rival": "Lay-Z-Spa Stockholm",
         "quote": "Great customer service we love our spa we chose wave after doing a lot of research about other spas very happy with our purchase",
         "quote_who": "Jennifer, September 2021, REVIEWS.io",
-        "sources": "<p>Checked 18 December 2026 against Lay-Z-Spa's <a href=\"https://www.lay-z-spa.co.uk/policies/terms-of-service\">terms</a> (\u201coperated by Lay\u2011Z\u2011Spa UK a trading name of Wilton Bradley Limited\u201d), <a href=\"https://www.lay-z-spa.co.uk/pages/about-us\">about page</a>, <a href=\"https://www.lay-z-spa.co.uk/products/stockholm-airjet-hot-tub\">Stockholm product page</a>, <a href=\"https://www.lay-z-spa.co.uk/pages/lay-z-spa-vs-wave-spa\">comparison page</a> and <a href=\"/pages/knowledge-base-warranty\">our warranty terms</a>. This comparison is published by Wave Spas, not an independent reviewer. Warranty rows are for spas with a built-in heater.</p>"
+        "sources": "<p>Checked 18 December 2026 against Lay-Z-Spa's <a href=\"https://www.lay-z-spa.co.uk/policies/terms-of-service\">terms</a> (“operated by Lay‑Z‑Spa UK a trading name of Wilton Bradley Limited”), <a href=\"https://www.lay-z-spa.co.uk/pages/about-us\">about page</a>, <a href=\"https://www.lay-z-spa.co.uk/products/stockholm-airjet-hot-tub\">Stockholm product page</a>, <a href=\"https://www.lay-z-spa.co.uk/pages/lay-z-spa-vs-wave-spa\">comparison page</a> and <a href=\"/pages/knowledge-base-warranty\">our warranty terms</a>. This comparison is published by Wave Spas, not an independent reviewer. Warranty rows are for spas with a built-in heater.</p>"
       }
     },
     "app": {
@@ -881,7 +886,7 @@
             "group": "Choosing your spa",
             "icon": "award",
             "question": "Is Wave better than Lay-Z-Spa?",
-            "answer": "<p>It depends on what matters most to you. Choose Wave for moulded seats, modern colours and finishes, app warming around cheaper electricity, and 24 months of cover on built-in heaters with nothing to register. If a longer liner warranty is your priority, Lay-Z-Spa covers it for up to 24 months once you register.</p>"
+            "answer": "<p>Choose Wave for moulded seats, modern colours and finishes, app warming around cheaper electricity, and 24 months of cover on built-in heaters with nothing to register.</p>"
           }
         },
         "question_2": {
@@ -890,7 +895,7 @@
             "group": "Choosing your spa",
             "icon": "award",
             "question": "Which is cheaper?",
-            "answer": "<p>It depends on the model. On 17 December 2026 the 4-person Garda Lush was £999.99 and the Stockholm, a similar-sized square foam spa from Lay-Z-Spa, was £1,049.99. Both brands sell lower-priced spas too.</p>"
+            "answer": "<p>It depends on the model. On 17 December 2026 the 4-person Garda Lush was £999.99 and the Stockholm, a similar-sized square foam spa from Lay-Z-Spa, was £1,049.99.</p>"
           }
         },
         "question_3": {
