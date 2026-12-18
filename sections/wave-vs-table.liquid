@@ -35,23 +35,30 @@
           {%- for group in groups -%}
             <div class="wvs-size__group">
               {%- if group != blank -%}<p class="wvs-size__g">{{ group }}</p>{%- endif -%}
-              <ul class="wvs-size__list" role="list">
+              <div class="wvs-size__stage" aria-hidden="true">
+                {%- for block in sizes -%}
+                  {%- if block.settings.group == group and block.settings.cm != blank -%}
+                    {%- assign scale = block.settings.cm | times: 100.0 | divided_by: biggest -%}
+                    {%- assign z = 1000 | minus: block.settings.cm -%}
+                    {%- if block.settings.rival -%}{%- assign edge = 100 | plus: scale | divided_by: 2.0 -%}{%- else -%}{%- assign edge = 100 | minus: scale | divided_by: 2.0 -%}{%- endif -%}
+                    <span class="wvs-size__shape{% if block.settings.rival %} wvs-size__shape--rival{% endif %}{% if block.settings.shape == 'round' %} wvs-size__shape--round{% endif %}" style="width: {{ scale }}%; z-index: {{ z }};"></span>
+                    <b class="wvs-size__tag{% if block.settings.rival %} wvs-size__tag--rival{% endif %}" style="top: {{ edge }}%;">{{ block.settings.cm }}cm</b>
+                  {%- endif -%}
+                {%- endfor -%}
+              </div>
+              <ul class="wvs-size__legend" role="list">
                 {%- for block in sizes -%}
                   {%- if block.settings.group == group -%}
-                    <li class="wvs-size__item{% if block.settings.rival %} wvs-size__item--rival{% endif %}{% if block.settings.cm == blank %} wvs-size__item--none{% endif %}{% if block.settings.shape == 'round' %} wvs-size__item--round{% endif %}" {{ block.shopify_attributes }}>
-                      <div class="wvs-size__plan" aria-hidden="true">
-                        {%- if block.settings.cm != blank -%}
-                          {%- assign scale = block.settings.cm | times: 100.0 | divided_by: biggest -%}
-                          <span style="width: {{ scale }}%;"><b>{{ block.settings.cm }}cm</b></span>
-                        {%- else -%}
-                          <span class="wvs-size__empty"><b>{{ section.settings.size_none | default: 'None' }}</b></span>
-                        {%- endif -%}
-                      </div>
-                      <div>
+                    <li class="wvs-size__item{% if block.settings.rival %} wvs-size__item--rival{% endif %}{% if block.settings.shape == 'round' %} wvs-size__item--round{% endif %}" {{ block.shopify_attributes }}>
+                      <span class="wvs-size__key" aria-hidden="true"></span>
+                      <div class="wvs-size__text">
                         <p class="wvs-size__name">{{ block.settings.name }}</p>
                         {%- if block.settings.cm != blank -%}<p class="wvs-size__meta">{{ block.settings.cm }}cm {% if block.settings.shape == 'round' %}{{ section.settings.size_round | default: 'across' }}{% else %}{{ section.settings.size_square | default: 'square' }}{% endif %}{% if block.settings.price != blank %} · {{ block.settings.price }}{% endif %}</p>{%- endif -%}
                         {%- if block.settings.note != blank -%}<p class="wvs-size__note">{{ block.settings.note }}</p>{%- endif -%}
                       </div>
+                      {%- if block.settings.product != blank and block.settings.product.featured_image -%}
+                        {{ block.settings.product.featured_image | image_url: width: 240 | image_tag: loading: 'lazy', class: 'wvs-size__thumb', alt: block.settings.product.title, widths: '120, 240' }}
+                      {%- endif -%}
                     </li>
                   {%- endif -%}
                 {%- endfor -%}
@@ -201,7 +208,8 @@
         { "type": "text", "id": "price", "label": "Price", "info": "Check before each launch." },
         { "type": "text", "id": "note", "label": "Note" },
         { "type": "checkbox", "id": "rival", "label": "Lay-Z-Spa spa", "default": false },
-        { "type": "select", "id": "shape", "label": "Shape", "options": [ { "value": "square", "label": "Square" }, { "value": "round", "label": "Round" } ], "default": "square" }
+        { "type": "select", "id": "shape", "label": "Shape", "options": [ { "value": "square", "label": "Square" }, { "value": "round", "label": "Round" } ], "default": "square" },
+        { "type": "product", "id": "product", "label": "Product photo", "info": "Optional. Shows the product photo beside a Wave spa." }
       ]
     },
     {
