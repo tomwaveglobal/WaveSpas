@@ -376,8 +376,8 @@
         "kicker": "Modern by design",
         "heading": "A hot tub you will want on show.",
         "text": "<p>We set out to design the most modern, contemporary hot tubs you can put in a garden. Clean lines, woven textures and colours that sit happily next to your furniture.</p>",
-        "quote": "Myself & my family have been totally blown away by how good our Wave Osarka spa is.",
-        "quote_who": "Kadian, August 2021, REVIEWS.io"
+        "quote": "Wave Spas are very stylish and great value for money I recommend them all the time",
+        "quote_who": "Amanda, July 2021, REVIEWS.io"
       }
     },
     "range": {
@@ -601,7 +601,7 @@
             "name": "Wave Tahoe, 6 person",
             "cm": 184,
             "price": "£999.99",
-            "note": "Room for 6, for about a quarter of the price.",
+            "note": "Room for 6, with the heater built in.",
             "rival": false,
             "shape": "round"
           }
@@ -616,30 +616,6 @@
             "note": "Sold as 4 to 5 person.",
             "rival": true,
             "shape": "round"
-          }
-        },
-        "size_sq": {
-          "type": "size",
-          "settings": {
-            "group": "Square, 6 person",
-            "name": "Wave Garda Lush, 6 person",
-            "cm": 180,
-            "price": "£1,099.99",
-            "note": "Moulded seats, twin filters, lid and cover.",
-            "rival": false,
-            "shape": "square"
-          }
-        },
-        "size_sq_rival": {
-          "type": "size",
-          "settings": {
-            "group": "Square, 6 person",
-            "name": "RotoSpa DuraSpa S160",
-            "cm": 199,
-            "price": "£5,950",
-            "note": "Sold as 5 to 6 person.",
-            "rival": true,
-            "shape": "square"
           }
         },
         "spa_1": {
@@ -679,8 +655,6 @@
         "app",
         "size_round",
         "size_round_rival",
-        "size_sq",
-        "size_sq_rival",
         "spa_1",
         "spa_6",
         "spa_7"
@@ -692,8 +666,8 @@
         "col_label": "Comparison",
         "col_wave": "Wave",
         "col_rival": "RotoSpa",
-        "size_heading": "Similar sizes. Very different prices.",
-        "size_text": "Drawn to scale and seen from above: our round foam spa beside their round Orbis, and our square Garda Lush beside their square DuraSpa S160.",
+        "size_heading": "The same size. About a quarter of the price.",
+        "size_text": "Drawn to scale and seen from above: our round Tahoe foam spa beside their round Orbis.",
         "size_none": "",
         "size_fine": "Outside sizes and UK prices from wavespas.com and rotospa.co.uk on 18 December 2026. RotoSpa prices include VAT.",
         "spa_heading": "Compare two spas: Garda Lush and RotoSpa DuraSpa S160",
