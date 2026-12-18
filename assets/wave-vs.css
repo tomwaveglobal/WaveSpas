@@ -403,8 +403,13 @@ wvs-slides { position: relative; display: block; }
 .wvs .wvs-size__lede { margin-top: 12px !important; }
 .wvs .wvs-size__fine { margin-top: 18px !important; }
 /* a single size pair sits at half width, like a pair beside another */
-.wvs-size__group:only-child { grid-column: 1 / 2; }
-@media (max-width: 989px) { .wvs-size__group:only-child { grid-column: auto; } }
+/* a single size pair fills the row: plan on the left, key on the right */
+@media (min-width: 990px) {
+  .wvs-size__group:only-child { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 380px) minmax(0, 1fr); column-gap: clamp(36px, 5vw, 72px); align-items: center; }
+  .wvs-size__group:only-child .wvs-size__g { grid-column: 1 / -1; }
+  .wvs-size__group:only-child .wvs-size__stage { margin: 12px 0 0; }
+  .wvs-size__group:only-child .wvs-size__legend { margin: 0; max-width: 460px; }
+}
 @media (max-width: 860px) {
   .wvs .wvs-time, .wvs-story { grid-auto-flow: row; grid-template-columns: 1fr; }
 }
