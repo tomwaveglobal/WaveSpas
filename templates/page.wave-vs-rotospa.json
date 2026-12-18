@@ -646,8 +646,8 @@
           "type": "spa_row",
           "settings": {
             "icon": "foam",
-            "label": "Body",
-            "wave": "15cm rigid foam walls, woven Teslin outer",
+            "label": "Outer",
+            "wave": "Premium Teslin outer liner over 15cm rigid foam walls",
             "rival": "Roto-moulded polyethylene shell"
           }
         },
