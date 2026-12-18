@@ -389,3 +389,22 @@ wvs-slides { position: relative; display: block; }
 /* Optional: round spas in the size comparison, single-sided filter panel */
 .wvs-size__item--round .wvs-size__plan span { border-radius: 50%; }
 .wvs-filter__vs--solo { grid-template-columns: 1fr; }
+
+/* Polish, 18 Dec 2026 ------------------------------------------------------- */
+/* awards: years line up across cards */
+.wvs-why__list svg { margin-bottom: 0; }
+/* timeline and range cards fill the row whatever the count */
+.wvs .wvs-time, .wvs-story { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
+/* filter panel: both sides line up when a name wraps */
+.wvs-filter__vs:not(.wvs-filter__vs--solo) .wvs-filter__who { min-height: 2.6em; line-height: 1.3; }
+/* size drawings: 'none' text centred, room before the sources */
+.wvs-size__plan .wvs-size__empty b { padding: 0 10%; text-align: center; line-height: 1.3; }
+.wvs .wvs-size__h { line-height: 1.15; }
+.wvs .wvs-size__lede { margin-top: 12px !important; }
+.wvs-size__fine { margin-top: 18px; }
+/* a single size pair sits at half width, like a pair beside another */
+.wvs-size__group:only-child { grid-column: 1 / 2; }
+@media (max-width: 989px) { .wvs-size__group:only-child { grid-column: auto; } }
+@media (max-width: 860px) {
+  .wvs .wvs-time, .wvs-story { grid-auto-flow: row; grid-template-columns: 1fr; }
+}
