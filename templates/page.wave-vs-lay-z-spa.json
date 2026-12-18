@@ -79,8 +79,8 @@
         "heading": "Wave or Lay-Z-Spa? Get to know Wave.",
         "text": "<p>We are a UK brand designing hot tubs for real gardens and slow evenings. Meet the company, hear from our owners and see how the two compare.</p>",
         "score": "4.8 out of 5",
-        "score_text": "from 4,860 reviews on REVIEWS.io",
-        "button_label": "Find your Wave",
+        "score_text": "from 11,132 product reviews on REVIEWS.io",
+        "button_label": "Shop hot tubs",
         "button_link": "shopify://collections/hot-tub-full-range",
         "link_label": "See the comparison",
         "slides_label": "Wave hot tubs in different gardens"
@@ -120,11 +120,32 @@
             "link": "https://www.idealhome.co.uk/garden/outdoor-living/wave-osaka-6-person-rigid-foam-hot-tub-review"
           }
         },
-        "quote_1": {
+        "quote_robert": {
           "type": "quote",
           "settings": {
-            "quote": "Can't live without mine.  Has lasted well and runs perfectly.  Worth every penny.",
-            "who": "Richard, August 2023, REVIEWS.io"
+            "quote": "We have had several blow up hot tubs in the past and this foam hot tub is by far the best we have had retains so much heat and is so much comfier to sit in.",
+            "who": "Robert, April 2026, REVIEWS.io"
+          }
+        },
+        "quote_julie": {
+          "type": "quote",
+          "settings": {
+            "quote": "The 4 seater is a perfect size for us, perfect for our patio. Feels a lot more luxurious than our previous inflatable hot tub",
+            "who": "Julie, May 2026, REVIEWS.io"
+          }
+        },
+        "quote_joy": {
+          "type": "quote",
+          "settings": {
+            "quote": "Really well made, easy to put up, I did it myself! … Instructions are clear and nothing is heavy.",
+            "who": "Joy, May 2026, REVIEWS.io"
+          }
+        },
+        "quote_chris": {
+          "type": "quote",
+          "settings": {
+            "quote": "Upgrading from an inflatable tub, this is a massive step up in comfort. Running costs are an awful lot lower too. Get one :)",
+            "who": "Chris, June 2026, REVIEWS.io"
           }
         },
         "quote_2": {
@@ -134,25 +155,18 @@
             "who": "Dennis, June 2025, REVIEWS.io"
           }
         },
+        "quote_1": {
+          "type": "quote",
+          "settings": {
+            "quote": "Can't live without mine.  Has lasted well and runs perfectly.  Worth every penny.",
+            "who": "Richard, August 2023, REVIEWS.io"
+          }
+        },
         "quote_3": {
           "type": "quote",
           "settings": {
             "quote": "3 months on and our rigid tub is the best investment we have made.",
             "who": "Lynda, March 2022, REVIEWS.io"
-          }
-        },
-        "quote_4": {
-          "type": "quote",
-          "settings": {
-            "quote": "Prompt service, Spa was delivered quickly and so easy to set up.  Excellent service and great value for money.  Highly recommended",
-            "who": "Kevin, August 2023, REVIEWS.io"
-          }
-        },
-        "quote_5": {
-          "type": "quote",
-          "settings": {
-            "quote": "Fantastic service. Everything was delivered promptly. The hot tub and all the accessories I ordered are perfect!",
-            "who": "Amy, June 2023, REVIEWS.io"
           }
         },
         "quote_6": {
@@ -167,11 +181,13 @@
         "stat_1",
         "stat_2",
         "stat_3",
-        "quote_1",
+        "quote_robert",
+        "quote_julie",
+        "quote_joy",
+        "quote_chris",
         "quote_2",
+        "quote_1",
         "quote_3",
-        "quote_4",
-        "quote_5",
         "quote_6"
       ],
       "settings": {
@@ -179,11 +195,11 @@
         "heading": "What our owners say",
         "text": "<p>We collect our reviews through REVIEWS.io, not Trustpilot. It is the best place to hear from people who bought from us.</p>",
         "platform": "REVIEWS.io is our reviews platform",
-        "count": "4,591",
-        "count_text": "positive reviews from verified buyers",
+        "count": "11,132",
+        "count_text": "product reviews, averaging 4.8 out of 5",
         "link_label": "Read our reviews",
         "link": "https://www.reviews.co.uk/company-reviews/store/wave-spas",
-        "sources": "<p>Company reviews on REVIEWS.io, counted 17 December 2026: 4,591 of 4,700 verified buyer reviews gave 4 or 5 stars. Reviews were collected between 2018 and 2025.</p>",
+        "sources": "<p>Product reviews on <a href=\"https://www.reviews.co.uk/company-reviews/store/wave-spas\">REVIEWS.io</a>, checked 18 December 2026: 11,132 reviews from 2018 to 2026, with an average of 4.8 out of 5. Company reviews: 4.8 out of 5 from 4,860 reviews.</p>",
         "quotes_heading": "In their own words"
       }
     },
@@ -241,8 +257,8 @@
       ],
       "settings": {
         "kicker": "Who we are",
-        "heading": "Relax, don't renovate.",
-        "text": "<p>Lots of people would love a hot tub, then picture the new patio, the contractor and the bill. So the idea stays an idea.</p><p>We started Wave to change that. We design hot tubs you can set up yourself, in the garden you already have, on a budget that makes sense.</p>",
+        "heading": "Hot tubs for the garden you already have.",
+        "text": "<p>Wave started in 2018 with a simple idea: a hot tub shouldn’t mean a new patio, a builder and a big bill.</p><p>So our team in Newcastle designs hot tubs you set up yourself, on the patio or deck you already have, at a price that makes sense.</p>",
         "image": "shopify://shop_images/Pacific-Hero-Family_b461206c-4213-40ff-9ef1-0faabc2253da.jpg",
         "image_alt": "Family relaxing in a Wave Pacific inflatable hot tub outside a stone cottage",
         "image_label": "Pacific",
@@ -419,7 +435,7 @@
             "name": "Lush",
             "for": "Long evenings with friends.",
             "icon_1": "seat",
-            "point_1": "Moulded seats",
+            "point_1": "Padded seats",
             "icon_2": "app",
             "point_2": "Control from your phone",
             "icon_3": "pen",
@@ -630,7 +646,8 @@
             "name": "Wave Garda Lush",
             "cm": 160,
             "price": "£999.99",
-            "note": "£50 less, for much the same size."
+            "note": "£50 less, for much the same size.",
+            "product": "lush-garda-hot-tub"
           }
         },
         "size_4_rival": {
@@ -651,16 +668,18 @@
             "name": "Wave Garda Lush",
             "cm": 180,
             "price": "£1,099.99",
-            "note": "16cm wider each way."
+            "note": "16cm wider each way.",
+            "product": "lush-garda-hot-tub"
           }
         },
         "size_6_rival": {
           "type": "size",
           "settings": {
             "group": "6 person",
-            "name": "Lay-Z-Spa",
+            "name": "Lay-Z-Spa’s biggest square foam spa",
             "note": "Their square foam spas stop at 164cm.",
-            "rival": true
+            "rival": true,
+            "cm": 164
           }
         },
         "spa_1": {
@@ -668,7 +687,7 @@
           "settings": {
             "icon": "seat",
             "label": "Seating",
-            "wave": "Moulded Air Foam seats, face to face",
+            "wave": "Padded Air Foam seats, face to face",
             "rival": "Cushioned floor with four pillows"
           }
         },
@@ -736,7 +755,7 @@
         "col_wave": "Wave",
         "col_rival": "Lay-Z-Spa",
         "size_heading": "Their 4 to 6 is our 4. And our 6 is bigger.",
-        "size_text": "Square foam spas, drawn to scale and seen from above. The Stockholm is sold as 4 to 6 person, but it is the size of our 4 person.",
+        "size_text": "Seen from above and drawn to scale, one on top of the other. The Stockholm is sold as 4 to 6 person, but it is the size of our 4 person.",
         "size_none": "No square spa this size",
         "size_fine": "Outside sizes and UK prices from wavespas.com and lay-z-spa.co.uk on 18 December 2026. Lay-Z-Spa’s square foam spas are the Stockholm and the Colorado, both 164cm.",
         "spa_heading": "Compare two spas: Garda Lush and Lay-Z-Spa Stockholm",
@@ -886,7 +905,7 @@
             "group": "Choosing your spa",
             "icon": "award",
             "question": "Is Wave better than Lay-Z-Spa?",
-            "answer": "<p>Choose Wave for moulded seats, modern colours and finishes, app warming around cheaper electricity, and 24 months of cover on built-in heaters with nothing to register.</p>"
+            "answer": "<p>Choose Wave for padded seats, modern colours and finishes, app warming around cheaper electricity, and 24 months of cover on built-in heaters with nothing to register.</p>"
           }
         },
         "question_2": {
@@ -996,10 +1015,10 @@
     "close": {
       "type": "wave-vs-close",
       "settings": {
-        "heading": "Find your Wave.",
-        "text": "<p>Whatever the garden, whatever the weather, there is a Wave for it.</p>",
+        "heading": "Ready to choose your hot tub?",
+        "text": "<p>Free next-day UK delivery, twin filters on every model, and our UK team is here whenever you need us.</p>",
         "score": "4.8 out of 5",
-        "score_text": "from 4,860 reviews on REVIEWS.io",
+        "score_text": "from 11,132 product reviews on REVIEWS.io",
         "button_label": "Shop all hot tubs",
         "button_link": "shopify://collections/hot-tub-full-range",
         "image": "shopify://shop_images/Pacific_Carousel_SnowBigger.jpg",

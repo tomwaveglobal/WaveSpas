@@ -79,8 +79,8 @@
         "heading": "Wave or RotoSpa? Get to know Wave.",
         "text": "<p>We are a UK brand designing hot tubs for real gardens and slow evenings. Meet the company, hear from our owners and see how a Wave compares with a RotoSpa.</p>",
         "score": "4.8 out of 5",
-        "score_text": "from 4,860 reviews on REVIEWS.io",
-        "button_label": "Find your Wave",
+        "score_text": "from 11,132 product reviews on REVIEWS.io",
+        "button_label": "Shop hot tubs",
         "button_link": "shopify://collections/hot-tub-full-range",
         "link_label": "See the comparison",
         "slides_label": "Wave hot tubs in different gardens"
@@ -120,6 +120,41 @@
             "link": "https://www.idealhome.co.uk/garden/outdoor-living/wave-osaka-6-person-rigid-foam-hot-tub-review"
           }
         },
+        "quote_robert": {
+          "type": "quote",
+          "settings": {
+            "quote": "We have had several blow up hot tubs in the past and this foam hot tub is by far the best we have had retains so much heat and is so much comfier to sit in.",
+            "who": "Robert, April 2026, REVIEWS.io"
+          }
+        },
+        "quote_julie": {
+          "type": "quote",
+          "settings": {
+            "quote": "The 4 seater is a perfect size for us, perfect for our patio. Feels a lot more luxurious than our previous inflatable hot tub",
+            "who": "Julie, May 2026, REVIEWS.io"
+          }
+        },
+        "quote_joy": {
+          "type": "quote",
+          "settings": {
+            "quote": "Really well made, easy to put up, I did it myself! … Instructions are clear and nothing is heavy.",
+            "who": "Joy, May 2026, REVIEWS.io"
+          }
+        },
+        "quote_chris": {
+          "type": "quote",
+          "settings": {
+            "quote": "Upgrading from an inflatable tub, this is a massive step up in comfort. Running costs are an awful lot lower too. Get one :)",
+            "who": "Chris, June 2026, REVIEWS.io"
+          }
+        },
+        "quote_wendyuk": {
+          "type": "quote",
+          "settings": {
+            "quote": "Amazing hot tub it’s the 3rd one we have purchased from this company, quality is brilliant as is the delivery service…would not buy from anywhere else.",
+            "who": "Wendy, May 2026, REVIEWS.io"
+          }
+        },
         "quote_1": {
           "type": "quote",
           "settings": {
@@ -134,20 +169,6 @@
             "who": "Lynda, March 2022, REVIEWS.io"
           }
         },
-        "quote_4": {
-          "type": "quote",
-          "settings": {
-            "quote": "Prompt service, Spa was delivered quickly and so easy to set up.  Excellent service and great value for money.  Highly recommended",
-            "who": "Kevin, August 2023, REVIEWS.io"
-          }
-        },
-        "quote_5": {
-          "type": "quote",
-          "settings": {
-            "quote": "Fantastic service. Everything was delivered promptly. The hot tub and all the accessories I ordered are perfect!",
-            "who": "Amy, June 2023, REVIEWS.io"
-          }
-        },
         "quote_6": {
           "type": "quote",
           "settings": {
@@ -160,10 +181,13 @@
         "stat_1",
         "stat_2",
         "stat_3",
+        "quote_robert",
+        "quote_julie",
+        "quote_joy",
+        "quote_chris",
+        "quote_wendyuk",
         "quote_1",
         "quote_3",
-        "quote_4",
-        "quote_5",
         "quote_6"
       ],
       "settings": {
@@ -171,11 +195,11 @@
         "heading": "What our owners say",
         "text": "<p>We collect our reviews through REVIEWS.io, not Trustpilot. It is the best place to hear from people who bought from us.</p>",
         "platform": "REVIEWS.io is our reviews platform",
-        "count": "4,591",
-        "count_text": "positive reviews from verified buyers",
+        "count": "11,132",
+        "count_text": "product reviews, averaging 4.8 out of 5",
         "link_label": "Read our reviews",
         "link": "https://www.reviews.co.uk/company-reviews/store/wave-spas",
-        "sources": "<p>Company reviews on REVIEWS.io, counted 17 December 2026: 4,591 of 4,700 verified buyer reviews gave 4 or 5 stars. Reviews were collected between 2018 and 2025.</p>",
+        "sources": "<p>Product reviews on <a href=\"https://www.reviews.co.uk/company-reviews/store/wave-spas\">REVIEWS.io</a>, checked 18 December 2026: 11,132 reviews from 2018 to 2026, with an average of 4.8 out of 5. Company reviews: 4.8 out of 5 from 4,860 reviews.</p>",
         "quotes_heading": "In their own words"
       }
     },
@@ -230,8 +254,8 @@
       ],
       "settings": {
         "kicker": "Who we are",
-        "heading": "Relax, don't renovate.",
-        "text": "<p>Lots of people would love a hot tub, then picture the new patio, the contractor and the bill. So the idea stays an idea.</p><p>We started Wave to change that. We design hot tubs you can set up yourself, in the garden you already have, on a budget that makes sense.</p>",
+        "heading": "Hot tubs for the garden you already have.",
+        "text": "<p>Wave started in 2018 with a simple idea: a hot tub shouldn’t mean a new patio, a builder and a big bill.</p><p>So our team in Newcastle designs hot tubs you set up yourself, on the patio or deck you already have, at a price that makes sense.</p>",
         "image": "shopify://shop_images/Pacific-Hero-Family_b461206c-4213-40ff-9ef1-0faabc2253da.jpg",
         "image_alt": "Family relaxing in a Wave Pacific inflatable hot tub outside a stone cottage",
         "image_label": "Pacific",
@@ -408,7 +432,7 @@
             "name": "Lush",
             "for": "Long evenings with friends.",
             "icon_1": "seat",
-            "point_1": "Moulded seats",
+            "point_1": "Padded seats",
             "icon_2": "app",
             "point_2": "Control from your phone",
             "icon_3": "pen",
@@ -603,7 +627,8 @@
             "price": "£999.99",
             "note": "Room for 6, with the heater built in.",
             "rival": false,
-            "shape": "round"
+            "shape": "round",
+            "product": "tahoe-hot-tub"
           }
         },
         "size_round_rival": {
@@ -667,7 +692,7 @@
         "col_wave": "Wave",
         "col_rival": "RotoSpa",
         "size_heading": "The same size. About a quarter of the price.",
-        "size_text": "Drawn to scale and seen from above: our round Tahoe foam spa beside their round Orbis.",
+        "size_text": "Seen from above and drawn to scale, one on top of the other: our round Tahoe foam spa and their round Orbis.",
         "size_none": "",
         "size_fine": "Outside sizes and UK prices from wavespas.com and rotospa.co.uk on 18 December 2026. RotoSpa prices include VAT.",
         "spa_heading": "Compare two spas: Garda Lush and RotoSpa DuraSpa S160",
@@ -929,10 +954,10 @@
     "close": {
       "type": "wave-vs-close",
       "settings": {
-        "heading": "Find your Wave.",
-        "text": "<p>Whatever the garden, whatever the weather, there is a Wave for it.</p>",
+        "heading": "Ready to choose your hot tub?",
+        "text": "<p>Free next-day UK delivery, twin filters on every model, and our UK team is here whenever you need us.</p>",
         "score": "4.8 out of 5",
-        "score_text": "from 4,860 reviews on REVIEWS.io",
+        "score_text": "from 11,132 product reviews on REVIEWS.io",
         "button_label": "Shop all hot tubs",
         "button_link": "shopify://collections/hot-tub-full-range",
         "image": "shopify://shop_images/Pacific_Carousel_SnowBigger.jpg",
