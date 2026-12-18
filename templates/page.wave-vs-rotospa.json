@@ -360,7 +360,7 @@
       "settings": {
         "kicker": "WaveFlow™ twin filters",
         "heading": "Two filters, on every Wave.",
-        "text": "<p>Clean water is what makes a soak feel good. So every Wave filters it twice over, on every model we sell.</p>",
+        "text": "<p>Clean water is what makes a soak feel good. So every Wave hot tub filters it twice over.</p>",
         "wave_label": "Wave",
         "wave_count": "Twin filters",
         "rival_label": "",
@@ -601,7 +601,7 @@
           "settings": {
             "icon": "van",
             "label": "Delivery",
-            "wave": "Free and next day, in boxes",
+            "wave": "Free, next day",
             "rival": "Usually within 4 weeks"
           }
         },
@@ -626,7 +626,7 @@
         "size_round": {
           "type": "size",
           "settings": {
-            "group": "Round, 4 to 6 person",
+            "group": "Round",
             "name": "Wave Tahoe, 6 person",
             "cm": 184,
             "price": "£999.99",
@@ -639,7 +639,7 @@
         "size_round_rival": {
           "type": "size",
           "settings": {
-            "group": "Round, 4 to 6 person",
+            "group": "Round",
             "name": "RotoSpa Orbis",
             "cm": 183,
             "price": "£3,990",
@@ -707,7 +707,8 @@
         "quote_who": "Jennifer, September 2021, REVIEWS.io",
         "sources": "<p>Checked 18 December 2026 against RotoSpa’s <a href=\"https://rotospa.co.uk/product/the-duraspa-s160/\">DuraSpa S160</a> and <a href=\"https://rotospa.co.uk/product/the-orbis/\">Orbis</a> product pages, <a href=\"https://rotospa.co.uk/rotospa-warranty-terms-conditions-retail-customer/\">warranty terms</a>, <a href=\"https://rotospa.co.uk/hot-tub-faqs/\">FAQs</a>, <a href=\"https://rotospa.co.uk/shipping-policy/\">shipping policy</a> and <a href=\"https://rotospa.co.uk/\">home page</a>, and against <a href=\"/pages/knowledge-base-warranty\">our warranty terms</a> and product pages. This comparison is published by Wave Spas, not an independent reviewer. Warranty rows are for Wave spas with a built-in heater.</p>",
         "size_square": "square",
-        "size_round": "across"
+        "size_round": "across",
+        "spa_open": true
       }
     },
     "app": {
@@ -849,7 +850,7 @@
             "group": "Choosing your spa",
             "icon": "award",
             "question": "Is Wave better than RotoSpa?",
-            "answer": "<p>Choose Wave for a lower price, free next-day delivery, set-up by you, twin filters on every model and 24 months of heater cover with nothing to register.</p>"
+            "answer": "<p>Choose Wave for a lower price, free next-day delivery, no installer needed, twin filters on every model and 24 months of heater cover with nothing to register.</p>"
           }
         },
         "question_2": {
@@ -894,7 +895,7 @@
             "group": "Quality and reviews",
             "icon": "thumb",
             "question": "Where can I read Wave Spas reviews?",
-            "answer": "<p>On <a href=\"https://www.reviews.co.uk/company-reviews/store/wave-spas\">REVIEWS.io</a>, the platform we use to collect reviews. On 17 December 2026 it showed 4,860 company reviews with an average of 4.8 out of 5. You can read the lower scores there too.</p>"
+            "answer": "<p>On <a href=\"https://www.reviews.co.uk/company-reviews/store/wave-spas\">REVIEWS.io</a>, the platform we use to collect reviews. On 18 December 2026 it showed 11,132 product reviews from 2018 to 2026, averaging 4.8 out of 5, and 4,860 company reviews, also averaging 4.8. You can read the lower scores there too.</p>"
           }
         },
         "question_7": {

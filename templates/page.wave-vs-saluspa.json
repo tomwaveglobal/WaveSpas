@@ -554,15 +554,6 @@
     "table": {
       "type": "wave-vs-table",
       "blocks": {
-        "design": {
-          "type": "row",
-          "settings": {
-            "icon": "pen",
-            "label": "Designed by",
-            "wave": "Our own team in Newcastle, UK",
-            "rival": "Bestway, the brand owner"
-          }
-        },
         "brand_owner": {
           "type": "row",
           "settings": {
@@ -619,7 +610,6 @@
         }
       },
       "block_order": [
-        "design",
         "brand_owner",
         "app",
         "heater",
@@ -643,7 +633,8 @@
         "spa_rival": "SaluSpa Carrara",
         "quote": "",
         "quote_who": "",
-        "sources": "<p>Checked 18 December 2026 against Bestway USA’s <a href=\"https://bestwayusa.com/pages/our-brands\">brands page</a> (SaluSpa is one of its “owned brands”), <a href=\"https://bestwayusa.com/pages/about-us\">about page</a>, <a href=\"https://bestwayusa.com/pages/our-warranties\">warranty page</a> (“180 days Liner / 365 days Pump”), <a href=\"https://bestwayusa.com/products/saluspa-airjet-hot-tub-heater-pump-1a60p0841125\">heater pump listing</a> (“Simply attach the pump to your hot tub liner”), <a href=\"https://bestwayusa.com/products/67-x-25-carrara-thermacore-ultrafit-airjet-spa-liner-1a60p0830725\">Carrara ThermaCore liner listing</a> (67 in. x 25.5 in.) and the <a href=\"https://apps.apple.com/us/app/bestway-connect-smartspa/id6503030222\">Bestway Connect (SmartSpa) app listing</a>; and our own <a href=\"/en-us/pages/knowledge-base-warranty\">US warranty terms</a> and US Garda product page. This comparison is published by Wave Spas, not an independent reviewer. Warranty rows are for spas with a built-in heater.</p>"
+        "sources": "<p>Checked 18 December 2026 against Bestway USA’s <a href=\"https://bestwayusa.com/pages/our-brands\">brands page</a> (SaluSpa is one of its “owned brands”), <a href=\"https://bestwayusa.com/pages/about-us\">about page</a>, <a href=\"https://bestwayusa.com/pages/our-warranties\">warranty page</a> (“180 days Liner / 365 days Pump”), <a href=\"https://bestwayusa.com/products/saluspa-airjet-hot-tub-heater-pump-1a60p0841125\">heater pump listing</a> (“Simply attach the pump to your hot tub liner”), <a href=\"https://bestwayusa.com/products/67-x-25-carrara-thermacore-ultrafit-airjet-spa-liner-1a60p0830725\">Carrara ThermaCore liner listing</a> (67 in. x 25.5 in.) and the <a href=\"https://apps.apple.com/us/app/bestway-connect-smartspa/id6503030222\">Bestway Connect (SmartSpa) app listing</a>; and our own <a href=\"/en-us/pages/knowledge-base-warranty\">US warranty terms</a> and US Garda product page. This comparison is published by Wave Spas, not an independent reviewer. Warranty rows are for spas with a built-in heater.</p>",
+        "spa_open": true
       }
     },
     "app": {
@@ -785,7 +776,7 @@
             "group": "Choosing your spa",
             "icon": "award",
             "question": "Is Wave better than SaluSpa?",
-            "answer": "<p>We think so. A Wave has its heater built into the spa, comes in modern colors and finishes, and our app warms it around your cheaper electricity hours. Built-in heaters are covered for 2 years when you buy from us.</p>"
+            "answer": "<p>We think so. Our foam spas have the heater built in, every Wave comes in modern colors and finishes, and our app warms your spa around cheaper electricity hours. Built-in heaters are covered for 2 years when you buy from us.</p>"
           }
         },
         "question_2": {
@@ -821,7 +812,7 @@
             "group": "Quality and reviews",
             "icon": "thumb",
             "question": "Where can I read Wave Spas reviews?",
-            "answer": "<p>On <a href=\"https://www.reviews.co.uk/company-reviews/store/wave-spas\">REVIEWS.io</a>, the platform we use to collect reviews. On 18 December 2026 it showed 4,860 company reviews with an average of 4.8 out of 5. You can read the lower scores there too.</p>"
+            "answer": "<p>On <a href=\"https://www.reviews.co.uk/company-reviews/store/wave-spas\">REVIEWS.io</a>, the platform we use to collect reviews. On 18 December 2026 it showed 11,132 product reviews from 2018 to 2026, averaging 4.8 out of 5. You can read the lower scores there too.</p>"
           }
         },
         "question_6": {

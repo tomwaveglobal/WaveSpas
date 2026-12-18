@@ -198,7 +198,7 @@
       "settings": {
         "kicker": "Reviews",
         "heading": "What our owners say",
-        "text": "<p>We collect our reviews through REVIEWS.io, not Trustpilot. It is the best place to hear from people who bought from us.</p>",
+        "text": "<p>We collect our reviews through REVIEWS.io. It is the best place to hear from people who bought from us.</p>",
         "platform": "REVIEWS.io is our reviews platform",
         "count": "11,132",
         "count_text": "product reviews, averaging 4.8 out of 5",
@@ -363,7 +363,7 @@
       "settings": {
         "kicker": "WaveFlow™ twin filters",
         "heading": "Two filters. Cleaner water.",
-        "text": "<p>Clean water is what makes a soak feel good. So every Wave filters it twice over, on every model we sell.</p>",
+        "text": "<p>Clean water is what makes a soak feel good. So every Wave hot tub filters it twice over.</p>",
         "wave_label": "Wave",
         "wave_count": "Twin filters",
         "rival_label": "Lay-Z-Spa Stockholm",
@@ -696,15 +696,6 @@
             "rival": "Cushioned floor with four pillows"
           }
         },
-        "spa_2": {
-          "type": "spa_row",
-          "settings": {
-            "icon": "bubbles",
-            "label": "Massage",
-            "wave": "VertaAir™ bubbles behind each seat",
-            "rival": "AirJet™ bubbles from the edge and centre"
-          }
-        },
         "spa_3": {
           "type": "spa_row",
           "settings": {
@@ -747,7 +738,6 @@
         "size_6",
         "size_6_rival",
         "spa_1",
-        "spa_2",
         "spa_3",
         "spa_4",
         "spa_5"
@@ -768,7 +758,8 @@
         "spa_rival": "Lay-Z-Spa Stockholm",
         "quote": "Great customer service we love our spa we chose wave after doing a lot of research about other spas very happy with our purchase",
         "quote_who": "Jennifer, September 2021, REVIEWS.io",
-        "sources": "<p>Checked 18 December 2026 against Lay-Z-Spa's <a href=\"https://www.lay-z-spa.co.uk/policies/terms-of-service\">terms</a> (“operated by Lay‑Z‑Spa UK a trading name of Wilton Bradley Limited”), <a href=\"https://www.lay-z-spa.co.uk/pages/about-us\">about page</a>, <a href=\"https://www.lay-z-spa.co.uk/products/stockholm-airjet-hot-tub\">Stockholm product page</a> (“TriTech® liner in a black exterior”), <a href=\"https://www.lay-z-spa.co.uk/pages/lay-z-spa-vs-wave-spa\">comparison page</a> and <a href=\"/pages/knowledge-base-warranty\">our warranty terms</a>. This comparison is published by Wave Spas, not an independent reviewer. Warranty rows are for spas with a built-in heater.</p>"
+        "sources": "<p>Checked 18 December 2026 against Lay-Z-Spa's <a href=\"https://www.lay-z-spa.co.uk/policies/terms-of-service\">terms</a> (“operated by Lay‑Z‑Spa UK a trading name of Wilton Bradley Limited”), <a href=\"https://www.lay-z-spa.co.uk/pages/about-us\">about page</a>, <a href=\"https://www.lay-z-spa.co.uk/products/stockholm-airjet-hot-tub\">Stockholm product page</a> (“TriTech® liner in a black exterior”), <a href=\"https://www.lay-z-spa.co.uk/pages/lay-z-spa-vs-wave-spa\">comparison page</a> and <a href=\"/pages/knowledge-base-warranty\">our warranty terms</a>. This comparison is published by Wave Spas, not an independent reviewer. Warranty rows are for spas with a built-in heater.</p>",
+        "spa_open": true
       }
     },
     "app": {
@@ -910,7 +901,7 @@
             "group": "Choosing your spa",
             "icon": "award",
             "question": "Is Wave better than Lay-Z-Spa?",
-            "answer": "<p>Choose Wave for padded seats, modern colours and finishes, app warming around cheaper electricity, and 24 months of cover on built-in heaters with nothing to register.</p>"
+            "answer": "<p>Choose Wave for twin filters on every model, a heater built into the spa since 2018, padded seats on our Lush range, modern colours and finishes, app warming around cheaper electricity, and 24 months of cover on built-in heaters with nothing to register.</p>"
           }
         },
         "question_2": {
@@ -955,7 +946,7 @@
             "group": "Quality and reviews",
             "icon": "thumb",
             "question": "Where can I read Wave Spas reviews?",
-            "answer": "<p>On <a href=\"https://www.reviews.co.uk/company-reviews/store/wave-spas\">REVIEWS.io</a>, the platform we use to collect reviews. On 17 December 2026 it showed 4,860 company reviews with an average of 4.8 out of 5. You can read the lower scores there too.</p>"
+            "answer": "<p>On <a href=\"https://www.reviews.co.uk/company-reviews/store/wave-spas\">REVIEWS.io</a>, the platform we use to collect reviews. On 18 December 2026 it showed 11,132 product reviews from 2018 to 2026, averaging 4.8 out of 5, and 4,860 company reviews, also averaging 4.8. You can read the lower scores there too.</p>"
           }
         },
         "question_7": {
@@ -982,7 +973,7 @@
             "group": "Owning a Wave",
             "icon": "shield",
             "question": "Are Wave hot tubs energy efficient?",
-            "answer": "<p>They are designed to hold on to heat. The Garda Lush has 15cm foam walls, plus a lid and cover to keep warmth in, and Smart warm in our app heats your spa in cheaper electricity hours. Our testing is done in-house, so we do not quote a percentage here. Running costs depend on your tariff, the weather and how often you use it.</p>"
+            "answer": "<p>They are designed to hold on to heat. The Garda Lush has 15cm foam walls, plus a lid and cover to keep warmth in, and Smart warm in our app heats your spa in cheaper electricity hours. Running costs depend on your tariff, the weather and how often you use it.</p>"
           }
         },
         "question_10": {

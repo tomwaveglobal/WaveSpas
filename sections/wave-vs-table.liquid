@@ -70,7 +70,7 @@
       </div>
     {%- endif -%}
     {%- if spa_rows.size > 0 -%}
-      <details class="wvs-more">
+      <details class="wvs-more"{% if section.settings.spa_open %} open{% endif %}>
         <summary><span>{{ section.settings.spa_heading | replace: 'Lay-Z-Spa', '<span class="wvs-nb">Lay-Z-Spa</span>' }}</span></summary>
         <table class="wvs-table">
           <thead><tr><th scope="col"><span class="sr-only">{{ section.settings.col_label }}</span></th><th scope="col">{{ section.settings.spa_wave }}</th><th scope="col">{{ section.settings.spa_rival }}</th></tr></thead>
@@ -131,6 +131,12 @@
     {
       "type": "header",
       "content": "Spa comparison (opens on click)"
+    },
+    {
+      "type": "checkbox",
+      "id": "spa_open",
+      "label": "Show it open",
+      "default": false
     },
     {
       "type": "text",
