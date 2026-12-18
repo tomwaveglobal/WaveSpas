@@ -576,15 +576,6 @@
             "rival": "Usually within 4 weeks"
           }
         },
-        "setup": {
-          "type": "row",
-          "settings": {
-            "icon": "check",
-            "label": "Set-up",
-            "wave": "By you, filled from the hose",
-            "rival": "Installed by their team"
-          }
-        },
         "heater": {
           "type": "row",
           "settings": {
@@ -592,15 +583,6 @@
             "label": "Heater warranty",
             "wave": "24 months, nothing to register",
             "rival": "2 years if you register within 30 days"
-          }
-        },
-        "body": {
-          "type": "row",
-          "settings": {
-            "icon": "shield",
-            "label": "Shell or liner warranty",
-            "wave": "Liner, 12 months",
-            "rival": "Shell, 20 years"
           }
         },
         "app": {
@@ -655,7 +637,7 @@
             "name": "RotoSpa DuraSpa S160",
             "cm": 199,
             "price": "£5,950",
-            "note": "Sold as 5 to 6 person. 19cm wider each way.",
+            "note": "Sold as 5 to 6 person.",
             "rival": true,
             "shape": "square"
           }
@@ -667,33 +649,6 @@
             "label": "Body",
             "wave": "15cm rigid foam walls, woven Teslin outer",
             "rival": "Roto-moulded polyethylene shell"
-          }
-        },
-        "spa_2": {
-          "type": "spa_row",
-          "settings": {
-            "icon": "seat",
-            "label": "Seating",
-            "wave": "Moulded Air Foam seats, face to face",
-            "rival": "Two loungers and a captain’s seat"
-          }
-        },
-        "spa_3": {
-          "type": "spa_row",
-          "settings": {
-            "icon": "bubbles",
-            "label": "Massage",
-            "wave": "VertaAir™ bubbles behind each seat",
-            "rival": "16 hydro jets"
-          }
-        },
-        "spa_5": {
-          "type": "spa_row",
-          "settings": {
-            "icon": "square",
-            "label": "Size",
-            "wave": "180cm square, 70cm deep",
-            "rival": "199cm square, 77cm deep"
           }
         },
         "spa_6": {
@@ -713,15 +668,6 @@
             "wave": "Standard UK socket",
             "rival": "13A plug, or a 20A supply for heating on high speed"
           }
-        },
-        "spa_8": {
-          "type": "spa_row",
-          "settings": {
-            "icon": "lid",
-            "label": "Lid and cover",
-            "wave": "Inflatable lid and cover",
-            "rival": "Lockable thermal cover"
-          }
         }
       },
       "block_order": [
@@ -729,21 +675,15 @@
         "kind",
         "price",
         "boxes",
-        "setup",
         "heater",
-        "body",
         "app",
         "size_round",
         "size_round_rival",
         "size_sq",
         "size_sq_rival",
         "spa_1",
-        "spa_2",
-        "spa_3",
-        "spa_5",
         "spa_6",
-        "spa_7",
-        "spa_8"
+        "spa_7"
       ],
       "settings": {
         "kicker": "At a glance",
@@ -905,7 +845,7 @@
             "group": "Choosing your spa",
             "icon": "award",
             "question": "Is Wave better than RotoSpa?",
-            "answer": "<p>They are different kinds of hot tub, so it depends on what you want. Choose Wave for a lower price, free next-day delivery, set-up by you, twin filters on every model and 24 months of heater cover with nothing to register. RotoSpa makes hard-shell spas with a 20-year shell guarantee and hydro jets, installed by its own team, at a higher price.</p>"
+            "answer": "<p>Choose Wave for a lower price, free next-day delivery, set-up by you, twin filters on every model and 24 months of heater cover with nothing to register.</p>"
           }
         },
         "question_2": {
