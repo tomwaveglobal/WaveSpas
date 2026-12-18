@@ -1,0 +1,118 @@
+{%- doc -%}
+  Site-wide JSON-LD, rendered once from layout/theme.liquid (in <head>, after market-hreflang).
+
+  One @graph per page:
+    - every page: Organization (one @id shared by both markets) and WebSite for the
+      current market (UK https://wavespas.com/, US https://wavespas.com/en-us)
+    - product, collection and article pages: BreadcrumbList
+
+  Deliberately not here:
+    - Product / ProductGroup / Offer: Shopify's `product | structured_data` already
+      prints them (sections/main-product.liquid, snippets/product-review-structured-data.liquid).
+    - Article: sections/main-article*.liquid print Shopify's `article | structured_data`.
+    - FAQPage: printed by the FAQ sections themselves (one per page, see sections/faq.liquid).
+
+  Market handling: request.origin is https://wavespas.com on both markets; routes.* and
+  object .url values carry the market prefix (/en-us), so US pages get /en-us URLs.
+  sameAs lists only the social profiles filled in under Theme settings > Social media.
+{%- enddoc -%}
+{%- liquid
+  assign org_id = shop.url | append: '/#organization'
+  assign site_home = request.origin | append: routes.root_url
+  assign site_id = site_home | append: '#website'
+  assign home_name = 'general.breadcrumbs.home' | t | default: 'Home'
+  if home_name contains 'translation missing'
+    assign home_name = 'Home'
+  endif
+
+  assign same_as = ''
+  assign socials = settings.social_facebook_link | append: '|' | append: settings.social_instagram_link | append: '|' | append: settings.social_youtube_link | append: '|' | append: settings.social_tiktok_link | append: '|' | append: settings.social_pinterest_link | append: '|' | append: settings.social_linkedin_link | append: '|' | append: settings.social_twitter_link | split: '|'
+  for s in socials
+    assign s_clean = s | strip
+    if s_clean != blank
+      assign s_clean = s_clean | replace: 'http://', 'https://'
+      assign same_as = same_as | append: '|' | append: s_clean
+    endif
+  endfor
+  assign same_as_list = same_as | remove_first: '|' | split: '|'
+-%}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": {{ org_id | json }},
+      "name": {{ shop.name | json }},
+      "url": {{ shop.url | append: '/' | json }}
+      {%- if settings.logo != blank -%},
+      "logo": {
+        "@type": "ImageObject",
+        "url": {{ settings.logo | image_url: width: 600 | prepend: 'https:' | json }}
+      }
+      {%- endif -%}
+      {%- if same_as_list.size > 0 -%},
+      "sameAs": {{ same_as_list | json }}
+      {%- endif %}
+    },
+    {
+      "@type": "WebSite",
+      "@id": {{ site_id | json }},
+      "url": {{ site_home | json }},
+      "name": {{ shop.name | json }},
+      "inLanguage": {{ request.locale.iso_code | append: '-' | append: localization.country.iso_code | json }},
+      "publisher": { "@id": {{ org_id | json }} }
+    }
+    {%- case request.page_type -%}
+      {%- when 'product' -%}
+        {%- liquid
+          assign crumb_col = collection
+          if crumb_col == blank or crumb_col.url == blank
+            assign ptype = product.type | downcase
+            if ptype contains 'hot tub' or ptype contains ' spa'
+              assign crumb_col = collections['hot-tub-full-range']
+            endif
+          endif
+          if crumb_col == blank or crumb_col.url == blank
+            assign crumb_col = product.collections | first
+          endif
+          assign product_url = request.origin | append: product.url
+        -%},
+    {
+      "@type": "BreadcrumbList",
+      "@id": {{ product_url | append: '#breadcrumb' | json }},
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": {{ home_name | json }}, "item": {{ site_home | json }} }
+        {%- if crumb_col != blank and crumb_col.url != blank -%},
+        { "@type": "ListItem", "position": 2, "name": {{ crumb_col.title | json }}, "item": {{ request.origin | append: crumb_col.url | json }} },
+        { "@type": "ListItem", "position": 3, "name": {{ product.title | json }}, "item": {{ product_url | json }} }
+        {%- else -%},
+        { "@type": "ListItem", "position": 2, "name": {{ product.title | json }}, "item": {{ product_url | json }} }
+        {%- endif %}
+      ]
+    }
+      {%- when 'collection' -%}
+        {%- assign collection_url = request.origin | append: collection.url -%},
+    {
+      "@type": "BreadcrumbList",
+      "@id": {{ collection_url | append: '#breadcrumb' | json }},
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": {{ home_name | json }}, "item": {{ site_home | json }} },
+        { "@type": "ListItem", "position": 2, "name": {{ collection.title | json }}, "item": {{ collection_url | json }} }
+      ]
+    }
+      {%- when 'article' -%}
+        {%- assign article_url = request.origin | append: article.url -%},
+    {
+      "@type": "BreadcrumbList",
+      "@id": {{ article_url | append: '#breadcrumb' | json }},
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": {{ home_name | json }}, "item": {{ site_home | json }} },
+        { "@type": "ListItem", "position": 2, "name": {{ blog.title | json }}, "item": {{ request.origin | append: blog.url | json }} },
+        { "@type": "ListItem", "position": 3, "name": {{ article.title | json }}, "item": {{ article_url | json }} }
+      ]
+    }
+    {%- endcase %}
+  ]
+}
+</script>
