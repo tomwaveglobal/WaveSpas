@@ -1349,7 +1349,7 @@
     Same tokens/patterns as snippets/subscription-widget-styles.liquid (shared appearance snippet).
   {%- endcomment -%}
   {%- render 'subscription-widget-appearance-styles' -%}
-  {%- render 'subscription-app-tabs', section_id: section.id, product_id: product.id -%}
+  {%- render 'subscription-app-tabs', section_id: section.id, product_id: product.id, product: product -%}
 
 
   <script type="application/json" id="product-variants-{{ product.id }}">
