@@ -39,3 +39,35 @@ if (!customElements.get('wvs-quotes')) {
     }
   });
 }
+
+/* Hero photos: fade through the range, with a pause button; still for reduced motion */
+if (!customElements.get('wvs-slides')) {
+  customElements.define('wvs-slides', class extends HTMLElement {
+    connectedCallback() {
+      this.slides = [...this.querySelectorAll('[data-slide]')];
+      this.button = this.querySelector('[data-toggle]');
+      if (this.slides.length < 2 || !this.button) return;
+      this.at = 0;
+      this.button.hidden = false;
+      this.button.onclick = () => this.play(!this.timer);
+      this.addEventListener('shopify:block:select', (event) => { this.play(false); this.show(this.slides.indexOf(event.target)); });
+      this.play(!matchMedia('(prefers-reduced-motion: reduce)').matches);
+    }
+    disconnectedCallback() { clearInterval(this.timer); }
+    show(index) {
+      if (index < 0) return;
+      this.at = index;
+      this.slides.forEach((slide, i) => {
+        slide.classList.toggle('is-on', i === index);
+        slide.toggleAttribute('aria-hidden', i !== index);
+        if (i !== index) slide.setAttribute('aria-hidden', 'true');
+      });
+    }
+    play(on) {
+      clearInterval(this.timer);
+      this.timer = on ? setInterval(() => { if (!document.hidden) this.show((this.at + 1) % this.slides.length); }, 5000) : null;
+      this.button.classList.toggle('is-off', !on);
+      this.button.setAttribute('aria-label', on ? this.button.dataset.pause : this.button.dataset.play);
+    }
+  });
+}

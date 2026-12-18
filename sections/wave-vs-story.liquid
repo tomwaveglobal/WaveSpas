@@ -1,35 +1,46 @@
 {{ 'wave-vs.css' | asset_url | stylesheet_tag }}
 <div class="wvs" id="story">
   <div class="wvs__in">
-    <div class="wvs-head">
-      <div>{%- if section.settings.kicker != blank -%}<p class="wvs-k">{{ section.settings.kicker }}</p>{%- endif -%}<h2 class="wvs-h">{{ section.settings.heading | replace: 'Lay-Z-Spa', '<span class="wvs-nb">Lay-Z-Spa</span>' }}</h2></div>
-      {%- if section.settings.text != blank -%}<div class="wvs-lede">{{ section.settings.text }}</div>{%- endif -%}
+    <div class="wvs-split">
+      <div>
+        {%- if section.settings.kicker != blank -%}<p class="wvs-k">{{ section.settings.kicker }}</p>{%- endif -%}
+        <h2 class="wvs-h wvs-h--xl">{{ section.settings.heading }}</h2>
+        {%- if section.settings.text != blank -%}<div class="wvs-lede">{{ section.settings.text }}</div>{%- endif -%}
+      </div>
+      <div class="wvs-split__img">{%- if section.settings.image != blank -%}{{- section.settings.image | image_url: width: 1600 | image_tag: loading: 'lazy', sizes: '(max-width: 860px) 100vw, 50vw', widths: '400, 700, 1000, 1400, 1600', alt: section.settings.image_alt -}}{%- endif -%}{%- if section.settings.image_label != blank -%}<span class="wvs-name">{{ section.settings.image_label }}</span>{%- endif -%}</div>
     </div>
-    <div class="wvs-story">
-      {%- for block in section.blocks -%}
-        {%- assign spa = block.settings.product -%}
-        {%- assign pic = block.settings.image | default: spa.featured_image -%}
-        <article class="wvs-card" {{ block.shopify_attributes }}>
-          <div class="wvs-card__img">
-            {%- if pic != blank -%}{{- pic | image_url: width: 1200 | image_tag: loading: 'lazy', sizes: '(max-width: 860px) 100vw, 33vw', widths: '300, 500, 700, 900, 1200', alt: block.settings.image_alt -}}{%- endif -%}
-          </div>
-          <div class="wvs-card__text">
-            <p class="wvs-card__year">{{ block.settings.year }}</p>
-            <h3 class="wvs-h3">{{ block.settings.title }}</h3>
-            <p>{{ block.settings.text }}</p>
-            {%- if block.settings.ahead != blank -%}<p class="wvs-card__ahead">{%- render 'wave-vs-icon', icon: block.settings.icon -%}<span>{{ block.settings.ahead }}</span></p>{%- endif -%}
-            {%- if spa != blank -%}<a class="wvs-link" href="{{ spa.url }}">{{ block.settings.link_label }}</a>{%- endif -%}
-          </div>
-        </article>
-      {%- endfor -%}
-    </div>
+    {%- if section.blocks.size > 0 -%}
+      <div class="wvs-head wvs-head--next">
+        <h2 class="wvs-h">{{ section.settings.steps_heading }}</h2>
+        {%- if section.settings.steps_text != blank -%}<div class="wvs-lede">{{ section.settings.steps_text | replace: 'Lay-Z-Spa', '<span class="wvs-nb">Lay-Z-Spa</span>' }}</div>{%- endif -%}
+      </div>
+      <ol class="wvs-time" role="list">
+        {%- for block in section.blocks -%}
+          <li {{ block.shopify_attributes }}>
+            <p class="wvs-time__year">{{ block.settings.year }}</p>
+            <div class="wvs-time__img">
+              {%- if block.settings.image != blank -%}
+                {{- block.settings.image | image_url: width: 900 | image_tag: loading: 'lazy', sizes: '(max-width: 860px) 40vw, 20vw', widths: '250, 400, 600, 900', alt: block.settings.image_alt -}}
+              {%- else -%}
+                <img class="wvs-time__app" src="{{ 'wave-vs-app-android.webp' | asset_url }}" width="720" height="1521" loading="lazy" alt="{{ block.settings.image_alt | escape }}">
+              {%- endif -%}
+            </div>
+            <div class="wvs-time__text">
+              <h3 class="wvs-h3">{{ block.settings.title }}</h3>
+              <p>{{ block.settings.text }}</p>
+              {%- if block.settings.ahead != blank -%}<p class="wvs-time__ahead">{{ block.settings.ahead | replace: 'Lay-Z-Spa', '<span class="wvs-nb">Lay-Z-Spa</span>' }}</p>{%- endif -%}
+            </div>
+          </li>
+        {%- endfor -%}
+      </ol>
+    {%- endif -%}
     {%- if section.settings.sources != blank -%}<div class="wvs-fine">{{ section.settings.sources }}</div>{%- endif -%}
   </div>
 </div>
 
 {% schema %}
 {
-  "name": "VS our firsts",
+  "name": "VS our story",
   "settings": [
     {
       "type": "text",
@@ -47,6 +58,35 @@
       "label": "Text"
     },
     {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Photo"
+    },
+    {
+      "type": "text",
+      "id": "image_alt",
+      "label": "Photo description"
+    },
+    {
+      "type": "text",
+      "id": "image_label",
+      "label": "Name shown on the photo"
+    },
+    {
+      "type": "header",
+      "content": "Timeline"
+    },
+    {
+      "type": "text",
+      "id": "steps_heading",
+      "label": "Heading"
+    },
+    {
+      "type": "richtext",
+      "id": "steps_text",
+      "label": "Text"
+    },
+    {
       "type": "richtext",
       "id": "sources",
       "label": "Sources"
@@ -55,23 +95,23 @@
   "blocks": [
     {
       "type": "step",
-      "name": "First",
+      "name": "Year",
       "settings": [
+        {
+          "type": "text",
+          "id": "year",
+          "label": "Year"
+        },
         {
           "type": "image_picker",
           "id": "image",
-          "label": "Product photo",
-          "info": "A cut-out on a white background works best."
+          "label": "Photo",
+          "info": "A cut-out on a white background works best. Leave empty to show the app."
         },
         {
           "type": "text",
           "id": "image_alt",
           "label": "Photo description"
-        },
-        {
-          "type": "text",
-          "id": "year",
-          "label": "Year"
         },
         {
           "type": "text",
@@ -84,116 +124,14 @@
           "label": "Text"
         },
         {
-          "type": "select",
-          "id": "icon",
-          "label": "Icon",
-          "options": [
-            {
-              "value": "pen",
-              "label": "Pencil"
-            },
-            {
-              "value": "award",
-              "label": "Award"
-            },
-            {
-              "value": "shield",
-              "label": "Warranty"
-            },
-            {
-              "value": "van",
-              "label": "Delivery"
-            },
-            {
-              "value": "support",
-              "label": "Support"
-            },
-            {
-              "value": "parts",
-              "label": "Parts"
-            },
-            {
-              "value": "guide",
-              "label": "Guide"
-            },
-            {
-              "value": "app",
-              "label": "App"
-            },
-            {
-              "value": "foam",
-              "label": "Foam layers"
-            },
-            {
-              "value": "heater",
-              "label": "Heater"
-            },
-            {
-              "value": "square",
-              "label": "Square spa"
-            },
-            {
-              "value": "bubbles",
-              "label": "Bubbles"
-            },
-            {
-              "value": "seat",
-              "label": "Seat"
-            },
-            {
-              "value": "lid",
-              "label": "Lid"
-            },
-            {
-              "value": "range",
-              "label": "Range"
-            },
-            {
-              "value": "drop",
-              "label": "Water"
-            },
-            {
-              "value": "star",
-              "label": "Star"
-            },
-            {
-              "value": "thumb",
-              "label": "Thumbs up"
-            },
-            {
-              "value": "check",
-              "label": "Tick"
-            },
-            {
-              "value": "calendar",
-              "label": "Calendar"
-            },
-            {
-              "value": "form",
-              "label": "Form"
-            }
-          ],
-          "default": "check"
-        },
-        {
           "type": "text",
           "id": "ahead",
-          "label": "How far ahead"
-        },
-        {
-          "type": "product",
-          "id": "product",
-          "label": "Product"
-        },
-        {
-          "type": "text",
-          "id": "link_label",
-          "label": "Link text"
+          "label": "Highlighted line"
         }
       ]
     }
   ],
-  "max_blocks": 3,
+  "max_blocks": 5,
   "enabled_on": {
     "templates": [
       "page"
@@ -201,7 +139,7 @@
   },
   "presets": [
     {
-      "name": "VS our firsts"
+      "name": "VS our story"
     }
   ]
 }
