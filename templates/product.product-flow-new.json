@@ -1282,7 +1282,7 @@
           "type": "step",
           "settings": {
             "title": "Plug in, fill, heat",
-            "text": "Set 40°C. Fill today, soak tomorrow."
+            "text": "Set 40°C (104°F). Fill today, soak tomorrow."
           }
         }
       },
@@ -1764,7 +1764,7 @@
           "settings": {
             "topic": "",
             "question": "Can I use it in winter?",
-            "answer": "<p>Yes, all year round. Keep the cover on between soaks. Models with frost protection switch it on by themselves below 5°C.</p>",
+            "answer": "<p>Yes, all year round. Keep the cover on between soaks. Models with frost protection switch it on by themselves below 5°C (41°F).</p>",
             "only_tag": "",
             "hide_with_collection_faqs": false
           }
@@ -1921,7 +1921,8 @@
         "padding_bottom": 20,
         "divider": false,
         "narrow": false,
-        "rounded": false
+        "rounded": false,
+        "faq_schema": false
       }
     },
     "rich_text_XazzCf": {
@@ -1978,7 +1979,7 @@
       "type": "custom-liquid",
       "name": "t:sections.custom-liquid.name",
       "settings": {
-        "liquid": "<a href=\"https://www.reviews.co.uk/company-reviews/store/wave-spas\" target=\"_blank\">\n  <picture>\n    <source type=\"image/png\" srcset=\"https://s3-eu-west-1.amazonaws.com/reviews-global/images/trust-badges/reviews-trust-logo-2.png 1x, https://s3-eu-west-1.amazonaws.com/reviews-global/images/trust-badges/reviews-trust-logo-2@2x.png 2x\">\n    <img src=\"https://s3-eu-west-1.amazonaws.com/reviews-global/images/trust-badges/reviews-trust-logo-2.png\">\n  </picture>\n</a>",
+        "liquid": "<a href=\"https://www.reviews.co.uk/company-reviews/store/wave-spas\" target=\"_blank\">\n  <picture>\n    <source type=\"image/png\" srcset=\"https://s3-eu-west-1.amazonaws.com/reviews-global/images/trust-badges/reviews-trust-logo-2.png 1x, https://s3-eu-west-1.amazonaws.com/reviews-global/images/trust-badges/reviews-trust-logo-2@2x.png 2x\">\n    <img src=\"https://s3-eu-west-1.amazonaws.com/reviews-global/images/trust-badges/reviews-trust-logo-2.png\" alt=\"Read Wave Spas reviews on REVIEWS.io\">\n  </picture>\n</a>",
         "color_text": "",
         "color_background": "",
         "gradient_background": "",

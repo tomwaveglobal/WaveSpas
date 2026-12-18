@@ -223,7 +223,7 @@
           "disabled": true,
           "settings": {
             "title": "<strong>Manual Reset</strong>",
-            "text": "<p>When the temperature of the heating element in the motor block exceeds 47°C, the device will stop and the manual reset button will be activated to stop over-heating. If this happens, wait 15-20 minutes before pressing the reset button. You will hear a ‘click’ sound and the device will restart.</p><p>If no ‘click’ sound is heard, or the device fails to reset, please contact our <a href=\"https://wavespas.com/pages/contact-us\" title=\"Contact Us\">Customer Support</a> team.</p>",
+            "text": "<p>When the temperature of the heating element in the motor block exceeds 47°C (117°F), the device will stop and the manual reset button will be activated to stop over-heating. If this happens, wait 15-20 minutes before pressing the reset button. You will hear a ‘click’ sound and the device will restart.</p><p>If no ‘click’ sound is heard, or the device fails to reset, please contact our <a href=\"https://wavespas.com/pages/contact-us\" title=\"Contact Us\">Customer Support</a> team.</p>",
             "highlighted_text": "none",
             "highlighted_scribble": "circle"
           }

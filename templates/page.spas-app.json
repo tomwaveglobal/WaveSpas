@@ -288,7 +288,7 @@
           "type": "question",
           "settings": {
             "title": "How do I enable anti-freeze?",
-            "text": "<p>Set the spa to 20°C and press the down button: this will activate AF (anti-freeze)<br/><br/></p>",
+            "text": "<p>Set the spa to 20°C (68°F) and press the down button: this will activate AF (anti-freeze)<br/><br/></p>",
             "highlighted_text": "none",
             "highlighted_scribble": "circle"
           }

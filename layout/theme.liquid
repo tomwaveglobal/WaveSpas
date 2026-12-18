@@ -34,6 +34,7 @@
     {%- if settings.market_hreflang -%}
       {%- render 'market-hreflang', self_canonical: page_canonical -%}
     {%- endif -%}
+    {%- render 'wave-structured-data' -%}
     <link rel="preconnect" href="https://cdn.shopify.com" crossorigin>
     <link rel="preconnect" href="https://fonts.shopifycdn.com" crossorigin>
     {%- comment %}theme-check-disable RemoteAsset{% endcomment %}

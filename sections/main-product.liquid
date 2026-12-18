@@ -1029,7 +1029,8 @@
                                 {%- assign max_width = variant_image.width -%}
                                 {%- capture sizes -%}64px{%- endcapture -%}
                                 {%- capture widths -%}{{ 64 | times: 1.5 | at_most: max_width | round }}, {{ 64 | times: 2 | at_most: max_width }}, {{ 64 | times: 3 | at_most: max_width }}{%- endcapture -%}
-                                {{- variant_image | image_url: width: variant_image.width | image_tag: loading: 'lazy', widths: widths, sizes: sizes, is: 'lazy-image' -}}
+                                {%- assign variant_image_alt = variant_image.alt | default: variant.product.title -%}
+                                {{- variant_image | image_url: width: variant_image.width | image_tag: loading: 'lazy', widths: widths, sizes: sizes, is: 'lazy-image', alt: variant_image_alt -}}
                               </picture>
                             {%- endif -%}
                             <div class="horizontal-product__details grow flex flex-col justify-start gap-1d5">
@@ -1206,7 +1207,8 @@
               {%- capture sizes -%}80px{%- endcapture -%}
               {%- capture widths -%}{{ 80 | times: 1.5 | at_most: max_width | round }}, {{ 80 | times: 2 | at_most: max_width }}, {{ 80 | times: 3 | at_most: max_width }}{%- endcapture -%}
               <div class="hidden md:block media media--adapt relative overflow-hidden" data-widths="{{ widths }}" data-sticky-product-media>
-                {{- featured_media | image_url: width: max_width | image_tag: loading: 'lazy', sizes: sizes, widths: widths, is: 'lazy-image' -}}
+                {%- assign featured_media_alt = featured_media.alt | default: product.title -%}
+                {{- featured_media | image_url: width: max_width | image_tag: loading: 'lazy', sizes: sizes, widths: widths, is: 'lazy-image', alt: featured_media_alt -}}
               </div>
             {%- endif -%}
 

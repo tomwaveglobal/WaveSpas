@@ -13,6 +13,21 @@
   },
   "parent": "product.product-flow.json",
   "sections": {
+    "main-product": {
+      "settings": {},
+      "blocks": {
+        "variant_picker_v3_ceffVW": {
+          "settings": {
+            "step1_label": "Color"
+          }
+        }
+      }
+    },
+    "faq": {
+      "settings": {
+        "description": "<p>Didn't find your answer? You can also check out the <a href=\"/en-us/blogs/knowledge-base\" title=\"Knowledge Base\">Support Center.</a><br/>Or chat to us directly using the chat pop up in the bottom left corner.<br/></p>"
+      }
+    },
     "comparison_table_GXKLn7": {
       "settings": {},
       "blocks": {
