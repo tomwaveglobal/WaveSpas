@@ -39,10 +39,13 @@
     </div>
   </div>
   {%- if points.size > 0 -%}
-    <div class="wvs-trust">
-      {%- for block in points -%}
-        <div {{ block.shopify_attributes }}>{%- render 'wave-vs-icon', icon: block.settings.icon -%}<span>{{ block.settings.title }}</span></div>
-      {%- endfor -%}
+    <div class="wvs-hl">
+      {%- if section.settings.points_heading != blank -%}<p class="wvs-hl__h">{{ section.settings.points_heading }}</p>{%- endif -%}
+      <div class="wvs-trust">
+        {%- for block in points -%}
+          <div {{ block.shopify_attributes }}>{%- render 'wave-vs-icon', icon: block.settings.icon -%}<span class="wvs-trust__t"><b>{{ block.settings.title }}</b>{%- if block.settings.text != blank -%}<small>{{ block.settings.text }}</small>{%- endif -%}</span></div>
+        {%- endfor -%}
+      </div>
     </div>
   {%- endif -%}
 </div>
@@ -51,6 +54,7 @@
 {
   "name": "VS hero",
   "settings": [
+    { "type": "text", "id": "points_heading", "label": "Highlights title", "info": "Sits in the border of the highlights box, like Product Highlights." },
     {
       "type": "text",
       "id": "kicker",
@@ -234,7 +238,8 @@
           "type": "text",
           "id": "title",
           "label": "Text"
-        }
+        },
+        { "type": "text", "id": "text", "label": "Line under the title", "info": "Optional. Shown under the title, like Product Highlights." }
       ]
     }
   ],

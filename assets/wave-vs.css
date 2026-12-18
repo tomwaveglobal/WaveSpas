@@ -432,18 +432,20 @@ wvs-slides { position: relative; display: block; }
   .wvs .wvs-size__thumb { width: 52px; height: 52px; }
 }
 
-/* Trust strip, contained: four equal cells with soft icon badges */
-.wvs .wvs-trust { grid-template-columns: repeat(4, minmax(0, 1fr)); justify-content: stretch; gap: 0; margin: 16px var(--wvs-side) 0; padding: 0; border-radius: var(--wvs-radius); background: var(--wvs-soft); }
-.wvs .wvs-trust div { justify-content: center; gap: 14px; padding: 22px 18px; font-size: 15px; font-weight: 600; color: #000; }
-.wvs .wvs-trust div + div { box-shadow: inset 1px 0 0 var(--wvs-line); }
-.wvs .wvs-trust svg { width: 42px; height: 42px; padding: 10px; border-radius: 50%; background: #fff; stroke: var(--wvs-accent-ink); stroke-width: 1.8; }
-@media (max-width: 989px) {
-  .wvs .wvs-trust { grid-template-columns: 1fr 1fr; }
-  .wvs .wvs-trust div { justify-content: flex-start; padding: 18px 16px; font-size: 14px; }
-  .wvs .wvs-trust div:nth-child(3) { box-shadow: inset 0 1px 0 var(--wvs-line); }
-  .wvs .wvs-trust div:nth-child(4) { box-shadow: inset 1px 0 0 var(--wvs-line), inset 0 1px 0 var(--wvs-line); }
-  .wvs .wvs-trust svg { width: 36px; height: 36px; padding: 8px; }
-}
+
+/* Highlights under the hero, laid out like the product page's Product Highlights:
+   white box, light grey border, title in the border, soft grey tiles inside */
+.wvs-hl { position: relative; margin: clamp(22px, 2.4vw, 32px) var(--wvs-side) 0; padding: clamp(22px, 2.4vw, 32px); border: 1px solid var(--wvs-line); border-radius: var(--wvs-radius); background: #fff; }
+.wvs-hl__h { position: absolute; top: -1px; left: 22px; transform: translateY(-50%); margin: 0; padding: 0 10px; background: #fff; font-size: 18px; font-weight: 500; line-height: 1.25; color: #000; }
+.wvs .wvs-hl .wvs-trust { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 0; padding: 0; }
+.wvs .wvs-hl .wvs-trust > div { display: flex; align-items: flex-start; gap: 12px; padding: 16px 28px 16px 20px; border-radius: 10px; background: rgba(0, 0, 0, .025); }
+.wvs .wvs-hl .wvs-trust svg { width: 30px; height: 30px; stroke: #27272a; stroke-width: 1.6; }
+.wvs-trust__t { display: grid; gap: 4px; }
+.wvs-trust__t b { font-size: 14px; font-weight: 600; line-height: 1.25; color: #000; }
+.wvs-trust__t small { font-size: 12px; line-height: 1.35; color: var(--wvs-ink-2); }
+@media (max-width: 989px) { .wvs .wvs-hl .wvs-trust { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 749px) {
-  .wvs .wvs-trust div { flex-direction: column; justify-content: flex-start; gap: 8px; padding: 16px 10px; text-align: center; font-size: 13px; }
+  .wvs-hl__h { left: 14px; font-size: 16px; }
+  .wvs .wvs-hl .wvs-trust > div { flex-direction: column; align-items: center; gap: 8px; padding: 16px 10px; text-align: center; }
+  .wvs .wvs-hl .wvs-trust svg { width: 28px; height: 28px; }
 }

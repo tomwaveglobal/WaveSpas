@@ -39,28 +39,32 @@
           "type": "point",
           "settings": {
             "icon": "pen",
-            "title": "Designed in Newcastle, UK"
+            "title": "Designed in Newcastle, UK",
+            "text": "Our own team, our own designs"
           }
         },
         "point_2": {
           "type": "point",
           "settings": {
             "icon": "award",
-            "title": "Gold Standard award winner"
+            "title": "Gold Standard award winner",
+            "text": "Spa Product of the Year, 2020 and 2025"
           }
         },
         "point_3": {
           "type": "point",
           "settings": {
             "icon": "van",
-            "title": "Free next-day UK delivery"
+            "title": "Free next-day UK delivery",
+            "text": "With a one-hour window from DPD"
           }
         },
         "point_4": {
           "type": "point",
           "settings": {
             "icon": "filter",
-            "title": "Award-winning twin filters"
+            "title": "Award-winning twin filters",
+            "text": "WaveFlow™, on every model"
           }
         }
       },
@@ -83,7 +87,8 @@
         "button_label": "Shop hot tubs",
         "button_link": "shopify://collections/hot-tub-full-range",
         "link_label": "See the comparison",
-        "slides_label": "Wave hot tubs in different gardens"
+        "slides_label": "Wave hot tubs in different gardens",
+        "points_heading": "Why Wave"
       }
     },
     "reviews": {
