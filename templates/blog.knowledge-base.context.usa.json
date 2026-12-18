@@ -13,6 +13,16 @@
   },
   "parent": "blog.knowledge-base.json",
   "sections": {
+    "rich_text_qTKdyq": {
+      "settings": {},
+      "blocks": {
+        "heading_Daf8cQ": {
+          "settings": {
+            "heading": "Welcome to the<em>Wave Support Center</em>"
+          }
+        }
+      }
+    },
     "1772549226876255a5": {
       "settings": {},
       "blocks": {
