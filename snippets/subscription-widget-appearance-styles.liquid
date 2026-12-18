@@ -472,4 +472,54 @@
   .shopify_subscriptions_app_container[data-tabs-enhanced] .shopify_subscriptions_app_policy {
     margin-top: var(--sp-2);
   }
+
+  /* "Auto-renews…" only matters once Subscribe & Save is chosen */
+  .shopify_subscriptions_app_container[data-tabs-enhanced]:has(.subscription-app-tabs-ui__dropdown[hidden]) .shopify_subscriptions_app_policy {
+    display: none;
+  }
+
+  .subscription-app-tabs-ui__tab {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+  }
+
+  .subscription-app-tabs-ui__tab-title {
+    font-weight: 500;
+  }
+
+  .subscription-app-tabs-ui__tab-price:empty {
+    display: none;
+  }
+
+  .subscription-app-tabs-ui__tab-price {
+    font-size: var(--text-sm);
+    font-weight: 400;
+    color: rgb(var(--color-foreground) / 0.7);
+  }
+
+  .shopify_subscriptions_app_container[data-tabs-enhanced] .shopify_subscriptions_app_policy {
+    padding-inline: 0;
+    font-size: var(--text-sm);
+    color: rgb(var(--color-foreground) / 0.7);
+  }
+
+  /* The app's site-wide embed adds a second copy of the widget under the page; the product form already has one */
+  body > .shopify-app-block .shopify_subscriptions_app_block_container {
+    display: none !important;
+  }
+
+  .subscription-app-tabs-ui__price {
+    margin: var(--sp-3) 0 0;
+    font-size: var(--text-sm);
+    line-height: 1.4;
+    color: rgb(var(--color-foreground) / 0.75);
+  }
+
+  .subscription-app-tabs-ui__price strong {
+    font-weight: 600;
+    color: rgb(var(--color-foreground));
+  }
 </style>

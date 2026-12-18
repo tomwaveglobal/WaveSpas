@@ -1363,43 +1363,6 @@
         "full_width": false,
         "rounded": false
       }
-    },
-    "178291075061468131": {
-      "type": "apps",
-      "blocks": {
-        "subscriptions_app_block_Ehk3Xq": {
-          "type": "shopify://apps/subscriptions/blocks/app-block/a3bfe9ec-96f8-4508-a003-df608a36d2ad",
-          "settings": {
-            "widget_style": "card",
-            "widget_style_card_selector": "radio_button",
-            "subscription_policy_url": "",
-            "color_text_body": "#6d7175",
-            "dividers_color": "#8f8d8d",
-            "background_color": "#ffffff",
-            "border_thickness": 1,
-            "border_radius": 0,
-            "product": "{{product}}"
-          }
-        }
-      },
-      "block_order": [
-        "subscriptions_app_block_Ehk3Xq"
-      ],
-      "settings": {
-        "color_text": "",
-        "color_background": "",
-        "gradient_background": "",
-        "color_highlight": "",
-        "gradient_highlight": "",
-        "color_button_text": "",
-        "color_button_background": "",
-        "color_button_gradient": "",
-        "padding_top": 72,
-        "padding_bottom": 72,
-        "divider": false,
-        "full_width": false,
-        "rounded": false
-      }
     }
   },
   "order": [
@@ -1418,7 +1381,6 @@
     "custom_liquid_8tDizM",
     "17465374297840d9d1",
     "product-recommendations",
-    "recently-viewed",
-    "178291075061468131"
+    "recently-viewed"
   ]
 }
