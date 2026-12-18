@@ -551,15 +551,6 @@
             "rival": "One of Bestway’s own brands"
           }
         },
-        "heater_built": {
-          "type": "row",
-          "settings": {
-            "icon": "heater",
-            "label": "Heater",
-            "wave": "Built into the spa",
-            "rival": "A separate heater pump you attach"
-          }
-        },
         "app": {
           "type": "row",
           "settings": {
@@ -609,7 +600,6 @@
       "block_order": [
         "design",
         "brand_owner",
-        "heater_built",
         "app",
         "heater",
         "liner",
