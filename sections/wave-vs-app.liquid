@@ -74,13 +74,13 @@
         <h3 class="wvs-h">{{ section.settings.eco_heading }}</h3>
         <div class="wvs-lede">{{ section.settings.eco_text }}</div>
         <table class="wvs-apptable">
-          <thead><tr><th scope="col">{{ section.settings.col_feature }}</th><th scope="col">{{ section.settings.col_wave }}</th><th scope="col">{{ section.settings.col_rival }}</th></tr></thead>
+          <thead><tr><th scope="col">{{ section.settings.col_feature }}</th><th scope="col">{{ section.settings.col_wave }}</th>{% if section.settings.col_rival != blank %}<th scope="col">{{ section.settings.col_rival }}</th>{% endif %}</tr></thead>
           <tbody>
             {%- for block in section.blocks -%}
               <tr {{ block.shopify_attributes }}>
                 <th scope="row"><span class="wvs-apptable__f">{%- render 'wave-vs-icon', icon: block.settings.icon -%}<span><b>{{ block.settings.title }}</b>{{ block.settings.text }}</span></span></th>
                 <td><span class="wvs-tick"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 9.500l3.500 3.500L14 6"/></svg><span class="sr-only">{{ section.settings.yes }}</span></span></td>
-                <td>{{ block.settings.rival }}</td>
+                {%- if section.settings.col_rival != blank -%}<td>{{ block.settings.rival }}</td>{%- endif -%}
               </tr>
             {%- endfor -%}
           </tbody>

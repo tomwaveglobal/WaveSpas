@@ -38,7 +38,7 @@
               <ul class="wvs-size__list" role="list">
                 {%- for block in sizes -%}
                   {%- if block.settings.group == group -%}
-                    <li class="wvs-size__item{% if block.settings.rival %} wvs-size__item--rival{% endif %}{% if block.settings.cm == blank %} wvs-size__item--none{% endif %}" {{ block.shopify_attributes }}>
+                    <li class="wvs-size__item{% if block.settings.rival %} wvs-size__item--rival{% endif %}{% if block.settings.cm == blank %} wvs-size__item--none{% endif %}{% if block.settings.shape == 'round' %} wvs-size__item--round{% endif %}" {{ block.shopify_attributes }}>
                       <div class="wvs-size__plan" aria-hidden="true">
                         {%- if block.settings.cm != blank -%}
                           {%- assign scale = block.settings.cm | times: 100.0 | divided_by: biggest -%}
@@ -49,7 +49,7 @@
                       </div>
                       <div>
                         <p class="wvs-size__name">{{ block.settings.name }}</p>
-                        {%- if block.settings.cm != blank -%}<p class="wvs-size__meta">{{ block.settings.cm }}cm square{% if block.settings.price != blank %} · {{ block.settings.price }}{% endif %}</p>{%- endif -%}
+                        {%- if block.settings.cm != blank -%}<p class="wvs-size__meta">{{ block.settings.cm }}cm {% if block.settings.shape == 'round' %}{{ section.settings.size_round | default: 'across' }}{% else %}{{ section.settings.size_square | default: 'square' }}{% endif %}{% if block.settings.price != blank %} · {{ block.settings.price }}{% endif %}</p>{%- endif -%}
                         {%- if block.settings.note != blank -%}<p class="wvs-size__note">{{ block.settings.note }}</p>{%- endif -%}
                       </div>
                     </li>
@@ -166,6 +166,8 @@
       "label": "Small print",
       "info": "Say where the sizes and prices came from, and when."
     },
+    { "type": "text", "id": "size_square", "label": "Word after a square size", "default": "square" },
+    { "type": "text", "id": "size_round", "label": "Word after a round size", "default": "across" },
     {
       "type": "header",
       "content": "Owner review"
@@ -198,7 +200,8 @@
         { "type": "number", "id": "cm", "label": "Width (cm)", "info": "Leave empty when there is no spa to compare." },
         { "type": "text", "id": "price", "label": "Price", "info": "Check before each launch." },
         { "type": "text", "id": "note", "label": "Note" },
-        { "type": "checkbox", "id": "rival", "label": "Lay-Z-Spa spa", "default": false }
+        { "type": "checkbox", "id": "rival", "label": "Lay-Z-Spa spa", "default": false },
+        { "type": "select", "id": "shape", "label": "Shape", "options": [ { "value": "square", "label": "Square" }, { "value": "round", "label": "Round" } ], "default": "square" }
       ]
     },
     {

@@ -6,17 +6,19 @@
       {%- if section.settings.text != blank -%}<div class="wvs-lede">{{ section.settings.text }}</div>{%- endif -%}
     </div>
     <div class="wvs-filter">
-      <div class="wvs-filter__vs">
+      <div class="wvs-filter__vs{% if section.settings.rival_label == blank %} wvs-filter__vs--solo{% endif %}">
         <div class="wvs-filter__side">
           <p class="wvs-filter__who">{{ section.settings.wave_label }}</p>
           <div class="wvs-filter__icons" aria-hidden="true">{%- for i in (1..2) -%}{%- render 'wave-vs-icon', icon: 'filter' -%}{%- endfor -%}</div>
           <p class="wvs-filter__count">{{ section.settings.wave_count }}</p>
         </div>
+        {%- if section.settings.rival_label != blank -%}
         <div class="wvs-filter__side wvs-filter__side--rival">
           <p class="wvs-filter__who">{{ section.settings.rival_label | replace: 'Lay-Z-Spa', '<span class="wvs-nb">Lay-Z-Spa</span>' }}</p>
           <div class="wvs-filter__icons" aria-hidden="true">{%- render 'wave-vs-icon', icon: 'filter' -%}</div>
           <p class="wvs-filter__count">{{ section.settings.rival_count }}</p>
         </div>
+        {%- endif -%}
       </div>
       <ul class="wvs-filter__list" role="list">
         {%- for block in section.blocks -%}
