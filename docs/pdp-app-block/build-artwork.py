@@ -83,14 +83,14 @@ watch = device('watch-black.png', Image.open(WATCH + '1-dial.png'))
 BADGES = os.environ.get('BADGES')  # transparent PNG of the App Store + Google Play badges (badges/render.mjs)
 
 
-def render(w, h, name, k=1.0, cx=None, badges=None):
+def render(w, h, name, k=1.0, cx=None, badges=None, lift=0):
     """Cluster: iPad behind, iPhone front-right, Watch front-left. k scales the cluster; cx is its centre."""
     c = background(w, h)
     cx = w // 2 if cx is None else cx
     ip = scaled(ipad, round(1180 * k))
     ph = scaled(phone, round(1000 * k))
     wa = scaled(watch, round(560 * k))
-    base = (h + ip.height) // 2 + round(20 * k)          # iPad bottom
+    base = (h + ip.height) // 2 + round(20 * k) - lift   # iPad bottom
     if badges:
         base -= round(80 * k)                              # lift the devices to make room for the badges
     # Lay out from x=0, then centre the whole group (watch left edge to phone right edge) on cx.
@@ -111,9 +111,14 @@ def render(w, h, name, k=1.0, cx=None, badges=None):
         c.alpha_composite(bd, (cx - bd.width // 2, by))
         print('badges x', cx - bd.width // 2, '..', cx + bd.width // 2, 'y', by, '..', by + bd.height)
     f = os.path.join(out_dir, name)
-    c.convert('RGB').save(f, 'JPEG', quality=88, optimize=True, progressive=True)
+    if name.endswith('.png'):
+        c.convert('RGB').save(f, 'PNG', optimize=True)
+    else:
+        c.convert('RGB').save(f, 'JPEG', quality=88, optimize=True, progressive=True)
     print(name, c.size, f'{os.path.getsize(f) / 1e3:.0f} KB',
           'group x', wa_pos[0], '..', ph_pos[0] + ph.width, 'y', ip_pos[1], '..', base)
 
 
 render(2400, 1500, 'wave-spas-app-pdp.jpg', 0.80, badges=BADGES)
+# Square gallery image for the Handheld Wi-Fi Controller products (1500x1500, as their other images).
+render(1500, 1500, 'wave-spas-app-square.png', 0.9, badges=BADGES, lift=56)
