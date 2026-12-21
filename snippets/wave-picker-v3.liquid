@@ -222,7 +222,7 @@
     {%- if is_color and block.settings.show_colour_buttons == false -%}{%- continue -%}{%- endif -%}
 
     <fieldset
-      class="vpa__step{% if display_order > 1 %} vpa__step--locked{% endif %}"
+      class="vpa__step"
       style="order: {{ display_order }};"
       data-step-num="{{ display_order }}"
       data-option-position="{{ option_pos }}"
