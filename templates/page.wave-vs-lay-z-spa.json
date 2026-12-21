@@ -135,36 +135,8 @@
         "quote_paul": {
           "type": "quote",
           "settings": {
-            "quote": "Oh my this hot tub is phenomenal its quieter quick easy set up we love it so much better than our lazy spa",
+            "quote": "Oh my this hot tub is phenomenal its quieter quick easy set up we love it so much better than our lazy spa much cheaper to run",
             "who": "Paul, May 2026, REVIEWS.io"
-          }
-        },
-        "quote_martin": {
-          "type": "quote",
-          "settings": {
-            "quote": "Having owned a LazY Spa inflatable hot tub for a few years, I thought it was time for a change … I was not disappointed, pretty easy to assemble … and it’s pleasing on the eye too!",
-            "who": "Martin, April 2026, REVIEWS.io"
-          }
-        },
-        "quote_rhonda": {
-          "type": "quote",
-          "settings": {
-            "quote": "The hot tub looks beautiful. I would recommend this to anyone. Having had a lazy spa, which was good, this is second to none.",
-            "who": "Rhonda, June 2025, REVIEWS.io"
-          }
-        },
-        "quote_dennis": {
-          "type": "quote",
-          "settings": {
-            "quote": "I’ve had the lazy spa ones but this is the best one I have had",
-            "who": "Dennis, June 2025, REVIEWS.io"
-          }
-        },
-        "quote_alison": {
-          "type": "quote",
-          "settings": {
-            "quote": "Much better than lazy spa!",
-            "who": "Alison, September 2023, REVIEWS.io"
           }
         },
         "quote_melanie": {
@@ -187,18 +159,22 @@
             "quote": "The wave Osaka is a massive improvement on the previous layzspa vegas … The rigid foam is a much better insulator and it retains heat very effectively",
             "who": "Edward, November 2021, REVIEWS.io"
           }
+        },
+        "quote_loveona": {
+          "type": "quote",
+          "settings": {
+            "quote": "My electric bill came today and was shocked at how cheap it is to run compared to lay-z spa. All round economical, easy to set up, run and enjoy!",
+            "who": "Loveona, August 2026, REVIEWS.io"
+          }
         }
       },
       "block_order": [
         "stat_1",
         "stat_2",
         "stat_3",
+        "quote_loveona",
         "quote_graham",
         "quote_paul",
-        "quote_martin",
-        "quote_rhonda",
-        "quote_dennis",
-        "quote_alison",
         "quote_melanie",
         "quote_chris",
         "quote_edward"
