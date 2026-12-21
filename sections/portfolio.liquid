@@ -102,8 +102,23 @@
       <slider-element id="Slider-{{ section.id }}" class="grid slider{% if section.settings.carousel_on_desktop %} slider--desktop{% endif %}{% if section.settings.swipe_on_mobile %} slider--tablet{% endif %}" selector=".card-grid>.card"{% if section.settings.carousel_on_desktop or section.settings.swipe_on_mobile %} tabindex="0"{% endif %}>
         <motion-list class="portfolio card-grid card-grid--{{ section.settings.columns }} mobile:card-grid--{{ section.settings.columns_mobile }} grid">
           {%- if section.settings.layout == 'grid' and title_wrapper != blank -%}
+            {%- comment -%}
+              Desktop copy of the title. The xl:hidden copy above already prints the heading tag,
+              so this one uses a div (same classes, ARIA heading for screen readers) to avoid
+              every portfolio heading appearing twice in the HTML outline (SEO audit P2.11).
+            {%- endcomment -%}
+            {%- liquid
+              assign title_open_tag = '<' | append: section.settings.heading_tag | append: ' class="heading '
+              assign title_close_tag = '</' | append: section.settings.heading_tag | append: '>'
+              assign heading_level = section.settings.heading_tag | remove: 'h'
+              assign title_div_open = '<div role="heading" aria-level="' | append: heading_level | append: '" class="heading '
+              if section.settings.heading_tag == 'p' or section.settings.heading_tag == 'div' or section.settings.heading_tag == 'span'
+                assign title_div_open = '<div class="heading '
+              endif
+              assign title_wrapper_card = title_wrapper | replace: title_open_tag, title_div_open | replace: title_close_tag, '</div>'
+            -%}
             <div class="profile card slide hidden xl:grid items-end">
-              {{- title_wrapper -}}
+              {{- title_wrapper_card -}}
             </div>
           {%- endif -%}
 
