@@ -517,6 +517,7 @@
         "enable_sticky_info": true,
         "media_size": 66,
         "gallery_layout": "scroll",
+        "main_photo_fit": "whole",
         "thumbnail_position": "below",
         "image_ratio": "square",
         "image_zoom": "lightbox",
