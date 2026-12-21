@@ -125,60 +125,67 @@
             "link": "https://www.idealhome.co.uk/garden/outdoor-living/wave-osaka-6-person-rigid-foam-hot-tub-review"
           }
         },
-        "quote_robert": {
+        "quote_graham": {
           "type": "quote",
           "settings": {
-            "quote": "We have had several blow up hot tubs in the past and this foam hot tub is by far the best we have had retains so much heat and is so much comfier to sit in.",
-            "who": "Robert, April 2026, REVIEWS.io"
+            "quote": "Much stronger than I imagined, the rigid foam sides are really good and with the cover on water stays hot for ages! … Genuinely impressed with the ease of set up.",
+            "who": "Graham, July 2026, REVIEWS.io"
           }
         },
-        "quote_julie": {
+        "quote_paul": {
           "type": "quote",
           "settings": {
-            "quote": "The 4 seater is a perfect size for us, perfect for our patio. Feels a lot more luxurious than our previous inflatable hot tub",
-            "who": "Julie, May 2026, REVIEWS.io"
+            "quote": "Oh my this hot tub is phenomenal its quieter quick easy set up we love it so much better than our lazy spa",
+            "who": "Paul, May 2026, REVIEWS.io"
           }
         },
-        "quote_joy": {
+        "quote_martin": {
           "type": "quote",
           "settings": {
-            "quote": "Really well made, easy to put up, I did it myself! … Instructions are clear and nothing is heavy.",
-            "who": "Joy, May 2026, REVIEWS.io"
+            "quote": "Having owned a LazY Spa inflatable hot tub for a few years, I thought it was time for a change … I was not disappointed, pretty easy to assemble … and it’s pleasing on the eye too!",
+            "who": "Martin, April 2026, REVIEWS.io"
           }
         },
-        "quote_chris": {
+        "quote_rhonda": {
           "type": "quote",
           "settings": {
-            "quote": "Upgrading from an inflatable tub, this is a massive step up in comfort. Running costs are an awful lot lower too. Get one :)",
-            "who": "Chris, June 2026, REVIEWS.io"
+            "quote": "The hot tub looks beautiful. I would recommend this to anyone. Having had a lazy spa, which was good, this is second to none.",
+            "who": "Rhonda, June 2025, REVIEWS.io"
           }
         },
-        "quote_2": {
+        "quote_dennis": {
           "type": "quote",
           "settings": {
             "quote": "I’ve had the lazy spa ones but this is the best one I have had",
             "who": "Dennis, June 2025, REVIEWS.io"
           }
         },
-        "quote_1": {
+        "quote_alison": {
           "type": "quote",
           "settings": {
-            "quote": "Can't live without mine.  Has lasted well and runs perfectly.  Worth every penny.",
-            "who": "Richard, August 2023, REVIEWS.io"
+            "quote": "Much better than lazy spa!",
+            "who": "Alison, September 2023, REVIEWS.io"
           }
         },
-        "quote_3": {
+        "quote_melanie": {
           "type": "quote",
           "settings": {
-            "quote": "3 months on and our rigid tub is the best investment we have made.",
-            "who": "Lynda, March 2022, REVIEWS.io"
+            "quote": "It is sturdy and very well made. Always owned a Lazy Spa but this Wave tub is far better",
+            "who": "Melanie, March 2023, REVIEWS.io"
           }
         },
-        "quote_6": {
+        "quote_chris": {
           "type": "quote",
           "settings": {
-            "quote": "Love my hot tub plenty of room for 6 people",
-            "who": "Helena, September 2023, REVIEWS.io"
+            "quote": "We upgraded from a lazy spa vegas to this. It’s deeper, wider, a LOT cheaper to run, and we are in it everyday.",
+            "who": "Chris, July 2022, REVIEWS.io"
+          }
+        },
+        "quote_edward": {
+          "type": "quote",
+          "settings": {
+            "quote": "The wave Osaka is a massive improvement on the previous layzspa vegas … The rigid foam is a much better insulator and it retains heat very effectively",
+            "who": "Edward, November 2021, REVIEWS.io"
           }
         }
       },
@@ -186,14 +193,15 @@
         "stat_1",
         "stat_2",
         "stat_3",
-        "quote_robert",
-        "quote_julie",
-        "quote_joy",
+        "quote_graham",
+        "quote_paul",
+        "quote_martin",
+        "quote_rhonda",
+        "quote_dennis",
+        "quote_alison",
+        "quote_melanie",
         "quote_chris",
-        "quote_2",
-        "quote_1",
-        "quote_3",
-        "quote_6"
+        "quote_edward"
       ],
       "settings": {
         "kicker": "Reviews",
@@ -563,7 +571,7 @@
       "settings": {
         "kicker": "Find your fit",
         "heading": "Which Wave suits you?",
-        "text": "<p>Three ranges, from simple to spa day. Pick the way you like to relax.</p>",
+        "text": "<p>Four types of hot tub: eco foam, inflatable, frame and drop stitch. Then three ranges, from simple to spa day. Pick the way you like to relax.</p>",
         "models_heading": "In stock now",
         "button_label": "See all hot tubs",
         "button_link": "shopify://collections/hot-tub-full-range"
@@ -578,7 +586,7 @@
             "icon": "pen",
             "label": "Designed by",
             "wave": "Our own team in Newcastle",
-            "rival": "Bestway, the brand owner"
+            "rival": "Bestway, the Chinese brand owner"
           }
         },
         "brand_owner": {
@@ -631,8 +639,8 @@
           "settings": {
             "icon": "van",
             "label": "Delivery",
-            "wave": "Garda: 4 smaller boxes, easier to carry",
-            "rival": "Stockholm: one box, 57kg, 164cm long"
+            "wave": "Multi-parcel: smaller, lighter boxes one person can carry",
+            "rival": "Larger, heavier boxes, up to 57kg and 164cm long"
           }
         },
         "heater": {
@@ -692,8 +700,8 @@
           "settings": {
             "icon": "seat",
             "label": "Seating",
-            "wave": "Padded Air Foam seats, face to face",
-            "rival": "Cushioned floor with four pillows"
+            "wave": "Padded seat pads as standard, with padded pillows as an option",
+            "rival": "No seats"
           }
         },
         "spa_3": {
@@ -701,7 +709,7 @@
           "settings": {
             "icon": "star",
             "label": "Outer liner",
-            "wave": "Premium Teslin outer liner, in five finishes",
+            "wave": "Premium scratch-resistant Teslin outer liner, in five finishes",
             "rival": "Laminated PVC (TriTech®), in black"
           }
         },
@@ -722,23 +730,73 @@
             "wave": "70cm",
             "rival": "65cm"
           }
+        },
+        "types": {
+          "type": "row",
+          "settings": {
+            "icon": "range",
+            "label": "Hot tub types",
+            "wave": "4: eco foam, inflatable, frame and drop stitch",
+            "rival": "3"
+          }
+        },
+        "massage": {
+          "type": "row",
+          "settings": {
+            "icon": "bubbles",
+            "label": "Massage",
+            "wave": "VertaAir™ bubbles that rise behind each seat",
+            "rival": "Bubbles"
+          }
+        },
+        "rating": {
+          "type": "row",
+          "settings": {
+            "icon": "star",
+            "label": "Customer rating",
+            "wave": "4.8 out of 5 from 11,132 reviews on REVIEWS.io",
+            "rival": "3.8 out of 5 on Trustpilot"
+          }
+        },
+        "spa_walls": {
+          "type": "spa_row",
+          "settings": {
+            "icon": "foam",
+            "label": "Walls",
+            "wave": "15cm rigid foam",
+            "rival": "12cm"
+          }
+        },
+        "spa_cover": {
+          "type": "spa_row",
+          "settings": {
+            "icon": "lid",
+            "label": "Cover",
+            "wave": "Thicker cover with foam inside",
+            "rival": "Basic cover"
+          }
         }
       },
       "block_order": [
         "design",
         "brand_owner",
+        "types",
         "filters",
+        "massage",
         "foam",
         "heater_first",
         "app",
         "boxes",
         "heater",
+        "rating",
         "size_4",
         "size_4_rival",
         "size_6",
         "size_6_rival",
         "spa_1",
         "spa_3",
+        "spa_walls",
+        "spa_cover",
         "spa_4",
         "spa_5"
       ],
@@ -749,8 +807,8 @@
         "col_label": "Comparison",
         "col_wave": "Wave",
         "col_rival": "Lay-Z-Spa",
-        "size_heading": "Their 4 to 6 is our 4. And our 6 is bigger.",
-        "size_text": "Seen from above and drawn to scale, one on top of the other. The Stockholm is sold as 4 to 6 person, but it is the size of our 4 person.",
+        "size_heading": "Their Stockholm 4 to 6 person is our Garda 4 person. And only Wave sells a 180cm 6 person.",
+        "size_text": "Seen from above and drawn to scale, one on top of the other. Wave offers better value.",
         "size_none": "No square spa this size",
         "size_fine": "Outside sizes and UK prices from wavespas.com and lay-z-spa.co.uk on 18 December 2026. Lay-Z-Spa’s square foam spas are the Stockholm and the Colorado, both 164cm.",
         "spa_heading": "Compare two spas: Garda Lush and Lay-Z-Spa Stockholm",
@@ -758,7 +816,7 @@
         "spa_rival": "Lay-Z-Spa Stockholm",
         "quote": "Great customer service we love our spa we chose wave after doing a lot of research about other spas very happy with our purchase",
         "quote_who": "Jennifer, September 2021, REVIEWS.io",
-        "sources": "<p>Checked 18 December 2026 against Lay-Z-Spa's <a href=\"https://www.lay-z-spa.co.uk/policies/terms-of-service\">terms</a> (“operated by Lay‑Z‑Spa UK a trading name of Wilton Bradley Limited”), <a href=\"https://www.lay-z-spa.co.uk/pages/about-us\">about page</a>, <a href=\"https://www.lay-z-spa.co.uk/products/stockholm-airjet-hot-tub\">Stockholm product page</a> (“TriTech® liner in a black exterior”), <a href=\"https://www.lay-z-spa.co.uk/pages/lay-z-spa-vs-wave-spa\">comparison page</a> and <a href=\"/pages/knowledge-base-warranty\">our warranty terms</a>. This comparison is published by Wave Spas, not an independent reviewer. Warranty rows are for spas with a built-in heater.</p>",
+        "sources": "<p>Checked 18 December 2026 against Lay-Z-Spa's <a href=\"https://www.lay-z-spa.co.uk/policies/terms-of-service\">terms</a> (“operated by Lay‑Z‑Spa UK a trading name of Wilton Bradley Limited”), <a href=\"https://www.lay-z-spa.co.uk/pages/about-us\">about page</a>, <a href=\"https://www.lay-z-spa.co.uk/products/stockholm-airjet-hot-tub\">Stockholm product page</a> (“TriTech® liner in a black exterior”), <a href=\"https://www.lay-z-spa.co.uk/pages/lay-z-spa-vs-wave-spa\">comparison page</a>, <a href=\"https://uk.trustpilot.com/review/www.lay-z-spa.co.uk\">Trustpilot page</a> (3.8 out of 5, checked 21 December 2026) and <a href=\"/pages/knowledge-base-warranty\">our warranty terms</a>. Wave rating from <a href=\"https://www.reviews.co.uk/company-reviews/store/wave-spas\">REVIEWS.io</a> product reviews. This comparison is published by Wave Spas, not an independent reviewer. Warranty rows are for spas with a built-in heater.</p>",
         "spa_open": true
       }
     },
@@ -910,7 +968,7 @@
             "group": "Choosing your spa",
             "icon": "award",
             "question": "Which is cheaper?",
-            "answer": "<p>It depends on the model. On 17 December 2026 the 4-person Garda Lush was £999.99 and the Stockholm, a similar-sized square foam spa from Lay-Z-Spa, was £1,049.99.</p>"
+            "answer": "<p>It depends on the model. On 21 December 2026 the 4-person Garda Lush was £999.99 and the Stockholm, a similar-sized square foam spa from Lay-Z-Spa, was £1,049.99. Our 4 person is cheaper, and our 6 person is better value: the 6-person Garda Lush is £1,099.99 for a 180cm spa, and Lay-Z-Spa has no square foam spa that size.</p>"
           }
         },
         "question_3": {
@@ -919,7 +977,7 @@
             "group": "Choosing your spa",
             "icon": "award",
             "question": "Do Wave hot tubs come with a lid and cover?",
-            "answer": "<p>Every Lush spa comes with a cover. The Garda Lush, Como Lush and Adriatic Lush also come with an inflatable lid that sits under it, to help keep the heat in.</p>"
+            "answer": "<p>Every Wave Lite, Lush and Luxe spa comes with a cover. Our foam spas also come with an inflatable lid that sits under the cover, to help keep the heat in.</p>"
           }
         },
         "question_4": {
@@ -964,7 +1022,7 @@
             "group": "Owning a Wave",
             "icon": "shield",
             "question": "How long is the warranty?",
-            "answer": "<p>On spas with a built-in heater, the heater is covered for 24 months and the liner for 12. On spas with an external heater, the heater is covered for 12 months and the liner for 6. Buy from our website and your cover starts on its own. <a href=\"/pages/knowledge-base-warranty\">Read the full terms</a>.</p>"
+            "answer": "<p>On spas with a built-in heater, the heater is covered for 24 months and the liner for 12. Buy from our website and your cover starts on its own. <a href=\"/pages/knowledge-base-warranty\">Read the full terms</a>.</p>"
           }
         },
         "question_9": {
