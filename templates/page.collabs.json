@@ -9,6 +9,18 @@
  */
 {
   "sections": {
+    "page_h1": {
+      "type": "custom-liquid",
+      "name": "Page H1 (hidden, SEO)",
+      "settings": {
+        "liquid": "<h1 class=\"sr-only\">{{ page.title | escape }}</h1>",
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "divider": false,
+        "narrow": false,
+        "rounded": false
+      }
+    },
     "collabs": {
       "type": "apps",
       "blocks": {
@@ -26,6 +38,7 @@
     }
   },
   "order": [
+    "page_h1",
     "collabs"
   ]
 }
