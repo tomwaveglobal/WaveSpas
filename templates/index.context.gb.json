@@ -19,7 +19,7 @@
       },
       "blocks": {
         "image_9rd3Vt": {
-          "disabled": false,
+          "disabled": true,
           "settings": {
             "image": "shopify://shop_images/Desktop_slide_1920x720_1x_1.png",
             "image_tablet": null,
@@ -38,7 +38,7 @@
         },
         "image_YL8tbf": {
           "type": "image",
-          "disabled": false,
+          "disabled": true,
           "settings": {
             "image": "shopify://shop_images/Carousel_Home_page_14.jpg",
             "image_tablet": "shopify://shop_images/Tablet_8.jpg",
@@ -59,9 +59,9 @@
           }
         },
         "image_EUEdiE": {
-          "disabled": true,
+          "disabled": false,
           "settings": {
-            "image": "shopify://shop_images/Nighttime_Lanternlit_Spa_Retreat.png",
+            "image": "shopify://shop_images/Gemini_Generated_Image_a1c99c8b325ef1a0.jpg",
             "image_tablet": "shopify://shop_images/Nighttime_Spa_Hot_Tub_Glow.png",
             "image_mobile": "shopify://shop_images/Serene_Nighttime_Hot_Tub_Retreat.png",
             "heading": "Find Your Peace in<span style=\"color: #F59E0B;\"> 2027</span>",
