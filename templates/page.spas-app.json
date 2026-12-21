@@ -152,7 +152,8 @@
         "rounded": true,
         "enable_parallax": true,
         "parallax_direction": "vertical"
-      }
+      },
+      "disabled": true
     },
     "rich_text_96tkFa": {
       "type": "rich-text",
@@ -243,7 +244,8 @@
         "divider": false,
         "narrow": true,
         "rounded": true
-      }
+      },
+      "disabled": true
     },
     "faq_CcDgUm": {
       "type": "faq",
@@ -358,10 +360,219 @@
         "narrow": true,
         "rounded": false
       }
+    },
+    "wave_fy27_app_page": {
+      "type": "wave-fy27-app",
+      "blocks": {
+        "feature_1": {
+          "type": "feature",
+          "settings": {
+            "icon": "clock",
+            "title": "Ready by",
+            "text": "Pick a time; it heats to be ready."
+          }
+        },
+        "feature_2": {
+          "type": "feature",
+          "settings": {
+            "icon": "leaf",
+            "title": "Smart warm",
+            "text": "Heats on cheap-rate electricity."
+          }
+        },
+        "feature_3": {
+          "type": "feature",
+          "settings": {
+            "icon": "sliders",
+            "title": "Modes",
+            "text": "Keep warm, Weekender and Away."
+          }
+        },
+        "feature_4": {
+          "type": "feature",
+          "settings": {
+            "icon": "calendar",
+            "title": "Schedules",
+            "text": "Bubbles and heat on a timetable."
+          }
+        },
+        "feature_5": {
+          "type": "feature",
+          "settings": {
+            "icon": "bell",
+            "title": "Alerts with fixes",
+            "text": "Plain-English steps, not error codes."
+          }
+        },
+        "feature_6": {
+          "type": "feature",
+          "settings": {
+            "icon": "drop",
+            "title": "Water care",
+            "text": "Filter and chemical reminders."
+          }
+        },
+        "feature_7": {
+          "type": "feature",
+          "settings": {
+            "icon": "watch",
+            "title": "Apple Watch & widgets",
+            "text": "Plus Live Activities and Siri."
+          }
+        },
+        "feature_8": {
+          "type": "feature",
+          "settings": {
+            "icon": "people",
+            "title": "Family sharing",
+            "text": "Invite the household in a tap."
+          }
+        }
+      },
+      "block_order": [
+        "feature_1",
+        "feature_2",
+        "feature_3",
+        "feature_4",
+        "feature_5",
+        "feature_6",
+        "feature_7",
+        "feature_8"
+      ],
+      "settings": {
+        "nav_label": "App",
+        "icon": "shopify://shop_images/spa-v2-app-icon-wifi.png",
+        "heading": "Your spa, in an app.",
+        "body": "The free Wave Spas app runs the heater, bubbles and filter pump from your phone or your wrist, so it's warm the moment you walk through the door. Most Wave spas have Wi-Fi built in; if yours doesn't, add the Wi-Fi controller below.",
+        "app_store_url": "https://apps.apple.com/gb/app/wave-spa/id6477339416",
+        "play_store_url": "https://play.google.com/store/apps/details?id=com.shanghaixintu.wavespa",
+        "compat_ios": "iPhone & Apple Watch",
+        "compat_android": "Android",
+        "scene_alt": "The Wave Spas app heating a spa, on iPad, iPhone and Apple Watch",
+        "ipad_video": "shopify://files/videos/spa-v2-app-ipad.mp4",
+        "ipad_poster": "shopify://shop_images/spa-v2-app-poster-ipad.jpg",
+        "ipad_bezel": "shopify://shop_images/spa-v2-app-bezel-ipad.png",
+        "iphone_video": "shopify://files/videos/spa-v2-app-iphone.mp4",
+        "iphone_poster": "shopify://shop_images/spa-v2-app-poster-iphone.jpg",
+        "iphone_bezel": "shopify://shop_images/spa-v2-app-bezel-iphone.png",
+        "watch_video": "shopify://files/videos/spa-v2-app-watch.mp4",
+        "watch_poster": "shopify://shop_images/spa-v2-app-poster-watch.jpg",
+        "watch_bezel": "shopify://shop_images/spa-v2-app-bezel-watch.png",
+        "rb_tag": "Ready by · Smart warm",
+        "rb_heading": "Tell it when. It heats for less.",
+        "rb_body": "Pick when you want to get in. The app heats a little each night on cheap-rate electricity, so the spa is at [t40] on time.",
+        "rb_image": "shopify://shop_images/spa-v2-app-readyby-chart.png",
+        "rb_pct_label": "less to warm up",
+        "rb_std_label": "Standard rate",
+        "rb_eco_label": "Smart warm",
+        "rb_days": "Fill,Wed,Thu,Fri,Sat,Sun 6pm",
+        "rb_days_label": "Heating plan from a tap-water fill",
+        "rate_gbp": 28,
+        "offpeak_gbp": 8,
+        "rate_usd": 17,
+        "rate_eur": 30,
+        "offpeak_window": "23:30–04:30",
+        "heat_rate_fallback": 1.5,
+        "fine_label": "How this is worked out",
+        "fine_print": "App estimate for a [litres] fill from the tap at [t10], heated to [t40] over 4 nights on a [rate]/kWh tariff with a cheap rate of [offpeak] from [window]. Your saving depends on your tariff, the weather and using the cover.",
+        "rb_product": "lush-garda-hot-tub"
+      }
+    },
+    "featured_product_wifi": {
+      "type": "featured-product",
+      "blocks": {
+        "kicker": {
+          "type": "text",
+          "settings": {
+            "text": "No Wi-Fi on your spa? Add it.",
+            "text_size": "text-base"
+          }
+        },
+        "title": {
+          "type": "title",
+          "settings": {
+            "title_size": "product-title-md",
+            "title_size_mobile": "product-title-md",
+            "title_tag": "h2",
+            "show_price": true,
+            "show_rating": true
+          }
+        },
+        "description": {
+          "type": "description",
+          "settings": {
+            "text_size": "text-sm"
+          }
+        },
+        "variant_picker": {
+          "type": "variant_picker",
+          "settings": {
+            "enable_dynamic_variants": true,
+            "show_variant_labels": false,
+            "picker_type": "button",
+            "enable_color_swatches": false,
+            "color_swatch_type": "variant",
+            "size_chart": ""
+          }
+        },
+        "buy_buttons": {
+          "type": "buy_buttons",
+          "settings": {
+            "show_quantity_selector": true,
+            "show_price": false,
+            "show_dynamic_checkout": false,
+            "show_gift_card_recipient": false,
+            "enable_back_in_stock": false,
+            "show_back_in_stock_name": false,
+            "show_back_in_stock_phone": false
+          }
+        },
+        "read_more": {
+          "type": "read_more",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "kicker",
+        "title",
+        "description",
+        "variant_picker",
+        "buy_buttons",
+        "read_more"
+      ],
+      "settings": {
+        "product": "handheld-wifi-controller-ukca",
+        "product_us_handle": "handheld-wifi-controller-etl",
+        "show_media_badges": false,
+        "badge_mode": "both",
+        "enable_sticky_info": true,
+        "media_size": 56,
+        "gallery_layout": "thumbnail",
+        "thumbnail_position": "below",
+        "image_ratio": "square",
+        "image_zoom": "lightbox",
+        "hide_variants": true,
+        "enable_video_autoplay": true,
+        "enable_video_looping": true,
+        "mobile_layout": "partial",
+        "image_ratio_mobile": "adapt",
+        "mobile_thumbnail": false,
+        "padding_top": 52,
+        "padding_bottom": 80,
+        "divider": false,
+        "full_width": false,
+        "rounded": true
+      },
+      "custom_css": [
+        "contona-slot > :not(.product-form__submit) {display: none !important;}",
+        "contona-slot {display: contents;}"
+      ]
     }
   },
   "order": [
     "image_with_text_overlay_XkWMHD",
+    "wave_fy27_app_page",
+    "featured_product_wifi",
     "image_with_text_DxEAKD",
     "rich_text_96tkFa",
     "faq_CcDgUm",

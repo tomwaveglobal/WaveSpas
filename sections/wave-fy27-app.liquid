@@ -18,6 +18,7 @@
     day chips     = 10° after the fill, then 10 + n × net gain after night n, then 40° on the ready day.
   The savings block (stat, bars, fine print) hides when the litres are unknown or the shopper's currency has
   no off-peak rate set. US visitors see °F.
+  On a page (no product), the numbers come from the section's "Spa for the Ready by numbers" (rb_product).
 {%- endcomment -%}
 {%- liquid
   assign cur_iso = cart.currency.iso_code
@@ -42,15 +43,19 @@
     assign is_us = true
   endif
 
-  assign size_option = product.options_by_name['Size']
+  assign rb_p = product
+  if rb_p == blank
+    assign rb_p = section.settings.rb_product
+  endif
+  assign size_option = rb_p.options_by_name['Size']
   assign cap_text = ''
-  assign spec_text = product.metafields.custom.tech_specs | metafield_tag | replace: '<', ' <' | strip_html | replace: '&nbsp;', ' ' | downcase
+  assign spec_text = rb_p.metafields.custom.tech_specs | metafield_tag | replace: '<', ' <' | strip_html | replace: '&nbsp;', ' ' | downcase
   if spec_text contains 'water capacity'
     assign cap_parts = spec_text | split: 'water capacity'
     assign cap_text = cap_parts[1] | slice: 0, 160
   endif
   assign heat_fallback = section.settings.heat_rate_fallback | default: 1.5
-  assign cv = product.selected_or_first_available_variant
+  assign cv = rb_p.selected_or_first_available_variant
 -%}
 {{ 'wave-fy27.css' | asset_url | stylesheet_tag }}
 {{ 'wave-fy27-app.css' | asset_url | stylesheet_tag }}
@@ -226,7 +231,7 @@
           "us": {{ is_us }},
           "fine": {{ section.settings.fine_print | json }},
           "variants": [
-            {%- for v in product.variants -%}
+            {%- for v in rb_p.variants -%}
               {%- liquid
                 assign litres = 0
                 if v.metafields.specs.water_litres.value != blank
@@ -260,7 +265,7 @@
 {% schema %}
 {
   "name": "FY27 app + Ready by",
-  "enabled_on": { "templates": ["product"] },
+  "enabled_on": { "templates": ["product", "page"] },
   "settings": [
     { "type": "text", "id": "nav_label", "label": "Nav label", "default": "App" },
     { "type": "header", "content": "App panel" },
@@ -302,6 +307,7 @@
     { "type": "number", "id": "rate_eur", "label": "Standard price, EUR (cents)", "default": 30 },
     { "type": "number", "id": "offpeak_eur", "label": "Off-peak price, EUR (cents)", "info": "Blank hides the saving for EUR shoppers." },
     { "type": "text", "id": "offpeak_window", "label": "Off-peak hours", "default": "23:30–04:30" },
+    { "type": "product", "id": "rb_product", "label": "Spa for the Ready by numbers (pages only)", "info": "On a page there is no product, so the Ready by saving is worked out for this spa (its first size). Product pages always use their own spa." },
     { "type": "number", "id": "heat_rate_fallback", "label": "Heat-up rate if not set (°C per hour)", "default": 1.5, "info": "Used when the variant has no specs.heat_rate_c_per_hour." },
     { "type": "text", "id": "fine_label", "label": "Fine print link", "default": "How this is worked out" },
     { "type": "textarea", "id": "fine_print", "label": "Fine print", "default": "App estimate for a [litres] fill from the tap at [t10], heated to [t40] over 4 nights on a [rate]/kWh tariff with a cheap rate of [offpeak] from [window]. Your saving depends on your tariff, the weather and using the cover.", "info": "Placeholders: [rate], [offpeak], [litres], [window], [kwh], [t10], [t40]." }
