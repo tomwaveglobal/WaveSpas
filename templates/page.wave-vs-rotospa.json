@@ -560,7 +560,7 @@
       "settings": {
         "kicker": "Find your fit",
         "heading": "Which Wave suits you?",
-        "text": "<p>Three ranges, from simple to spa day. Pick the way you like to relax.</p>",
+        "text": "<p>Four types of hot tub: eco foam, inflatable, frame and drop stitch. Then three ranges, from simple to spa day. Pick the way you like to relax.</p>",
         "models_heading": "In stock now",
         "button_label": "See all hot tubs",
         "button_link": "shopify://collections/hot-tub-full-range"
@@ -581,10 +581,10 @@
         "kind": {
           "type": "row",
           "settings": {
-            "icon": "foam",
-            "label": "What it is",
-            "wave": "Portable foam, inflatable and frame spas",
-            "rival": "Roto-moulded hard-shell spas"
+            "icon": "range",
+            "label": "Hot tub types",
+            "wave": "4: eco foam, inflatable, frame and drop stitch",
+            "rival": "1: roto-moulded hard shell"
           }
         },
         "price": {
@@ -601,7 +601,7 @@
           "settings": {
             "icon": "van",
             "label": "Delivery",
-            "wave": "Free, next day",
+            "wave": "Free, next day. Multi-parcel: smaller, lighter boxes one person can carry",
             "rival": "Usually within 4 weeks"
           }
         },
@@ -653,7 +653,7 @@
           "settings": {
             "icon": "foam",
             "label": "Outer",
-            "wave": "Premium Teslin outer liner over 15cm rigid foam walls",
+            "wave": "Premium scratch-resistant Teslin outer liner over 15cm rigid foam walls",
             "rival": "Roto-moulded polyethylene shell"
           }
         },
@@ -868,7 +868,7 @@
             "group": "Choosing your spa",
             "icon": "award",
             "question": "Do Wave hot tubs come with a lid and cover?",
-            "answer": "<p>Every Lush spa comes with a cover. The Garda Lush, Como Lush and Adriatic Lush also come with an inflatable lid that sits under it, to help keep the heat in.</p>"
+            "answer": "<p>Every Wave Lite, Lush and Luxe spa comes with a cover. Our foam spas also come with an inflatable lid that sits under the cover, to help keep the heat in.</p>"
           }
         },
         "question_4": {
@@ -913,7 +913,7 @@
             "group": "Owning a Wave",
             "icon": "shield",
             "question": "How long is the warranty?",
-            "answer": "<p>On spas with a built-in heater, the heater is covered for 24 months and the liner for 12. On spas with an external heater, the heater is covered for 12 months and the liner for 6. Buy from our website and your cover starts on its own, with no form to send and no yearly service to book. <a href=\"/pages/knowledge-base-warranty\">Read the full terms</a>.</p>"
+            "answer": "<p>On spas with a built-in heater, the heater is covered for 24 months and the liner for 12. Buy from our website and your cover starts on its own, with no form to send and no yearly service to book. <a href=\"/pages/knowledge-base-warranty\">Read the full terms</a>.</p>"
           }
         },
         "question_9": {
