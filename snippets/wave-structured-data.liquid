@@ -4,7 +4,7 @@
   One @graph per page:
     - every page: Organization (one @id shared by both markets) and WebSite for the
       current market (UK https://wavespas.com/, US https://wavespas.com/en-us)
-    - product, collection and article pages: BreadcrumbList
+    - product, collection, article and page (Home > page) pages: BreadcrumbList
 
   Deliberately not here:
     - Product / ProductGroup / Offer: Shopify's `product | structured_data` already
@@ -110,6 +110,16 @@
         { "@type": "ListItem", "position": 1, "name": {{ home_name | json }}, "item": {{ site_home | json }} },
         { "@type": "ListItem", "position": 2, "name": {{ blog.title | json }}, "item": {{ request.origin | append: blog.url | json }} },
         { "@type": "ListItem", "position": 3, "name": {{ article.title | json }}, "item": {{ article_url | json }} }
+      ]
+    }
+      {%- when 'page' -%}
+        {%- assign page_url = request.origin | append: page.url -%},
+    {
+      "@type": "BreadcrumbList",
+      "@id": {{ page_url | append: '#breadcrumb' | json }},
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": {{ home_name | json }}, "item": {{ site_home | json }} },
+        { "@type": "ListItem", "position": 2, "name": {{ page.title | json }}, "item": {{ page_url | json }} }
       ]
     }
     {%- endcase %}
