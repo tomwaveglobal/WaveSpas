@@ -125,18 +125,18 @@
             "link": "https://www.idealhome.co.uk/garden/outdoor-living/wave-osaka-6-person-rigid-foam-hot-tub-review"
           }
         },
+        "quote_julie": {
+          "type": "quote",
+          "settings": {
+            "quote": "This was an upgrade from an inflatable tub. Very sturdy, easy to put together with 2 people… Looks good on the deck!",
+            "who": "Julie, August 2026, REVIEWS.io"
+          }
+        },
         "quote_amy": {
           "type": "quote",
           "settings": {
             "quote": "We absolutely love this hot tub! We placed in on enclosed patio and it has been wonderful!",
             "who": "Amy, August 2026, REVIEWS.io"
-          }
-        },
-        "quote_justine": {
-          "type": "quote",
-          "settings": {
-            "quote": "Sturdy, clean, easy to set up, got here quickly. I am extremely happy with this hot tub.",
-            "who": "Justine, July 2026, REVIEWS.io"
           }
         },
         "quote_billy": {
@@ -146,39 +146,25 @@
             "who": "Billy, July 2026, REVIEWS.io"
           }
         },
-        "quote_wendyus": {
+        "quote_garda_il": {
           "type": "quote",
           "settings": {
-            "quote": "Well made and roomy, a cinch to set up. Love it.",
-            "who": "Wendy, June 2026, REVIEWS.io"
+            "quote": "It came in 8 boxes so you can assemble it anywhere you have the space. This was a plus for us because no other 6 person hot tub would fit down our basement stairs. It was easy to assemble and is much higher quality and more durable than I expected.",
+            "who": "A Garda owner in Illinois, December 2025, REVIEWS.io"
           }
         },
-        "quote_1": {
+        "quote_shawn": {
           "type": "quote",
           "settings": {
-            "quote": "Can't live without mine.  Has lasted well and runs perfectly.  Worth every penny.",
-            "who": "Richard, August 2023, REVIEWS.io"
+            "quote": "The construction is very impressive and much nicer than an inflatable… Overall, this hot tub has met my expectations and is surprisingly affordable. As long as it will last, I do not feel the need to upgrade to a hard-side $10k tub.",
+            "who": "Shawn, October 2025, REVIEWS.io"
           }
         },
-        "quote_3": {
+        "quote_katherine": {
           "type": "quote",
           "settings": {
-            "quote": "3 months on and our rigid tub is the best investment we have made.",
-            "who": "Lynda, March 2022, REVIEWS.io"
-          }
-        },
-        "quote_6": {
-          "type": "quote",
-          "settings": {
-            "quote": "Love my hot tub plenty of room for 6 people",
-            "who": "Helena, September 2023, REVIEWS.io"
-          }
-        },
-        "quote_7": {
-          "type": "quote",
-          "settings": {
-            "quote": "Great customer service we love our spa we chose wave after doing a lot of research about other spas very happy with our purchase",
-            "who": "Jennifer, September 2021, REVIEWS.io"
+            "quote": "So far super easy to put together… But super durable and so much better than my inflatable one",
+            "who": "Katherine, May 2025, REVIEWS.io"
           }
         }
       },
@@ -186,14 +172,12 @@
         "stat_1",
         "stat_2",
         "stat_3",
+        "quote_julie",
         "quote_amy",
-        "quote_justine",
         "quote_billy",
-        "quote_wendyus",
-        "quote_1",
-        "quote_3",
-        "quote_6",
-        "quote_7"
+        "quote_garda_il",
+        "quote_shawn",
+        "quote_katherine"
       ],
       "settings": {
         "kicker": "Reviews",
@@ -545,7 +529,7 @@
       "settings": {
         "kicker": "Find your fit",
         "heading": "Which Wave suits you?",
-        "text": "<p>Two ranges, from simple to spa night. Pick the way you like to relax.</p>",
+        "text": "<p>Four types of hot tub: eco foam, inflatable, frame and drop stitch. Then two ranges, from simple to spa night. Pick the way you like to relax.</p>",
         "models_heading": "In stock now",
         "button_label": "See all hot tubs",
         "button_link": "shopify://collections/hot-tub-full-range"
@@ -560,7 +544,7 @@
             "icon": "award",
             "label": "Whose brand",
             "wave": "Our own. We design it and sell it",
-            "rival": "One of Bestway’s own brands"
+            "rival": "Bestway’s, sold as Lay-Z-Spa outside the US"
           }
         },
         "app": {
@@ -595,8 +579,8 @@
           "settings": {
             "icon": "range",
             "label": "Sizes",
-            "wave": "4 person (63 in) or 6 person (71 in), square",
-            "rival": "One size (67 in.)"
+            "wave": "4 person (61 in) or 6 person (72 in)",
+            "rival": "One size (67 in)"
           }
         },
         "spa_3": {
@@ -607,15 +591,131 @@
             "wave": "27.5 in",
             "rival": "25.5 in"
           }
+        },
+        "design": {
+          "type": "row",
+          "settings": {
+            "icon": "pen",
+            "label": "Designed by",
+            "wave": "Our own team in Newcastle, UK",
+            "rival": "Bestway, the Chinese brand owner"
+          }
+        },
+        "types": {
+          "type": "row",
+          "settings": {
+            "icon": "range",
+            "label": "Hot tub types",
+            "wave": "4: eco foam, inflatable, frame and drop stitch",
+            "rival": "2: inflatable and foam"
+          }
+        },
+        "filters": {
+          "type": "row",
+          "settings": {
+            "icon": "filter",
+            "label": "Filtration",
+            "wave": "Twin filters on our foam and inflatable spas",
+            "rival": "One filter on the Carrara"
+          }
+        },
+        "boxes": {
+          "type": "row",
+          "settings": {
+            "icon": "van",
+            "label": "Delivery",
+            "wave": "Multi-parcel: smaller, lighter boxes one person can carry",
+            "rival": "One box, about 100 lb, for the Carrara"
+          }
+        },
+        "rating": {
+          "type": "row",
+          "settings": {
+            "icon": "star",
+            "label": "Customer rating",
+            "wave": "4.8 out of 5 from 11,132 reviews on REVIEWS.io",
+            "rival": "3.8 out of 5 from 2 reviews on Trustpilot"
+          }
+        },
+        "size_round": {
+          "type": "size",
+          "settings": {
+            "group": "Round foam",
+            "name": "Wave Tahoe, 6 person",
+            "cm": 184,
+            "shown": "72 in",
+            "price": "$1,899.99",
+            "note": "5 in wider, with twin filters.",
+            "rival": false,
+            "shape": "round",
+            "product": "tahoe-hot-tub-etl"
+          }
+        },
+        "size_round_rival": {
+          "type": "size",
+          "settings": {
+            "group": "Round foam",
+            "name": "SaluSpa Carrara",
+            "cm": 170,
+            "shown": "67 in",
+            "price": "",
+            "note": "Sold as 4 to 6 person.",
+            "rival": true,
+            "shape": "round"
+          }
+        },
+        "size_square": {
+          "type": "size",
+          "settings": {
+            "group": "Square foam",
+            "name": "Wave Garda, 6 person",
+            "cm": 180,
+            "shown": "71 in",
+            "price": "$1,999.99",
+            "note": "A square foam spa, in 4 or 6 person.",
+            "rival": false,
+            "shape": "square",
+            "product": "garda-hot-tub-etl"
+          }
+        },
+        "size_square_rival": {
+          "type": "size",
+          "settings": {
+            "group": "Square foam",
+            "name": "SaluSpa square foam spa",
+            "price": "",
+            "note": "SaluSpa’s square spas are inflatable.",
+            "rival": true,
+            "shape": "square"
+          }
+        },
+        "spa_filters": {
+          "type": "spa_row",
+          "settings": {
+            "icon": "filter",
+            "label": "Filtration",
+            "wave": "Twin filters, with WaveFlow™ dual-inlet circulation",
+            "rival": "One filter cartridge"
+          }
         }
       },
       "block_order": [
+        "design",
         "brand_owner",
+        "types",
+        "filters",
+        "boxes",
         "app",
         "heater",
         "liner",
+        "rating",
+        "size_round",
+        "size_round_rival",
+        "size_square",
+        "size_square_rival",
         "spa_2",
-        "spa_3"
+        "spa_3",
+        "spa_filters"
       ],
       "settings": {
         "kicker": "At a glance",
@@ -624,17 +724,19 @@
         "col_label": "Comparison",
         "col_wave": "Wave",
         "col_rival": "SaluSpa",
-        "size_heading": "",
-        "size_text": "",
-        "size_none": "",
-        "size_fine": "",
-        "spa_heading": "Compare two foam spas: Garda and SaluSpa Carrara",
-        "spa_wave": "Wave Garda",
+        "size_heading": "A bigger round foam spa. And a square one SaluSpa doesn’t make.",
+        "size_text": "Seen from above and drawn to scale, one on top of the other.",
+        "size_none": "No square foam spa",
+        "size_fine": "Outside sizes and US prices from wavespas.com and SaluSpa’s Carrara listing at Target, checked 21 December 2026. The square SaluSpa spas we found are inflatable.",
+        "spa_heading": "Compare two round foam spas: Tahoe and SaluSpa Carrara",
+        "spa_wave": "Wave Tahoe",
         "spa_rival": "SaluSpa Carrara",
         "quote": "",
         "quote_who": "",
-        "sources": "<p>Checked 18 December 2026 against Bestway USA’s <a href=\"https://bestwayusa.com/pages/our-brands\">brands page</a> (SaluSpa is one of its “owned brands”), <a href=\"https://bestwayusa.com/pages/about-us\">about page</a>, <a href=\"https://bestwayusa.com/pages/our-warranties\">warranty page</a> (“180 days Liner / 365 days Pump”), <a href=\"https://bestwayusa.com/products/saluspa-airjet-hot-tub-heater-pump-1a60p0841125\">heater pump listing</a> (“Simply attach the pump to your hot tub liner”), <a href=\"https://bestwayusa.com/products/67-x-25-carrara-thermacore-ultrafit-airjet-spa-liner-1a60p0830725\">Carrara ThermaCore liner listing</a> (67 in. x 25.5 in.) and the <a href=\"https://apps.apple.com/us/app/bestway-connect-smartspa/id6503030222\">Bestway Connect (SmartSpa) app listing</a>; and our own <a href=\"/en-us/pages/knowledge-base-warranty\">US warranty terms</a> and US Garda product page. This comparison is published by Wave Spas, not an independent reviewer. Warranty rows are for spas with a built-in heater.</p>",
-        "spa_open": true
+        "sources": "<p>Checked 21 December 2026 against Bestway USA’s <a href=\"https://bestwayusa.com/pages/our-brands\">brands page</a> (SaluSpa is one of its “owned brands”), <a href=\"https://bestwayusa.com/pages/about-us\">about page</a>, <a href=\"https://bestwayusa.com/pages/our-warranties\">warranty page</a> (“180 days Liner / 365 days Pump”), <a href=\"https://bestwayusa.com/products/67-x-25-carrara-thermacore-ultrafit-airjet-spa-liner-1a60p0830725\">Carrara ThermaCore liner listing</a> (67 in. x 25.5 in.), the <a href=\"https://www.target.com/p/bestway-saluspa-carrara-4-6-person-inflatable-hot-tub-round-energy-efficient-spa/-/A-1012129621\">Carrara listing at Target</a> (“1 filter cartridge”, 67\" x 25.5\"), Bestway’s <a href=\"https://bestwayusa.com/blogs/news/the-first-inflatable-hot-tub-a-history-of-saluspa\">SaluSpa history</a> (“a SaluSpa® here in the U.S. and a Lay-Z-Spa® internationally”), SaluSpa’s <a href=\"https://www.trustpilot.com/review/saluspas.com\">Trustpilot page</a> (3.8 from 2 reviews) and the <a href=\"https://apps.apple.com/us/app/bestway-connect-smartspa/id6503030222\">Bestway Connect (SmartSpa) app listing</a>; and our own <a href=\"/en-us/pages/knowledge-base-warranty\">US warranty terms</a> and US Garda and Tahoe product pages. This comparison is published by Wave Spas, not an independent reviewer. Warranty rows are for spas with a built-in heater.</p>",
+        "spa_open": true,
+        "size_square": "square",
+        "size_round": "across"
       }
     },
     "app": {
@@ -776,7 +878,7 @@
             "group": "Choosing your spa",
             "icon": "award",
             "question": "Is Wave better than SaluSpa?",
-            "answer": "<p>We think so. Our foam spas have the heater built in, every Wave comes in modern colors and finishes, and our app warms your spa around cheaper electricity hours. Built-in heaters are covered for 2 years when you buy from us.</p>"
+            "answer": "<p>Choose Wave for twin filters, a bigger round foam spa and a square foam spa SaluSpa doesn’t make, modern colors and finishes, and an app that warms your spa around cheaper electricity hours. Built-in heaters are covered for 2 years and liners for 12 months.</p>"
           }
         },
         "question_2": {
@@ -821,7 +923,7 @@
             "group": "Quality and reviews",
             "icon": "thumb",
             "question": "Are Wave and SaluSpa the same company?",
-            "answer": "<p>No. Wave Spas is a separate brand, founded in the UK in 2018, and we design and sell our own hot tubs. SaluSpa is one of Bestway’s own brands.</p>"
+            "answer": "<p>No. Wave Spas is a separate brand, founded in the UK in 2018, and we design and sell our own hot tubs. SaluSpa belongs to Bestway, the Chinese brand owner, which sells the same spas as Lay-Z-Spa outside the US.</p>"
           }
         },
         "question_7": {
@@ -830,7 +932,7 @@
             "group": "Owning a Wave",
             "icon": "shield",
             "question": "How long is the warranty?",
-            "answer": "<p>On spas with a built-in heater, the heater is covered for 2 years and the liner for 12 months. On other spas, the heater is covered for 12 months and the liner for 6. Buy from our website and your cover starts the day your spa is delivered. <a href=\"/en-us/pages/knowledge-base-warranty\">Read the full terms</a>.</p>"
+            "answer": "<p>On spas with a built-in heater, the heater is covered for 2 years and the liner for 12 months. Buy from our website and your cover starts the day your spa is delivered. <a href=\"/en-us/pages/knowledge-base-warranty\">Read the full terms</a>.</p>"
           }
         },
         "question_8": {
@@ -850,11 +952,21 @@
             "question": "Can I get spare parts and help?",
             "answer": "<p>Yes. We stock <a href=\"/en-us/collections/hot-tub-spare-parts\">spare parts</a> including covers, filters and controllers, and our team is <a href=\"/en-us/pages/contact-us\">here to help</a>.</p>"
           }
+        },
+        "question_10": {
+          "type": "question",
+          "settings": {
+            "group": "Choosing your spa",
+            "icon": "lid",
+            "question": "Do Wave hot tubs come with a lid and cover?",
+            "answer": "<p>Every Wave Lite and Lush spa comes with a cover. Our foam spas also come with an inflatable lid that sits under the cover, to help keep the heat in.</p>"
+          }
         }
       },
       "block_order": [
         "question_1",
         "question_2",
+        "question_10",
         "question_3",
         "question_4",
         "question_5",

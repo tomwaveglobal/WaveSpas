@@ -42,7 +42,7 @@
                     {%- assign z = 1000 | minus: block.settings.cm -%}
                     {%- if block.settings.rival -%}{%- assign edge = 100 | plus: scale | divided_by: 2.0 -%}{%- else -%}{%- assign edge = 100 | minus: scale | divided_by: 2.0 -%}{%- endif -%}
                     <span class="wvs-size__shape{% if block.settings.rival %} wvs-size__shape--rival{% endif %}{% if block.settings.shape == 'round' %} wvs-size__shape--round{% endif %}" style="width: {{ scale }}%; z-index: {{ z }};"></span>
-                    <b class="wvs-size__tag{% if block.settings.rival %} wvs-size__tag--rival{% endif %}" style="top: {{ edge }}%;">{{ block.settings.cm }}cm</b>
+                    <b class="wvs-size__tag{% if block.settings.rival %} wvs-size__tag--rival{% endif %}" style="top: {{ edge }}%;">{% if block.settings.shown != blank %}{{ block.settings.shown }}{% else %}{{ block.settings.cm }}cm{% endif %}</b>
                   {%- endif -%}
                 {%- endfor -%}
               </div>
@@ -53,7 +53,7 @@
                       <span class="wvs-size__key" aria-hidden="true"></span>
                       <div class="wvs-size__text">
                         <p class="wvs-size__name">{{ block.settings.name }}</p>
-                        {%- if block.settings.cm != blank -%}<p class="wvs-size__meta">{{ block.settings.cm }}cm {% if block.settings.shape == 'round' %}{{ section.settings.size_round | default: 'across' }}{% else %}{{ section.settings.size_square | default: 'square' }}{% endif %}{% if block.settings.price != blank %} · {{ block.settings.price }}{% endif %}</p>{%- endif -%}
+                        {%- if block.settings.cm != blank -%}<p class="wvs-size__meta">{% if block.settings.shown != blank %}{{ block.settings.shown }}{% else %}{{ block.settings.cm }}cm{% endif %} {% if block.settings.shape == 'round' %}{{ section.settings.size_round | default: 'across' }}{% else %}{{ section.settings.size_square | default: 'square' }}{% endif %}{% if block.settings.price != blank %} · {{ block.settings.price }}{% endif %}</p>{%- endif -%}
                         {%- if block.settings.note != blank -%}<p class="wvs-size__note">{{ block.settings.note }}</p>{%- endif -%}
                       </div>
                       {%- if block.settings.product != blank and block.settings.product.featured_image -%}
@@ -211,6 +211,7 @@
         { "type": "text", "id": "group", "label": "Group", "info": "Spas with the same group sit side by side, e.g. 4 person." },
         { "type": "text", "id": "name", "label": "Spa" },
         { "type": "number", "id": "cm", "label": "Width (cm)", "info": "Leave empty when there is no spa to compare." },
+        { "type": "text", "id": "shown", "label": "Size shown", "info": "Optional. Replaces the cm label, for example 72 in on the US page. The drawing still uses the cm width." },
         { "type": "text", "id": "price", "label": "Price", "info": "Check before each launch." },
         { "type": "text", "id": "note", "label": "Note" },
         { "type": "checkbox", "id": "rival", "label": "Lay-Z-Spa spa", "default": false },
