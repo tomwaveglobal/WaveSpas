@@ -35,6 +35,21 @@
       string goes through `| json`, so quotes, newlines and `</script>` are
       escaped and the result stays valid JSON.
 
+  Shipping and returns on every Offer (2026-12-21, SEO audit P2.7):
+    Each variant's Offer gets `shippingDetails` (OfferShippingDetails) and
+    `hasMerchantReturnPolicy` (MerchantReturnPolicy), chosen by the currency
+    the page is priced in (cart.currency):
+      GBP: ships to GB, free when the item is £50 or more, otherwise £4.99.
+      USD: ships to US, free when the item is $50 or more, otherwise $10;
+           California is free from $100, so a $50-$99.99 item also gets a
+           second, California-only rate of $10.
+      Hot tubs always clear both thresholds, so they always show free shipping.
+      Returns: 14 days, by mail, in the same country.
+      Any other currency: no shipping or returns properties are added.
+    deliveryTime is left out on purpose (handling/transit times aren't published).
+    Each Offer is found by its Shopify @id suffix `?variant=<id>#offer","@type":"Offer"`
+    and the properties are inserted straight after `"@type":"Offer"`.
+
   @param {object} product - The product whose structured data is output
 
   @example
@@ -44,6 +59,54 @@
 {%- capture shopify_sd -%}{{- product | structured_data -}}{%- endcapture -%}
 
 {%- liquid
+  # Shipping + returns per Offer (see doc above).
+  assign sd_currency = cart.currency.iso_code
+  assign ship_country = ''
+  if sd_currency == 'GBP'
+    assign ship_country = 'GB'
+    assign ship_fee = '4.99'
+  elsif sd_currency == 'USD'
+    assign ship_country = 'US'
+    assign ship_fee = '10.00'
+  endif
+
+  if ship_country != blank and shopify_sd contains '#offer","@type":"Offer"'
+    capture return_policy
+      echo '"hasMerchantReturnPolicy":{"@type":"MerchantReturnPolicy","applicableCountry":"'
+      echo ship_country
+      echo '","returnPolicyCategory":"https://schema.org/MerchantReturnFiniteReturnWindow","merchantReturnDays":14,"returnMethod":"https://schema.org/ReturnByMail"}'
+    endcapture
+
+    for variant in product.variants
+      if variant.price >= 5000
+        assign variant_ship_rate = '0'
+      else
+        assign variant_ship_rate = ship_fee
+      endif
+
+      capture offer_extra
+        echo '"@type":"Offer","shippingDetails":[{"@type":"OfferShippingDetails","shippingRate":{"@type":"MonetaryAmount","value":'
+        echo variant_ship_rate
+        echo ',"currency":"'
+        echo sd_currency
+        echo '"},"shippingDestination":{"@type":"DefinedRegion","addressCountry":"'
+        echo ship_country
+        echo '"}}'
+        if ship_country == 'US' and variant.price >= 5000 and variant.price < 10000
+          echo ',{"@type":"OfferShippingDetails","shippingRate":{"@type":"MonetaryAmount","value":'
+          echo ship_fee
+          echo ',"currency":"USD"},"shippingDestination":{"@type":"DefinedRegion","addressCountry":"US","addressRegion":"CA"}}'
+        endif
+        echo '],'
+        echo return_policy
+      endcapture
+
+      assign offer_key = '?variant=' | append: variant.id | append: '#offer","@type":"Offer"'
+      assign offer_new = '?variant=' | append: variant.id | append: '#offer",' | append: offer_extra
+      assign shopify_sd = shopify_sd | replace: offer_key, offer_new
+    endfor
+  endif
+
   assign rating_data = product.metafields.wave_reviews.page_rating.value
   assign extra = ''
 
