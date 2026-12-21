@@ -19,7 +19,7 @@
       },
       "blocks": {
         "image_9rd3Vt": {
-          "disabled": false,
+          "disabled": true,
           "settings": {
             "image": "shopify://shop_images/Desktop_slide_1920x720_1x_1.png",
             "image_tablet": null,
@@ -38,12 +38,12 @@
         },
         "image_YL8tbf": {
           "type": "image",
-          "disabled": false,
+          "disabled": true,
           "settings": {
             "image": "shopify://shop_images/Carousel_Home_page_14.jpg",
             "image_tablet": "shopify://shop_images/Tablet_8.jpg",
             "image_mobile": "shopify://shop_images/Mobile_9.jpg",
-            "header-40e7d95275169074e9ab842e8192e723": null,
+            "header-24f1ca2911221c35f658ec035cd733cd": null,
             "heading": "Christmas Sale <br> Up to 30% OFF Spas.",
             "heading_size": "title-md",
             "heading_tag": "h1",
@@ -59,19 +59,19 @@
           }
         },
         "image_EUEdiE": {
-          "disabled": true,
+          "disabled": false,
           "settings": {
-            "image": "shopify://shop_images/UK_Not-Over-yet_Sept26---Copy-1.jpg",
-            "image_tablet": "shopify://shop_images/UK_Not-Over-yet_Sept26---Copy-2.jpg",
-            "image_mobile": "shopify://shop_images/UK_Not-Over-yet_Sept26---Copy-3_b3954eed-eadf-49ec-9817-e015aa4fc4ed.jpg",
-            "heading": "<span style=\"color:#f59e0b;\">15% off</span> \n<br>\nhot tubs",
+            "image": "shopify://shop_images/Nighttime_Lanternlit_Spa_Retreat.png",
+            "image_tablet": "shopify://shop_images/Nighttime_Spa_Hot_Tub_Glow.png",
+            "image_mobile": "shopify://shop_images/Serene_Nighttime_Hot_Tub_Retreat.png",
+            "heading": "Find Your Peace in<span style=\"color: #F59E0B;\"> 2027</span>",
             "heading_size": "title-lg tracking-heading",
-            "heading_tag": "h2",
-            "secondary_heading": "Enhance your outdoor living space for less.",
+            "heading_tag": "h1",
+            "secondary_heading": "Discover a hot tub made for slowing down, switching off and unwinding, right in your own garden.",
             "secondary_heading_size": "title-xxs",
             "secondary_heading_weight": "font-normal",
             "button_position": "below",
-            "button_label": "Shop Now",
+            "button_label": "Start Unwinding",
             "button_link": "https://wavespas.com/collections/hot-tub-full-range"
           }
         },

@@ -23,16 +23,31 @@
             "icon": "none",
             "text": "Welcome to our store",
             "link": "",
-            "header-51db86bbadcf22f3698c589af41550d7": null,
+            "header-d0a21ca5f7fc02aaaa9a52ddd08581fc": null,
             "hide_icon_mobile": true,
             "text_mobile": "",
-            "header-882dbb19794a518411ec679c2b0397c8": null,
+            "header-ddcfbdcfc955005a522cb20f445c9abf": null,
             "highlighted_text": "none",
             "highlighted_scribble": "circle"
           }
         },
-        "announcement_advent": {"type": "announcement", "disabled": false, "settings": {"icon": "none", "text": "<strong>🎄 12 Days of Wave:</strong> a new offer behind every door →", "link": "shopify://pages/advent-calendar", "text_mobile": "<strong>🎄 12 Days of Wave:</strong> a new offer behind every door →", "highlighted_text": "none"}}, "announcement-2": {
+        "announcement_advent": {
+          "type": "announcement",
           "disabled": false,
+          "settings": {
+            "icon": "none",
+            "text": "&nbsp;Relax, unwind and recharge,<em><strong> right at home.&nbsp;</strong></em>",
+            "link": "https://wavespas.com/collections/hot-tub-full-range",
+            "header-0c51152db207e2a7a76cf4e1e9ebd937": null,
+            "hide_icon_mobile": true,
+            "text_mobile": "&nbsp; Relax, unwind and recharge, <em><strong>right at home. &nbsp;</strong></em>",
+            "header-53b2a78413a927b0fc26cd0d2abe7811": null,
+            "highlighted_text": "text",
+            "highlighted_scribble": "circle"
+          }
+        },
+        "announcement-2": {
+          "disabled": true,
           "settings": {
             "icon": "gift",
             "text": "<em><strong>&nbsp;Free headrest & drink holder</strong></em> with inflatable spas.",
@@ -51,13 +66,14 @@
           "disabled": false,
           "settings": {
             "icon": "creadit_card",
-            "text": "<em><strong>&nbsp;Gift Now, Pay Later</strong></em> With Klarna & PayPal&nbsp;",
-            "text_mobile": "<em><strong>&nbsp;Gift Now, Pay Later</strong></em> With Klarna & PayPal&nbsp;"
+            "text": "<em><strong>&nbsp; &nbsp;Buy Now, Pay Later</strong></em> With Klarna & PayPal&nbsp;",
+            "text_mobile": "<em><strong>&nbsp;Buy Now, Pay Later</strong></em> With Klarna & PayPal&nbsp;"
           }
         }
       },
       "block_order": [
-        "announcement_iKatL", "announcement_advent",
+        "announcement_iKatL",
+        "announcement_advent",
         "announcement-2",
         "announcement_mnCMPh",
         "announcement-1"
