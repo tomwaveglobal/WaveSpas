@@ -1029,7 +1029,7 @@
         "image": {
           "type": "image",
           "settings": {
-            "image": "shopify://shop_images/temp_1_1.png",
+            "image": "shopify://shop_images/spa-v2-app-icon-wifi.png",
             "image_width": "custom",
             "image_max_width": 60,
             "image_max_width_mobile": 60
