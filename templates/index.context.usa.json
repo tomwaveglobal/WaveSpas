@@ -28,24 +28,24 @@
           }
         },
         "image_EUEdiE": {
-          "disabled": false,
+          "disabled": true,
           "settings": {
             "image": "shopify://shop_images/Nighttime_Lanternlit_Spa_Retreat.png",
             "image_tablet": "shopify://shop_images/Nighttime_Spa_Hot_Tub_Glow.png",
             "image_mobile": "shopify://shop_images/Serene_Nighttime_Hot_Tub_Retreat.png",
             "heading": "Find Your Peace in<span style=\"color: #F59E0B;\"> 2027</span>",
+            "heading_size": "title-lg tracking-heading",
+            "heading_tag": "h1",
             "secondary_heading": "Discover a hot tub made for slowing down, switching off and unwinding, right in your own garden.",
             "secondary_heading_size": "title-xxs",
+            "secondary_heading_weight": "font-normal",
             "button_position": "below",
             "button_label": "Start Unwinding",
-            "button_link": "",
-            "heading_size": "title-lg tracking-heading",
-            "secondary_heading_weight": "font-normal",
-            "heading_tag": "h1"
+            "button_link": ""
           }
         },
         "image_rmPQY4": {
-          "disabled": true,
+          "disabled": false,
           "settings": {
             "image": "shopify://shop_images/Cozy_Winter_Cabin_Hot_Tub_Retreat.png",
             "image_tablet": "shopify://shop_images/Tablet_2.jpg",

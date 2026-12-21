@@ -33,7 +33,7 @@
         },
         "announcement_advent": {
           "type": "announcement",
-          "disabled": false,
+          "disabled": true,
           "settings": {
             "icon": "none",
             "text": "&nbsp;Relax, unwind and recharge,<em><strong> right at home.&nbsp;</strong></em>",
@@ -47,7 +47,7 @@
           }
         },
         "announcement-2": {
-          "disabled": true,
+          "disabled": false,
           "settings": {
             "icon": "gift",
             "text": "<em><strong>&nbsp;Free headrest & drink holder</strong></em> with inflatable spas.",
