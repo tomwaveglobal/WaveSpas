@@ -154,7 +154,7 @@
                         endif
                         
                         assign metafield_content = metafield_content | replace_first: '<h6>', '<div class="grid grid-cols-12 gap-6 md:gap-10"><h6>'
-                        assign metafield_content = metafield_content | replace: '<h6>', '</div><div class="col-span-full md:col-span-6"><p class="h6 leading-none tracking-none">' | replace: '</h6>', '</p>'
+                        assign metafield_content = metafield_content | replace: '<h6>', '</div><div class="col-span-full md:col-span-6"><p class="h6 tracking-none">' | replace: '</h6>', '</p>'
                         assign metafield_content = metafield_content | remove_first: '</div>'
                         assign metafield_content = metafield_content | append: '</div></div>'
                       else
@@ -185,7 +185,7 @@
   
                       {%- if metafield.value != blank -%}
                         <div class="col-span-full md:col-span-6">
-                          <p class="h6 leading-none tracking-none">{{ metafield_name | escape }}</p>
+                          <p class="h6 tracking-none">{{ metafield_name | escape }}</p>
                           {%- if metafield.list? -%}
                             <p>
                               {%- liquid
