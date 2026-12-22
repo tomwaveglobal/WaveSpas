@@ -19,6 +19,20 @@
     plus a new `}` are appended. If the captured output does not end in `}` (a
     future Shopify change), it is printed untouched.
 
+  "Was" prices (strikethrough), added 2026-12-22:
+    Shopify's output only carries each variant's selling price, so the compare-at
+    ("was") price shoppers see struck through on the page never reached Google.
+    For every variant whose compare-at price is above its price, this snippet
+    adds, inside that variant's own Offer:
+      "priceSpecification":{"@type":"UnitPriceSpecification",
+        "priceType":"https://schema.org/StrikethroughPrice",
+        "price":"1869.99","priceCurrency":"GBP"}
+    Prices and currency come from the market the page is viewed in (UK pages
+    GBP, /en-us/ pages USD), the same figures the price block shows. It is
+    inserted right after the Offer's `?variant=<id>#offer","@type":"Offer"`
+    marker in Shopify's output; a variant whose marker is not found (a future
+    Shopify change) is left untouched.
+
   The metafield (written by the CRM; nothing else writes it):
     wave_reviews.page_rating, type json:
       {"average": 4.8358, "count": 134, "updated_at": "2026-12-09T04:45:00Z",
@@ -27,8 +41,9 @@
     `reviews` holds 0-3 items, newest first; `average` may be null when count is 0.
 
   What is output:
-    - No metafield, or nothing valid in it: exactly what Shopify prints today
+    - No metafield and no variant on sale: exactly what Shopify prints
       (byte-for-byte the same JSON-LD).
+    - A strikethrough `priceSpecification` in the Offer of each variant on sale.
     - `aggregateRating` only when count >= 1 and average is a number in 1-5.
       ratingValue is rounded to 1 decimal, as the star row shows it ("4.8").
     - `review` only for items with an author, a rating in 1-5 and a body. Every
@@ -44,6 +59,29 @@
 {%- capture shopify_sd -%}{{- product | structured_data -}}{%- endcapture -%}
 
 {%- liquid
+  assign sd = shopify_sd
+  assign was_currency = cart.currency.iso_code
+  for variant in product.variants
+    unless variant.compare_at_price > variant.price
+      continue
+    endunless
+    assign offer_marker = '?variant=' | append: variant.id | append: '#offer","@type":"Offer"'
+    unless sd contains offer_marker
+      continue
+    endunless
+    assign was_major = variant.compare_at_price | divided_by: 100
+    assign was_minor = variant.compare_at_price | modulo: 100 | prepend: '0' | slice: -2, 2
+    capture offer_with_was
+      echo offer_marker
+      echo ',"priceSpecification":{"@type":"UnitPriceSpecification","priceType":"https:\/\/schema.org\/StrikethroughPrice","price":"'
+      echo was_major | append: '.' | append: was_minor
+      echo '","priceCurrency":'
+      echo was_currency | json
+      echo '}'
+    endcapture
+    assign sd = sd | replace: offer_marker, offer_with_was
+  endfor
+
   assign rating_data = product.metafields.wave_reviews.page_rating.value
   assign extra = ''
 
@@ -93,12 +131,12 @@
     endif
   endif
 
-  assign sd_trimmed = shopify_sd | strip
+  assign sd_trimmed = sd | strip
   assign sd_last = sd_trimmed | slice: -1
   if extra != blank and sd_last == '}'
     assign sd_head_size = sd_trimmed | size | minus: 1
     echo sd_trimmed | slice: 0, sd_head_size | append: extra | append: '}'
   else
-    echo shopify_sd
+    echo sd
   endif
 -%}
