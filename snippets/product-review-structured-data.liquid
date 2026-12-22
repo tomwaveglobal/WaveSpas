@@ -51,9 +51,13 @@
       escaped and the result stays valid JSON.
 
   @param {object} product - The product whose structured data is output
+  @param {boolean} [reviews] - false leaves out the rating and reviews (for
+    sections that show no star row, e.g. the featured product section); the
+    was prices are still added. Default true.
 
   @example
   {%- render 'product-review-structured-data', product: product -%}
+  {%- render 'product-review-structured-data', product: product, reviews: false -%}
 {%- enddoc -%}
 
 {%- capture shopify_sd -%}{{- product | structured_data -}}{%- endcapture -%}
@@ -85,7 +89,7 @@
   assign rating_data = product.metafields.wave_reviews.page_rating.value
   assign extra = ''
 
-  if rating_data != blank
+  if rating_data != blank and reviews != false
     assign rating_count = rating_data.count | default: 0 | plus: 0
     assign rating_average = rating_data.average | default: 0 | times: 1.0
     if rating_count >= 1 and rating_average >= 1 and rating_average <= 5
