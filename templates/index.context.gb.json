@@ -33,7 +33,8 @@
             "button_label": "Open Today's Door",
             "button_link": "https://wavespas.com/pages/advent-calendar",
             "button_style": "primary",
-            "button_icon": true
+            "button_icon": true,
+            "heading_tag": "h1"
           }
         },
         "image_YL8tbf": {
@@ -43,7 +44,7 @@
             "image": "shopify://shop_images/Carousel_Home_page_14.jpg",
             "image_tablet": "shopify://shop_images/Tablet_8.jpg",
             "image_mobile": "shopify://shop_images/Mobile_9.jpg",
-            "header-24f1ca2911221c35f658ec035cd733cd": null,
+            "header-eff0c8e4bd3e5b49ce638afe7a1346ba": null,
             "heading": "Christmas Sale <br> Up to 30% OFF Spas.",
             "heading_size": "title-md",
             "heading_tag": "h1",
@@ -93,8 +94,8 @@
         }
       },
       "block_order": [
-        "image_9rd3Vt",
         "image_YL8tbf",
+        "image_9rd3Vt",
         "image_EUEdiE",
         "image_JUM7dH",
         "image_rmPQY4"
