@@ -18,15 +18,15 @@
       "blocks": {
         "announcement_iKatL": {
           "type": "announcement",
-          "disabled": true,
+          "disabled": false,
           "settings": {
             "icon": "none",
-            "text": "Welcome to our store",
+            "text": "Order by 6pm today for Christmas delivery. In stock, excl. 2-day areas",
             "link": "",
-            "header-d0a21ca5f7fc02aaaa9a52ddd08581fc": null,
+            "header-0890448eb1a704861da3419bd180ead9": null,
             "hide_icon_mobile": true,
-            "text_mobile": "",
-            "header-ddcfbdcfc955005a522cb20f445c9abf": null,
+            "text_mobile": "Order by 6pm today for Christmas delivery. In stock, excl. 2-day areas",
+            "header-3810d5e3023ccc40ffbfc7fff0b60331": null,
             "highlighted_text": "none",
             "highlighted_scribble": "circle"
           }
@@ -38,10 +38,10 @@
             "icon": "none",
             "text": "&nbsp;Relax, unwind and recharge,<em><strong> right at home.&nbsp;</strong></em>",
             "link": "https://wavespas.com/collections/hot-tub-full-range",
-            "header-0c51152db207e2a7a76cf4e1e9ebd937": null,
+            "header-658ab3282b26cc6f2ec5ec559654860b": null,
             "hide_icon_mobile": true,
             "text_mobile": "&nbsp; Relax, unwind and recharge, <em><strong>right at home. &nbsp;</strong></em>",
-            "header-53b2a78413a927b0fc26cd0d2abe7811": null,
+            "header-8404cd2c222267fa10dce5dcf284bb56": null,
             "highlighted_text": "text",
             "highlighted_scribble": "circle"
           }
