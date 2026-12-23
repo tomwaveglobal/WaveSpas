@@ -53,3 +53,8 @@ US key_features / long_description / tech_specs / snippet were identical to UK e
 
 - descriptionHtml and custom.uk_seo_description, end of first paragraph: "Features such as Wi-Fi controls and freeze protection are included, allowing you to enjoy your inflatable hot tub year-round and with added convenience."
 - custom.faq_answer_3, last paragraph: "You can also enhance your comfort with optional [headrests,](https://wavespas.com/products/complete-comfort-bundle-4-head-rests-black) [cup holders](https://wavespas.com/products/drinks-holder-2-light-grey) and [wifi controls](https://wavespas.com/products/handheld-wifi-controller). This adaptable setup makes Wave hot tubs ideal for different group sizes and seating preferences."
+
+# 23 Dec 2026 changes
+
+- Controllers (UK + US) "Easy Installation", before: "No tools or complex modifications needed. Connect the controller to your spa, then add the spa in the Wave Spa app." Now: "Plug and play: swap it for your spa's current controller, then add the spa in the Wave Spa app."
+- como-hot-tub-etl custom.product_hero_image_2_title, before: "Wi-Fi Connectivity Meets Whisper-Quiet Technology. The Garda puts total relaxation in the palm of your hand. With integrated Wi-Fi App Control, you can prepare your spa from anywhere - set the temperature, schedule heating cycles, and monitor your water quality via the Wave Smart App. Once you step in, our signature Whisper-Quiet heater ensures your peace is never interrupted. Designed to reach a blissful 104°F (40°C) with near-silent operation, it delivers a high-tech sanctuary that is as quiet as it is convenient." Now: "Zero-Waste Warmth" (as the UK Como).
