@@ -55,7 +55,7 @@
           "type": "point",
           "settings": {
             "icon": "van",
-            "title": "Free next-day UK delivery",
+            "title": "Free UK delivery",
             "text": "With a one-hour window from DPD"
           }
         },
@@ -879,8 +879,8 @@
           "type": "step",
           "settings": {
             "icon": "van",
-            "title": "At your door next day",
-            "text": "Free next-day UK delivery, with a one-hour window from DPD."
+            "title": "Free, tracked delivery",
+            "text": "Free UK delivery by DPD, with a one-hour window on the day."
           }
         },
         "setup": {
@@ -1046,7 +1046,7 @@
       "type": "wave-vs-close",
       "settings": {
         "heading": "Ready to choose your hot tub?",
-        "text": "<p>Free next-day UK delivery, twin filters on every model, and our UK team is here whenever you need us.</p>",
+        "text": "<p>Free UK delivery, twin filters on every model, and our UK team is here whenever you need us.</p>",
         "score": "4.8 out of 5",
         "score_text": "from 11,132 product reviews on REVIEWS.io",
         "button_label": "Shop all hot tubs",

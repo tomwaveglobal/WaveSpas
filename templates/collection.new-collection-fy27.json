@@ -112,8 +112,8 @@
           "type": "trust",
           "settings": {
             "glyph": "truck",
-            "title": "Free next-day delivery",
-            "text": "Order by 6:30pm, with a one-hour DPD window."
+            "title": "Free UK delivery",
+            "text": "Order by 6:30pm for same-day dispatch, with a one-hour DPD window."
           }
         },
         "warranty": {
@@ -354,7 +354,7 @@
           "settings": {
             "topic": "Delivery",
             "question": "When will it arrive?",
-            "answer": "<p>Order by 6:30pm for free next-day delivery with a one-hour DPD window. Saturday delivery is £9.99.</p>",
+            "answer": "<p>Delivery is free and tracked by DPD, usually in 3–5 working days, with a one-hour window on the day. Order by 6:30pm for same-day dispatch. Saturday delivery is £9.99.</p>",
             "only_tag": "",
             "hide_with_collection_faqs": false
           }
