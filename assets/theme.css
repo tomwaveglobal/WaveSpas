@@ -15249,7 +15249,7 @@ video-media:not([playing]) .deferred-poster .play-button .icon:last-child:not(:o
 }
 
 .specifications .specification :is(ul, p):first-child,
-.specifications .specification h6+:is(ul, p) {
+.specifications .specification :is(h6, .h6)+:is(ul, p) {
   margin-block-start: 0;
 }
 

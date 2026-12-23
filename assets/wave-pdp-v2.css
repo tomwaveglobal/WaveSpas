@@ -99,8 +99,8 @@ body [id$="__174653922467a5c413"] { --section-padding-bottom: 72px !important; }
 body [id$="__main-product"] .product__preview .product__media > img { object-fit: contain; }
 
 /* ---------- Product details: sub-headings such as "Heating System" in black ---------- */
-body [id$="__product-details"] .metafield-rich_text_field :is(h1, h2, h3, h4, h5, h6),
-body [id$="__product-details"] .metafield-rich_text_field :is(h1, h2, h3, h4, h5, h6) * {
+body [id$="__product-details"] .metafield-rich_text_field :is(h1, h2, h3, h4, h5, h6, .h6),
+body [id$="__product-details"] .metafield-rich_text_field :is(h1, h2, h3, h4, h5, h6, .h6) * {
   color: #171717 !important;
   opacity: 1 !important;
 }

@@ -266,7 +266,7 @@
       "type": "wave-fy27-read-more",
       "settings": {
         "source": "collection",
-        "heading": "[collection]",
+        "heading": "More about [collection]",
         "text": "<p>Add your text here.</p>",
         "collapsed_height": 300,
         "more_label": "Read more",

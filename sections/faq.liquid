@@ -232,7 +232,8 @@
   {%- endfor -%}
 {%- endcapture -%}
 {%- assign faq_entities = faq_entities | remove_first: ',' -%}
-{%- if faq_entities != blank -%}
+{%- comment -%} One FAQPage per page: untick "FAQ structured data" when another section on the template (e.g. wave-fy27-questions) already prints it. {%- endcomment -%}
+{%- if faq_entities != blank and section.settings.faq_schema != false -%}
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -580,6 +581,13 @@
       "id": "rounded",
       "default": false,
       "label": "t:sections.global.settings.rounded.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "faq_schema",
+      "label": "FAQ structured data",
+      "info": "Untick when another FAQ section on the same page already adds FAQ structured data. Google reads only one FAQPage per page.",
+      "default": true
     }
   ],
   "blocks": [

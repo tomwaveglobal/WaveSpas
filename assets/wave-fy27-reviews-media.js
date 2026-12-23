@@ -189,7 +189,9 @@
     open(p) {
       if (!p) return;
       const q = (s) => this.lb.querySelector(s);
-      q('[data-rvm-lb-img]').src = p.img;
+      const lbImg = q('[data-rvm-lb-img]');
+      lbImg.src = p.img;
+      lbImg.alt = 'Customer photo from ' + p.name;
       const st = q('[data-rvm-lb-stars]');
       st.innerHTML = stars(p.rating);
       st.setAttribute('aria-label', p.rating + ' out of 5');
