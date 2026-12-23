@@ -55,7 +55,7 @@
           "type": "point",
           "settings": {
             "icon": "van",
-            "title": "Free next-day UK delivery",
+            "title": "Free UK delivery",
             "text": "With a one-hour window from DPD"
           }
         },
@@ -576,7 +576,7 @@
           "settings": {
             "icon": "van",
             "label": "Delivery",
-            "wave": "Free, next day",
+            "wave": "Free, in 3–5 working days",
             "rival": "Up to 4 weeks. Free in mainland England and Wales only"
           }
         },
@@ -691,7 +691,7 @@
           "settings": {
             "icon": "van",
             "label": "Delivery",
-            "wave": "Next day, in boxes",
+            "wave": "By DPD, in boxes",
             "rival": "Up to 4 weeks, as one piece"
           }
         },
@@ -726,7 +726,7 @@
       "settings": {
         "kicker": "At a glance",
         "heading": "Wave and RotoSpa, side by side.",
-        "text": "<p>RotoSpa makes one kind of hot tub: a one-piece hard shell, delivered and installed by its team. A Wave arrives the next day in boxes, goes wherever you have room, and costs a fraction of the price.</p>",
+        "text": "<p>RotoSpa makes one kind of hot tub: a one-piece hard shell, delivered and installed by its team. A Wave arrives in boxes by DPD, goes wherever you have room, and costs a fraction of the price.</p>",
         "col_label": "Comparison",
         "col_wave": "Wave",
         "col_rival": "RotoSpa",
@@ -828,8 +828,8 @@
           "type": "step",
           "settings": {
             "icon": "van",
-            "title": "At your door next day",
-            "text": "Free next-day UK delivery, with a one-hour window from DPD."
+            "title": "Free, tracked delivery",
+            "text": "Free UK delivery by DPD, with a one-hour window on the day."
           }
         },
         "setup": {
@@ -884,7 +884,7 @@
             "group": "Choosing your spa",
             "icon": "award",
             "question": "Is Wave better than RotoSpa?",
-            "answer": "<p>Choose Wave for a fraction of the price, free next-day delivery, boxes that go through your house, no installer, twin filters on every model and 24 months of heater cover with nothing to register.</p>"
+            "answer": "<p>Choose Wave for a fraction of the price, free delivery, boxes that go through your house, no installer, twin filters on every model and 24 months of heater cover with nothing to register.</p>"
           }
         },
         "question_2": {
@@ -920,7 +920,7 @@
             "group": "Quality and reviews",
             "icon": "thumb",
             "question": "Does Wave design its own hot tubs?",
-            "answer": "<p>Yes. Our team designs our hot tubs in Newcastle, and they are manufactured for us to those designs. We sell them across the UK and deliver them free, next day, in smaller boxes that are easier to carry.</p>"
+            "answer": "<p>Yes. Our team designs our hot tubs in Newcastle, and they are manufactured for us to those designs. We sell them across the UK and deliver them free, in smaller boxes that are easier to carry.</p>"
           }
         },
         "question_6": {
@@ -1005,7 +1005,7 @@
       "type": "wave-vs-close",
       "settings": {
         "heading": "Ready to choose your hot tub?",
-        "text": "<p>Free next-day UK delivery, twin filters on every model, and our UK team is here whenever you need us.</p>",
+        "text": "<p>Free UK delivery, twin filters on every model, and our UK team is here whenever you need us.</p>",
         "score": "4.8 out of 5",
         "score_text": "from 11,132 product reviews on REVIEWS.io",
         "button_label": "Shop all hot tubs",

@@ -626,7 +626,7 @@
           "settings": {
             "icon": "truck",
             "heading": "<em>Shipping Information</em>",
-            "text": "<p>Free next-day tracked delivery for all spas via DPD, with an option for Saturday delivery available for an extra £9.99. Upon dispatch, DPD will provide you with a one-hour tracking window.</p>",
+            "text": "<p>Free tracked delivery for all spas via DPD, usually in 3–5 working days, with an option for Saturday delivery available for an extra £9.99. Upon dispatch, DPD will provide you with a one-hour tracking window.</p>",
             "highlighted_text": "text",
             "highlighted_scribble": "circle",
             "color_text": "#171717",
@@ -1795,7 +1795,7 @@
           "settings": {
             "topic": "",
             "question": "When will it arrive?",
-            "answer": "<p>Order by 6:30pm for free next-day delivery with a one-hour DPD window. Saturday delivery is £9.99.</p>",
+            "answer": "<p>Delivery is free and tracked by DPD, usually in 3–5 working days, with a one-hour window on the day. Order by 6:30pm for same-day dispatch. Saturday delivery is £9.99.</p>",
             "only_tag": "",
             "hide_with_collection_faqs": false
           }
