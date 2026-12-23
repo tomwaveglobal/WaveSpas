@@ -9,18 +9,67 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="theme-color" content="{{ settings.color_button_background }}">
     {%- comment -%}
-      The wave-spas-usa blog holds word-for-word copies of wave-spas-uk articles
-      under the same handle (Semrush "duplicate content", 2026-11-10). When a
-      US article has a UK original, point its canonical at the UK article on the
-      root domain so search engines treat the UK one as the source.
+      Market-scoped blog posts and pages (rules in snippets/market-content-scope).
+      Shopify serves every blog and page in every market. Where a post or page is
+      not for this side of the store (UK side = root and non-US markets, US side =
+      /en-us), its canonical points at the copy that is, and market-hreflang then
+      outputs nothing (it only speaks on a self-canonical page):
+        - uk-only / us-only posts and custom.market_only pages: the same path in
+          the home market; market_only pages also get noindex on this copy.
+        - posts with a twin in the other blog: the twin, in this market.
+      This replaces the 2026-11-10 rule that sent every same-handle wave-spas-usa
+      post to its UK original; same-handle posts are now hreflang twins instead.
     {%- endcomment -%}
     {%- liquid
       assign page_canonical = canonical_url
-      if template.name == 'article' and blog.handle == 'wave-spas-usa'
-        assign article_slug = article.handle | split: '/' | last
-        assign uk_article_key = 'wave-spas-uk/' | append: article_slug
-        if articles[uk_article_key] != blank
-          assign page_canonical = shop.url | append: '/blogs/' | append: uk_article_key
+      if request.page_type == 'article' or request.page_type == 'page'
+        assign here_side = 'UK'
+        if localization.country.market.metafields.country.code == 'US'
+          assign here_side = 'US'
+        endif
+        capture here_scope
+          render 'market-content-scope', side: here_side
+        endcapture
+        assign here_scope = here_scope | strip
+
+        assign url_parts = canonical_url | split: '/'
+        assign url_origin = url_parts[0] | append: '//' | append: url_parts[2]
+        assign here_root = routes.root_url | downcase
+
+        if here_scope == '-'
+          if request.page_type == 'page'
+            echo '<meta name="robots" content="noindex, follow">'
+          endif
+          assign own_path = canonical_url | remove_first: url_origin
+          if here_root != '/'
+            assign root_size = here_root | size
+            assign own_head = own_path | slice: 0, root_size | downcase
+            if own_head == here_root
+              assign own_path = own_path | slice: root_size, 2000
+            endif
+          endif
+          for country in localization.available_countries
+            assign is_home = false
+            if here_side == 'US' and country.market.metafields.default.market == true
+              assign is_home = true
+            elsif here_side == 'UK' and country.market.metafields.country.code == 'US'
+              assign is_home = true
+            endif
+            if is_home
+              capture home_relative
+                render 'localization-market-url', country: country, path: own_path
+              endcapture
+              assign home_relative = home_relative | strip
+              assign page_canonical = url_origin | append: home_relative
+              break
+            endif
+          endfor
+        elsif here_scope != ''
+          assign page_canonical = url_origin
+          if here_root != '/'
+            assign page_canonical = page_canonical | append: here_root
+          endif
+          assign page_canonical = page_canonical | append: here_scope
         endif
       endif
     -%}

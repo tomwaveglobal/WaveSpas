@@ -18,7 +18,11 @@
       market that is switched on or off changes the tags with no theme edit.
     - Every URL is built by `localization-market-url` (the same rules as the
       country selector: locale slug, root-served markets, language fallback).
-    - Non-product pages: the canonical path, in every market.
+    - Non-product pages: the canonical path, in every market. Blog posts in
+      wave-spas-uk / wave-spas-usa and pages follow market-content-scope: a
+      market on a side the content is not for (uk-only / us-only tag,
+      custom.market_only) is left out, and a side served by a twin article
+      gets the twin's URL.
     - Product pages: this product for the current market; for any other market,
       only the product named in its override metafield
       (custom.uk_override_url / us_override_url / eu_override_url, stored as
@@ -89,6 +93,23 @@
   endcomment
   assign self_url = canonical_url
 
+  comment
+    Which URL serves this post or page on the UK side (every market but the
+    US) and on the US side: '' = this path, '-' = left out, else a twin path.
+  endcomment
+  assign scope_uk = ''
+  assign scope_us = ''
+  if request.page_type == 'article' or request.page_type == 'page'
+    capture scope_uk
+      render 'market-content-scope', side: 'UK'
+    endcapture
+    capture scope_us
+      render 'market-content-scope', side: 'US'
+    endcapture
+    assign scope_uk = scope_uk | strip
+    assign scope_us = scope_us | strip
+  endif
+
   assign tags = ''
   assign others = 0
   assign default_done = false
@@ -114,6 +135,15 @@
       assign alt_path = base_path
     elsif is_product == false
       assign alt_path = base_path
+      assign side_scope = scope_uk
+      if market.metafields.country.code == 'US'
+        assign side_scope = scope_us
+      endif
+      if side_scope == '-'
+        assign alt_path = ''
+      elsif side_scope != ''
+        assign alt_path = side_scope
+      endif
     else
       assign market_code = market.metafields.country.code
       assign override = ''
