@@ -1,0 +1,269 @@
+{{ 'wave-vs.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'wave-vs.js' | asset_url }}" defer></script>
+<div class="wvs" id="reviews">
+  <div class="wvs__in">
+    <div class="wvs-head">
+      <div>{%- if section.settings.kicker != blank -%}<p class="wvs-k">{{ section.settings.kicker }}</p>{%- endif -%}<h2 class="wvs-h">{{ section.settings.heading | replace: 'Lay-Z-Spa', '<span class="wvs-nb">Lay-Z-Spa</span>' }}</h2></div>
+      {%- if section.settings.text != blank -%}<div class="wvs-lede">{{ section.settings.text }}</div>{%- endif -%}
+    </div>
+    {%- assign stats = section.blocks | where: 'type', 'stat' -%}
+    {%- assign quotes = section.blocks | where: 'type', 'quote' -%}
+    <div class="wvs-scores">
+      <div class="wvs-scores__main">
+        <p class="wvs-scores__site">{%- render 'wave-vs-icon', icon: 'check' -%}<span>{{ section.settings.platform }}</span></p>
+        <p class="wvs-scores__big">{{ section.settings.count }}</p>
+        <p class="wvs-stars" aria-hidden="true">★★★★★</p>
+        <h3 class="wvs-h3">{{ section.settings.count_text }}</h3>
+        {%- if section.settings.link != blank -%}
+          <div class="wvs-acts"><a class="button button--primary" href="{{ section.settings.link }}" target="_blank" rel="noopener"><span class="btn-fill" data-fill></span><span class="btn-text">{{ section.settings.link_label }}</span></a></div>
+        {%- endif -%}
+      </div>
+      {%- for block in stats -%}
+        <div class="wvs-scores__stat" {{ block.shopify_attributes }}>
+          {%- render 'wave-vs-icon', icon: block.settings.icon -%}
+          <p class="wvs-score">{{ block.settings.number }}{%- if block.settings.unit != blank -%}<small>{{ block.settings.unit }}</small>{%- endif -%}</p>
+          <p class="wvs-scores__text">{{ block.settings.text }}</p>
+          {%- if block.settings.link != blank -%}<a class="wvs-link" href="{{ block.settings.link }}">{{ block.settings.link_label }}</a>{%- endif -%}
+        </div>
+      {%- endfor -%}
+    </div>
+    {%- if section.settings.sources != blank -%}<div class="wvs-fine">{{ section.settings.sources }}</div>{%- endif -%}
+    {%- if quotes.size > 0 -%}
+      <wvs-quotes>
+        <div class="wvs-quotes__top">
+          <h3 class="wvs-h3">{{ section.settings.quotes_heading }}</h3>
+          <div class="wvs-quotes__nav">
+            <button type="button" data-prev aria-label="Previous reviews"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M11 3L5 9l6 6"/></svg></button>
+            <button type="button" data-next aria-label="Next reviews"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M7 3l6 6-6 6"/></svg></button>
+          </div>
+        </div>
+        <div class="wvs-quotes__rail" data-rail tabindex="0" role="region" aria-label="{{ section.settings.quotes_heading | escape }}">
+          {%- for block in quotes -%}
+            <figure {{ block.shopify_attributes }}>
+              <p class="wvs-stars" role="img" aria-label="5 out of 5 stars">★★★★★</p>
+              <blockquote>“{{ block.settings.quote }}”</blockquote>
+              <figcaption>{{ block.settings.who }}</figcaption>
+            </figure>
+          {%- endfor -%}
+        </div>
+      </wvs-quotes>
+    {%- endif -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "VS reviews",
+  "settings": [
+    {
+      "type": "text",
+      "id": "kicker",
+      "label": "Small heading"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Text"
+    },
+    {
+      "type": "text",
+      "id": "platform",
+      "label": "Reviews platform"
+    },
+    {
+      "type": "text",
+      "id": "count",
+      "label": "Verified positive reviews",
+      "info": "Count the 4 and 5 star reviews marked Verified Buyer on REVIEWS.io. Update the note below too."
+    },
+    {
+      "type": "text",
+      "id": "count_text",
+      "label": "What the number means"
+    },
+    {
+      "type": "text",
+      "id": "link_label",
+      "label": "Button label"
+    },
+    {
+      "type": "url",
+      "id": "link",
+      "label": "Button link"
+    },
+    {
+      "type": "richtext",
+      "id": "sources",
+      "label": "Note"
+    },
+    {
+      "type": "text",
+      "id": "quotes_heading",
+      "label": "Quotes heading"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "stat",
+      "name": "Score",
+      "limit": 3,
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon",
+          "options": [
+            {
+              "value": "pen",
+              "label": "Pencil"
+            },
+            {
+              "value": "award",
+              "label": "Award"
+            },
+            {
+              "value": "shield",
+              "label": "Warranty"
+            },
+            {
+              "value": "van",
+              "label": "Delivery"
+            },
+            {
+              "value": "support",
+              "label": "Support"
+            },
+            {
+              "value": "parts",
+              "label": "Parts"
+            },
+            {
+              "value": "guide",
+              "label": "Guide"
+            },
+            {
+              "value": "app",
+              "label": "App"
+            },
+            {
+              "value": "foam",
+              "label": "Foam layers"
+            },
+            {
+              "value": "heater",
+              "label": "Heater"
+            },
+            {
+              "value": "square",
+              "label": "Square spa"
+            },
+            {
+              "value": "bubbles",
+              "label": "Bubbles"
+            },
+            {
+              "value": "seat",
+              "label": "Seat"
+            },
+            {
+              "value": "lid",
+              "label": "Lid"
+            },
+            {
+              "value": "range",
+              "label": "Range"
+            },
+            {
+              "value": "filter",
+              "label": "Filter"
+            },
+            {
+              "value": "drop",
+              "label": "Water"
+            },
+            {
+              "value": "star",
+              "label": "Star"
+            },
+            {
+              "value": "thumb",
+              "label": "Thumbs up"
+            },
+            {
+              "value": "check",
+              "label": "Tick"
+            },
+            {
+              "value": "calendar",
+              "label": "Calendar"
+            },
+            {
+              "value": "form",
+              "label": "Form"
+            }
+          ],
+          "default": "star"
+        },
+        {
+          "type": "text",
+          "id": "number",
+          "label": "Number"
+        },
+        {
+          "type": "text",
+          "id": "unit",
+          "label": "After the number"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Detail"
+        },
+        {
+          "type": "text",
+          "id": "link_label",
+          "label": "Link text"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link"
+        }
+      ]
+    },
+    {
+      "type": "quote",
+      "name": "Five-star quote",
+      "settings": [
+        {
+          "type": "textarea",
+          "id": "quote",
+          "label": "Quote",
+          "info": "Use the exact words from a real 5-star review."
+        },
+        {
+          "type": "text",
+          "id": "who",
+          "label": "Name, date and source"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 16,
+  "enabled_on": {
+    "templates": [
+      "page"
+    ]
+  },
+  "presets": [
+    {
+      "name": "VS reviews"
+    }
+  ]
+}
+{% endschema %}

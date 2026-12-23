@@ -1,0 +1,31 @@
+{
+  "sections": {
+    "main": {
+      "type": "wave-html-sitemap",
+      "settings": {
+        "mode": "auto",
+        "heading_tag": "h1",
+        "heading": "Sitemap",
+        "intro": "",
+        "nav_label": "Sitemap sections",
+        "sitemap_pages": "sitemap,page-sitemap,collection-sitemap,blog-sitemap,article-sitemap",
+        "pages_heading": "Pages",
+        "exclude_pages": "why-wave-1,careers,clearpay",
+        "collections_heading": "Collections",
+        "exclude_collections": "all,frontpage,clearance-usa,clearance-usa-copy,collection-spas-i-usa,sale-eu",
+        "products_heading": "Products",
+        "exclude_products": "aromatherapy-scent-crystals-etl,chlorine-granules-1kg-etl",
+        "blogs_heading": "Blogs",
+        "blog_1": "wave-spas-uk",
+        "blog_2": "knowledge-base",
+        "blog_3": "",
+        "padding_top": 72,
+        "padding_bottom": 120,
+        "divider": false
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

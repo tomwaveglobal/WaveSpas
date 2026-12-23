@@ -21,19 +21,35 @@
           endif
           echo '.&nbsp;'
         endif
-        echo powered_by_link
+        # powered_by_link removed: its text is blanked in locales (shopify.online_store.powered_by_shopify = " "), so it rendered an empty link on every page (Semrush "links with no anchor text").
       -%}
-      {%- if section.settings.show_policy -%}
+      {%- liquid
+        # Sitewide link to the HTML sitemap (Semrush "pages with only one internal link"): the sitemap pages list every page, collection, product and article with market-aware URLs.
+        assign sitemap_page = blank
+        if section.settings.show_sitemap_link
+          assign sitemap_page = section.settings.sitemap_page
+        endif
+      -%}
+      {%- if section.settings.show_policy or sitemap_page != blank -%}
         <ul class="flex flex-wrap gap-3 justify-center lg:justify-start">
-          {%- for policy in shop.policies -%}
-            {%- if policy != blank -%}
-              <li>
-                <small>
-                  <a href="{{ policy.url }}" class="block reversed-link">{{ policy.title }}</a>
-                </small>
-              </li>
-            {%- endif -%}
-          {%- endfor -%}
+          {%- if section.settings.show_policy -%}
+            {%- for policy in shop.policies -%}
+              {%- if policy != blank -%}
+                <li>
+                  <small>
+                    <a href="{{ policy.url }}" class="block reversed-link">{{ policy.title }}</a>
+                  </small>
+                </li>
+              {%- endif -%}
+            {%- endfor -%}
+          {%- endif -%}
+          {%- if sitemap_page != blank -%}
+            <li>
+              <small>
+                <a href="{{ sitemap_page.url }}" class="block reversed-link">{{ section.settings.sitemap_label | default: sitemap_page.title }}</a>
+              </small>
+            </li>
+          {%- endif -%}
         </ul>
       {%- endif -%}
     </div>
@@ -214,6 +230,23 @@
       "id": "show_policy",
       "label": "t:sections.footer-copyright.settings.show_policy.label",
       "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "show_sitemap_link",
+      "label": "Show sitemap link",
+      "default": true
+    },
+    {
+      "type": "page",
+      "id": "sitemap_page",
+      "label": "Sitemap page"
+    },
+    {
+      "type": "text",
+      "id": "sitemap_label",
+      "label": "Sitemap link text",
+      "info": "Leave blank to use the page title (translated per language)."
     },
     {
       "type": "header",

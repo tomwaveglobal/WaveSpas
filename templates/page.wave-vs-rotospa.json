@@ -1,0 +1,1033 @@
+{
+  "sections": {
+    "hero": {
+      "type": "wave-vs-hero",
+      "blocks": {
+        "slide_1": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/Como_Lush_Burgundy_Lifestyle_5.jpg",
+            "image_alt": "Friends in a burgundy Wave Como Lush hot tub on an evening patio",
+            "label": "Como Lush"
+          }
+        },
+        "slide_2": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/Pacific_Grey_Rattan_1.jpg",
+            "image_alt": "Friends in a grey rattan Wave Pacific inflatable hot tub on a garden deck",
+            "label": "Pacific"
+          }
+        },
+        "slide_3": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/AdriaticLushLifestyle3.jpg",
+            "image_alt": "Two people in a black wood Wave Adriatic Lush hot tub on a patio",
+            "label": "Adriatic Lush"
+          }
+        },
+        "slide_4": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/Ontario_Lush_Grey_Lifestyle_1.jpg",
+            "image_alt": "Four people in a white and black Wave Ontario Lush beside a modern house",
+            "label": "Ontario Lush"
+          }
+        },
+        "point_1": {
+          "type": "point",
+          "settings": {
+            "icon": "pen",
+            "title": "Designed in Newcastle, UK",
+            "text": "Our own team, our own designs"
+          }
+        },
+        "point_2": {
+          "type": "point",
+          "settings": {
+            "icon": "award",
+            "title": "Gold Standard award winner",
+            "text": "Spa Product of the Year, 2020 and 2025"
+          }
+        },
+        "point_3": {
+          "type": "point",
+          "settings": {
+            "icon": "van",
+            "title": "Free next-day UK delivery",
+            "text": "With a one-hour window from DPD"
+          }
+        },
+        "point_4": {
+          "type": "point",
+          "settings": {
+            "icon": "filter",
+            "title": "Award-winning twin filters",
+            "text": "WaveFlow™, on every model"
+          }
+        }
+      },
+      "block_order": [
+        "slide_1",
+        "slide_2",
+        "slide_3",
+        "slide_4",
+        "point_1",
+        "point_2",
+        "point_3",
+        "point_4"
+      ],
+      "settings": {
+        "kicker": "Choosing your hot tub",
+        "heading": "Wave or RotoSpa? Get to know Wave.",
+        "text": "<p>We are a UK brand designing hot tubs for real gardens and slow evenings. Meet the company, hear from our owners and see how a Wave compares with a RotoSpa.</p>",
+        "score": "4.8 out of 5",
+        "score_text": "from 11,132 product reviews on REVIEWS.io",
+        "button_label": "Shop hot tubs",
+        "button_link": "shopify://collections/hot-tub-full-range",
+        "link_label": "See the comparison",
+        "slides_label": "Wave hot tubs in different gardens",
+        "points_heading": "Why Wave"
+      }
+    },
+    "reviews": {
+      "type": "wave-vs-reviews",
+      "blocks": {
+        "stat_1": {
+          "type": "stat",
+          "settings": {
+            "icon": "star",
+            "number": "4.8",
+            "unit": "out of 5",
+            "text": "Our average from 4,860 company reviews.",
+            "link_label": ""
+          }
+        },
+        "stat_2": {
+          "type": "stat",
+          "settings": {
+            "icon": "thumb",
+            "number": "98%",
+            "unit": "",
+            "text": "of reviewers recommend Wave Spas.",
+            "link_label": ""
+          }
+        },
+        "stat_3": {
+          "type": "stat",
+          "settings": {
+            "icon": "award",
+            "number": "4.5",
+            "unit": "out of 5",
+            "text": "From Ideal Home for our Osaka foam spa: \"a great all-rounder that's sturdy, thermo-efficient, and easy to use\".",
+            "link_label": "Read the full test",
+            "link": "https://www.idealhome.co.uk/garden/outdoor-living/wave-osaka-6-person-rigid-foam-hot-tub-review"
+          }
+        },
+        "quote_nicola": {
+          "type": "quote",
+          "settings": {
+            "quote": "We’ve had a couple of inflatable hot tubs before and wanted something a bit sturdier… Looks great and like the fact the heater is integrated. Was easy enough to construct too. I managed it on my own with no issue.",
+            "who": "Nicola, June 2026, REVIEWS.io"
+          }
+        },
+        "quote_chris": {
+          "type": "quote",
+          "settings": {
+            "quote": "Upgrading from an inflatable tub, this is a massive step up in comfort. Running costs are an awful lot lower too. Get one :)",
+            "who": "Chris, June 2026, REVIEWS.io"
+          }
+        },
+        "quote_peter": {
+          "type": "quote",
+          "settings": {
+            "quote": "Great hot tub, excellent value for money - we use it every night",
+            "who": "Peter, May 2026, REVIEWS.io"
+          }
+        },
+        "quote_joy": {
+          "type": "quote",
+          "settings": {
+            "quote": "Really well made, easy to put up, I did it myself! … Instructions are clear and nothing is heavy.",
+            "who": "Joy, May 2026, REVIEWS.io"
+          }
+        },
+        "quote_wendyuk": {
+          "type": "quote",
+          "settings": {
+            "quote": "Amazing hot tub it’s the 3rd one we have purchased from this company, quality is brilliant as is the delivery service…would not buy from anywhere else.",
+            "who": "Wendy, May 2026, REVIEWS.io"
+          }
+        },
+        "quote_robert": {
+          "type": "quote",
+          "settings": {
+            "quote": "We have had several blow up hot tubs in the past and this foam hot tub is by far the best we have had retains so much heat and is so much comfier to sit in.",
+            "who": "Robert, April 2026, REVIEWS.io"
+          }
+        }
+      },
+      "block_order": [
+        "stat_1",
+        "stat_2",
+        "stat_3",
+        "quote_nicola",
+        "quote_chris",
+        "quote_peter",
+        "quote_joy",
+        "quote_wendyuk",
+        "quote_robert"
+      ],
+      "settings": {
+        "kicker": "Reviews",
+        "heading": "What our owners say",
+        "text": "<p>We collect our reviews through REVIEWS.io, not Trustpilot. It is the best place to hear from people who bought from us.</p>",
+        "platform": "REVIEWS.io is our reviews platform",
+        "count": "11,132",
+        "count_text": "product reviews, averaging 4.8 out of 5",
+        "link_label": "Read our reviews",
+        "link": "https://www.reviews.co.uk/company-reviews/store/wave-spas",
+        "sources": "<p>Product reviews on <a href=\"https://www.reviews.co.uk/company-reviews/store/wave-spas\">REVIEWS.io</a>, checked 18 December 2026: 11,132 reviews from 2018 to 2026, with an average of 4.8 out of 5. Company reviews: 4.8 out of 5 from 4,860 reviews.</p>",
+        "quotes_heading": "In their own words"
+      }
+    },
+    "story": {
+      "type": "wave-vs-story",
+      "blocks": {
+        "y2018": {
+          "type": "step",
+          "settings": {
+            "year": "2018",
+            "title": "Built-in heater",
+            "text": "Wave begins, with the heater inside the spa. Less to see, more garden.",
+            "image_alt": "Wave Pacific inflatable hot tub with built-in heater in slate",
+            "image": "shopify://shop_images/Pacific_Slate_Hero.jpg"
+          }
+        },
+        "y2020": {
+          "type": "step",
+          "settings": {
+            "year": "2020",
+            "title": "Foam walls",
+            "text": "Solid, sturdy sides that help keep the warmth in.",
+            "image_alt": "Wave Como eco foam hot tub in flint grey",
+            "image": "shopify://shop_images/como-6-person-eco-foam-hot-tub-built-in-integrated-heater-flint-grey-wave-spas-uk-8258480.jpg"
+          }
+        },
+        "y2022": {
+          "type": "step",
+          "settings": {
+            "year": "2022",
+            "title": "Square foam spa",
+            "text": "Clean, square lines with room to stretch out. First sold with John Lewis.",
+            "image_alt": "Wave Garda square foam hot tub in charcoal black",
+            "image": "shopify://shop_images/garda-46-person-eco-foam-hot-tub-built-in-integrated-heater-charcoal-black-wave-spas-uk-8325009.jpg"
+          }
+        },
+        "y2027": {
+          "type": "step",
+          "settings": {
+            "year": "2027",
+            "title": "All-new app",
+            "text": "Plans your heating around cheaper electricity.",
+            "image_alt": "The new Wave Spa app on an Android phone"
+          }
+        }
+      },
+      "block_order": [
+        "y2018",
+        "y2020",
+        "y2022",
+        "y2027"
+      ],
+      "settings": {
+        "kicker": "Who we are",
+        "heading": "Hot tubs for the garden you already have.",
+        "text": "<p>Wave started in 2018 with a simple idea: a hot tub shouldn’t mean a new patio, a builder and a big bill.</p><p>So our team in Newcastle designs hot tubs you set up yourself, on the patio or deck you already have, at a price that makes sense.</p>",
+        "image": "shopify://shop_images/Pacific-Hero-Family_b461206c-4213-40ff-9ef1-0faabc2253da.jpg",
+        "image_alt": "Family relaxing in a Wave Pacific inflatable hot tub outside a stone cottage",
+        "image_label": "Pacific",
+        "steps_heading": "We designed them. And kept moving.",
+        "steps_text": "<p>Every Wave starts with our own designers in Newcastle. Here are a few of the ideas we have brought to portable hot tubs since 2018.</p>",
+        "sources": "<p>Wave dates are from our own launches. Our foam spas were reviewed by owners on REVIEWS.io in 2020. Photos show current Wave spas.</p>"
+      }
+    },
+    "awards": {
+      "type": "wave-vs-awards",
+      "blocks": {
+        "a1": {
+          "type": "award",
+          "settings": {
+            "icon": "award",
+            "year": "2025",
+            "title": "Spa Product of the Year",
+            "text": "Gold Standard, for the Adriatic"
+          }
+        },
+        "a2": {
+          "type": "award",
+          "settings": {
+            "icon": "drop",
+            "year": "2025",
+            "title": "WaveFlow™",
+            "text": "Gold Standard, for our twin filter system"
+          }
+        },
+        "a3": {
+          "type": "award",
+          "settings": {
+            "icon": "award",
+            "year": "2020",
+            "title": "Spa Product of the Year",
+            "text": "Gold Standard"
+          }
+        },
+        "a4": {
+          "type": "award",
+          "settings": {
+            "icon": "star",
+            "year": "2020",
+            "title": "Spa Retailer of the Year",
+            "text": "Gold Standard"
+          }
+        }
+      },
+      "block_order": [
+        "a1",
+        "a2",
+        "a3",
+        "a4"
+      ],
+      "settings": {
+        "kicker": "Award winning",
+        "heading": "Gold Standard, again and again.",
+        "text": "<p>We won our first industry awards two years after we began. Five years later, we did it again.</p>",
+        "image": "shopify://shop_images/Adriatic_Hero_SPA_Grade.jpg",
+        "image_alt": "Wave Adriatic hot tub at sunset beside a modern house",
+        "image_label": "Adriatic, 2025 Spa Product of the Year"
+      }
+    },
+    "filter": {
+      "type": "wave-vs-filter",
+      "blocks": {
+        "f1": {
+          "type": "point",
+          "settings": {
+            "icon": "filter",
+            "title": "Two filters, as standard",
+            "text": "Every Wave hot tub has twin filters. Two filters share the work, so your water stays cleaner for longer."
+          }
+        },
+        "f2": {
+          "type": "point",
+          "settings": {
+            "icon": "drop",
+            "title": "Cleaner, more hygienic water",
+            "text": "WaveFlow™ dual-inlet circulation draws your water through both filters, for a fresher, more hygienic soak."
+          }
+        },
+        "f3": {
+          "type": "point",
+          "settings": {
+            "icon": "award",
+            "title": "Award winning",
+            "text": "WaveFlow™ won a Gold Standard award for our twin filter system."
+          }
+        }
+      },
+      "block_order": [
+        "f1",
+        "f2",
+        "f3"
+      ],
+      "settings": {
+        "kicker": "WaveFlow™ twin filters",
+        "heading": "Two filters, on every Wave.",
+        "text": "<p>Clean water is what makes a soak feel good. So every Wave hot tub filters it twice over.</p>",
+        "wave_label": "Wave",
+        "wave_count": "Twin filters",
+        "rival_label": "",
+        "rival_count": "",
+        "fine": "<p>Twin filters and WaveFlow™ dual-inlet circulation are listed on every current Wave hot tub. Checked 18 December 2026.</p>"
+      }
+    },
+    "design": {
+      "type": "wave-vs-design",
+      "blocks": {
+        "aegean": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/Aegean_Lush_Cross_Hatch_Lifestyle_1.png",
+            "image_alt": "Two people in a navy cross hatch Wave Aegean Lush on a brick patio",
+            "label": "Aegean Lush in Navy Cross Hatch"
+          }
+        },
+        "tahoe": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/Tahoe_Lite_Lifestyle_2.jpg",
+            "image_alt": "Close-up of the soft rim and Wave badge on a Tahoe Lite",
+            "label": "Tahoe Lite"
+          }
+        },
+        "adriatic": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/GoldenHourHotTubGathering_LE_upscale_prime_x4_5a70851a-94a7-4ddc-b6fa-1a208efa7b43.jpg",
+            "image_alt": "Friends in a black wood Wave Adriatic Luxe at dusk",
+            "label": "Adriatic Luxe in Black Wood"
+          }
+        }
+      },
+      "block_order": [
+        "aegean",
+        "tahoe",
+        "adriatic"
+      ],
+      "settings": {
+        "kicker": "Modern by design",
+        "heading": "A hot tub you will want on show.",
+        "text": "<p>We set out to design the most modern, contemporary hot tubs you can put in a garden. Clean lines, woven textures and colours that sit happily next to your furniture.</p>",
+        "quote": "Wave Spas are very stylish and great value for money I recommend them all the time",
+        "quote_who": "Amanda, July 2021, REVIEWS.io"
+      }
+    },
+    "range": {
+      "type": "wave-vs-range",
+      "blocks": {
+        "lite": {
+          "type": "tier",
+          "settings": {
+            "image": "shopify://shop_images/Lite.png",
+            "image_alt": "Three Wave Lite hot tubs",
+            "name": "Lite",
+            "for": "Your first hot tub, kept simple.",
+            "icon_1": "square",
+            "point_1": "Open floor to stretch out",
+            "icon_2": "bubbles",
+            "point_2": "Bubble massage",
+            "icon_3": "lid",
+            "point_3": "Cover included",
+            "link_label": "See Wave Lite",
+            "link": "shopify://collections/lite-hot-tubs"
+          }
+        },
+        "lush": {
+          "type": "tier",
+          "settings": {
+            "image": "shopify://shop_images/Lush.png",
+            "image_alt": "Three Wave Lush hot tubs",
+            "name": "Lush",
+            "for": "Long evenings with friends.",
+            "icon_1": "seat",
+            "point_1": "Padded seats",
+            "icon_2": "app",
+            "point_2": "Control from your phone",
+            "icon_3": "pen",
+            "point_3": "Modern colours and textures",
+            "link_label": "See Wave Lush",
+            "link": "shopify://collections/lush-hot-tubs"
+          }
+        },
+        "luxe": {
+          "type": "tier",
+          "settings": {
+            "image": "shopify://shop_images/Luxe.png",
+            "image_alt": "Three Wave Luxe hot tubs",
+            "name": "Luxe",
+            "for": "A proper massage at home.",
+            "icon_1": "drop",
+            "point_1": "Four water massage jets",
+            "icon_2": "bubbles",
+            "point_2": "Bubbles and jets, together or apart",
+            "icon_3": "seat",
+            "point_3": "Moulded seats and headrests",
+            "link_label": "See Wave Luxe",
+            "link": "shopify://collections/luxe-hot-tubs"
+          }
+        },
+        "pacific": {
+          "type": "model",
+          "settings": {
+            "product": "pacific-hot-tub",
+            "image": "shopify://shop_images/pacific-46-person-inflatable-hot-tub-integrated-heater-grey-rattan-wave-spas-uk-111818.jpg",
+            "image_alt": "Wave Pacific hot tub in grey rattan",
+            "name": "Pacific",
+            "detail": "Square inflatable, 4 or 6 people"
+          }
+        },
+        "atlantic": {
+          "type": "model",
+          "settings": {
+            "product": "atlantic-hot-tub",
+            "image": "shopify://shop_images/atlantic-6-person-inflatable-hot-tub-integrated-heater-grey-rattan-wave-spas-uk-256067.jpg",
+            "image_alt": "Wave Atlantic hot tub in grey rattan",
+            "name": "Atlantic",
+            "detail": "Round inflatable, 4 or 6 people"
+          }
+        },
+        "como": {
+          "type": "model",
+          "settings": {
+            "product": "como-hot-tub",
+            "image": "shopify://shop_images/como-6-person-eco-foam-hot-tub-built-in-integrated-heater-pebble-white-wave-spas-uk-4791384.jpg",
+            "image_alt": "Wave Como foam hot tub in pebble white",
+            "name": "Como",
+            "detail": "Octagonal foam, 6 people"
+          }
+        },
+        "tahoe": {
+          "type": "model",
+          "settings": {
+            "product": "tahoe-hot-tub",
+            "image": "shopify://shop_images/tahoe-46-person-eco-foam-hot-tub-built-in-integrated-heater-graphite-grey-wave-spas-uk-6643381.jpg",
+            "image_alt": "Wave Tahoe foam hot tub in graphite grey",
+            "name": "Tahoe",
+            "detail": "Round foam, 4 or 6 people"
+          }
+        },
+        "adriatic": {
+          "type": "model",
+          "settings": {
+            "product": "adriatic-hot-tub",
+            "image": "shopify://shop_images/wave-adriatic-6-person-square-aluminium-frame-hot-tub-black-wood-wave-spas-uk-367622.jpg",
+            "image_alt": "Wave Adriatic frame hot tub in black wood",
+            "name": "Adriatic",
+            "detail": "Square frame, 6 people"
+          }
+        },
+        "aegean": {
+          "type": "model",
+          "settings": {
+            "product": "aegean-hot-tub",
+            "image": "shopify://shop_images/aegean-6-person-inflatable-hot-tub-integrated-heater-navy-wave-spas-uk-447143.jpg",
+            "image_alt": "Wave Aegean hot tub in navy",
+            "name": "Aegean",
+            "detail": "Octagonal inflatable, 6 people"
+          }
+        },
+        "garda": {
+          "type": "model",
+          "settings": {
+            "product": "garda-hot-tub",
+            "image": "shopify://shop_images/garda-46-person-eco-foam-hot-tub-built-in-integrated-heater-flint-grey-wave-spas-uk-8479367.jpg",
+            "image_alt": "Wave Garda foam hot tub in flint grey",
+            "name": "Garda",
+            "detail": "Square foam, 4 or 6 people"
+          }
+        },
+        "ontario": {
+          "type": "model",
+          "settings": {
+            "product": "ontario-hot-tub",
+            "image": "shopify://shop_images/ontario-46-person-round-drop-stitch-hot-tub-herringbone-wave-spas-uk-515203.jpg",
+            "image_alt": "Wave Ontario hot tub in herringbone",
+            "name": "Ontario",
+            "detail": "Round drop stitch, 4 or 6 people"
+          }
+        }
+      },
+      "block_order": [
+        "lite",
+        "lush",
+        "luxe",
+        "pacific",
+        "atlantic",
+        "como",
+        "tahoe",
+        "adriatic",
+        "aegean",
+        "garda",
+        "ontario"
+      ],
+      "settings": {
+        "kicker": "Find your fit",
+        "heading": "Which Wave suits you?",
+        "text": "<p>Four types of hot tub: eco foam, inflatable, frame and drop stitch. Then three ranges, from simple to spa day. Pick the way you like to relax.</p>",
+        "models_heading": "In stock now",
+        "button_label": "See all hot tubs",
+        "button_link": "shopify://collections/hot-tub-full-range"
+      }
+    },
+    "table": {
+      "type": "wave-vs-table",
+      "blocks": {
+        "kind": {
+          "type": "row",
+          "settings": {
+            "icon": "range",
+            "label": "Hot tub types",
+            "wave": "4: eco foam, inflatable, frame and drop stitch",
+            "rival": "1: roto-moulded hard shell"
+          }
+        },
+        "price": {
+          "type": "row",
+          "settings": {
+            "icon": "star",
+            "label": "Prices from",
+            "wave": "£289.99",
+            "rival": "£3,990"
+          }
+        },
+        "boxes": {
+          "type": "row",
+          "settings": {
+            "icon": "van",
+            "label": "Delivery",
+            "wave": "Free, next day",
+            "rival": "Up to 4 weeks. Free in mainland England and Wales only"
+          }
+        },
+        "heater": {
+          "type": "row",
+          "settings": {
+            "icon": "heater",
+            "label": "Heater warranty",
+            "wave": "24 months, nothing to register",
+            "rival": "2 years if you register within 30 days"
+          }
+        },
+        "app": {
+          "type": "row",
+          "settings": {
+            "icon": "leaf",
+            "label": "App heating",
+            "wave": "Plans around cheaper electricity",
+            "rival": "No app on the Orbis or DuoSpa S080. Optional on the QuatroSpa"
+          }
+        },
+        "size_round": {
+          "type": "size",
+          "settings": {
+            "group": "Round",
+            "name": "Wave Tahoe, 6 person",
+            "cm": 184,
+            "price": "£999.99",
+            "note": "Room for 6, with the heater built in.",
+            "rival": false,
+            "shape": "round",
+            "product": "tahoe-hot-tub"
+          }
+        },
+        "size_round_rival": {
+          "type": "size",
+          "settings": {
+            "group": "Round",
+            "name": "RotoSpa Orbis",
+            "cm": 183,
+            "price": "£3,990",
+            "note": "Sold as 4 to 5 person.",
+            "rival": true,
+            "shape": "round"
+          }
+        },
+        "spa_1": {
+          "type": "spa_row",
+          "settings": {
+            "icon": "foam",
+            "label": "Outer",
+            "wave": "Premium scratch-resistant Teslin outer liner, in five finishes, over 15cm rigid foam walls",
+            "rival": "Roto-moulded polyethylene shell, in dark or light grey"
+          }
+        },
+        "spa_6": {
+          "type": "spa_row",
+          "settings": {
+            "icon": "drop",
+            "label": "Water",
+            "wave": "1,100 litres",
+            "rival": "1,050 litres"
+          }
+        },
+        "spa_7": {
+          "type": "spa_row",
+          "settings": {
+            "icon": "heater",
+            "label": "Power",
+            "wave": "Standard UK socket",
+            "rival": "13A plug, or a 20A supply for heating on high speed"
+          }
+        },
+        "access": {
+          "type": "row",
+          "settings": {
+            "icon": "square",
+            "label": "Getting it into your garden",
+            "wave": "Multi-parcel: smaller, lighter boxes one person can carry, through your house",
+            "rival": "One-piece shell, 135kg to 194kg empty, carried in on its side. Needs a route at least 74cm wide"
+          }
+        },
+        "finishes": {
+          "type": "row",
+          "settings": {
+            "icon": "pen",
+            "label": "Colours and finishes",
+            "wave": "Rattan, black wood, herringbone, navy cross hatch and more",
+            "rival": "Dark or light grey shell, with grey or teak panels"
+          }
+        },
+        "moving": {
+          "type": "row",
+          "settings": {
+            "icon": "van",
+            "label": "Moving house",
+            "wave": "Comes apart, so it can move with you",
+            "rival": "One-piece shell"
+          }
+        },
+        "spa_price": {
+          "type": "spa_row",
+          "settings": {
+            "icon": "star",
+            "label": "Price",
+            "wave": "£1,099.99",
+            "rival": "£5,950"
+          }
+        },
+        "spa_delivery": {
+          "type": "spa_row",
+          "settings": {
+            "icon": "van",
+            "label": "Delivery",
+            "wave": "Next day, in boxes",
+            "rival": "Up to 4 weeks, as one piece"
+          }
+        },
+        "spa_seats": {
+          "type": "spa_row",
+          "settings": {
+            "icon": "seat",
+            "label": "Seating",
+            "wave": "Padded seat pads as standard, with padded pillows as an option",
+            "rival": "Moulded shell seats"
+          }
+        }
+      },
+      "block_order": [
+        "kind",
+        "price",
+        "boxes",
+        "access",
+        "moving",
+        "finishes",
+        "heater",
+        "app",
+        "size_round",
+        "size_round_rival",
+        "spa_price",
+        "spa_delivery",
+        "spa_seats",
+        "spa_1",
+        "spa_6",
+        "spa_7"
+      ],
+      "settings": {
+        "kicker": "At a glance",
+        "heading": "Wave and RotoSpa, side by side.",
+        "text": "<p>RotoSpa makes one kind of hot tub: a one-piece hard shell, delivered and installed by its team. A Wave arrives the next day in boxes, goes wherever you have room, and costs a fraction of the price.</p>",
+        "col_label": "Comparison",
+        "col_wave": "Wave",
+        "col_rival": "RotoSpa",
+        "size_heading": "The same size. About a quarter of the price.",
+        "size_text": "Seen from above and drawn to scale, one on top of the other: our round Tahoe foam spa and their round Orbis.",
+        "size_none": "",
+        "size_fine": "Outside sizes and UK prices from wavespas.com and rotospa.co.uk on 18 December 2026. RotoSpa prices include VAT.",
+        "spa_heading": "Compare two spas: Garda Lush and RotoSpa DuraSpa S160",
+        "spa_wave": "Wave Garda Lush, 6 person",
+        "spa_rival": "RotoSpa DuraSpa S160",
+        "quote": "Great customer service we love our spa we chose wave after doing a lot of research about other spas very happy with our purchase",
+        "quote_who": "Jennifer, September 2021, REVIEWS.io",
+        "sources": "<p>Checked 21 December 2026 against RotoSpa’s <a href=\"https://rotospa.co.uk/product/the-duraspa-s160/\">DuraSpa S160</a> and <a href=\"https://rotospa.co.uk/product/the-orbis/\">Orbis</a> product pages, <a href=\"https://rotospa.co.uk/rotospa-warranty-terms-conditions-retail-customer/\">warranty terms</a>, <a href=\"https://rotospa.co.uk/hot-tub-faqs/\">FAQs</a>, <a href=\"https://rotospa.co.uk/shipping-policy/\">shipping policy</a> and <a href=\"https://rotospa.co.uk/\">home page</a>, and against <a href=\"/pages/knowledge-base-warranty\">our warranty terms</a> and product pages. This comparison is published by Wave Spas, not an independent reviewer. Warranty rows are for Wave spas with a built-in heater.</p>",
+        "size_square": "square",
+        "size_round": "across",
+        "spa_open": true
+      }
+    },
+    "app": {
+      "type": "wave-vs-app",
+      "blocks": {
+        "feature_1": {
+          "type": "feature",
+          "settings": {
+            "icon": "leaf",
+            "title": "Smart warm",
+            "text": "Heats in your cheap electricity hours",
+            "rival": ""
+          }
+        },
+        "feature_2": {
+          "type": "feature",
+          "settings": {
+            "icon": "clock",
+            "title": "Ready by",
+            "text": "Pick a time up to a week ahead",
+            "rival": ""
+          }
+        },
+        "feature_3": {
+          "type": "feature",
+          "settings": {
+            "icon": "watch",
+            "title": "Apple Watch app",
+            "text": "Control it from your wrist",
+            "rival": ""
+          }
+        },
+        "feature_4": {
+          "type": "feature",
+          "settings": {
+            "icon": "bell",
+            "title": "Helpful alerts",
+            "text": "Know if your spa needs you",
+            "rival": ""
+          }
+        }
+      },
+      "block_order": [
+        "feature_1",
+        "feature_2",
+        "feature_3",
+        "feature_4"
+      ],
+      "settings": {
+        "app_store_url": "https://apps.apple.com/gb/app/wave-spa/id6477339416",
+        "play_store_url": "https://play.google.com/store/apps/details?id=com.shanghaixintu.wavespa",
+        "iphone_video": "shopify://files/videos/spa-v2-app-iphone.mp4",
+        "iphone_poster": "shopify://shop_images/spa-v2-app-poster-iphone.jpg",
+        "iphone_bezel": "shopify://shop_images/spa-v2-app-bezel-iphone.png",
+        "ipad_video": "shopify://files/videos/spa-v2-app-ipad.mp4",
+        "ipad_poster": "shopify://shop_images/spa-v2-app-poster-ipad.jpg",
+        "ipad_bezel": "shopify://shop_images/spa-v2-app-bezel-ipad.png",
+        "watch_video": "shopify://files/videos/spa-v2-app-watch.mp4",
+        "watch_poster": "shopify://shop_images/spa-v2-app-poster-watch.jpg",
+        "watch_bezel": "shopify://shop_images/spa-v2-app-bezel-watch.png",
+        "kicker": "New for 2027",
+        "heading": "Your spa, wherever you are.",
+        "text": "<p>Meet the all-new Wave Spa app. Set the temperature, start the bubbles and see when your spa will be ready, from your phone, tablet or wrist.</p>",
+        "iphone_label": "iPhone",
+        "ipad_label": "iPad and Android tablet",
+        "watch_label": "Apple Watch",
+        "android_label": "Android phone",
+        "eco_kicker": "Eco warming",
+        "eco_heading": "Warms up while electricity is cheaper.",
+        "eco_text": "<p>Tell the app when you want to get in. Smart warm plans the heating around your cheap-rate hours, so your spa is ready right on time.</p>",
+        "eco_image_alt": "The Wave Spa app planning heating around cheap-rate hours, ready for Monday at 6pm",
+        "col_feature": "In the app",
+        "col_wave": "Wave",
+        "col_rival": "",
+        "yes": "Yes",
+        "sources": "<p>The Wave Spa app works with Wave spas that have Wi-Fi. Smart warm needs an electricity tariff with cheaper hours. Apple Watch needs an iPhone. RotoSpa lists a Wi-Fi controller with app control as standard on some models, including the <a href=\"https://rotospa.co.uk/product/the-duraspa-s160/\">DuraSpa S160</a>, checked 18 December 2026.</p>"
+      }
+    },
+    "owning": {
+      "type": "wave-vs-owning",
+      "blocks": {
+        "deliver": {
+          "type": "step",
+          "settings": {
+            "icon": "van",
+            "title": "At your door next day",
+            "text": "Free next-day UK delivery, with a one-hour window from DPD."
+          }
+        },
+        "setup": {
+          "type": "step",
+          "settings": {
+            "icon": "check",
+            "title": "Set up by you",
+            "text": "Find a level spot, put it together and fill it from the hose."
+          }
+        },
+        "cover": {
+          "type": "step",
+          "settings": {
+            "icon": "shield",
+            "title": "Covered from day one",
+            "text": "24 months on built-in heaters when you buy from us. Nothing to register."
+          }
+        },
+        "help": {
+          "type": "step",
+          "settings": {
+            "icon": "support",
+            "title": "Help when you need it",
+            "text": "Our UK team is here 7 days a week, with spare parts too."
+          }
+        }
+      },
+      "block_order": [
+        "deliver",
+        "setup",
+        "cover",
+        "help"
+      ],
+      "settings": {
+        "kicker": "Owning a Wave",
+        "heading": "From our door to your first soak.",
+        "image": "shopify://shop_images/Tahoe_Pebble_1.jpg",
+        "image_alt": "Family in a white Wave Tahoe hot tub in a walled garden",
+        "image_label": "Tahoe",
+        "button_label": "Read our warranty",
+        "button_link": "/pages/knowledge-base-warranty",
+        "quote": "Cracking hot tubs very good after sales support for what ever you require.",
+        "quote_who": "Gary, July 2023, REVIEWS.io"
+      }
+    },
+    "faq": {
+      "type": "wave-vs-faq",
+      "blocks": {
+        "question_1": {
+          "type": "question",
+          "settings": {
+            "group": "Choosing your spa",
+            "icon": "award",
+            "question": "Is Wave better than RotoSpa?",
+            "answer": "<p>Choose Wave for a fraction of the price, free next-day delivery, boxes that go through your house, no installer, twin filters on every model and 24 months of heater cover with nothing to register.</p>"
+          }
+        },
+        "question_2": {
+          "type": "question",
+          "settings": {
+            "group": "Choosing your spa",
+            "icon": "award",
+            "question": "Which is cheaper?",
+            "answer": "<p>On 18 December 2026 our 6-person Garda Lush was £1,099.99. RotoSpa’s square DuraSpa S160 was £5,950 and its smallest round spa, the Orbis, was £3,990. Our hot tubs start from £289.99.</p>"
+          }
+        },
+        "question_3": {
+          "type": "question",
+          "settings": {
+            "group": "Choosing your spa",
+            "icon": "award",
+            "question": "Do Wave hot tubs come with a lid and cover?",
+            "answer": "<p>Every Wave Lite, Lush and Luxe spa comes with a cover. Our foam spas also come with an inflatable lid that sits under the cover, to help keep the heat in.</p>"
+          }
+        },
+        "question_4": {
+          "type": "question",
+          "settings": {
+            "group": "Choosing your spa",
+            "icon": "square",
+            "question": "Will a Wave fit through my house?",
+            "answer": "<p>Yes. A Wave arrives in smaller, lighter boxes that one person can carry, so it goes through a front door, down a hallway or along a narrow side path, and you put it together where you want it. A one-piece hard shell has to be carried in whole: RotoSpa brings its spas in on their side and asks for a route at least 74cm wide.</p>"
+          }
+        },
+        "question_5": {
+          "type": "question",
+          "settings": {
+            "group": "Quality and reviews",
+            "icon": "thumb",
+            "question": "Does Wave design its own hot tubs?",
+            "answer": "<p>Yes. Our team designs our hot tubs in Newcastle, and they are manufactured for us to those designs. We sell them across the UK and deliver them free, next day, in smaller boxes that are easier to carry.</p>"
+          }
+        },
+        "question_6": {
+          "type": "question",
+          "settings": {
+            "group": "Quality and reviews",
+            "icon": "thumb",
+            "question": "Where can I read Wave Spas reviews?",
+            "answer": "<p>On <a href=\"https://www.reviews.co.uk/company-reviews/store/wave-spas\">REVIEWS.io</a>, the platform we use to collect reviews. On 18 December 2026 it showed 11,132 product reviews from 2018 to 2026, averaging 4.8 out of 5, and 4,860 company reviews, also averaging 4.8. You can read the lower scores there too.</p>"
+          }
+        },
+        "question_7": {
+          "type": "question",
+          "settings": {
+            "group": "Quality and reviews",
+            "icon": "thumb",
+            "question": "Do Wave hot tubs keep their heat?",
+            "answer": "<p>They are designed to hold on to heat. The Garda Lush has 15cm rigid foam walls, plus a lid and cover to keep warmth in, and Smart warm in our app heats your spa in cheaper electricity hours. Running costs depend on your tariff, the weather and how often you use it.</p>"
+          }
+        },
+        "question_8": {
+          "type": "question",
+          "settings": {
+            "group": "Owning a Wave",
+            "icon": "shield",
+            "question": "How long is the warranty?",
+            "answer": "<p>On spas with a built-in heater, the heater is covered for 24 months and the liner for 12. Buy from our website and your cover starts on its own, with no form to send and no yearly service to book. <a href=\"/pages/knowledge-base-warranty\">Read the full terms</a>.</p>"
+          }
+        },
+        "question_9": {
+          "type": "question",
+          "settings": {
+            "group": "Owning a Wave",
+            "icon": "shield",
+            "question": "Do I need a special base or electrics?",
+            "answer": "<p>Find a level spot in your garden. The Garda Lush has its heater built in and plugs into a standard UK socket, so there is nothing to install. RotoSpa asks for a solid flat base, such as concrete, a patio or decking.</p>"
+          }
+        },
+        "question_10": {
+          "type": "question",
+          "settings": {
+            "group": "Owning a Wave",
+            "icon": "shield",
+            "question": "Can I get spare parts and help?",
+            "answer": "<p>Yes. We stock <a href=\"/collections/hot-tub-spare-parts\">spare parts</a> including liners, covers, filters, controllers and valves, and our UK team is <a href=\"/pages/contact-us\">here to help</a>.</p>"
+          }
+        },
+        "question_11": {
+          "type": "question",
+          "settings": {
+            "group": "Owning a Wave",
+            "icon": "van",
+            "question": "Can I take a Wave with me if I move?",
+            "answer": "<p>Yes. Every Wave comes apart or packs down, so it can move house with you, or be put away for the winter if you prefer.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "question_1",
+        "question_2",
+        "question_3",
+        "question_4",
+        "question_5",
+        "question_6",
+        "question_7",
+        "question_8",
+        "question_9",
+        "question_11",
+        "question_10"
+      ],
+      "settings": {
+        "heading": "Good to know",
+        "text": "<p>Straight answers to the questions people ask when they compare Wave and RotoSpa.</p>",
+        "button_label": "Ask our team",
+        "button_link": "/pages/contact-us",
+        "image": "shopify://shop_images/Pacific_Slate_1.jpg",
+        "image_alt": "Family in a slate Wave Pacific hot tub on a stone patio",
+        "image_label": "Pacific"
+      }
+    },
+    "close": {
+      "type": "wave-vs-close",
+      "settings": {
+        "heading": "Ready to choose your hot tub?",
+        "text": "<p>Free next-day UK delivery, twin filters on every model, and our UK team is here whenever you need us.</p>",
+        "score": "4.8 out of 5",
+        "score_text": "from 11,132 product reviews on REVIEWS.io",
+        "button_label": "Shop all hot tubs",
+        "button_link": "shopify://collections/hot-tub-full-range",
+        "image": "shopify://shop_images/Pacific_Carousel_SnowBigger.jpg",
+        "image_alt": "Person relaxing in a Wave Pacific hot tub on a snowy deck",
+        "image_label": "Pacific"
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "reviews",
+    "story",
+    "awards",
+    "filter",
+    "design",
+    "range",
+    "table",
+    "app",
+    "owning",
+    "faq",
+    "close"
+  ]
+}

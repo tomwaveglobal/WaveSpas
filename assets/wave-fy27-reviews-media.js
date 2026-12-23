@@ -1,6 +1,6 @@
 /* FY27 Reviews media (PDP V2, Reviews hybrid part A). <wf-reviews-media data-store data-skus>
    Loads this product's reviews with photos from the public REVIEWS.io API when the section nears the
-   viewport, then shows the rating, a photo grid with colour chips and a "+N" tile, and a pop-up review.
+   viewport, then shows the rating, the photos (a carousel, or a grid with a "+N" tile) with colour chips, and a pop-up review.
    Colour/size per review: the variant SKU map from the section's JSON, then the SKU without its market
    suffix (UK/US/EU...), then the colour/size names found in the review's product name.
    Any failure (network, CORS, no photos) leaves the photo part hidden; with no videos either, the
@@ -13,6 +13,27 @@
   const norm = (s) => String(s == null ? '' : s).toLowerCase().replace(/gray/g, 'grey').replace(/\s+/g, ' ').trim();
   const stem = (sku) => String(sku || '').toUpperCase().replace(/(UK|US|EU|CA|AU|IE)$/, '');
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* carousel: arrows scroll the row by most of its width; each arrow is disabled at its end and the
+     pair hides when everything already fits. Returns refresh(), to call after the row is redrawn. */
+  const rail = (track, nav) => {
+    if (!track || !nav) return () => {};
+    const prev = nav.querySelector('[data-rail-prev]');
+    const next = nav.querySelector('[data-rail-next]');
+    const refresh = () => {
+      const max = track.scrollWidth - track.clientWidth - 2;
+      nav.hidden = max <= 0;
+      prev.disabled = track.scrollLeft <= 2;
+      next.disabled = track.scrollLeft >= max;
+    };
+    const go = (dir) => track.scrollBy({ left: dir * track.clientWidth * 0.85, behavior: reduced ? 'auto' : 'smooth' });
+    prev.addEventListener('click', () => go(-1));
+    next.addEventListener('click', () => go(1));
+    track.addEventListener('scroll', refresh, { passive: true });
+    if ('ResizeObserver' in window) new ResizeObserver(refresh).observe(track);
+    refresh();
+    return refresh;
+  };
 
   class WfReviewsMedia extends HTMLElement {
     connectedCallback() {
@@ -21,6 +42,11 @@
       this.sec = this.closest('.wf-rvm-sec') || this;
       try { this.data = JSON.parse(this.querySelector('script[data-rvm-data]').textContent); } catch (e) { this.data = { colours: [], sizes: [], skus: {} }; }
       this.limit = parseInt(this.dataset.limit, 10) || 11;
+      this.isRail = this.classList.contains('wf-rvm--rail');
+      if (this.isRail) {
+        const soc = this.querySelector('.wf-rvm__soc');
+        if (soc) rail(soc.querySelector('.wf-rvm__soc-row'), soc.querySelector('[data-rail-nav]'));
+      }
       this.lb = this.querySelector('[data-rvm-lb]');
       this.lb.querySelector('[data-rvm-close]').addEventListener('click', () => this.lb.close());
       this.lb.addEventListener('click', (e) => { if (e.target === this.lb) this.lb.close(); });
@@ -117,7 +143,8 @@
       }
 
       this.grid = this.querySelector('[data-rvm-grid]');
-      this.expanded = false;
+      this.expanded = this.isRail;
+      if (this.isRail) this.railRefresh = rail(this.grid, this.querySelector('.wf-rvm__ph [data-rail-nav]'));
       this.grid.addEventListener('click', (e) => {
         if (e.target.closest('[data-more]')) { this.expanded = true; this.draw(this.col); return; }
         const b = e.target.closest('[data-i]');
@@ -156,6 +183,7 @@
         li.append(b); frag.append(li);
       }
       this.grid.replaceChildren(frag);
+      if (this.railRefresh) { this.grid.scrollLeft = 0; requestAnimationFrame(this.railRefresh); }
     }
 
     open(p) {

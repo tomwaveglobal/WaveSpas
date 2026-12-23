@@ -1,0 +1,621 @@
+{%- comment -%}
+  FY27 running costs, two ways (PDP V2, design "C4 · dark Ready by card, full-width buttons").
+  One section that joins the EnergySave™ running-cost card and the Ready by · Smart warm panel:
+    card 1 (light)  EnergySave bundle: bundle photo, Standard → EnergySave monthly cost for the chosen size,
+                    the yearly saving, the bundle items matched to the spa, and "Choose EnergySave™ · +£80".
+    card 2 (dark)   Ready by: % saved on one warm-up from fill, cheap-rate vs standard cost, the app phone,
+                    and "See the app".
+  It reuses the existing custom elements, so the numbers match the other sections exactly:
+    <wf-cost>      (wave-fy27.js)                    monthly costs; follows the size chosen in the buy box
+    <wf-es-card>   (wave-fy27-running-cost-v2.js)    bundle photo, price, matched items, Choose button
+    <wf-app>       (wave-fy27-app.js)                Ready by maths (documented in sections/wave-fy27-app.liquid)
+  Card 1 shows when the spa has kWh a day (specs.kwh_per_day) and an "EnergySave Bundle" Edition; card 2 when
+  the Ready by heading is set. The Ready by figures hide when the litres or the off-peak price are unknown.
+{%- endcomment -%}
+{{ 'wave-fy27.css' | asset_url | stylesheet_tag }}
+{{ 'wave-fy27-running-cost-c4.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'wave-fy27.js' | asset_url }}" defer></script>
+<script src="{{ 'wave-fy27-running-cost-v2.js' | asset_url }}" defer></script>
+<script src="{{ 'wave-fy27-app.js' | asset_url }}" defer></script>
+{%- liquid
+  assign kwh_day = product.metafields.specs.kwh_per_day.value
+  assign size_option = product.options_by_name['Size']
+  assign edition_option = product.options_by_name['Edition']
+  assign current_variant = product.selected_or_first_available_variant
+
+  assign cur_iso = cart.currency.iso_code
+  assign rate = section.settings.rate_gbp
+  assign offpeak = section.settings.offpeak_gbp
+  assign sym = '£'
+  assign unit = 'p'
+  assign rb_unit = 'p'
+  case cur_iso
+    when 'USD'
+      assign rate = section.settings.rate_usd
+      assign offpeak = section.settings.offpeak_usd
+      assign sym = '$'
+      assign unit = 'c'
+      assign rb_unit = '¢'
+    when 'EUR'
+      assign rate = section.settings.rate_eur
+      assign offpeak = section.settings.offpeak_eur
+      assign sym = '€'
+      assign unit = 'c'
+      assign rb_unit = 'c'
+  endcase
+  assign rate_decimal = rate | divided_by: 100.0
+  assign is_us = false
+  if localization.country.iso_code == 'US'
+    assign is_us = true
+  endif
+
+  comment
+    Water capacity text from Technical Specs ("4 Person | 650L (171GAL) | 6 Person | 985L"), used when a
+    variant has no specs.water_litres. Same parsing as wave-fy27-running-cost-v2 and wave-fy27-app.
+  endcomment
+  assign cap_text = ''
+  assign spec_text = product.metafields.custom.tech_specs | metafield_tag | replace: '<', ' <' | strip_html | replace: '&nbsp;', ' ' | downcase
+  if spec_text contains 'water capacity'
+    assign cap_parts = spec_text | split: 'water capacity'
+    assign cap_text = cap_parts[1] | slice: 0, 160
+  endif
+-%}
+{%- liquid
+  comment
+    EnergySave map, as in wave-fy27-running-cost-v2: each "EnergySave Bundle" variant's Standard twin (same
+    Colour + Size), its photo, and the bundle - Standard price.
+  endcomment
+  assign es_value = 'EnergySave Bundle'
+  assign es_entries = ''
+  assign es_count = 0
+  assign es_start = nil
+  assign es_start_chosen = false
+  if edition_option
+    assign edition_index = edition_option.position | minus: 1
+    for es_variant in product.variants
+      if es_variant.options[edition_index] != es_value
+        continue
+      endif
+      assign es_key = ''
+      for opt in es_variant.options
+        unless forloop.index0 == edition_index
+          assign es_key = es_key | append: opt | append: '||'
+        endunless
+      endfor
+      assign twin = nil
+      for std_variant in product.variants
+        if std_variant.options[edition_index] == es_value
+          continue
+        endif
+        assign std_key = ''
+        for opt in std_variant.options
+          unless forloop.index0 == edition_index
+            assign std_key = std_key | append: opt | append: '||'
+          endunless
+        endfor
+        if std_key == es_key
+          assign twin = std_variant
+          break
+        endif
+      endfor
+      if twin == nil
+        continue
+      endif
+      assign es_diff = es_variant.price | minus: twin.price
+      comment
+        Whole amounts without ".00" on the button ("+£80"), as in the C4 design.
+      endcomment
+      assign es_diff_text = es_diff | money_without_trailing_zeros
+      if settings.currency_code_enabled
+        assign es_diff_text = es_diff_text | append: ' ' | append: cart.currency.iso_code
+      endif
+      assign es_img = es_variant.featured_image | default: twin.featured_image
+      assign es_img_url = ''
+      if es_img
+        assign es_img_url = es_img | image_url: width: 1200
+      endif
+      assign es_img_json = es_img_url | json
+      assign es_diff_json = es_diff_text | json
+      capture es_entry
+        echo '{"std":' | append: twin.id | append: ',"es":' | append: es_variant.id
+        echo ',"img":' | append: es_img_json | append: ',"diff":' | append: es_diff_json
+        echo ',"cents":' | append: es_diff | append: ',"available":' | append: es_variant.available | append: '}'
+      endcapture
+      if es_count > 0
+        assign es_entries = es_entries | append: ','
+      endif
+      assign es_entries = es_entries | append: es_entry
+      assign es_count = es_count | plus: 1
+      if es_start == nil
+        if current_variant.id == es_variant.id or current_variant.id == twin.id
+          assign es_start = es_variant
+          assign es_start_img = es_img
+          assign es_start_diff = es_diff_text
+          if current_variant.id == es_variant.id
+            assign es_start_chosen = true
+          endif
+        endif
+      endif
+    endfor
+  endif
+
+  assign show_es = false
+  if kwh_day != blank and es_count > 0 and section.settings.show_es
+    assign show_es = true
+  endif
+  assign show_rb = false
+  if section.settings.rb_heading != blank
+    assign show_rb = true
+  endif
+-%}
+{%- if show_es or show_rb -%}
+{%- liquid
+  comment
+    Per-size kWh a day for <wf-cost>, as in wave-fy27-running-cost-v2: the variant's specs.kwh_per_day, else
+    the product's figure scaled by water capacity (else footprint) for the smaller sizes.
+  endcomment
+  assign start_size = 0
+  assign start_litres = 0
+  assign max_w = 0
+  for value in size_option.values
+    if value contains '|'
+      assign w = value | split: '|' | last | strip | split: 'x' | first | plus: 0
+      if w > max_w
+        assign max_w = w
+      endif
+    endif
+  endfor
+  assign litres_csv = ''
+  assign max_litres = 0
+  if size_option
+    assign size_index = size_option.position | minus: 1
+    for value in size_option.values
+      assign litres = 0
+      for variant in product.variants
+        if variant.options[size_index] == value and variant.metafields.specs.water_litres.value != blank
+          assign litres = variant.metafields.specs.water_litres.value | plus: 0
+          break
+        endif
+      endfor
+      if litres == 0 and cap_text != blank
+        assign label = value | split: '|' | first | strip | downcase
+        assign after = cap_text
+        if cap_text contains label
+          assign label_parts = cap_text | split: label
+          assign after = label_parts[1]
+        endif
+        assign litres = after | split: 'l' | first | split: ' ' | last | remove: ',' | plus: 0
+      endif
+      if litres < 100 or litres > 5000
+        assign litres = 0
+      endif
+      if litres > max_litres
+        assign max_litres = litres
+      endif
+      if current_variant.options[size_index] == value
+        assign start_size = forloop.index0
+        assign start_litres = litres
+      endif
+      assign litres_csv = litres_csv | append: litres | append: ','
+    endfor
+  endif
+  assign litres_arr = litres_csv | split: ','
+-%}
+<wf-section class="wf rc4-section" id="wf-{{ section.id }}" data-wf-nav="{{ section.settings.nav_label | escape }}">
+  <div class="wf__inner">
+    <div class="rc4__head">
+      {%- if section.settings.eyebrow != blank -%}<p class="rc4__eyebrow" data-wf-reveal>{{ section.settings.eyebrow }}</p>{%- endif -%}
+      {%- if section.settings.heading != blank -%}<h2 class="rc4__h2" data-wf-reveal style="--wf-delay: .08s">{{ section.settings.heading }}</h2>{%- endif -%}
+      {%- if section.settings.lede != blank -%}<p class="rc4__lede" data-wf-reveal style="--wf-delay: .16s">{{ section.settings.lede }}</p>{%- endif -%}
+    </div>
+
+    {%- liquid
+      comment
+        <wf-cost> only when it has its size data (card 1); it throws without it.
+      endcomment
+      assign wrap_tag = 'div'
+      if show_es
+        assign wrap_tag = 'wf-cost'
+      endif
+    -%}
+    <{{ wrap_tag }}
+      class="rc4"
+      data-currency="{{ cur_iso }}"
+      data-saving="{{ section.settings.energysave_saving }}"
+      data-days="{{ section.settings.usage_days }}"
+      data-rate="{{ rate_decimal }}"
+      data-unit="{{ unit }}"
+    >
+      {%- if show_es -%}
+        <script type="application/json" data-sizes>
+          [
+            {%- if size_option -%}
+              {%- for value in size_option.values -%}
+                {%- liquid
+                  assign this_size = forloop.index0
+                  assign size_index = size_option.position | minus: 1
+                  assign size_variant = nil
+                  assign size_ids = ''
+                  for variant in product.variants
+                    if variant.options[size_index] == value
+                      assign size_ids = size_ids | append: variant.id | append: ','
+                      if size_variant == nil
+                        assign size_variant = variant
+                      endif
+                    endif
+                  endfor
+                  assign litres = litres_arr[this_size] | plus: 0
+                  assign size_kwh = size_variant.metafields.specs.kwh_per_day.value
+                  if size_kwh == blank
+                    assign size_kwh = kwh_day
+                    if litres > 0 and max_litres > 0
+                      if litres < max_litres
+                        assign size_kwh = kwh_day | times: litres | divided_by: max_litres | round: 1
+                      endif
+                    elsif value contains '|' and max_w > 0
+                      assign w = value | split: '|' | last | strip | split: 'x' | first | plus: 0
+                      if w > 0 and w < max_w
+                        assign size_kwh = w | times: w | times: kwh_day | divided_by: max_w | divided_by: max_w | round: 1
+                      endif
+                    endif
+                  endif
+                -%}
+                {"label": {{ value | split: '|' | first | strip | json }}, "kwh": {{ size_kwh | json }}, "litres": {{ litres | json }}, "variants": [{{ size_ids | split: ',' | join: ',' }}]}{% unless forloop.last %},{% endunless %}
+              {%- endfor -%}
+            {%- else -%}
+              {"label": "", "kwh": {{ kwh_day | json }}, "litres": 0}
+            {%- endif -%}
+          ]
+        </script>
+        {%- comment -%} <wf-cost> opens on the pressed [data-size]; there are no size buttons here, so mark the selected size. {%- endcomment -%}
+        <i data-size="{{ start_size }}" aria-pressed="true" hidden></i>
+      {%- endif -%}
+
+      <wf-app class="rc4__wrap">
+        <div class="rc4__grid">
+          {%- if show_es -%}
+            <wf-es-card
+              class="rc4__card rc4__card--es{% if es_start_chosen %} is-chosen{% endif %}"
+              data-wf-reveal
+              data-variant="{{ current_variant.id }}"
+              data-es-value="{{ es_value | escape }}"
+              {% if es_start == nil %}hidden{% endif %}
+            >
+              <script type="application/json" data-es-map>[{{ es_entries }}]</script>
+              {%- liquid
+                assign size_pos = 0
+                for opt in product.options_with_values
+                  assign opt_lc = opt.name | downcase
+                  if opt_lc contains 'size'
+                    assign size_idx = forloop.index0
+                    assign size_pos = forloop.index
+                  endif
+                endfor
+              -%}
+              <script type="application/json" data-es-spa>{"model":{{ product.title | split: ' ' | first | downcase | json }},"variants":{
+                {%- for v in product.variants -%}
+                  "{{ v.id }}":{"sku":{{ v.sku | json }},"size":{% if size_pos > 0 %}{{ v.options[size_idx] | json }}{% else %}null{% endif %}}{% unless forloop.last %},{% endunless %}
+                {%- endfor -%}
+              }}</script>
+
+              <div class="rc4__titles">
+                {%- if section.settings.es_tag != blank -%}<p class="rc4__tag"><i aria-hidden="true"></i>{{ section.settings.es_tag }}</p>{%- endif -%}
+                {%- if section.settings.es_heading != blank -%}<h3 class="rc4__h">{{ section.settings.es_heading }}</h3>{%- endif -%}
+              </div>
+
+              {%- unless section.settings.es_photo == 'hide' -%}
+                <div class="rc4__photo">
+                  {%- if es_start_img -%}
+                    <img src="{{ es_start_img | image_url: width: 1200 }}" alt="{{ es_start_img.alt | default: product.title | escape }}" width="1200" height="{{ 1200 | divided_by: es_start_img.aspect_ratio | round }}" loading="lazy" data-es-img>
+                  {%- else -%}
+                    <img alt="{{ product.title | escape }}" width="1200" height="750" loading="lazy" data-es-img hidden>
+                  {%- endif -%}
+                </div>
+              {%- endunless -%}
+
+              <div class="rc4__price" aria-live="polite">
+                <p class="rc4__fig">
+                  <s data-out="std-month">—</s>
+                  <span class="rc4__arrow" aria-hidden="true">→</span>
+                  <span data-out="es-month">—</span><small> {{ section.settings.per_month }}</small>
+                </p>
+                {%- if section.settings.save_prefix != blank or section.settings.save_suffix != blank -%}
+                  <p class="rc4__save">{{ section.settings.save_prefix }} <span data-out="save-year">—</span> {{ section.settings.save_suffix }}</p>
+                {%- endif -%}
+              </div>
+
+              {%- if section.blocks.size > 0 -%}
+                <ul class="rc4__items" role="list">
+                  {%- for block in section.blocks -%}
+                    {%- liquid
+                      assign item_product = block.settings.product
+                      assign item_label = block.settings.label | default: item_product.title
+                      assign item_img = block.settings.icon | default: item_product.featured_image
+                      assign item_alt = block.settings.product_2
+                      assign item_count = 0
+                      if item_product != blank
+                        assign item_count = item_product.variants.size
+                      endif
+                      if item_alt != blank
+                        assign item_count = item_count | plus: item_alt.variants.size
+                      endif
+                    -%}
+                    {%- if item_label != blank -%}
+                      <li {{ block.shopify_attributes }}
+                        {%- if item_product != blank and item_count > 1 %}
+                          data-es-item
+                          data-sku-map="{{ block.settings.sku_match_map | escape }}"
+                          data-sku-prefix="{{ block.settings.sku_prefix_length }}"
+                          data-size-map="{{ block.settings.variant_match_map | escape }}"
+                          data-own-icon="{% if block.settings.icon != blank %}1{% endif %}"
+                        {%- endif -%}
+                      >
+                        {%- if item_product != blank and item_count > 1 -%}
+                          <script type="application/json" data-item-variants>[
+                            {%- for v in item_product.variants -%}
+                              {%- assign v_img = v.featured_image | default: item_product.featured_image -%}
+                              {"id":{{ v.id }},"sku":{{ v.sku | json }},"title":{{ v.title | json }},"available":{{ v.available | json }},"img":{% if v_img %}{{ v_img | image_url: width: 200 | json }}{% else %}null{% endif %},"url":{{ v.url | json }}}{% unless forloop.last %},{% endunless %}
+                            {%- endfor -%}
+                            {%- if item_alt != blank -%}
+                              {%- for v in item_alt.variants -%}
+                                {%- assign v_img = v.featured_image | default: item_alt.featured_image -%}
+                                ,{"id":{{ v.id }},"sku":{{ v.sku | json }},"title":{{ v.title | json }},"available":{{ v.available | json }},"img":{% if v_img %}{{ v_img | image_url: width: 200 | json }}{% else %}null{% endif %},"url":{{ v.url | json }}}
+                              {%- endfor -%}
+                            {%- endif -%}
+                          ]</script>
+                        {%- endif -%}
+                        {%- comment -%} rc2__im: wf-es-card swaps the photo inside it for the matched variant's. {%- endcomment -%}
+                        <span class="rc2__im rc4__im">
+                          {%- if item_img -%}
+                            {{- item_img | image_url: width: 200 | image_tag: loading: 'lazy', alt: '', width: 88, height: 88 -}}
+                          {%- else -%}
+                            {%- render 'wave-fy27-glyph', name: block.settings.glyph, class: 'rc4__glyph' -%}
+                          {%- endif -%}
+                        </span>
+                        <div>
+                          <b>{%- if item_product != blank and block.settings.link -%}<a href="{{ item_product.url }}" data-item-link>{{ item_label | escape }}</a>{%- else -%}{{ item_label | escape }}{%- endif -%}</b>
+                          {%- if item_product != blank and block.settings.show_variant -%}<span class="rc4__fit" data-item-fit hidden></span>{%- endif -%}
+                          {%- if block.settings.text != blank -%}<span class="rc4__text">{{ block.settings.text | escape }}</span>{%- endif -%}
+                        </div>
+                      </li>
+                    {%- endif -%}
+                  {%- endfor -%}
+                </ul>
+              {%- endif -%}
+
+              <div class="rc4__foot">
+                {%- if section.settings.es_foot != blank -%}<p>{{ section.settings.es_foot }}</p>{%- endif -%}
+                <button type="button" class="rc4__btn" data-es-choose aria-pressed="{{ es_start_chosen }}">
+                  <span data-es-cta>{% if es_start_chosen %}{{ section.settings.chosen_label }}{% else %}{{ section.settings.cta_label }}{% endif %}</span>
+                  {%- if section.settings.cta_show_price -%}<span class="rc4__diff">&nbsp;·&nbsp;+<span data-es-diff>{{ es_start_diff }}</span></span>{%- endif -%}
+                </button>
+                <template data-es-labels><span data-choose>{{ section.settings.cta_label }}</span><span data-chosen>{{ section.settings.chosen_label }}</span></template>
+              </div>
+            </wf-es-card>
+          {%- endif -%}
+
+          {%- if show_rb -%}
+            <div class="rc4__card rc4__card--rb" data-wf-reveal style="--wf-delay: .1s">
+              <div class="rc4__titles">
+                {%- if section.settings.rb_tag != blank -%}<p class="rc4__tag rc4__tag--rb"><i aria-hidden="true"></i>{{ section.settings.rb_tag }}</p>{%- endif -%}
+                <h3 class="rc4__h rc4__h--rb">{{ section.settings.rb_heading | escape | newline_to_br }}</h3>
+              </div>
+              <div class="rc4__rb">
+                <div class="rc4__rb-txt">
+                  <div class="rc4__stat" data-rb-save hidden>
+                    <p class="rc4__big" data-rb="pct"></p>
+                    {%- if section.settings.rb_pct_label != blank -%}<p class="rc4__big-label">{{ section.settings.rb_pct_label }}</p>{%- endif -%}
+                  </div>
+                  {%- liquid
+                    assign rb_compare = section.settings.rb_compare | escape | replace: '[eco]', '<b data-rb="eco"></b>' | replace: '[std]', '<span data-rb="std"></span>'
+                  -%}
+                  <p class="rc4__p">
+                    {%- if rb_compare != blank -%}<span data-rb-save hidden>{{ rb_compare }} </span>{%- endif -%}
+                    {{- section.settings.rb_body | escape -}}
+                  </p>
+                </div>
+                {%- if section.settings.rb_image != blank -%}
+                  <div class="rc4__phone">
+                    {{ section.settings.rb_image | image_url: width: 700 | image_tag: loading: 'lazy', widths: '350, 500, 700', sizes: '(min-width: 990px) 210px, 180px', alt: section.settings.rb_image_alt }}
+                  </div>
+                {%- endif -%}
+              </div>
+              <div class="rc4__foot">
+                {%- if section.settings.rb_foot != blank -%}<p>{{ section.settings.rb_foot }}</p>{%- endif -%}
+                {%- if section.settings.rb_cta != blank -%}
+                  <a class="rc4__btn rc4__btn--light" href="{{ section.settings.rb_link | default: section.settings.rb_store_url | default: '#' }}"{% if section.settings.rb_link == blank %} data-rc4-app{% endif %}>{{ section.settings.rb_cta }}</a>
+                {%- endif -%}
+              </div>
+            </div>
+          {%- endif -%}
+        </div>
+
+        {%- if section.settings.note != blank -%}
+          {%- liquid
+            assign litres_text = ''
+            if start_litres > 0
+              if cur_iso == 'USD'
+                assign litres_text = start_litres | times: 0.2642 | round | append: ' gallons'
+              else
+                assign litres_text = start_litres | append: ' litres'
+              endif
+            endif
+            assign rate_text = rate | append: unit
+            capture litres_html
+              echo '<span data-litres'
+              if start_litres == 0
+                echo ' hidden'
+              endif
+              echo '><span data-out="litres">' | append: litres_text | append: '</span></span>'
+            endcapture
+            assign rate_html = '<span data-out="rate">' | append: rate_text | append: '</span>'
+            assign note = section.settings.note | escape | replace: '[litres]', litres_html | replace: '[rate]', rate_html
+            assign es_basis = section.settings.es_basis | escape | replace: '[kwh]', '<span data-out="kwh"></span>' | replace: '[days]', '<span data-out="days"></span>' | replace: '[rate]', rate_html | replace: '[pct]', section.settings.energysave_saving
+          -%}
+          <details class="rc4__note">
+            <summary>{{ note }} {% if section.settings.how_label != blank %}<span class="rc4__how">{{ section.settings.how_label }}</span>{% endif %}</summary>
+            <div class="rc4__how-body">
+              {%- if show_es and es_basis != blank -%}<p>{{ es_basis }}</p>{%- endif -%}
+              {%- if show_rb -%}<p data-rb="fine" data-rb-save hidden></p>{%- endif -%}
+            </div>
+          </details>
+        {%- endif -%}
+
+        {%- if show_rb -%}
+          <script type="application/json" data-app-data>
+            {
+              "current": {{ current_variant.id | json }},
+              "currency": {{ cur_iso | json }},
+              "sym": {{ sym | json }},
+              "unit": {{ rb_unit | json }},
+              "rate": {{ rate | default: 0 | json }},
+              "offpeak": {% if offpeak != blank %}{{ offpeak | json }}{% else %}null{% endif %},
+              "window": {{ section.settings.offpeak_window | json }},
+              "us": {{ is_us }},
+              "fine": {{ section.settings.fine_print | json }},
+              "variants": [
+                {%- assign heat_fallback = section.settings.heat_rate_fallback | default: 1.5 -%}
+                {%- for v in product.variants -%}
+                  {%- liquid
+                    assign litres = 0
+                    if v.metafields.specs.water_litres.value != blank
+                      assign litres = v.metafields.specs.water_litres.value | plus: 0
+                    elsif cap_text != blank
+                      assign after = cap_text
+                      if size_option
+                        assign size_index = size_option.position | minus: 1
+                        assign label = v.options[size_index] | split: '|' | first | strip | downcase
+                        if cap_text contains label
+                          assign label_parts = cap_text | split: label
+                          assign after = label_parts[1]
+                        endif
+                      endif
+                      assign litres = after | split: 'l' | first | split: ' ' | last | remove: ',' | plus: 0
+                    endif
+                    if litres < 100 or litres > 5000
+                      assign litres = 0
+                    endif
+                    assign hr = v.metafields.specs.heat_rate_c_per_hour.value | default: heat_fallback
+                  -%}
+                  {"id": {{ v.id }}, "l": {{ litres | json }}, "hr": {{ hr | plus: 0 | json }}}{% unless forloop.last %},{% endunless %}
+                {%- endfor -%}
+              ]
+            }
+          </script>
+        {%- endif -%}
+      </wf-app>
+    </{{ wrap_tag }}>
+  </div>
+</wf-section>
+{%- if show_rb -%}
+  <script>
+    (() => {
+      /* "See the app" with no link set: scroll to the App section on this page; without one, follow the App Store link. */
+      const a = document.querySelector('#wf-{{ section.id }} [data-rc4-app]');
+      if (!a) return;
+      a.addEventListener('click', (e) => {
+        const app = document.querySelector('wf-app.wf-app');
+        const target = app && (app.closest('.shopify-section') || app);
+        if (!target) return;
+        e.preventDefault();
+        target.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+      });
+    })();
+  </script>
+{%- endif -%}
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "FY27 running costs C4",
+  "class": "section-wave-fy27-running-cost-c4",
+  "enabled_on": { "templates": ["product"] },
+  "settings": [
+    { "type": "text", "id": "nav_label", "label": "Nav label", "default": "Running costs" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Running costs" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Save money two ways." },
+    { "type": "textarea", "id": "lede", "label": "Intro", "default": "Keep the heat in with EnergySave™. Buy the heat for less with Ready by." },
+
+    { "type": "header", "content": "Card 1: EnergySave" },
+    { "type": "paragraph", "content": "Shows when the spa has kWh a day (specs.kwh_per_day) and an 'EnergySave Bundle' Edition. Photo and price come from the bundle variant for the chosen Colour and Size (bundle price minus Standard). The monthly costs follow the size chosen in the buy box." },
+    { "type": "checkbox", "id": "show_es", "label": "Show the EnergySave card", "default": true },
+    { "type": "select", "id": "es_photo", "label": "Bundle photo", "options": [ { "value": "show", "label": "Show" }, { "value": "hide", "label": "Hide" } ], "default": "show" },
+    { "type": "text", "id": "es_tag", "label": "Tag", "default": "1 · Keep the heat in" },
+    { "type": "text", "id": "es_heading", "label": "Heading", "default": "EnergySave™ bundle" },
+    { "type": "text", "id": "per_month", "label": "After the monthly figure", "default": "a month" },
+    { "type": "text", "id": "save_prefix", "label": "Saving text before", "default": "Save around" },
+    { "type": "text", "id": "save_suffix", "label": "Saving text after", "default": "a year" },
+    { "type": "text", "id": "es_foot", "label": "Line above the button", "default": "Both added to your spa" },
+    { "type": "text", "id": "cta_label", "label": "Button label", "default": "Choose EnergySave™" },
+    { "type": "checkbox", "id": "cta_show_price", "label": "Show the bundle price on the button", "info": "\"· +£80\": bundle price minus Standard. Hidden once EnergySave is chosen.", "default": true },
+    { "type": "text", "id": "chosen_label", "label": "Button label when chosen", "default": "EnergySave™ chosen" },
+    { "type": "header", "content": "Running cost maths" },
+    { "type": "range", "id": "energysave_saving", "label": "EnergySave saving", "min": 5, "max": 60, "step": 1, "unit": "%", "default": 30 },
+    { "type": "select", "id": "usage_days", "label": "Days used a month", "options": [ { "value": "6", "label": "6 (weekends)" }, { "value": "15", "label": "15 (most days)" }, { "value": "30", "label": "30 (every day)" } ], "default": "15" },
+    { "type": "number", "id": "rate_gbp", "label": "Standard price, GBP (pence)", "default": 28 },
+    { "type": "number", "id": "rate_usd", "label": "Standard price, USD (cents)", "default": 17 },
+    { "type": "number", "id": "rate_eur", "label": "Standard price, EUR (cents)", "default": 30 },
+
+    { "type": "header", "content": "Card 2: Ready by" },
+    { "type": "text", "id": "rb_tag", "label": "Tag", "default": "2 · Ready by · Smart warm" },
+    { "type": "textarea", "id": "rb_heading", "label": "Heading", "default": "Tell it when.\nIt heats for less.", "info": "Line breaks are kept. Blank hides the Ready by card." },
+    { "type": "text", "id": "rb_pct_label", "label": "Under the %", "default": "less to warm up from fill" },
+    { "type": "text", "id": "rb_compare", "label": "Cost line", "default": "[eco] instead of [std].", "info": "[eco] is the cheap-rate cost (bold), [std] the standard-rate cost." },
+    { "type": "textarea", "id": "rb_body", "label": "Text", "default": "Pick when you want to get in; it heats on cheap-rate electricity." },
+    { "type": "image_picker", "id": "rb_image", "label": "Phone image" },
+    { "type": "text", "id": "rb_image_alt", "label": "Phone image description (alt text)", "default": "Wave Spa app showing the Ready by heating plan" },
+    { "type": "text", "id": "rb_foot", "label": "Line above the button", "default": "Free in the Wave Spa app" },
+    { "type": "text", "id": "rb_cta", "label": "Button label", "default": "See the app", "info": "Blank hides the button." },
+    { "type": "text", "id": "rb_link", "label": "Button link", "info": "Blank scrolls to the App section on the page, or opens the App Store link below when there isn't one." },
+    { "type": "text", "id": "rb_store_url", "label": "App Store link", "default": "https://apps.apple.com/gb/app/wave-spa/id6477339416" },
+    { "type": "header", "content": "Ready by maths" },
+    { "type": "paragraph", "content": "Same maths as the App section: one 10 → 40 °C warm-up from fill for the selected size's litres, standard rate vs four nights on the cheap rate. The % and costs hide when the litres are unknown or the shopper's currency has no off-peak price." },
+    { "type": "number", "id": "offpeak_gbp", "label": "Off-peak price, GBP (pence)", "default": 8 },
+    { "type": "number", "id": "offpeak_usd", "label": "Off-peak price, USD (cents)", "info": "Blank hides the saving for USD shoppers." },
+    { "type": "number", "id": "offpeak_eur", "label": "Off-peak price, EUR (cents)", "info": "Blank hides the saving for EUR shoppers." },
+    { "type": "text", "id": "offpeak_window", "label": "Off-peak hours", "default": "23:30–04:30" },
+    { "type": "number", "id": "heat_rate_fallback", "label": "Heat-up rate if not set (°C per hour)", "default": 1.5, "info": "Used when the variant has no specs.heat_rate_c_per_hour." },
+
+    { "type": "header", "content": "Small print" },
+    { "type": "textarea", "id": "note", "label": "Note under the cards", "default": "Based on [litres] at [rate] per kWh. Ready by compares one warm-up from fill at the standard rate with the cheap rate.", "info": "[litres] and [rate] follow the chosen size and currency. Blank hides the note." },
+    { "type": "text", "id": "how_label", "label": "Link that opens the detail", "default": "How this is worked out" },
+    { "type": "textarea", "id": "es_basis", "label": "Detail: running costs", "default": "Running costs: about [kwh] kWh a day, [days] days a month, at [rate] per kWh. EnergySave™ assumes [pct]% less energy. Your bill depends on the weather and how you use the spa.", "info": "Placeholders: [kwh], [days], [rate], [pct]." },
+    { "type": "textarea", "id": "fine_print", "label": "Detail: Ready by", "default": "Ready by: a [litres] fill from the tap at [t10], heated to [t40] over 4 nights on a [rate]/kWh tariff with a cheap rate of [offpeak] from [window]. Your saving depends on your tariff, the weather and using the cover.", "info": "Placeholders: [rate], [offpeak], [litres], [window], [kwh], [t10], [t40]." }
+  ],
+  "blocks": [
+    {
+      "type": "es_item",
+      "name": "Bundle item",
+      "limit": 4,
+      "settings": [
+        { "type": "text", "id": "label", "label": "Label", "info": "Leave blank to use the product's title." },
+        { "type": "text", "id": "text", "label": "Small text", "info": "Shown when no variant is matched." },
+        { "type": "image_picker", "id": "icon", "label": "Icon or photo", "info": "Leave blank to use the product's photo." },
+        { "type": "product", "id": "product", "label": "Product (optional)" },
+        { "type": "checkbox", "id": "link", "label": "Link to the product", "default": false },
+        { "type": "product", "id": "product_2", "label": "Second product (optional)", "info": "Another version of the item, such as the US (ETL) floor mats. Its variants join the matching below." },
+        { "type": "header", "content": "Match to the spa" },
+        { "type": "paragraph", "content": "Same as the running cost v2 card: explicit SKU map, then SKU prefix, then size keywords." },
+        { "type": "checkbox", "id": "show_variant", "label": "Show the matched variant", "info": "For example \"Garda / 4 Person\".", "default": true },
+        { "type": "textarea", "id": "sku_match_map", "label": "Explicit SKU map", "info": "One per line: spa SKU prefix: item variant SKU. Longest wins. Use * for any characters, e.g. GAR4*US: 5060959543312US. Example: GAR4: GAR4TCVBLKWW" },
+        { "type": "range", "id": "sku_prefix_length", "label": "SKU prefix length", "info": "0 turns it off.", "min": 0, "max": 8, "step": 1, "default": 4 },
+        { "type": "textarea", "id": "variant_match_map", "label": "Size → keywords", "info": "One per line: spa Size value: keyword, keyword. Example: 4 Person | 160x70cm: 4 Person, 160" },
+        {
+          "type": "select", "id": "glyph", "label": "Icon when there's no photo",
+          "options": [ { "value": "heat", "label": "Heat" }, { "value": "floor", "label": "Floor" }, { "value": "foam", "label": "Foam" }, { "value": "shield", "label": "Shield" }, { "value": "check", "label": "Tick" } ],
+          "default": "check"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "FY27 running costs C4",
+      "blocks": [
+        { "type": "es_item", "settings": { "label": "Energy Save Thermal Cover", "glyph": "heat" } },
+        { "type": "es_item", "settings": { "label": "Insulated floor mats", "glyph": "floor" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

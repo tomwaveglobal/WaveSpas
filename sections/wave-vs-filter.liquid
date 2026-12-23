@@ -1,0 +1,73 @@
+{{ 'wave-vs.css' | asset_url | stylesheet_tag }}
+<div class="wvs" id="filters">
+  <div class="wvs__in">
+    <div class="wvs-head">
+      <div>{%- if section.settings.kicker != blank -%}<p class="wvs-k">{{ section.settings.kicker }}</p>{%- endif -%}<h2 class="wvs-h">{{ section.settings.heading }}</h2></div>
+      {%- if section.settings.text != blank -%}<div class="wvs-lede">{{ section.settings.text }}</div>{%- endif -%}
+    </div>
+    <div class="wvs-filter">
+      <div class="wvs-filter__vs{% if section.settings.rival_label == blank %} wvs-filter__vs--solo{% endif %}">
+        <div class="wvs-filter__side">
+          <p class="wvs-filter__who">{{ section.settings.wave_label }}</p>
+          <div class="wvs-filter__icons" aria-hidden="true">{%- for i in (1..2) -%}{%- render 'wave-vs-icon', icon: 'filter' -%}{%- endfor -%}</div>
+          <p class="wvs-filter__count">{{ section.settings.wave_count }}</p>
+        </div>
+        {%- if section.settings.rival_label != blank -%}
+        <div class="wvs-filter__side wvs-filter__side--rival">
+          <p class="wvs-filter__who">{{ section.settings.rival_label | replace: 'Lay-Z-Spa', '<span class="wvs-nb">Lay-Z-Spa</span>' }}</p>
+          <div class="wvs-filter__icons" aria-hidden="true">{%- render 'wave-vs-icon', icon: 'filter' -%}</div>
+          <p class="wvs-filter__count">{{ section.settings.rival_count }}</p>
+        </div>
+        {%- endif -%}
+      </div>
+      <ul class="wvs-filter__list" role="list">
+        {%- for block in section.blocks -%}
+          <li {{ block.shopify_attributes }}>{%- render 'wave-vs-icon', icon: block.settings.icon -%}<div><h3 class="wvs-h3">{{ block.settings.title }}</h3><p>{{ block.settings.text }}</p></div></li>
+        {%- endfor -%}
+      </ul>
+    </div>
+    {%- if section.settings.fine != blank -%}<div class="wvs-fine wvs-filter__fine">{{ section.settings.fine }}</div>{%- endif -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "VS filters",
+  "settings": [
+    { "type": "text", "id": "kicker", "label": "Small heading" },
+    { "type": "text", "id": "heading", "label": "Heading" },
+    { "type": "richtext", "id": "text", "label": "Text" },
+    { "type": "text", "id": "wave_label", "label": "Wave side title", "default": "Wave" },
+    { "type": "text", "id": "wave_count", "label": "Wave side text", "default": "Twin filters" },
+    { "type": "text", "id": "rival_label", "label": "Other side title", "default": "Lay-Z-Spa" },
+    { "type": "text", "id": "rival_count", "label": "Other side text", "default": "One filter" },
+    { "type": "richtext", "id": "fine", "label": "Sources" }
+  ],
+  "blocks": [
+    {
+      "type": "point",
+      "name": "Point",
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon",
+          "options": [
+            { "value": "filter", "label": "Filter" },
+            { "value": "drop", "label": "Water drop" },
+            { "value": "award", "label": "Award" },
+            { "value": "check", "label": "Tick" },
+            { "value": "leaf", "label": "Leaf" },
+            { "value": "clock", "label": "Clock" }
+          ],
+          "default": "filter"
+        },
+        { "type": "text", "id": "title", "label": "Title" },
+        { "type": "text", "id": "text", "label": "Text" }
+      ]
+    }
+  ],
+  "max_blocks": 4,
+  "presets": [{ "name": "VS filters" }]
+}
+{% endschema %}

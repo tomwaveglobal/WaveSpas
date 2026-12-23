@@ -5,12 +5,31 @@
 {%- enddoc -%}
 {%- liquid
   assign tabs_config_id = 'SubscriptionTabsConfig-' | append: section_id | replace: '--', '-' | replace: '__', '-'
+  # Only repeat-delivery plans belong under Subscribe & Save (a Pre-Order plan does not),
+  # and the biggest percentage saving goes on the tab.
+  assign repeat_plan_ids = ''
+  assign best_saving = 0
+  for group in product.selling_plan_groups
+    for plan in group.selling_plans
+      if plan.recurring_deliveries
+        assign repeat_plan_ids = repeat_plan_ids | append: plan.id | append: ','
+        for adj in plan.price_adjustments
+          if adj.value_type == 'percentage' and adj.value > best_saving
+            assign best_saving = adj.value
+          endif
+        endfor
+      endif
+    endfor
+  endfor
+  assign repeat_plan_ids = repeat_plan_ids | split: ','
 -%}
 
 <script type="application/json" id="{{ tabs_config_id }}">
   {
     "sectionId": {{ section_id | json }},
-    "productId": {{ product_id | json }}
+    "productId": {{ product_id | json }},
+    "repeatPlanIds": {{ repeat_plan_ids | json }},
+    "bestSaving": {{ best_saving | json }}
   }
 </script>
 
@@ -22,6 +41,8 @@
     const config = JSON.parse(configEl.textContent);
     const sectionId = config.sectionId;
     const productId = config.productId;
+    const repeatPlanIds = (config.repeatPlanIds || []).map(String);
+    const bestSaving = Number(config.bestSaving) || 0;
 
     function containerSelector() {
       return (
@@ -45,7 +66,11 @@
 
     function getSellingPlanInputs(block) {
       if (!block) return [];
-      return Array.from(block.querySelectorAll('input[type="radio"][data-radio-type="selling_plan"]'));
+      const all = Array.from(block.querySelectorAll('input[type="radio"][data-radio-type="selling_plan"]'));
+      if (!repeatPlanIds.length) return all;
+      return all.filter(function (input) {
+        return repeatPlanIds.indexOf(String(input.getAttribute('data-selling-plan-id'))) !== -1;
+      });
     }
 
     function getOneTimeInput(block) {
@@ -87,6 +112,27 @@
       return decodeBasicEntities(t);
     }
 
+    function tabLine(cls, text) {
+      const span = document.createElement('span');
+      span.className = cls;
+      span.textContent = text;
+      return span;
+    }
+
+    function cleanPrice(v) {
+      return decodeBasicEntities(v || '').replace(/\s+[A-Z]{3}$/, '');
+    }
+
+    /** Price under each tab: the one-off price, and the subscription price with its saving. */
+    function setTabPrices(oneTime, plans) {
+      if (!ui) return;
+      const one = oneTime ? cleanPrice(oneTime.getAttribute('data-variant-price')) : '';
+      const sub = plans[0] ? cleanPrice(plans[0].getAttribute('data-variant-price')) : '';
+      ui.tabOne.querySelector('.subscription-app-tabs-ui__tab-price').textContent = one;
+      ui.tabSub.querySelector('.subscription-app-tabs-ui__tab-price').textContent =
+        sub ? sub + (bestSaving > 0 ? ', save ' + bestSaving + '%' : '') : (bestSaving > 0 ? 'Save ' + bestSaving + '%' : '');
+    }
+
     function buildUiRoot() {
       const root = document.createElement('div');
       root.className = 'subscription-app-tabs-ui';
@@ -101,14 +147,16 @@
       tabOne.className = 'subscription-app-tabs-ui__tab';
       tabOne.setAttribute('role', 'tab');
       tabOne.setAttribute('aria-selected', 'true');
-      tabOne.textContent = decodeBasicEntities({{ 'products.subscription_tabs.one_time' | t | json }});
+      tabOne.appendChild(tabLine('subscription-app-tabs-ui__tab-title', decodeBasicEntities({{ 'products.subscription_tabs.one_time' | t | json }})));
+      tabOne.appendChild(tabLine('subscription-app-tabs-ui__tab-price', ''));
 
       const tabSub = document.createElement('button');
       tabSub.type = 'button';
       tabSub.className = 'subscription-app-tabs-ui__tab';
       tabSub.setAttribute('role', 'tab');
       tabSub.setAttribute('aria-selected', 'false');
-      tabSub.textContent = decodeBasicEntities({{ 'products.subscription_tabs.subscribe' | t | json }});
+      tabSub.appendChild(tabLine('subscription-app-tabs-ui__tab-title', decodeBasicEntities({{ 'products.subscription_tabs.subscribe' | t | json }})));
+      tabSub.appendChild(tabLine('subscription-app-tabs-ui__tab-price', ''));
 
       tabs.appendChild(tabOne);
       tabs.appendChild(tabSub);
@@ -140,6 +188,11 @@
       field.appendChild(select);
       dropWrap.appendChild(field);
 
+      const price = document.createElement('p');
+      price.className = 'subscription-app-tabs-ui__price';
+      price.setAttribute('aria-live', 'polite');
+      dropWrap.appendChild(price);
+
       root.appendChild(tabs);
       root.appendChild(dropWrap);
 
@@ -149,7 +202,8 @@
         tabSub,
         dropWrap,
         select,
-        freqLabel
+        freqLabel,
+        price
       };
     }
 
@@ -239,6 +293,20 @@
       }
     }
 
+    /** "£8.49 per delivery, instead of £9.99", from the chosen plan's own price data. */
+    function showPlanPrice(input) {
+      if (!ui) return;
+      const clean = cleanPrice;
+      const now = input ? clean(input.getAttribute('data-variant-price')) : '';
+      const was = input ? clean(input.getAttribute('data-variant-compare-at-price')) : '';
+      if (!now) { ui.price.textContent = ''; return; }
+      ui.price.innerHTML = '';
+      const b = document.createElement('strong');
+      b.textContent = now;
+      ui.price.appendChild(b);
+      ui.price.appendChild(document.createTextNode(' per delivery' + (was && was !== now ? ', instead of ' + was : '')));
+    }
+
     function syncFromNative() {
       if (!ui) return;
       const block = getVisibleBlock();
@@ -251,6 +319,7 @@
       }
 
       populateSelect(ui.select, plans);
+      setTabPrices(oneTime, plans);
 
       const subChecked = plans.some(function (p) {
         return p.checked;
@@ -262,11 +331,13 @@
         ui.tabSub.setAttribute('aria-selected', 'true');
         ui.dropWrap.removeAttribute('hidden');
         syncSelectToChecked(ui.select, plans);
+        showPlanPrice(plans.find(function (p) { return p.checked; }));
       } else {
         ui.tabOne.setAttribute('aria-selected', 'true');
         ui.tabSub.setAttribute('aria-selected', 'false');
         ui.dropWrap.setAttribute('hidden', '');
         ui.select.selectedIndex = 0;
+        ui.price.textContent = '';
       }
     }
 
@@ -325,6 +396,7 @@
             'input[type="radio"][data-radio-type="selling_plan"][data-selling-plan-id="' + id + '"]'
           );
           triggerRadio(input);
+          showPlanPrice(input);
           scheduleStripMainPriceStyles();
         },
         { signal }

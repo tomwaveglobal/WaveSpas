@@ -1,0 +1,17 @@
+{
+  "parent": "page.sitemap.json",
+  "context": {
+    "market": "usa"
+  },
+  "sections": {
+    "main": {
+      "settings": {
+        "exclude_pages": "why-wave-1,careers,clearpay,klarna,dividebuy,dopple-finance,payl8r,payl8r-finance-powered-by-dopple,mega-bundle,why-wave",
+        "exclude_collections": "all,frontpage,clearance-usa-copy,sale-eu",
+        "exclude_products": "",
+        "blog_1": "wave-spas-usa",
+        "blog_2": "knowledge-base"
+      }
+    }
+  }
+}

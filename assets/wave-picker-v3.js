@@ -261,8 +261,10 @@
       });
     }
 
-    // Lock later steps until earlier steps have a value; renumber badges in
-    // display order; reveal/hide the Add-Ons step.
+    // Renumber badges in display order, mark chosen steps complete and
+    // reveal/hide the Add-Ons step. Steps are never locked: every step is
+    // clickable from the start and in any order (a faded "locked" step read
+    // as unavailable, Dec 2026). resetConflictingSteps keeps the picks valid.
     function renumberAndLock() {
       var optionSteps = Array.prototype.slice
         .call(root.querySelectorAll('.vpa__step[data-option-position]'))
@@ -271,10 +273,9 @@
       var allChosen = true;
       optionSteps.forEach(function (step, i) {
         var pos = +step.dataset.optionPosition;
-        var prevAllChosen = i === 0 || optionSteps.slice(0, i).every(function (s) { return selected[+s.dataset.optionPosition]; });
         var chosen = selected[pos];
 
-        step.classList.toggle('vpa__step--locked', !prevAllChosen);
+        step.classList.remove('vpa__step--locked');
         step.classList.toggle('vpa__step--complete', !!chosen);
 
         var num = step.querySelector('[data-num-label]');
@@ -934,26 +935,37 @@
         });
     }
 
-    // Clear the selections of every step displayed AFTER the one that changed
-    // (by display order / step number). Changing an earlier step — most often
-    // the colour — invalidates the later picks: the previously-chosen size or
-    // edition may not exist for the new colour, which would leave the picker
-    // stuck on an unavailable combination. Resetting the later steps forces the
-    // shopper to re-pick a valid path for the new colour. Earlier steps and the
-    // step that changed are left untouched.
+    // Clear the picks that no longer exist alongside the one that just changed,
+    // so the picker can't sit on an unavailable combination (a size or edition
+    // that isn't made in the newly chosen colour). The step that changed is
+    // always kept.
     function resetLaterSteps(changedPos) {
-      var changedStep = root.querySelector('.vpa__step[data-option-position="' + changedPos + '"]');
-      if (!changedStep) return;
-      var changedNum = +changedStep.dataset.stepNum;
-      root.querySelectorAll('.vpa__step[data-option-position]').forEach(function (step) {
-        if (+step.dataset.stepNum <= changedNum) return;
-        var pos = +step.dataset.optionPosition;
-        if (!selected[pos]) return;
-        delete selected[pos];
-        step.querySelectorAll('input[data-option-position="' + pos + '"]:checked').forEach(function (r) {
-          r.checked = false;
+      // Steps can be picked in any order, so a pick on ANY other step that no
+      // longer combines with the new pick is cleared (a 6 Person chosen first,
+      // then a colour only made as a 4 Person). Picks that still combine are
+      // kept, so choosing a size and then a colour doesn't wipe the size.
+      // Walked in display order: earlier steps win over later ones.
+      var kept = {};
+      kept[changedPos] = selected[changedPos];
+      Array.prototype.slice
+        .call(root.querySelectorAll('.vpa__step[data-option-position]'))
+        .sort(function (a, b) { return +a.dataset.stepNum - +b.dataset.stepNum; })
+        .forEach(function (step) {
+          var pos = +step.dataset.optionPosition;
+          if (pos === changedPos || !selected[pos]) return;
+          var trial = Object.assign({}, kept);
+          trial[pos] = selected[pos];
+          var combines = variants.some(function (v) {
+            return Object.keys(trial).every(function (k) {
+              return normOpt(trial[k]) === normOpt(v['option' + k]);
+            });
+          });
+          if (combines) { kept[pos] = selected[pos]; return; }
+          delete selected[pos];
+          step.querySelectorAll('input[data-option-position="' + pos + '"]:checked').forEach(function (r) {
+            r.checked = false;
+          });
         });
-      });
     }
 
     // A step with only one value (one colour, one size or one edition) has

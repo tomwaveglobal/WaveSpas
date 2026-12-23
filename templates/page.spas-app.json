@@ -15,7 +15,7 @@
         "subheading_LmbHHG": {
           "type": "subheading",
           "settings": {
-            "subheading": "Wave Spas App",
+            "subheading": "Wave Spa App",
             "subheading_size": "subtitle-md",
             "secondary_color": true
           }
@@ -152,7 +152,8 @@
         "rounded": true,
         "enable_parallax": true,
         "parallax_direction": "vertical"
-      }
+      },
+      "disabled": true
     },
     "rich_text_96tkFa": {
       "type": "rich-text",
@@ -243,7 +244,8 @@
         "divider": false,
         "narrow": true,
         "rounded": true
-      }
+      },
+      "disabled": true
     },
     "faq_CcDgUm": {
       "type": "faq",
@@ -252,10 +254,11 @@
           "type": "question",
           "settings": {
             "title": "How do I pair the app to my hot tub?",
-            "text": "<p>View our handy guide <a href=\"https://cdn.shopify.com/s/files/1/0058/2284/0889/files/APP_instruction.pdf?v=1731588911\">here</a></p>",
+            "text": "<p>View our <a href=\"https://cdn.shopify.com/s/files/1/0058/2284/0889/files/APP_instruction_ebc9afdb-6b84-4a79-a179-c251bf28cb9e.pdf?v=1797858136\">handy Wave app guide (PDF)</a></p>",
             "highlighted_text": "none",
             "highlighted_scribble": "circle"
-          }
+          },
+          "disabled": true
         },
         "question_UdApBf": {
           "type": "question",
@@ -264,7 +267,8 @@
             "text": "<p>Ensure that the Wave Spa is powered on. Press and hold the Wi-Fi button on the controller until you hear a long beep to reset the connection. Make sure you are trying to connect to a 2.4ghz network – our app supports this band width only. Make sure your spa controller is placed in an area with strong, stable Wi-Fi coverage. You can check the signal strength by testing it with your phone near the spa controller.<br/><br/></p>",
             "highlighted_text": "none",
             "highlighted_scribble": "circle"
-          }
+          },
+          "disabled": true
         },
         "question_yXzw7b": {
           "type": "question",
@@ -273,7 +277,8 @@
             "text": "<p>Our app can work up to 15m away from the router. When connecting, please ensure that you wait 60 seconds to find the spa and enter the correct network name and password for your home Wi-Fi.<br/><br/></p>",
             "highlighted_text": "none",
             "highlighted_scribble": "circle"
-          }
+          },
+          "disabled": true
         },
         "question_WxGbC6": {
           "type": "question",
@@ -282,7 +287,8 @@
             "text": "<p>It might be because the email lands in your Spam folder – look for a 4-digit number<br/><br/></p>",
             "highlighted_text": "none",
             "highlighted_scribble": "circle"
-          }
+          },
+          "disabled": true
         },
         "question_FRjHAP": {
           "type": "question",
@@ -291,7 +297,8 @@
             "text": "<p>Set the spa to 20°C and press the down button: this will activate AF (anti-freeze)<br/><br/></p>",
             "highlighted_text": "none",
             "highlighted_scribble": "circle"
-          }
+          },
+          "disabled": true
         },
         "question_BXQJYA": {
           "type": "question",
@@ -300,10 +307,101 @@
             "text": "<p>If you're having trouble connecting to the Wave Spa app on iOS or Android, make sure you're using the latest version of the app and try clearing the cache or reinstalling it. iOS users may experience connectivity issues due to a recent update, our team is working on a fix, and we recommend using an Android device as a temporary workaround. If you're on Android and still having issues, try connecting via an iOS device if available.<br/><br/></p>",
             "highlighted_text": "none",
             "highlighted_scribble": "circle"
+          },
+          "disabled": true
+        },
+        "q_update": {
+          "type": "question",
+          "settings": {
+            "title": "I already use the Wave Spa app. Do I need to set it up again?",
+            "text": "<p>No. The new app arrives as a free update to the one you already have. Tap <strong>Update</strong> in the App Store or Google Play, or let your phone update it automatically. Sign in with the account you already use and your spas are there: nothing to delete, reinstall or re-pair.</p>",
+            "highlighted_text": "none",
+            "highlighted_scribble": "circle"
+          }
+        },
+        "q_setup": {
+          "type": "question",
+          "settings": {
+            "title": "How do I add my spa to the app?",
+            "text": "<p>Download the free Wave Spa app and sign in. Your existing Wave account works. Open the menu, tap <strong>My Spas</strong>, then <strong>Add a spa</strong>, and pick your model.</p><p>Before you start, check that your spa is plugged in and switched on, you know your 2.4 GHz Wi-Fi name and password, and Bluetooth is on with your phone within a couple of metres of the control panel. Last, just before you tap Continue, press and hold the spa's Wi-Fi button until you hear a long beep.</p><p>The full steps are in the <a href=\"https://cdn.shopify.com/s/files/1/0058/2284/0889/files/APP_instruction_ebc9afdb-6b84-4a79-a179-c251bf28cb9e.pdf?v=1797858136\">Wave Spa App guide (PDF)</a>.</p>",
+            "highlighted_text": "none",
+            "highlighted_scribble": "circle"
+          }
+        },
+        "q_fail": {
+          "type": "question",
+          "settings": {
+            "title": "Set-up didn't finish. What do I do?",
+            "text": "<p>The app tells you why and what to try next. The most likely fixes, in order:</p><ol><li><strong>Put the spa back into set-up mode.</strong> Press and hold its Wi-Fi button until you hear a long beep. Set-up mode times out after a few minutes.</li><li><strong>Check the power</strong> at the wall and on the control panel.</li><li><strong>Use 2.4 GHz Wi-Fi.</strong> 5 GHz networks won't work.</li><li><strong>Separate your router's bands</strong> while you set up, if it uses one name for both.</li><li><strong>Check the Wi-Fi name and password.</strong> They're case-sensitive.</li><li><strong>Avoid Wi-Fi with a sign-in page</strong>, and guest or isolated networks.</li></ol><p>Still stuck? One tap in the app sends our support team a log of exactly what happened, so we can help quickly.</p>",
+            "highlighted_text": "none",
+            "highlighted_scribble": "circle"
+          }
+        },
+        "q_offline": {
+          "type": "question",
+          "settings": {
+            "title": "My spa shows as offline",
+            "text": "<p>Check the spa has power and its Wi-Fi light is on, and that your router broadcasts 2.4 GHz Wi-Fi. A weak signal at the spa is the most common reason a spa drops offline, so make sure your Wi-Fi reaches the garden. New router or Wi-Fi password? Hold the Wi-Fi button until the long beep and add the spa again.</p>",
+            "highlighted_text": "none",
+            "highlighted_scribble": "circle"
+          }
+        },
+        "q_devices": {
+          "type": "question",
+          "settings": {
+            "title": "Which phones and watches does the app work on?",
+            "text": "<p>iPhone and iPad with iOS 16.4 or later, Android phones and tablets, and Apple Watch Series 4 or later with watchOS 10, paired with an iPhone that has the Wave Spa app.</p>",
+            "highlighted_text": "none",
+            "highlighted_scribble": "circle"
+          }
+        },
+        "q_nowifi": {
+          "type": "question",
+          "settings": {
+            "title": "My spa doesn't have Wi-Fi",
+            "text": "<p>A Wi-Fi controller is needed to use the app. If your spa doesn't have one, you can add the Handheld Wi-Fi Controller shown above.</p>",
+            "highlighted_text": "none",
+            "highlighted_scribble": "circle"
+          }
+        },
+        "q_frost": {
+          "type": "question",
+          "settings": {
+            "title": "How do I protect my spa from frost?",
+            "text": "<p>In the app, go to <strong>Control</strong> and keep <strong>Frost protection</strong> on. The spa heats itself if the water gets close to freezing. Keep it on in winter unless your spa is drained.</p>",
+            "highlighted_text": "none",
+            "highlighted_scribble": "circle"
+          }
+        },
+        "q_codes": {
+          "type": "question",
+          "settings": {
+            "title": "What do the codes on my control panel mean?",
+            "text": "<p>In the app, go to <strong>Care</strong>, then <strong>Panel error codes</strong>, for what each one means and step-by-step fixes for your model. The most common is <strong>FC</strong>: time to check the filter. Clean or replace it, then press the Filter button on the control panel to clear the code.</p>",
+            "highlighted_text": "none",
+            "highlighted_scribble": "circle"
+          }
+        },
+        "q_help": {
+          "type": "question",
+          "settings": {
+            "title": "How do I contact support?",
+            "text": "<p>Email <a href=\"mailto:support@wavespas.com\">support@wavespas.com</a>, or tap <strong>Email support</strong> in the app's Help tab.</p>",
+            "highlighted_text": "none",
+            "highlighted_scribble": "circle"
           }
         }
       },
       "block_order": [
+        "q_update",
+        "q_setup",
+        "q_fail",
+        "q_offline",
+        "q_devices",
+        "q_nowifi",
+        "q_frost",
+        "q_codes",
+        "q_help",
         "question_RXPMMU",
         "question_UdApBf",
         "question_yXzw7b",
@@ -319,7 +417,7 @@
         "heading_alignment": "text-left md:items-end md:flex-row",
         "heading_tag": "h2",
         "subheading": "",
-        "description": "<p>These are the most commonly asked questions, received from our <br/>customers. Please, ensure you problem-solve these points before <br/>contacting Customer Service as this gives you the best possible chance <br/>of the app connecting.</p><p>Please note: there will be some devices which aren't compatible with the app</p>",
+        "description": "<p>Most set-up problems have a quick fix. Start here, and see the <a href=\"https://cdn.shopify.com/s/files/1/0058/2284/0889/files/APP_instruction_ebc9afdb-6b84-4a79-a179-c251bf28cb9e.pdf?v=1797858136\">Wave Spa App guide (PDF)</a> for every step, with pictures.</p>",
         "button_label": "",
         "button_link": "",
         "button_external": false,
@@ -358,10 +456,219 @@
         "narrow": true,
         "rounded": false
       }
+    },
+    "wave_fy27_app_page": {
+      "type": "wave-fy27-app",
+      "blocks": {
+        "feature_1": {
+          "type": "feature",
+          "settings": {
+            "icon": "clock",
+            "title": "Ready by",
+            "text": "Pick a time; it heats to be ready."
+          }
+        },
+        "feature_2": {
+          "type": "feature",
+          "settings": {
+            "icon": "leaf",
+            "title": "Smart warm",
+            "text": "Heats on cheap-rate electricity."
+          }
+        },
+        "feature_3": {
+          "type": "feature",
+          "settings": {
+            "icon": "sliders",
+            "title": "Modes",
+            "text": "Keep warm, Weekender and Away."
+          }
+        },
+        "feature_4": {
+          "type": "feature",
+          "settings": {
+            "icon": "calendar",
+            "title": "Schedules",
+            "text": "Bubbles and heat on a timetable."
+          }
+        },
+        "feature_5": {
+          "type": "feature",
+          "settings": {
+            "icon": "bell",
+            "title": "Alerts with fixes",
+            "text": "Plain-English steps, not error codes."
+          }
+        },
+        "feature_6": {
+          "type": "feature",
+          "settings": {
+            "icon": "drop",
+            "title": "Water care",
+            "text": "Filter and chemical reminders."
+          }
+        },
+        "feature_7": {
+          "type": "feature",
+          "settings": {
+            "icon": "watch",
+            "title": "Apple Watch & widgets",
+            "text": "Plus Live Activities and Siri."
+          }
+        },
+        "feature_8": {
+          "type": "feature",
+          "settings": {
+            "icon": "people",
+            "title": "Family sharing",
+            "text": "Invite the household in a tap."
+          }
+        }
+      },
+      "block_order": [
+        "feature_1",
+        "feature_2",
+        "feature_3",
+        "feature_4",
+        "feature_5",
+        "feature_6",
+        "feature_7",
+        "feature_8"
+      ],
+      "settings": {
+        "nav_label": "App",
+        "icon": "shopify://shop_images/spa-v2-app-icon-wifi.png",
+        "heading": "Your spa, in an app.",
+        "body": "The free Wave Spa app runs the heater, bubbles and filter pump from your phone or your wrist, so it's warm the moment you walk through the door. Most Wave spas have Wi-Fi built in; if yours doesn't, add the Wi-Fi controller below.",
+        "app_store_url": "https://apps.apple.com/gb/app/wave-spa/id6477339416",
+        "play_store_url": "https://play.google.com/store/apps/details?id=com.shanghaixintu.wavespa",
+        "compat_ios": "iPhone & Apple Watch",
+        "compat_android": "Android",
+        "scene_alt": "The Wave Spa app heating a spa, on iPad, iPhone and Apple Watch",
+        "ipad_video": "shopify://files/videos/spa-v2-app-ipad.mp4",
+        "ipad_poster": "shopify://shop_images/spa-v2-app-poster-ipad.jpg",
+        "ipad_bezel": "shopify://shop_images/spa-v2-app-bezel-ipad.png",
+        "iphone_video": "shopify://files/videos/spa-v2-app-iphone.mp4",
+        "iphone_poster": "shopify://shop_images/spa-v2-app-poster-iphone.jpg",
+        "iphone_bezel": "shopify://shop_images/spa-v2-app-bezel-iphone.png",
+        "watch_video": "shopify://files/videos/spa-v2-app-watch.mp4",
+        "watch_poster": "shopify://shop_images/spa-v2-app-poster-watch.jpg",
+        "watch_bezel": "shopify://shop_images/spa-v2-app-bezel-watch.png",
+        "rb_tag": "Ready by · Smart warm",
+        "rb_heading": "Tell it when. It heats for less.",
+        "rb_body": "Pick when you want to get in. The app heats a little each night on cheap-rate electricity, so the spa is at [t40] on time.",
+        "rb_image": "shopify://shop_images/spa-v2-app-readyby-chart.png",
+        "rb_pct_label": "less to warm up",
+        "rb_std_label": "Standard rate",
+        "rb_eco_label": "Smart warm",
+        "rb_days": "Fill,Wed,Thu,Fri,Sat,Sun 6pm",
+        "rb_days_label": "Heating plan from a tap-water fill",
+        "rate_gbp": 28,
+        "offpeak_gbp": 8,
+        "rate_usd": 17,
+        "rate_eur": 30,
+        "offpeak_window": "23:30–04:30",
+        "heat_rate_fallback": 1.5,
+        "fine_label": "How this is worked out",
+        "fine_print": "App estimate for a [litres] fill from the tap at [t10], heated to [t40] over 4 nights on a [rate]/kWh tariff with a cheap rate of [offpeak] from [window]. Your saving depends on your tariff, the weather and using the cover.",
+        "rb_product": "lush-garda-hot-tub"
+      }
+    },
+    "featured_product_wifi": {
+      "type": "featured-product",
+      "blocks": {
+        "kicker": {
+          "type": "text",
+          "settings": {
+            "text": "No Wi-Fi on your spa? Add it.",
+            "text_size": "text-base"
+          }
+        },
+        "title": {
+          "type": "title",
+          "settings": {
+            "title_size": "product-title-md",
+            "title_size_mobile": "product-title-md",
+            "title_tag": "h2",
+            "show_price": true,
+            "show_rating": true
+          }
+        },
+        "description": {
+          "type": "description",
+          "settings": {
+            "text_size": "text-sm"
+          }
+        },
+        "variant_picker": {
+          "type": "variant_picker",
+          "settings": {
+            "enable_dynamic_variants": true,
+            "show_variant_labels": false,
+            "picker_type": "button",
+            "enable_color_swatches": false,
+            "color_swatch_type": "variant",
+            "size_chart": ""
+          }
+        },
+        "buy_buttons": {
+          "type": "buy_buttons",
+          "settings": {
+            "show_quantity_selector": true,
+            "show_price": false,
+            "show_dynamic_checkout": false,
+            "show_gift_card_recipient": false,
+            "enable_back_in_stock": false,
+            "show_back_in_stock_name": false,
+            "show_back_in_stock_phone": false
+          }
+        },
+        "read_more": {
+          "type": "read_more",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "kicker",
+        "title",
+        "description",
+        "variant_picker",
+        "buy_buttons",
+        "read_more"
+      ],
+      "settings": {
+        "product": "handheld-wifi-controller-ukca",
+        "product_us_handle": "handheld-wifi-controller-etl",
+        "show_media_badges": false,
+        "badge_mode": "both",
+        "enable_sticky_info": true,
+        "media_size": 56,
+        "gallery_layout": "thumbnail",
+        "thumbnail_position": "below",
+        "image_ratio": "square",
+        "image_zoom": "lightbox",
+        "hide_variants": true,
+        "enable_video_autoplay": true,
+        "enable_video_looping": true,
+        "mobile_layout": "partial",
+        "image_ratio_mobile": "adapt",
+        "mobile_thumbnail": false,
+        "padding_top": 52,
+        "padding_bottom": 80,
+        "divider": false,
+        "full_width": false,
+        "rounded": true
+      },
+      "custom_css": [
+        "contona-slot > :not(.product-form__submit) {display: none !important;}",
+        "contona-slot {display: contents;}"
+      ]
     }
   },
   "order": [
     "image_with_text_overlay_XkWMHD",
+    "wave_fy27_app_page",
+    "featured_product_wifi",
     "image_with_text_DxEAKD",
     "rich_text_96tkFa",
     "faq_CcDgUm",

@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "main-product": {
@@ -439,6 +448,23 @@
         "rounded": true
       }
     },
+    "v2_styles": {
+      "type": "custom-liquid",
+      "settings": {
+        "liquid": "{% render 'wave-pdp-v2-styles' %}",
+        "color_text": "",
+        "color_background": "",
+        "gradient_background": "",
+        "color_button_text": "",
+        "color_button_background": "",
+        "color_button_gradient": "",
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "divider": false,
+        "narrow": false,
+        "rounded": false
+      }
+    },
     "17840224521f0f53e5": {
       "type": "_blocks",
       "settings": {}
@@ -534,6 +560,13 @@
             "target_id": "collage"
           }
         },
+        "nav_item_spa_tour": {
+          "type": "nav_item",
+          "settings": {
+            "title": "Features",
+            "target_id": "spa_tour"
+          }
+        },
         "nav_item_pM68Hf": {
           "type": "nav_item",
           "settings": {
@@ -545,7 +578,14 @@
           "type": "nav_item",
           "settings": {
             "title": "Running Costs",
-            "target_id": "wave_fy27_running_cost_AG9ek3"
+            "target_id": "running_costs_c4"
+          }
+        },
+        "nav_item_app": {
+          "type": "nav_item",
+          "settings": {
+            "title": "App",
+            "target_id": "app"
           }
         },
         "nav_item_whatfits": {
@@ -583,20 +623,6 @@
           "settings": {
             "title": "Reviews",
             "target_id": "rich_text_XazzCf,reviews_media,custom_liquid_YwqJMM,174653922467a5c413"
-          }
-        },
-        "nav_item_spa_tour": {
-          "type": "nav_item",
-          "settings": {
-            "title": "Features",
-            "target_id": "spa_tour"
-          }
-        },
-        "nav_item_app": {
-          "type": "nav_item",
-          "settings": {
-            "title": "App",
-            "target_id": "app"
           }
         }
       },
@@ -832,6 +858,20 @@
         "enable_parallax": true
       }
     },
+    "spa_tour": {
+      "type": "wave-fy27-spa-tour",
+      "settings": {
+        "nav_label": "Features",
+        "heading": "Every detail, designed in.",
+        "lede": "Pick a point on the spa to see what is built in.",
+        "colour_label": "Colour",
+        "fixed_options": "Edition",
+        "crop_top": 24,
+        "aspect": "100/52",
+        "start_idle": true,
+        "dot_style": "default"
+      }
+    },
     "product-details": {
       "type": "product-details-v2",
       "blocks": {
@@ -900,6 +940,9 @@
       ],
       "custom_css": [],
       "settings": {
+        "box_image": "{{ product.metafields.custom.product_image_2.value }}",
+        "box_image_alt": "Everything in the box laid out",
+        "box_count_label": "[count] in the box",
         "style": "with-border",
         "open_first_row": true,
         "specifications_heading": "Included in the box",
@@ -928,12 +971,47 @@
         "padding_bottom": 72,
         "divider": false,
         "full_width": false,
-        "rounded": true,
-        "box_image": "{{ product.metafields.custom.product_image_2.value }}"
+        "rounded": true
       }
     },
     "wave_fy27_running_cost_AG9ek3": {
       "type": "wave-fy27-running-cost-v2",
+      "blocks": {
+        "es_cover": {
+          "type": "es_item",
+          "settings": {
+            "label": "Energy Save Thermal Cover",
+            "text": "Locks the heat in overnight",
+            "product": "energy-save-thermal-cover",
+            "link": false,
+            "product_2": "",
+            "show_variant": true,
+            "sku_match_map": "GAR4: GAR4TCVBLKWW\nGAR6: GAR6TCVBLKWW\nTAH4: TAH4TCVBLKWW\nTAH6: TAH6TCVBLKWW\nCOM6: COM6TCVBLKWW\nAEG6: AEG6TCVBLKWW\nATL4: ATL4TCVBLKWW\nATL6: ATL6TCVBLKWW\nPAC4: PAC4TCVBLKWW\nPAC6: PAC6TCVBLKWW",
+            "sku_prefix_length": 4,
+            "variant_match_map": "4 Person | 160x70cm: 4 Person\n6 Person | 180x70cm: 6 Person\n4 Person | 156x70cm: 4 Person\n6 Person | 184x70cm: 6 Person\n6 Person | 195x70cm: 6 Person",
+            "glyph": "heat"
+          }
+        },
+        "es_mats": {
+          "type": "es_item",
+          "settings": {
+            "label": "Insulated floor mats",
+            "text": "Stops heat escaping into the ground",
+            "product": "insulating-floor-mat",
+            "link": false,
+            "product_2": "insulating-foam-mat-etl",
+            "show_variant": true,
+            "sku_match_map": "GAR4: SMASQUMAT9PCS\nGAR6: LGSQUMAT49PCS\nCOM6: LGSQUMAT49PCS\nTAH4: 5060959543336\nTAH6: 5060959543329\nGAR4*US: 5060959543312US\nGAR6*US: 5060959543312US\nCOM6*US: 5060959543312US\nTAH4*US: 5060959543336US\nTAH6*US: 5060959543329US\nGAR4*EU: LGSQUMAT49PCS\nGAR6*EU: LGSQUMAT49PCS\nCOM6*EU: LGSQUMAT49PCS",
+            "sku_prefix_length": 0,
+            "variant_match_map": "",
+            "glyph": "floor"
+          }
+        }
+      },
+      "block_order": [
+        "es_cover",
+        "es_mats"
+      ],
       "name": "FY27 running cost v2",
       "settings": {
         "nav_label": "Running costs",
@@ -951,18 +1029,39 @@
         "rate_eur": 30,
         "rate_usd": 17,
         "standard_label": "Standard",
+        "energysave_label": "With EnergySave™",
         "es_flag": "[pct]% less energy",
         "energysave_saving": 30,
         "per_year": "a year",
         "save_prefix": "Save around",
         "save_suffix": "a year with EnergySave™.",
-        "cta_label": "Choose EnergySave™",
+        "show_trio": true,
+        "trio_month": "Each month",
+        "trio_year": "Each year",
+        "trio_2yr": "Over two years",
         "basis_prefix": "Based on",
         "basis_middle": "days a month at",
+        "change_label": "Change",
         "basis_es": "",
         "calculator_link": "",
-        "calculator_label": ""
+        "calculator_label": "",
+        "show_card": true,
+        "card_label": "The EnergySave™ bundle",
+        "card_heading": "Two upgrades that keep the heat in.",
+        "energysave_benefit": "Save up to <strong>30% on running costs</strong> annually",
+        "energysave_show_saving": false,
+        "energysave_saving_gbp": "Bundle includes EnergySave™ Cover & Floor Mats worth up to £300",
+        "energysave_saving_usd": "Bundle includes EnergySave™ Cover & Floor Mats worth up to $400",
+        "energysave_saving_eur": "Bundle includes EnergySave™ Cover & Floor Mats worth up to €400",
+        "energysave_eco_line": "Thermal cover & insulated floor mats keep the heat in",
+        "price_label": "Added to your spa as a bundle",
+        "cta_label": "Choose EnergySave™",
+        "chosen_label": "EnergySave™ chosen"
       },
+      "disabled": true
+    },
+    "running_costs_c4": {
+      "type": "wave-fy27-running-cost-c4",
       "blocks": {
         "es_cover": {
           "type": "es_item",
@@ -970,11 +1069,13 @@
             "label": "Energy Save Thermal Cover",
             "text": "Locks the heat in overnight",
             "product": "energy-save-thermal-cover",
-            "glyph": "heat",
+            "link": false,
+            "product_2": "",
             "show_variant": true,
             "sku_match_map": "GAR4: GAR4TCVBLKWW\nGAR6: GAR6TCVBLKWW\nTAH4: TAH4TCVBLKWW\nTAH6: TAH6TCVBLKWW\nCOM6: COM6TCVBLKWW\nAEG6: AEG6TCVBLKWW\nATL4: ATL4TCVBLKWW\nATL6: ATL6TCVBLKWW\nPAC4: PAC4TCVBLKWW\nPAC6: PAC6TCVBLKWW",
             "sku_prefix_length": 4,
-            "variant_match_map": "4 Person | 160x70cm: 4 Person\n6 Person | 180x70cm: 6 Person\n4 Person | 156x70cm: 4 Person\n6 Person | 184x70cm: 6 Person\n6 Person | 195x70cm: 6 Person"
+            "variant_match_map": "4 Person | 160x70cm: 4 Person\n6 Person | 180x70cm: 6 Person\n4 Person | 156x70cm: 4 Person\n6 Person | 184x70cm: 6 Person\n6 Person | 195x70cm: 6 Person",
+            "glyph": "heat"
           }
         },
         "es_mats": {
@@ -983,22 +1084,181 @@
             "label": "Insulated floor mats",
             "text": "Stops heat escaping into the ground",
             "product": "insulating-floor-mat",
-            "glyph": "floor",
+            "link": false,
+            "product_2": "insulating-foam-mat-etl",
             "show_variant": true,
             "sku_match_map": "GAR4: SMASQUMAT9PCS\nGAR6: LGSQUMAT49PCS\nCOM6: LGSQUMAT49PCS\nTAH4: 5060959543336\nTAH6: 5060959543329\nGAR4*US: 5060959543312US\nGAR6*US: 5060959543312US\nCOM6*US: 5060959543312US\nTAH4*US: 5060959543336US\nTAH6*US: 5060959543329US\nGAR4*EU: LGSQUMAT49PCS\nGAR6*EU: LGSQUMAT49PCS\nCOM6*EU: LGSQUMAT49PCS",
             "sku_prefix_length": 0,
             "variant_match_map": "",
-            "product_2": "insulating-foam-mat-etl"
+            "glyph": "floor"
           }
         }
       },
       "block_order": [
         "es_cover",
         "es_mats"
-      ]
+      ],
+      "name": "FY27 running costs C4",
+      "settings": {
+        "nav_label": "Running costs",
+        "eyebrow": "Running costs",
+        "heading": "Save money two ways.",
+        "lede": "Keep the heat in with EnergySave™. Buy the heat for less with Ready by.",
+        "show_es": true,
+        "es_photo": "show",
+        "es_tag": "1 · Keep the heat in",
+        "es_heading": "EnergySave™ bundle",
+        "per_month": "a month",
+        "save_prefix": "Save around",
+        "save_suffix": "a year",
+        "es_foot": "Both added to your spa",
+        "cta_label": "Choose EnergySave™",
+        "cta_show_price": true,
+        "chosen_label": "EnergySave™ chosen",
+        "energysave_saving": 30,
+        "usage_days": "15",
+        "rate_gbp": 28,
+        "rate_usd": 17,
+        "rate_eur": 30,
+        "rb_tag": "2 · Ready by · Smart warm",
+        "rb_heading": "Tell it when.\nIt heats for less.",
+        "rb_pct_label": "less to warm up from fill",
+        "rb_compare": "[eco] instead of [std].",
+        "rb_body": "Pick when you want to get in; it heats on cheap-rate electricity.",
+        "rb_image": "shopify://shop_images/spa-v2-app-readyby-chart.png",
+        "rb_image_alt": "Wave Spa app showing the Ready by heating plan",
+        "rb_foot": "Free in the Wave Spa app",
+        "rb_cta": "See the app",
+        "rb_link": "",
+        "rb_store_url": "https://apps.apple.com/gb/app/wave-spa/id6477339416",
+        "offpeak_gbp": 8,
+        "offpeak_window": "23:30–04:30",
+        "heat_rate_fallback": 1.5,
+        "note": "Based on [litres] at [rate] per kWh. Ready by compares one warm-up from fill at the standard rate with the cheap rate.",
+        "how_label": "How this is worked out",
+        "es_basis": "Running costs: about [kwh] kWh a day, [days] days a month, at [rate] per kWh. EnergySave™ assumes [pct]% less energy. Your bill depends on the weather and how you use the spa.",
+        "fine_print": "Ready by: a [litres] fill from the tap at [t10], heated to [t40] over 4 nights on a [rate]/kWh tariff with a cheap rate of [offpeak] from [window]. Your saving depends on your tariff, the weather and using the cover."
+      }
+    },
+    "app": {
+      "type": "wave-fy27-app",
+      "blocks": {
+        "feature_1": {
+          "type": "feature",
+          "settings": {
+            "icon": "clock",
+            "title": "Ready by",
+            "text": "Pick a time; it heats to be ready."
+          }
+        },
+        "feature_2": {
+          "type": "feature",
+          "settings": {
+            "icon": "leaf",
+            "title": "Smart warm",
+            "text": "Heats on cheap-rate electricity."
+          }
+        },
+        "feature_3": {
+          "type": "feature",
+          "settings": {
+            "icon": "sliders",
+            "title": "Modes",
+            "text": "Keep warm, Weekender and Away."
+          }
+        },
+        "feature_4": {
+          "type": "feature",
+          "settings": {
+            "icon": "calendar",
+            "title": "Schedules",
+            "text": "Bubbles and heat on a timetable."
+          }
+        },
+        "feature_5": {
+          "type": "feature",
+          "settings": {
+            "icon": "bell",
+            "title": "Alerts with fixes",
+            "text": "Plain-English steps, not error codes."
+          }
+        },
+        "feature_6": {
+          "type": "feature",
+          "settings": {
+            "icon": "drop",
+            "title": "Water care",
+            "text": "Filter and chemical reminders."
+          }
+        },
+        "feature_7": {
+          "type": "feature",
+          "settings": {
+            "icon": "watch",
+            "title": "Apple Watch & widgets",
+            "text": "Plus Live Activities and Siri."
+          }
+        },
+        "feature_8": {
+          "type": "feature",
+          "settings": {
+            "icon": "people",
+            "title": "Family sharing",
+            "text": "Invite the household in a tap."
+          }
+        }
+      },
+      "block_order": [
+        "feature_1",
+        "feature_2",
+        "feature_3",
+        "feature_4",
+        "feature_5",
+        "feature_6",
+        "feature_7",
+        "feature_8"
+      ],
+      "settings": {
+        "nav_label": "App",
+        "icon": "shopify://shop_images/spa-v2-app-icon-wifi.png",
+        "heading": "Your spa, in an app.",
+        "body": "Built-in Wi-Fi as standard. The free Wave Spa app runs the heater, bubbles and filter pump from your phone or your wrist, so it's warm the moment you walk through the door.",
+        "app_store_url": "https://apps.apple.com/gb/app/wave-spa/id6477339416",
+        "play_store_url": "https://play.google.com/store/apps/details?id=com.shanghaixintu.wavespa",
+        "compat_ios": "iPhone & Apple Watch",
+        "compat_android": "Android",
+        "scene_alt": "The Wave Spa app heating a spa, on iPad, iPhone and Apple Watch",
+        "ipad_video": "shopify://files/videos/spa-v2-app-ipad.mp4",
+        "ipad_poster": "shopify://shop_images/spa-v2-app-poster-ipad.jpg",
+        "ipad_bezel": "shopify://shop_images/spa-v2-app-bezel-ipad.png",
+        "iphone_video": "shopify://files/videos/spa-v2-app-iphone.mp4",
+        "iphone_poster": "shopify://shop_images/spa-v2-app-poster-iphone.jpg",
+        "iphone_bezel": "shopify://shop_images/spa-v2-app-bezel-iphone.png",
+        "watch_video": "shopify://files/videos/spa-v2-app-watch.mp4",
+        "watch_poster": "shopify://shop_images/spa-v2-app-poster-watch.jpg",
+        "watch_bezel": "shopify://shop_images/spa-v2-app-bezel-watch.png",
+        "rb_tag": "Ready by · Smart warm",
+        "rb_heading": "",
+        "rb_body": "Pick when you want to get in. The app heats a little each night on cheap-rate electricity, so the spa is at [t40] on time.",
+        "rb_image": "shopify://shop_images/spa-v2-app-readyby-chart.png",
+        "rb_pct_label": "less to warm up",
+        "rb_std_label": "Standard rate",
+        "rb_eco_label": "Smart warm",
+        "rb_days": "Fill,Wed,Thu,Fri,Sat,Sun 6pm",
+        "rb_days_label": "Heating plan from a tap-water fill",
+        "rate_gbp": 28,
+        "offpeak_gbp": 8,
+        "rate_usd": 17,
+        "rate_eur": 30,
+        "offpeak_window": "23:30–04:30",
+        "heat_rate_fallback": 1.5,
+        "fine_label": "How this is worked out",
+        "fine_print": "App estimate for a [litres] fill from the tap at [t10], heated to [t40] over 4 nights on a [rate]/kWh tariff with a cheap rate of [offpeak] from [window]. Your saving depends on your tariff, the weather and using the cover."
+      }
     },
     "compatible_accessories": {
       "type": "compatible-accessories-v2",
+      "disabled": true,
       "settings": {
         "product_limit": 12,
         "columns": 4,
@@ -1030,8 +1290,7 @@
         "full_width": false,
         "rounded": false,
         "water_fx_cards": "theme"
-      },
-      "disabled": true
+      }
     },
     "wave_fy27_tiers_GqR9DN": {
       "type": "wave-fy27-tiers",
@@ -1224,6 +1483,24 @@
         "rounded": false
       }
     },
+    "reviews_media": {
+      "type": "wave-fy27-reviews-media",
+      "settings": {
+        "nav_label": "",
+        "heading": "",
+        "lede": "",
+        "background": "soft",
+        "padding_top": 40,
+        "padding_bottom": 40,
+        "photos_heading": "Customer photos",
+        "photos_text": "[count] photos from customers",
+        "photo_limit": 11,
+        "store": "wave-spas",
+        "show_social": true,
+        "social_heading": "On social",
+        "social_text": "Videos from creators and customers"
+      }
+    },
     "custom_liquid_YwqJMM": {
       "type": "custom-liquid",
       "name": "t:sections.custom-liquid.name",
@@ -1262,7 +1539,7 @@
             "body_text_color": "#000000",
             "badge_icon_color": "#000000",
             "badge_text_color": "#000000",
-            "enable_rich_snippets": true,
+            "enable_rich_snippets": false,
             "show_location": true,
             "show_tab_selector": false,
             "show_dates": true,
@@ -1345,139 +1622,6 @@
         "narrow": false,
         "rounded": false
       }
-    },
-    "spa_tour": {
-      "type": "wave-fy27-spa-tour",
-      "settings": {
-        "nav_label": "Features",
-        "heading": "Every detail, designed in.",
-        "lede": "Pick a point on the spa to see what is built in.",
-        "fixed_options": "Edition",
-        "crop_top": 24,
-        "aspect": "100/52",
-        "start_idle": false,
-        "dot_style": "default",
-        "colour_label": "Colour"
-      }
-    },
-    "reviews_media": {
-      "type": "wave-fy27-reviews-media",
-      "settings": {
-        "nav_label": "",
-        "heading": "",
-        "lede": "",
-        "background": "soft",
-        "padding_top": 40,
-        "padding_bottom": 40,
-        "photos_heading": "Customer photos",
-        "photos_text": "[count] photos from customers",
-        "photo_limit": 11,
-        "store": "wave-spas",
-        "show_social": true,
-        "social_heading": "On social",
-        "social_text": "Videos from creators and customers"
-      }
-    },
-    "v2_styles": {
-      "type": "custom-liquid",
-      "settings": {
-        "liquid": "{% render 'wave-pdp-v2-styles' %}",
-        "padding_top": 0,
-        "padding_bottom": 0
-      }
-    },
-    "app": {
-      "type": "wave-fy27-app",
-      "blocks": {
-        "feature_1": {
-          "type": "feature",
-          "settings": {
-            "icon": "clock",
-            "title": "Ready by",
-            "text": "Pick a time; it heats to be ready."
-          }
-        },
-        "feature_2": {
-          "type": "feature",
-          "settings": {
-            "icon": "leaf",
-            "title": "Smart warm",
-            "text": "Heats on cheap-rate electricity."
-          }
-        },
-        "feature_3": {
-          "type": "feature",
-          "settings": {
-            "icon": "sliders",
-            "title": "Modes",
-            "text": "Keep warm, Weekender and Away."
-          }
-        },
-        "feature_4": {
-          "type": "feature",
-          "settings": {
-            "icon": "calendar",
-            "title": "Schedules",
-            "text": "Bubbles and heat on a timetable."
-          }
-        },
-        "feature_5": {
-          "type": "feature",
-          "settings": {
-            "icon": "bell",
-            "title": "Alerts with fixes",
-            "text": "Plain-English steps, not error codes."
-          }
-        },
-        "feature_6": {
-          "type": "feature",
-          "settings": {
-            "icon": "drop",
-            "title": "Water care",
-            "text": "Filter and chemical reminders."
-          }
-        },
-        "feature_7": {
-          "type": "feature",
-          "settings": {
-            "icon": "watch",
-            "title": "Apple Watch & widgets",
-            "text": "Plus Live Activities and Siri."
-          }
-        },
-        "feature_8": {
-          "type": "feature",
-          "settings": {
-            "icon": "people",
-            "title": "Family sharing",
-            "text": "Invite the household in a tap."
-          }
-        }
-      },
-      "block_order": [
-        "feature_1",
-        "feature_2",
-        "feature_3",
-        "feature_4",
-        "feature_5",
-        "feature_6",
-        "feature_7",
-        "feature_8"
-      ],
-      "settings": {
-        "nav_label": "App",
-        "icon": "shopify://shop_images/spa-v2-app-icon-wifi.png",
-        "ipad_video": "shopify://files/videos/spa-v2-app-ipad.mp4",
-        "ipad_poster": "shopify://shop_images/spa-v2-app-poster-ipad.jpg",
-        "ipad_bezel": "shopify://shop_images/spa-v2-app-bezel-ipad.png",
-        "iphone_video": "shopify://files/videos/spa-v2-app-iphone.mp4",
-        "iphone_poster": "shopify://shop_images/spa-v2-app-poster-iphone.jpg",
-        "iphone_bezel": "shopify://shop_images/spa-v2-app-bezel-iphone.png",
-        "watch_video": "shopify://files/videos/spa-v2-app-watch.mp4",
-        "watch_poster": "shopify://shop_images/spa-v2-app-poster-watch.jpg",
-        "watch_bezel": "shopify://shop_images/spa-v2-app-bezel-watch.png",
-        "rb_image": "shopify://shop_images/spa-v2-app-readyby-chart.png"
-      }
     }
   },
   "order": [
@@ -1491,6 +1635,7 @@
     "spa_tour",
     "product-details",
     "wave_fy27_running_cost_AG9ek3",
+    "running_costs_c4",
     "app",
     "compatible_accessories",
     "wave_fy27_tiers_GqR9DN",

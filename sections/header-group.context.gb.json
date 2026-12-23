@@ -21,17 +21,32 @@
           "disabled": true,
           "settings": {
             "icon": "none",
-            "text": "Welcome to our store",
+            "text": "Order by 6pm today for Christmas delivery. In stock, excl. 2-day areas",
             "link": "",
-            "header-51db86bbadcf22f3698c589af41550d7": null,
+            "header-5e97825be4186466b3a84345b7a99699": null,
             "hide_icon_mobile": true,
-            "text_mobile": "",
-            "header-882dbb19794a518411ec679c2b0397c8": null,
+            "text_mobile": "Order by 6pm today for Christmas delivery. In stock, excl. 2-day areas",
+            "header-b1b8d99f4e56fa1323f13aa7cdaf5381": null,
             "highlighted_text": "none",
             "highlighted_scribble": "circle"
           }
         },
-        "announcement_advent": {"type": "announcement", "disabled": false, "settings": {"icon": "none", "text": "<strong>🎄 12 Days of Wave:</strong> a new offer behind every door →", "link": "shopify://pages/advent-calendar", "text_mobile": "<strong>🎄 12 Days of Wave:</strong> a new offer behind every door →", "highlighted_text": "none"}}, "announcement-2": {
+        "announcement_advent": {
+          "type": "announcement",
+          "disabled": true,
+          "settings": {
+            "icon": "none",
+            "text": "&nbsp;Relax, unwind and recharge,<em><strong> right at home.&nbsp;</strong></em>",
+            "link": "https://wavespas.com/collections/hot-tub-full-range",
+            "header-72938282b4a6b9f7b17fbdb13f7f1b2d": null,
+            "hide_icon_mobile": true,
+            "text_mobile": "&nbsp; Relax, unwind and recharge, <em><strong>right at home. &nbsp;</strong></em>",
+            "header-17b87969f10ab6c2b359cff6fac636c9": null,
+            "highlighted_text": "text",
+            "highlighted_scribble": "circle"
+          }
+        },
+        "announcement-2": {
           "disabled": false,
           "settings": {
             "icon": "gift",
@@ -51,13 +66,14 @@
           "disabled": false,
           "settings": {
             "icon": "creadit_card",
-            "text": "<em><strong>&nbsp;Gift Now, Pay Later</strong></em> With Klarna & PayPal&nbsp;",
-            "text_mobile": "<em><strong>&nbsp;Gift Now, Pay Later</strong></em> With Klarna & PayPal&nbsp;"
+            "text": "<em><strong>&nbsp; &nbsp;Buy Now, Pay Later</strong></em> With Klarna & PayPal&nbsp;",
+            "text_mobile": "<em><strong>&nbsp;Buy Now, Pay Later</strong></em> With Klarna & PayPal&nbsp;"
           }
         }
       },
       "block_order": [
-        "announcement_iKatL", "announcement_advent",
+        "announcement_iKatL",
+        "announcement_advent",
         "announcement-2",
         "announcement_mnCMPh",
         "announcement-1"
