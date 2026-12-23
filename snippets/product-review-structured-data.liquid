@@ -33,6 +33,11 @@
     marker in Shopify's output; a variant whose marker is not found (a future
     Shopify change) is left untouched.
 
+  Variant descriptions, added 2026-12-23:
+    Each variant Product in `hasVariant` gets "description": the product's SEO
+    meta description (global.description_tag, per-market wording where set),
+    else the first 30 words of the product description.
+
   The metafield (written by the CRM; nothing else writes it):
     wave_reviews.page_rating, type json:
       {"average": 4.8358, "count": 134, "updated_at": "2026-12-09T04:45:00Z",
@@ -64,6 +69,24 @@
 
 {%- liquid
   assign sd = shopify_sd
+
+  # A description on each variant (Google flags it as missing; Shopify puts one only on the ProductGroup): the product's
+  # SEO meta description, else the start of its description. Inserted after each variant's marker; none found, nothing added.
+  assign variant_description = product.metafields.global.description_tag.value | default: product.metafields.global.description_tag | strip
+  if variant_description == blank
+    assign variant_description = product.description | strip_html | strip_newlines | truncatewords: 30 | strip
+  endif
+  if variant_description != blank
+    assign variant_description_json = variant_description | json
+    for variant in product.variants
+      assign variant_marker = '?variant=' | append: variant.id | append: '#variant","@type":"Product"'
+      if sd contains variant_marker
+        assign variant_with_description = variant_marker | append: ',"description":' | append: variant_description_json
+        assign sd = sd | replace: variant_marker, variant_with_description
+      endif
+    endfor
+  endif
+
   assign was_currency = cart.currency.iso_code
   for variant in product.variants
     unless variant.compare_at_price > variant.price
