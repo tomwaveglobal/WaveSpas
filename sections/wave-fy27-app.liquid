@@ -1,5 +1,5 @@
 {%- comment -%}
-  FY27 App + Ready by (PDP V2): the Wave Spas app panel (iPad, iPhone and Apple Watch playing the app,
+  FY27 App + Ready by (PDP V2): the Wave Spa app panel (iPad, iPhone and Apple Watch playing the app,
   feature rows, store badges) and the "Ready by" panel that prices a 10 → 40 °C warm-up for the selected size.
   Content is section settings (the same for every Wi-Fi foam spa). Numbers come from the selected variant:
     litres     = variant specs.water_litres, else the "Water Capacity" line in custom.tech_specs matched by
@@ -18,6 +18,7 @@
     day chips     = 10° after the fill, then 10 + n × net gain after night n, then 40° on the ready day.
   The savings block (stat, bars, fine print) hides when the litres are unknown or the shopper's currency has
   no off-peak rate set. US visitors see °F.
+  On a page (no product), the numbers come from the section's "Spa for the Ready by numbers" (rb_product).
 {%- endcomment -%}
 {%- liquid
   assign cur_iso = cart.currency.iso_code
@@ -42,15 +43,19 @@
     assign is_us = true
   endif
 
-  assign size_option = product.options_by_name['Size']
+  assign rb_p = product
+  if rb_p == blank
+    assign rb_p = section.settings.rb_product
+  endif
+  assign size_option = rb_p.options_by_name['Size']
   assign cap_text = ''
-  assign spec_text = product.metafields.custom.tech_specs | metafield_tag | replace: '<', ' <' | strip_html | replace: '&nbsp;', ' ' | downcase
+  assign spec_text = rb_p.metafields.custom.tech_specs | metafield_tag | replace: '<', ' <' | strip_html | replace: '&nbsp;', ' ' | downcase
   if spec_text contains 'water capacity'
     assign cap_parts = spec_text | split: 'water capacity'
     assign cap_text = cap_parts[1] | slice: 0, 160
   endif
   assign heat_fallback = section.settings.heat_rate_fallback | default: 1.5
-  assign cv = product.selected_or_first_available_variant
+  assign cv = rb_p.selected_or_first_available_variant
 -%}
 {{ 'wave-fy27.css' | asset_url | stylesheet_tag }}
 {{ 'wave-fy27-app.css' | asset_url | stylesheet_tag }}
@@ -226,7 +231,7 @@
           "us": {{ is_us }},
           "fine": {{ section.settings.fine_print | json }},
           "variants": [
-            {%- for v in product.variants -%}
+            {%- for v in rb_p.variants -%}
               {%- liquid
                 assign litres = 0
                 if v.metafields.specs.water_litres.value != blank
@@ -260,20 +265,20 @@
 {% schema %}
 {
   "name": "FY27 app + Ready by",
-  "enabled_on": { "templates": ["product"] },
+  "enabled_on": { "templates": ["product", "page"] },
   "settings": [
     { "type": "text", "id": "nav_label", "label": "Nav label", "default": "App" },
     { "type": "header", "content": "App panel" },
     { "type": "image_picker", "id": "icon", "label": "Icon" },
     { "type": "text", "id": "heading", "label": "Heading", "default": "Your spa, in an app." },
-    { "type": "textarea", "id": "body", "label": "Text", "default": "Built-in Wi-Fi as standard. The free Wave Spas app runs the heater, bubbles and filter pump from your phone or your wrist, so it's warm the moment you walk through the door." },
+    { "type": "textarea", "id": "body", "label": "Text", "default": "Built-in Wi-Fi as standard. The free Wave Spa app runs the heater, bubbles and filter pump from your phone or your wrist, so it's warm the moment you walk through the door." },
     { "type": "text", "id": "app_store_url", "label": "App Store link", "default": "https://apps.apple.com/gb/app/wave-spa/id6477339416" },
     { "type": "text", "id": "play_store_url", "label": "Google Play link", "default": "https://play.google.com/store/apps/details?id=com.shanghaixintu.wavespa" },
     { "type": "text", "id": "compat_ios", "label": "Compatibility: Apple", "default": "iPhone & Apple Watch" },
     { "type": "text", "id": "compat_android", "label": "Compatibility: Android", "default": "Android" },
     { "type": "header", "content": "Devices" },
     { "type": "paragraph", "content": "Each device shows its video (played only while on screen, poster frame for Reduce Motion) inside its bezel. A device without a bezel is left out." },
-    { "type": "text", "id": "scene_alt", "label": "Scene description (alt text)", "default": "The Wave Spas app heating a spa, on iPad, iPhone and Apple Watch" },
+    { "type": "text", "id": "scene_alt", "label": "Scene description (alt text)", "default": "The Wave Spa app heating a spa, on iPad, iPhone and Apple Watch" },
     { "type": "video", "id": "ipad_video", "label": "iPad video" },
     { "type": "image_picker", "id": "ipad_poster", "label": "iPad poster" },
     { "type": "image_picker", "id": "ipad_bezel", "label": "iPad bezel" },
@@ -302,6 +307,7 @@
     { "type": "number", "id": "rate_eur", "label": "Standard price, EUR (cents)", "default": 30 },
     { "type": "number", "id": "offpeak_eur", "label": "Off-peak price, EUR (cents)", "info": "Blank hides the saving for EUR shoppers." },
     { "type": "text", "id": "offpeak_window", "label": "Off-peak hours", "default": "23:30–04:30" },
+    { "type": "product", "id": "rb_product", "label": "Spa for the Ready by numbers (pages only)", "info": "On a page there is no product, so the Ready by saving is worked out for this spa (its first size). Product pages always use their own spa." },
     { "type": "number", "id": "heat_rate_fallback", "label": "Heat-up rate if not set (°C per hour)", "default": 1.5, "info": "Used when the variant has no specs.heat_rate_c_per_hour." },
     { "type": "text", "id": "fine_label", "label": "Fine print link", "default": "How this is worked out" },
     { "type": "textarea", "id": "fine_print", "label": "Fine print", "default": "App estimate for a [litres] fill from the tap at [t10], heated to [t40] over 4 nights on a [rate]/kWh tariff with a cheap rate of [offpeak] from [window]. Your saving depends on your tariff, the weather and using the cover.", "info": "Placeholders: [rate], [offpeak], [litres], [window], [kwh], [t10], [t40]." }

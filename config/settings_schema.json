@@ -2119,7 +2119,7 @@
         "label": "Bubble style on cards and in the menu",
         "options": [
           { "value": "foam", "label": "Foam and shimmer (as in the app)" },
-          { "value": "bubbles", "label": "Real bubbles (domes popping)" },
+          { "value": "bubbles", "label": "Real bubbles (welling water, drifting foam)" },
           { "value": "fizz", "label": "Fine fizz (lots of small bubbles)" },
           { "value": "boil", "label": "Rolling boil (big, bold bubbles)" }
         ],

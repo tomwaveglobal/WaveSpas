@@ -125,25 +125,11 @@
             "link": "https://www.idealhome.co.uk/garden/outdoor-living/wave-osaka-6-person-rigid-foam-hot-tub-review"
           }
         },
-        "quote_robert": {
+        "quote_nicola": {
           "type": "quote",
           "settings": {
-            "quote": "We have had several blow up hot tubs in the past and this foam hot tub is by far the best we have had retains so much heat and is so much comfier to sit in.",
-            "who": "Robert, April 2026, REVIEWS.io"
-          }
-        },
-        "quote_julie": {
-          "type": "quote",
-          "settings": {
-            "quote": "The 4 seater is a perfect size for us, perfect for our patio. Feels a lot more luxurious than our previous inflatable hot tub",
-            "who": "Julie, May 2026, REVIEWS.io"
-          }
-        },
-        "quote_joy": {
-          "type": "quote",
-          "settings": {
-            "quote": "Really well made, easy to put up, I did it myself! … Instructions are clear and nothing is heavy.",
-            "who": "Joy, May 2026, REVIEWS.io"
+            "quote": "We’ve had a couple of inflatable hot tubs before and wanted something a bit sturdier… Looks great and like the fact the heater is integrated. Was easy enough to construct too. I managed it on my own with no issue.",
+            "who": "Nicola, June 2026, REVIEWS.io"
           }
         },
         "quote_chris": {
@@ -153,6 +139,20 @@
             "who": "Chris, June 2026, REVIEWS.io"
           }
         },
+        "quote_peter": {
+          "type": "quote",
+          "settings": {
+            "quote": "Great hot tub, excellent value for money - we use it every night",
+            "who": "Peter, May 2026, REVIEWS.io"
+          }
+        },
+        "quote_joy": {
+          "type": "quote",
+          "settings": {
+            "quote": "Really well made, easy to put up, I did it myself! … Instructions are clear and nothing is heavy.",
+            "who": "Joy, May 2026, REVIEWS.io"
+          }
+        },
         "quote_wendyuk": {
           "type": "quote",
           "settings": {
@@ -160,25 +160,11 @@
             "who": "Wendy, May 2026, REVIEWS.io"
           }
         },
-        "quote_1": {
+        "quote_robert": {
           "type": "quote",
           "settings": {
-            "quote": "Can't live without mine.  Has lasted well and runs perfectly.  Worth every penny.",
-            "who": "Richard, August 2023, REVIEWS.io"
-          }
-        },
-        "quote_3": {
-          "type": "quote",
-          "settings": {
-            "quote": "3 months on and our rigid tub is the best investment we have made.",
-            "who": "Lynda, March 2022, REVIEWS.io"
-          }
-        },
-        "quote_6": {
-          "type": "quote",
-          "settings": {
-            "quote": "Love my hot tub plenty of room for 6 people",
-            "who": "Helena, September 2023, REVIEWS.io"
+            "quote": "We have had several blow up hot tubs in the past and this foam hot tub is by far the best we have had retains so much heat and is so much comfier to sit in.",
+            "who": "Robert, April 2026, REVIEWS.io"
           }
         }
       },
@@ -186,14 +172,12 @@
         "stat_1",
         "stat_2",
         "stat_3",
-        "quote_robert",
-        "quote_julie",
-        "quote_joy",
+        "quote_nicola",
         "quote_chris",
+        "quote_peter",
+        "quote_joy",
         "quote_wendyuk",
-        "quote_1",
-        "quote_3",
-        "quote_6"
+        "quote_robert"
       ],
       "settings": {
         "kicker": "Reviews",
@@ -569,15 +553,6 @@
     "table": {
       "type": "wave-vs-table",
       "blocks": {
-        "design": {
-          "type": "row",
-          "settings": {
-            "icon": "pen",
-            "label": "Designed by",
-            "wave": "Our own team in Newcastle",
-            "rival": "RotoSpa, in Sutton Coldfield"
-          }
-        },
         "kind": {
           "type": "row",
           "settings": {
@@ -601,8 +576,8 @@
           "settings": {
             "icon": "van",
             "label": "Delivery",
-            "wave": "Free, next day. Multi-parcel: smaller, lighter boxes one person can carry",
-            "rival": "Usually within 4 weeks"
+            "wave": "Free, next day",
+            "rival": "Up to 4 weeks. Free in mainland England and Wales only"
           }
         },
         "heater": {
@@ -620,7 +595,7 @@
             "icon": "leaf",
             "label": "App heating",
             "wave": "Plans around cheaper electricity",
-            "rival": "Wi-Fi app on some models"
+            "rival": "No app on the Orbis or DuoSpa S080. Optional on the QuatroSpa"
           }
         },
         "size_round": {
@@ -653,8 +628,8 @@
           "settings": {
             "icon": "foam",
             "label": "Outer",
-            "wave": "Premium scratch-resistant Teslin outer liner over 15cm rigid foam walls",
-            "rival": "Roto-moulded polyethylene shell"
+            "wave": "Premium scratch-resistant Teslin outer liner, in five finishes, over 15cm rigid foam walls",
+            "rival": "Roto-moulded polyethylene shell, in dark or light grey"
           }
         },
         "spa_6": {
@@ -674,17 +649,76 @@
             "wave": "Standard UK socket",
             "rival": "13A plug, or a 20A supply for heating on high speed"
           }
+        },
+        "access": {
+          "type": "row",
+          "settings": {
+            "icon": "square",
+            "label": "Getting it into your garden",
+            "wave": "Multi-parcel: smaller, lighter boxes one person can carry, through your house",
+            "rival": "One-piece shell, 135kg to 194kg empty, carried in on its side. Needs a route at least 74cm wide"
+          }
+        },
+        "finishes": {
+          "type": "row",
+          "settings": {
+            "icon": "pen",
+            "label": "Colours and finishes",
+            "wave": "Rattan, black wood, herringbone, navy cross hatch and more",
+            "rival": "Dark or light grey shell, with grey or teak panels"
+          }
+        },
+        "moving": {
+          "type": "row",
+          "settings": {
+            "icon": "van",
+            "label": "Moving house",
+            "wave": "Comes apart, so it can move with you",
+            "rival": "One-piece shell"
+          }
+        },
+        "spa_price": {
+          "type": "spa_row",
+          "settings": {
+            "icon": "star",
+            "label": "Price",
+            "wave": "£1,099.99",
+            "rival": "£5,950"
+          }
+        },
+        "spa_delivery": {
+          "type": "spa_row",
+          "settings": {
+            "icon": "van",
+            "label": "Delivery",
+            "wave": "Next day, in boxes",
+            "rival": "Up to 4 weeks, as one piece"
+          }
+        },
+        "spa_seats": {
+          "type": "spa_row",
+          "settings": {
+            "icon": "seat",
+            "label": "Seating",
+            "wave": "Padded seat pads as standard, with padded pillows as an option",
+            "rival": "Moulded shell seats"
+          }
         }
       },
       "block_order": [
-        "design",
         "kind",
         "price",
         "boxes",
+        "access",
+        "moving",
+        "finishes",
         "heater",
         "app",
         "size_round",
         "size_round_rival",
+        "spa_price",
+        "spa_delivery",
+        "spa_seats",
         "spa_1",
         "spa_6",
         "spa_7"
@@ -692,7 +726,7 @@
       "settings": {
         "kicker": "At a glance",
         "heading": "Wave and RotoSpa, side by side.",
-        "text": "<p>Two UK names, two kinds of hot tub. RotoSpa makes hard-shell spas that are delivered and installed. A Wave is a portable spa you set up yourself. Here is how they compare.</p>",
+        "text": "<p>RotoSpa makes one kind of hot tub: a one-piece hard shell, delivered and installed by its team. A Wave arrives the next day in boxes, goes wherever you have room, and costs a fraction of the price.</p>",
         "col_label": "Comparison",
         "col_wave": "Wave",
         "col_rival": "RotoSpa",
@@ -705,7 +739,7 @@
         "spa_rival": "RotoSpa DuraSpa S160",
         "quote": "Great customer service we love our spa we chose wave after doing a lot of research about other spas very happy with our purchase",
         "quote_who": "Jennifer, September 2021, REVIEWS.io",
-        "sources": "<p>Checked 18 December 2026 against RotoSpa’s <a href=\"https://rotospa.co.uk/product/the-duraspa-s160/\">DuraSpa S160</a> and <a href=\"https://rotospa.co.uk/product/the-orbis/\">Orbis</a> product pages, <a href=\"https://rotospa.co.uk/rotospa-warranty-terms-conditions-retail-customer/\">warranty terms</a>, <a href=\"https://rotospa.co.uk/hot-tub-faqs/\">FAQs</a>, <a href=\"https://rotospa.co.uk/shipping-policy/\">shipping policy</a> and <a href=\"https://rotospa.co.uk/\">home page</a>, and against <a href=\"/pages/knowledge-base-warranty\">our warranty terms</a> and product pages. This comparison is published by Wave Spas, not an independent reviewer. Warranty rows are for Wave spas with a built-in heater.</p>",
+        "sources": "<p>Checked 21 December 2026 against RotoSpa’s <a href=\"https://rotospa.co.uk/product/the-duraspa-s160/\">DuraSpa S160</a> and <a href=\"https://rotospa.co.uk/product/the-orbis/\">Orbis</a> product pages, <a href=\"https://rotospa.co.uk/rotospa-warranty-terms-conditions-retail-customer/\">warranty terms</a>, <a href=\"https://rotospa.co.uk/hot-tub-faqs/\">FAQs</a>, <a href=\"https://rotospa.co.uk/shipping-policy/\">shipping policy</a> and <a href=\"https://rotospa.co.uk/\">home page</a>, and against <a href=\"/pages/knowledge-base-warranty\">our warranty terms</a> and product pages. This comparison is published by Wave Spas, not an independent reviewer. Warranty rows are for Wave spas with a built-in heater.</p>",
         "size_square": "square",
         "size_round": "across",
         "spa_open": true
@@ -850,7 +884,7 @@
             "group": "Choosing your spa",
             "icon": "award",
             "question": "Is Wave better than RotoSpa?",
-            "answer": "<p>Choose Wave for a lower price, free next-day delivery, no installer needed, twin filters on every model and 24 months of heater cover with nothing to register.</p>"
+            "answer": "<p>Choose Wave for a fraction of the price, free next-day delivery, boxes that go through your house, no installer, twin filters on every model and 24 months of heater cover with nothing to register.</p>"
           }
         },
         "question_2": {
@@ -875,9 +909,9 @@
           "type": "question",
           "settings": {
             "group": "Choosing your spa",
-            "icon": "award",
-            "question": "Do Wave hot tubs have massage jets?",
-            "answer": "<p>Every Wave has air bubbles. On the Garda Lush, VertaAir™ sends them up behind each seat. For a stronger massage, the Garda Luxe and Adriatic Luxe add four hydro-massage jets, and you can run jets and bubbles together or on their own.</p>"
+            "icon": "square",
+            "question": "Will a Wave fit through my house?",
+            "answer": "<p>Yes. A Wave arrives in smaller, lighter boxes that one person can carry, so it goes through a front door, down a hallway or along a narrow side path, and you put it together where you want it. A one-piece hard shell has to be carried in whole: RotoSpa brings its spas in on their side and asks for a route at least 74cm wide.</p>"
           }
         },
         "question_5": {
@@ -933,6 +967,15 @@
             "question": "Can I get spare parts and help?",
             "answer": "<p>Yes. We stock <a href=\"/collections/hot-tub-spare-parts\">spare parts</a> including liners, covers, filters, controllers and valves, and our UK team is <a href=\"/pages/contact-us\">here to help</a>.</p>"
           }
+        },
+        "question_11": {
+          "type": "question",
+          "settings": {
+            "group": "Owning a Wave",
+            "icon": "van",
+            "question": "Can I take a Wave with me if I move?",
+            "answer": "<p>Yes. Every Wave comes apart or packs down, so it can move house with you, or be put away for the winter if you prefer.</p>"
+          }
         }
       },
       "block_order": [
@@ -945,6 +988,7 @@
         "question_7",
         "question_8",
         "question_9",
+        "question_11",
         "question_10"
       ],
       "settings": {

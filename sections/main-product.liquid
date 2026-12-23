@@ -187,6 +187,13 @@
   </script>
 {%- endif -%}
 
+{%- if section.settings.main_photo_fit == 'whole' -%}
+  {%- comment -%} Tall sticky photo (scroll layout, desktop): show the whole product instead of cropping its sides. Live water follows object-fit. {%- endcomment -%}
+  <style>
+    #shopify-section-{{ section.id }} .product__preview .product__media > img { object-fit: contain; }
+  </style>
+{%- endif -%}
+
 <div class="section section--padding{% if section.settings.divider %} section--divider{% endif %}{% if section.settings.rounded %} section--rounded relative{% endif %}">
   <div class="page-width{% if media_count > 0 %}{% if section.settings.full_width %} page-width--full{% endif %}{% else %} page-width--narrow{% endif %} relative">
     <div class="featured-product product product--{{ section.settings.gallery_layout }}{% if media_count == 0 %} no-media{% endif %} flex flex-col items-start lg:grid gap-5 w-full relative">
@@ -1461,6 +1468,18 @@
       "label": "t:sections.main-product.settings.gallery_layout.label"
     },
     {
+      "visible_if": "{{ section.settings.gallery_layout == 'scroll' }}",
+      "type": "select",
+      "id": "main_photo_fit",
+      "label": "Main photo on desktop",
+      "options": [
+        { "value": "fill", "label": "Fill the tile (sides may crop)" },
+        { "value": "whole", "label": "Show the whole photo" }
+      ],
+      "default": "fill",
+      "info": "The tall photo beside the gallery. 'Show the whole photo' fits it to the tile's width, so the product is never cut off."
+    },
+    {
       "visible_if": "{{ section.settings.gallery_layout == 'thumbnail' }}",
       "type": "select",
       "id": "thumbnail_position",
@@ -1564,7 +1583,7 @@
       "label": "Live water: bubble style",
       "options": [
         { "value": "foam", "label": "Foam and shimmer (as in the app)" },
-        { "value": "bubbles", "label": "Real bubbles (domes welling up and popping)" },
+        { "value": "bubbles", "label": "Real bubbles (water welling up, drifting foam)" },
         { "value": "fizz", "label": "Fine fizz (lots of small bubbles)" },
         { "value": "boil", "label": "Rolling boil (big, bold bubbles)" }
       ],

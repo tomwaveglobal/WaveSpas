@@ -32,12 +32,12 @@
           "insulating-foam-mat-floor-protector",
           "chemical-starter-kit-ukce"
         ],
-        "empty_cart_message": "<p>Not sure where to start?<br/>Try these collections:</p>",
+        "empty_cart_message": "<p>Not sure where to start?<br/>Explore the range:</p>",
         "empty_cart_collections": [
-          "hot-tub-rigid-eco-foam-spas",
-          "inflatables",
-          "sup-range",
-          "kayak-and-canoe-range"
+          "hot-tub-full-range",
+          "saunas",
+          "hot-tub-accessories",
+          "furniture"
         ],
         "recent_products_enabled": false,
         "recent_products_heading": "Recently viewed",

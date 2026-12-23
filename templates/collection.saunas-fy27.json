@@ -183,7 +183,7 @@
           "settings": {
             "topic": "",
             "question": "Is the stove included?",
-            "answer": "<p>The Tularosa has its infrared heaters built in. The Cobar and the Jama take the Harvia Vega stove and sauna stones, sold separately, so you can add them with the sauna. Each size shows the stove output we recommend.</p>",
+            "answer": "<p>The Tularosa has its infrared heaters built in. The Cobar and the Jama come without a stove or stones, so add the Harvia Vega and the stones when you choose your size. Each size shows the stove output we recommend. Already have an electric sauna stove about 48 x 31 x 54cm? That will fit too.</p>",
             "only_tag": "",
             "hide_with_collection_faqs": false
           }
@@ -193,7 +193,7 @@
           "settings": {
             "topic": "",
             "question": "What do I need to power it?",
-            "answer": "<p>The Tularosa comes with its power cord. Talk to us before you order and we'll confirm the socket your size needs. The Vega stove for the outdoor saunas must be installed by a qualified electrician, on its own supply.</p>",
+            "answer": "<p>The Tularosa comes with its power cord. Talk to us before you order and we'll confirm the socket your size needs. The outdoor saunas aren't plug and play: the stove is wired in on its own supply by a qualified electrician.</p>",
             "only_tag": "",
             "hide_with_collection_faqs": false
           }
@@ -213,7 +213,27 @@
           "settings": {
             "topic": "",
             "question": "How does it arrive?",
-            "answer": "<p>The Tularosa comes flat-packed in three cartons, with the glass front already framed. The Cobar and the Jama come in one wooden crate. The crate size is in the tech specs, so check it against your gate or side access.</p>",
+            "answer": "<p>The Tularosa comes flat-packed in three cartons, with the glass front already framed. The Cobar and the Jama come in one wooden crate. The crate size is in the tech specs, so check it against your gate or side access. Either way, we need enough space by the road to unload, such as a driveway.</p>",
+            "only_tag": "",
+            "hide_with_collection_faqs": false
+          }
+        },
+        "q_assembly": {
+          "type": "question",
+          "settings": {
+            "topic": "",
+            "question": "How long does it take to put together?",
+            "answer": "<p>Every sauna is a two-person job. The Tularosa clips together in under two hours. The Cobar and the Jama are easier than they look, but take a while: allow two to three hours.</p>",
+            "only_tag": "",
+            "hide_with_collection_faqs": false
+          }
+        },
+        "q_warranty": {
+          "type": "question",
+          "settings": {
+            "topic": "",
+            "question": "Is there a warranty?",
+            "answer": "<p>Yes. Every Wave sauna comes with a 1-year warranty.</p>",
             "only_tag": "",
             "hide_with_collection_faqs": false
           }
@@ -225,7 +245,9 @@
         "q_stove",
         "q_power",
         "q_planning",
-        "q_delivery"
+        "q_assembly",
+        "q_delivery",
+        "q_warranty"
       ],
       "settings": {
         "nav_label": "Questions",

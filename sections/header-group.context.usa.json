@@ -20,13 +20,13 @@
           "type": "announcement",
           "disabled": false,
           "settings": {
-            "icon": "gift",
-            "text": "<em><strong>Free Chemicals </strong></em>With Every Hot Tub Order!",
-            "link": "shopify://collections/inflatable-hot-tubs",
-            "header-c30c347f9363784ddf5442192de4ea86": null,
+            "icon": "none",
+            "text": "Relax, unwind and recharge, <em><strong>right at home. &nbsp;</strong></em>&nbsp;",
+            "link": "https://wavespas.com/en-us/collections/hot-tub-full-range",
+            "header-ada446e44ebeff79fce407414281be94": null,
             "hide_icon_mobile": true,
-            "text_mobile": "&nbsp;<em><strong>Free Chemicals </strong></em>With Every Hot Tub Order!&nbsp;",
-            "header-11891ea27256a1ce1333dd11a01e676c": null,
+            "text_mobile": "&nbsp;Relax, unwind and recharge, <em><strong>right at home.&nbsp;</strong></em>",
+            "header-20d281ee29e81f354b35152229dafca7": null,
             "highlighted_text": "text",
             "highlighted_scribble": "circle"
           }
@@ -36,12 +36,12 @@
           "disabled": false,
           "settings": {
             "icon": "rocket",
-            "text": "&nbsp;<em><strong> Gift Now, Pay Later</strong></em> With Klarna & PayPal &nbsp;",
+            "text": "&nbsp;<em><strong> Buy Now, Pay Later</strong></em> With Klarna & PayPal &nbsp;",
             "link": "shopify://collections/inflatable-hot-tubs",
-            "header-8b9086f9a5dcdc368af9e9778b1e514e": null,
+            "header-4efb5bf049961e097c00f531a04f534b": null,
             "hide_icon_mobile": true,
-            "text_mobile": "&nbsp;<em><strong> Gift Now, Pay Later</strong></em> With Klarna & PayPal &nbsp;",
-            "header-855f86d904bb9d0f0359ed8a84cf78d0": null,
+            "text_mobile": "&nbsp;<em><strong> Buy Now, Pay Later</strong></em> With Klarna & PayPal &nbsp;",
+            "header-32693c12966848a21941475e05c2cb5e": null,
             "highlighted_text": "text",
             "highlighted_scribble": "circle"
           }

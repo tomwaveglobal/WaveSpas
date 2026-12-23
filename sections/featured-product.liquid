@@ -1,3 +1,17 @@
+{%- comment -%}
+  fp_product: the section's product, or the "Product for US visitors" handle when the visitor is in the US and
+  that handle finds a product (e.g. the UKCA Wi-Fi controller in the UK, its ETL version in the US). A handle,
+  because a section can have only one product picker.
+{%- endcomment -%}
+{%- liquid
+  assign fp_product = section.settings.product
+  if localization.country.iso_code == 'US' and section.settings.product_us_handle != blank
+    assign fp_us = all_products[section.settings.product_us_handle]
+    if fp_us.id
+      assign fp_product = fp_us
+    endif
+  endif
+-%}
 <style>
   #shopify-section-{{ section.id }} {
     --section-padding-top: {{ section.settings.padding_top }}px;
@@ -11,7 +25,7 @@
     }
   }
 
-  {%- assign first_media = section.settings.product.selected_or_first_available_variant.featured_media | default: section.settings.product.media.first -%}
+  {%- assign first_media = fp_product.selected_or_first_available_variant.featured_media | default: fp_product.media.first -%}
   @media screen and (max-width: 767px) {
     #shopify-section-{{ section.id }} {
       --aspect-ratio: {{ first_media.aspect_ratio }};
@@ -26,7 +40,7 @@
 </style>
 
 {%- liquid
-  assign product = section.settings.product
+  assign product = fp_product
   if product == blank
     assign placeholder = true
   endif
@@ -269,9 +283,9 @@
                 <div class="product__title grid gap-3{% if price_block == blank and block.settings.show_price %} with-price{% if product.selected_or_first_available_variant.compare_at_price > product.selected_or_first_available_variant.price %} with-price--on-sale{% endif %}{% endif %}" {{ block.shopify_attributes }}>
                   <{{ block.settings.title_tag }} class="heading leading-none {{ block.settings.title_size }} mobile:{{ block.settings.title_size_mobile }} col-span-full">
                     {%- if settings.enable_heading_reveal -%}
-                      <split-words class="split-words js-invisible block" data-animate="fade-up">{{ product.title }}</split-words>
+                      <split-words class="split-words js-invisible block" data-animate="fade-up">{{ product.metafields.product_card_overwrite.title | default: product.title }}</split-words>
                     {%- else -%}
-                      {{- product.title -}}
+                      {{- product.metafields.product_card_overwrite.title | default: product.title -}}
                     {%- endif -%}
                   </{{ block.settings.title_tag }}>
   
@@ -970,7 +984,7 @@
   {%- endif -%}
   
   <script type="application/ld+json">
-    {{- product | structured_data -}}
+    {%- render 'product-review-structured-data', product: product, reviews: false -%}
   </script>  
 </div>
 
@@ -982,6 +996,12 @@
       "type": "product",
       "id": "product",
       "label": "t:sections.global.settings.product.label"
+    },
+    {
+      "type": "text",
+      "id": "product_us_handle",
+      "label": "Product for US visitors (handle)",
+      "info": "Optional. The handle of a product to show instead when the visitor is in the US, e.g. handheld-wifi-controller-etl."
     },
     {
       "type": "header",

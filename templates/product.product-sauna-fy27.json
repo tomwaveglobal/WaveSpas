@@ -83,18 +83,18 @@
             "energy_saving_text": "<p>Includes Thermal Cover &amp; Foam Mat<\/p>",
             "standard_edition_text": "Includes Insulated Cover",
             "addons_enabled": true,
-            "addons_heading": "Optional Add-ons",
-            "addons_optional_label": "Optional",
+            "addons_heading": "Add your stove and stones",
+            "addons_optional_label": "Not included",
             "addons_show_in_stock": true,
             "addons_show_pre_order": true,
             "addons_show_out_of_stock": false,
             "addon_sold_out_label": "Sold out",
             "addon_text_size": "m",
-            "addon_priority_keywords": "filter,chemical,cover",
+            "addon_priority_keywords": "stove,stones",
             "addon_match_by_sku_prefix": true,
             "addon_match_sku_prefix_length": 4,
-            "addon_sku_match_map": "GAR4: GAR4EPSCVRWW\nGAR6: GAR6EPSCVRWW\nTAH4: TAH4EPSCVRWW\nTAH6: TAH6EPSCVRWW\nCOM6: COM6EPSCVRWW\nAEG6: AEG6TCVBLKWW\nATL4: ATL4TCVBLKWW\nATL6: ATL6TCVBLKWW\nPAC4: PAC4TCVBLKWW\nPAC6: PAC6TCVBLKWW",
-            "addon_variant_match_map": "4 Person | 160x70cm: 4 Person, 160\n6 Person | 180x70cm: 6 Person, 180\n8 Person | 200x70cm: 8 Person, 200\n4 Person | 160x60cm: 4 Person, 160\n6 Person | 180x65cm: 6 Person, 180\n4 Person | 180x180cm: 4 Person\n6 Person | 200x200cm: 6 Person\n4 Person: 4 Person\n6 Person: 6 Person\n8 Person: 8 Person",
+            "addon_sku_match_map": "SBARLBLK2: SAUSTV4KWUK\nSBARLBLK4: SAUSTV8KWUK\nSCUBBLK4: SAUSTV8KWUK\nSCUBBLK6: SAUSTV9KWUK",
+            "addon_variant_match_map": "",
             "most_popular_label": "Most Popular",
             "most_popular_min_stock": 60,
             "discount_label": "{n}% OFF",
@@ -342,7 +342,7 @@
           "settings": {
             "icon": "truck",
             "heading": "<em>Shipping Information</em>",
-            "text": "<p>Indoor saunas arrive flat-packed in three cartons. Outdoor saunas arrive in one wooden crate, so check your access against the crate size in the tech specs. We'll be in touch to arrange delivery.</p>",
+            "text": "<p>Indoor saunas arrive flat-packed in three cartons. Outdoor saunas arrive in one wooden crate, so check your access against the crate size in the tech specs. Either way, we need enough space by the road to unload, such as a driveway. We'll be in touch to arrange delivery.</p>",
             "highlighted_text": "text",
             "highlighted_scribble": "circle",
             "color_text": "#171717",
@@ -691,13 +691,24 @@
             "metafields": "",
             "text_size": "text-base"
           }
+        },
+        "video_tab_assembly": {
+          "type": "video_tab",
+          "settings": {
+            "heading": "Assembly video",
+            "video": "{{ product.metafields.custom.setup_video.value }}",
+            "video_url": "",
+            "caption": "",
+            "text_size": "text-base"
+          }
         }
       },
       "block_order": [
         "specification_g7Fp6A",
         "collapsible_tab_VJ49Qd",
         "collapsible_tab-1",
-        "collapsible_tab-2"
+        "collapsible_tab-2",
+        "video_tab_assembly"
       ],
       "custom_css": [],
       "settings": {
@@ -868,7 +879,7 @@
           "settings": {
             "topic": "",
             "question": "Is the stove included?",
-            "answer": "<p>No. The Harvia Vega stove and the sauna stones are sold separately, so you can add them with the sauna. Your size shows the stove output we recommend.</p>",
+            "answer": "<p>No. The sauna comes without a stove or stones. Add the Harvia Vega when you choose your size and we'll match the output to your sauna, then add the stones.</p><p>Already have an electric sauna stove? The space is made for one about 48 x 31 x 54cm (W x D x H), so any stove of a similar size will fit. Check its output matches the one we recommend for your size in the Dimensions tab.</p>",
             "only_tag": "Outdoor Sauna",
             "hide_with_collection_faqs": false
           }
@@ -878,7 +889,7 @@
           "settings": {
             "topic": "",
             "question": "Do I need an electrician?",
-            "answer": "<p>Yes. The stove must be installed by a qualified electrician, on its own supply.</p>",
+            "answer": "<p>Yes. It isn't plug and play. The stove is wired into the mains on its own supply, and that has to be done by a qualified electrician. Book one before it arrives, so you're not waiting for the first session.</p>",
             "only_tag": "Outdoor Sauna",
             "hide_with_collection_faqs": false
           }
@@ -908,7 +919,7 @@
           "settings": {
             "topic": "",
             "question": "How does it arrive?",
-            "answer": "<p>Flat-packed in three cartons, with the glass front already framed.</p>",
+            "answer": "<p>Flat-packed in three cartons, with the glass front already framed. We need enough space by the road to unload, such as a driveway.</p>",
             "only_tag": "Indoor Sauna",
             "hide_with_collection_faqs": false
           }
@@ -918,8 +929,38 @@
           "settings": {
             "topic": "",
             "question": "How does it arrive?",
-            "answer": "<p>In one wooden crate. The crate size is in the tech specs, so check it against your gate or side access.</p>",
+            "answer": "<p>In one wooden crate. We need enough space by the road to unload it, such as a driveway. The crate size is in the tech specs, so check it against your gate or side access too.</p>",
             "only_tag": "Outdoor Sauna",
+            "hide_with_collection_faqs": false
+          }
+        },
+        "q_assembly_in": {
+          "type": "question",
+          "settings": {
+            "topic": "",
+            "question": "How long does it take to put together?",
+            "answer": "<p>Under two hours, with two people. The panels clip together and the glass front comes already framed, so it's a simple build.</p>",
+            "only_tag": "Indoor Sauna",
+            "hide_with_collection_faqs": false
+          }
+        },
+        "q_assembly_out": {
+          "type": "question",
+          "settings": {
+            "topic": "",
+            "question": "How long does it take to put together?",
+            "answer": "<p>Give it an afternoon and a second pair of hands. It's easier than it looks, but it takes a while: two people usually need two to three hours.</p>",
+            "only_tag": "Outdoor Sauna",
+            "hide_with_collection_faqs": false
+          }
+        },
+        "q_warranty": {
+          "type": "question",
+          "settings": {
+            "topic": "",
+            "question": "Is there a warranty?",
+            "answer": "<p>Yes. Every Wave sauna comes with a 1-year warranty.</p>",
+            "only_tag": "",
             "hide_with_collection_faqs": false
           }
         }
@@ -931,10 +972,13 @@
         "q_floor",
         "q_stove",
         "q_elec",
+        "q_assembly_in",
+        "q_assembly_out",
         "q_base",
         "q_planning",
         "q_delivery_in",
-        "q_delivery_out"
+        "q_delivery_out",
+        "q_warranty"
       ],
       "name": "FY27 questions",
       "settings": {
@@ -1023,7 +1067,7 @@
             "body_text_color": "#000000",
             "badge_icon_color": "#000000",
             "badge_text_color": "#000000",
-            "enable_rich_snippets": true,
+            "enable_rich_snippets": false,
             "show_location": true,
             "show_tab_selector": false,
             "show_dates": true,
