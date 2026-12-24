@@ -18,25 +18,6 @@
         "color_button_background": "#ffffff"
       },
       "blocks": {
-        "image_9rd3Vt": {
-          "disabled": false,
-          "settings": {
-            "image": "shopify://shop_images/Desktop_slide_1920x720_1x_1.png",
-            "image_tablet": null,
-            "image_mobile": "shopify://shop_images/Mobile_slide_1080x1350_1x_2.png",
-            "heading": "The 12 Days of <span style=\"color: #f59e0b;\">Wave</span>",
-            "heading_size": "title-lg tracking-heading",
-            "secondary_heading": "Hot tub deals, accessory offers and something hot and steamy. A new door every day!",
-            "secondary_heading_size": "title-xxs",
-            "secondary_heading_weight": "font-normal",
-            "button_position": "below",
-            "button_label": "Open Today's Door",
-            "button_link": "https://wavespas.com/pages/advent-calendar",
-            "button_style": "primary",
-            "button_icon": true,
-            "heading_tag": "h1"
-          }
-        },
         "image_YL8tbf": {
           "type": "image",
           "disabled": false,
@@ -44,7 +25,7 @@
             "image": "shopify://shop_images/Carousel_Home_page_14.jpg",
             "image_tablet": "shopify://shop_images/Tablet_8.jpg",
             "image_mobile": "shopify://shop_images/Mobile_9.jpg",
-            "header-eff0c8e4bd3e5b49ce638afe7a1346ba": null,
+            "header-dc1304ae9fd56600f3ceb9062ca383b2": null,
             "heading": "Christmas Sale <br> Up to 30% OFF Spas.",
             "heading_size": "title-md",
             "heading_tag": "h1",
@@ -57,6 +38,25 @@
             "button_style": "primary",
             "button_external": false,
             "button_icon": false
+          }
+        },
+        "image_9rd3Vt": {
+          "disabled": true,
+          "settings": {
+            "image": "shopify://shop_images/Desktop_slide_1920x720_1x_1.png",
+            "image_tablet": null,
+            "image_mobile": "shopify://shop_images/Mobile_slide_1080x1350_1x_2.png",
+            "heading": "The 12 Days of <span style=\"color: #f59e0b;\">Wave</span>",
+            "heading_size": "title-lg tracking-heading",
+            "heading_tag": "h1",
+            "secondary_heading": "Hot tub deals, accessory offers and something hot and steamy. A new door every day!",
+            "secondary_heading_size": "title-xxs",
+            "secondary_heading_weight": "font-normal",
+            "button_position": "below",
+            "button_label": "Open Today's Door",
+            "button_link": "https://wavespas.com/pages/advent-calendar",
+            "button_style": "primary",
+            "button_icon": true
           }
         },
         "image_EUEdiE": {
