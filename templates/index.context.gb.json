@@ -25,7 +25,7 @@
             "image": "shopify://shop_images/Carousel_Home_page_14.jpg",
             "image_tablet": "shopify://shop_images/Tablet_8.jpg",
             "image_mobile": "shopify://shop_images/Mobile_9.jpg",
-            "header-dc1304ae9fd56600f3ceb9062ca383b2": null,
+            "header-df923b52e94fb931a408c2803e7292dc": null,
             "heading": "Christmas Sale <br> Up to 30% OFF Spas.",
             "heading_size": "title-md",
             "heading_tag": "h1",
@@ -41,7 +41,7 @@
           }
         },
         "image_9rd3Vt": {
-          "disabled": false,
+          "disabled": true,
           "settings": {
             "image": "shopify://shop_images/Desktop_slide_1920x720_1x_1.png",
             "image_tablet": null,
