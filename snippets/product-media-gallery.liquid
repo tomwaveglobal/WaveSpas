@@ -109,6 +109,16 @@
 -->
 {%- endif -%}
 {%- capture sizes -%}(max-width: 767px) calc(100vw - 40px), (max-width: 1023px) calc(100vw - 64px), 75vw{%- endcapture -%}
+{%- assign hero_sizes = sizes -%}
+{%- if gallery_layout == 'scroll' -%}
+  {%- comment -%}
+    Scroll layout from 1024px: the sticky hero is ~37% of the window wide (media_size 66) and the other photos
+    sit in a column ~20-24% wide, so 75vw made desktops fetch 1200px files for 270-530px boxes. The hero keeps
+    one sizes value for the sticky preview and its copy in the list, so both ask for the same file.
+  {%- endcomment -%}
+  {%- capture sizes -%}(max-width: 767px) calc(100vw - 40px), (max-width: 1023px) calc(100vw - 64px), 25vw{%- endcapture -%}
+  {%- capture hero_sizes -%}(max-width: 767px) calc(100vw - 40px), (max-width: 1023px) calc(100vw - 64px), 45vw{%- endcapture -%}
+{%- endif -%}
 
 {%- render 'wave-water-fx', product: product, media: featured_media, water_fx: water_fx, part: 'script' -%}
 <media-gallery
@@ -124,7 +134,7 @@
   {%- if gallery_layout == 'scroll' -%}
     {%- if featured_media != null -%}
       {%- liquid
-        assign featured_media_sizes = sizes
+        assign featured_media_sizes = hero_sizes
         unless product.has_only_default_variant
           unless product_variant.metafields.theme.gang_media.value != blank and product_variant.metafields.theme.gang_media.list?
             assign gang_media_active = false
@@ -229,7 +239,7 @@
               image_ratio: image_ratio,
               image_ratio_mobile: image_ratio_mobile,
               preload: true,
-              sizes: sizes,
+              sizes: hero_sizes,
               autoplay: enable_video_autoplay,
               loop: enable_video_looping,
               contona_anchor: contona_anchor,
