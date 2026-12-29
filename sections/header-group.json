@@ -1194,7 +1194,7 @@
         "mega_menu_tab_MyVeNJ"
       ],
       "settings": {
-        "logo_h1": true,
+        "logo_h1": false,
         "menu": "nav-2026-uk",
         "menu_mobile": "nav-2026-uk",
         "menu_active": "block",
