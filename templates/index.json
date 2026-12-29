@@ -356,7 +356,7 @@
         "text": {
           "type": "text",
           "settings": {
-            "text": "<p>UK designed since 2018. Rated 4.8 out of 5 by over 11,000 owners on REVIEWS.io. Gold Standard award winners in 2020 and 2025.</p><p>Every Wave arrives in a box, ready to set up on the patio or deck you already have.</p><p><strong>Soak, relax, </strong><em><strong>switch off.</strong></em></p>",
+            "text": "<p>UK designed since 2018. Rated 4.8 out of 5 from over 16,000 reviews on REVIEWS.io. Gold Standard award winners in 2020 and 2025.</p><p>Every Wave arrives in a box, ready to set up on the patio or deck you already have.</p><p><strong>Soak, relax, </strong><em><strong>switch off.</strong></em></p>",
             "text_font": "body",
             "text_size": "subtext-lg",
             "text_max_size": 32,
@@ -1103,7 +1103,8 @@
         "divider": false,
         "full_width": false,
         "rounded": true,
-        "water_fx_cards": "theme"
+        "water_fx_cards": "theme",
+        "badge_mode": "text"
       }
     },
     "blog-posts-collage": {
@@ -1446,7 +1447,7 @@
           "type": "image",
           "settings": {
             "subheading": "Owner reviews",
-            "heading": "4.8 out of 5 from 11,000+ owners",
+            "heading": "4.8 out of 5 from 16,000+ reviews",
             "link": "https://www.reviews.co.uk/company-reviews/store/wave-spas",
             "invert_subheading_heading": false,
             "image": "shopify://shop_images/Tahoe_Pebble_1.jpg",
@@ -1544,7 +1545,7 @@
           "settings": {
             "icon": "star",
             "heading": "Rated 4.8 out of 5",
-            "text": "<p>By over 11,000 owners on REVIEWS.io.</p>"
+            "text": "<p>From over 16,000 reviews on REVIEWS.io.</p>"
           }
         },
         "col_6": {

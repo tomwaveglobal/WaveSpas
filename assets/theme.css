@@ -10016,7 +10016,12 @@ details.active .drawer__promotions .mega-menu__item,
 
 .product-card__top .caption {
   color: rgb(var(--color-foreground)/ 0.6);
-  font-size: clamp(var(--text-3xs), .579vw, var(--text-2xs));
+  font-size: clamp(var(--text-2xs), .579vw, var(--text-xs));
+}
+
+/* Card feature list: titles 13px, notes 12px (were 12px and 10px, too small to read comfortably). */
+.product-card__icon-text {
+  font-size: .8125rem;
 }
 
 .product-card__title {

@@ -27,6 +27,7 @@
   @param {boolean} [show_save_amount] - Show savings badge
   @param {boolean} [show_icon_list] - Display feature icons from metafields
   @param {string} [save_type] - Savings calculation method for badges
+  @param {string} [badge_mode_override] - A section's own badge style ('text', 'image', 'both'); blank or 'inherit' follows the theme setting
   @param {boolean} [mobile_quick_add] - Add mobile-specific quick add button
   @param {string} [display_mode] - Rating display mode ('count' or value)
   @param {boolean} [show_on_model] - Show on model image
@@ -198,7 +199,7 @@
         -%}
         {%- if settings.card_rating_position == 'corner' -%}{%- render 'wave-card-rating', product: product, badge: true, class: wcr_class -%}{%- endif -%}
 
-        {%- render 'product-badges', product: product, vertical_badges: vertical_badges, show_sold_out: show_sold_out, show_save_amount: show_save_amount, save_type: save_type, badge_context: badge_context, class: 'z-2 absolute grid gap-3 pointer-events-none' -%}
+        {%- render 'product-badges', product: product, vertical_badges: vertical_badges, show_sold_out: show_sold_out, show_save_amount: show_save_amount, save_type: save_type, badge_context: badge_context, badge_mode_override: badge_mode_override, class: 'z-2 absolute grid gap-3 pointer-events-none' -%}
 
         <a class="block relative media media--{{ image_ratio }}{% unless image_fill %} media--contain{% endunless %}{% unless show_secondary_image and media_count > 1 %} overflow-hidden{% endunless %}" href="{{ product_url }}" aria-label="{{ product.title | escape }}" tabindex="-1">
           {%- unless featured_media.media_type == 'video' or featured_media.media_type == 'external_video' -%}
@@ -511,10 +512,10 @@
                         {{- item.icon.value | image_url: width: max_width | image_tag: loading: 'lazy', sizes: sizes, widths: widths, alt: icon_alt, class: 'w-full h-full', is: 'lazy-image' -}}
                       </figure>
                     {%- endif -%}
-                    <div class="flex flex-col items-center md:items-start gap-1 text-center md:text-left text-xs font-medium leading-none">
+                    <div class="product-card__icon-text flex flex-col items-center md:items-start gap-1 text-center md:text-left font-medium leading-none">
                       {{- item.title -}}
                       {%- if item.description != blank -%}
-                        <p class="text-opacity font-normal text-3xs leading-tight">{{ item.description }}</p>
+                        <p class="text-opacity font-normal text-xs leading-tight">{{ item.description }}</p>
                       {%- endif -%}
                     </div>
                   </div>
