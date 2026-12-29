@@ -11,8 +11,15 @@
   {%- endfor -%}
 </style>
 
+{%- capture reviews_badge -%}
+  {%- if section.settings.show_reviews_badge -%}
+    <a class="collage__reviews-badge" href="https://www.reviews.co.uk/company-reviews/store/wave-spas" target="_blank" rel="noopener">
+      <img src="https://s3-eu-west-1.amazonaws.com/reviews-global/images/trust-badges/reviews-trust-logo-2.png" srcset="https://s3-eu-west-1.amazonaws.com/reviews-global/images/trust-badges/reviews-trust-logo-2.png 1x, https://s3-eu-west-1.amazonaws.com/reviews-global/images/trust-badges/reviews-trust-logo-2@2x.png 2x" alt="REVIEWS.io Trusted Site" width="150" height="50" loading="lazy">
+    </a>
+  {%- endif -%}
+{%- endcapture -%}
 {%- capture section_heading -%}
-  {%- render 'section-heading', section: section -%}
+  {%- render 'section-heading', section: section, section_button: reviews_badge -%}
 {%- endcapture -%}
 <div class="section section--padding{% if section.settings.divider %} section--divider{% endif %}{% if section.settings.rounded %} section--rounded relative{% endif %}">
   <div class="page-width{% if section.settings.full_width %} page-width--full{% endif %}{% if section_heading == blank %} page-width--narrow{% endif %} relative">
@@ -149,6 +156,13 @@
       "id": "description",
       "label": "t:sections.global.settings.description.label",
       "default": "<p>Share information about your brand with your customers. Describe a product, share announcements, or welcome customers to your store.</p>"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_reviews_badge",
+      "label": "Show REVIEWS.io badge",
+      "info": "Under the text, linking to our REVIEWS.io page.",
+      "default": false
     },
     {
       "type": "text",

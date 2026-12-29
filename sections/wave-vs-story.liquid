@@ -18,7 +18,7 @@
         {%- for block in section.blocks -%}
           <li {{ block.shopify_attributes }}>
             <p class="wvs-time__year">{{ block.settings.year }}</p>
-            <div class="wvs-time__img">
+            <div class="wvs-time__img{% if block.settings.image != blank and block.settings.fill %} wvs-time__img--fill{% endif %}">
               {%- if block.settings.image != blank -%}
                 {{- block.settings.image | image_url: width: 900 | image_tag: loading: 'lazy', sizes: '(max-width: 860px) 40vw, 20vw', widths: '250, 400, 600, 900', alt: block.settings.image_alt -}}
               {%- else -%}
@@ -112,6 +112,13 @@
           "type": "text",
           "id": "image_alt",
           "label": "Photo description"
+        },
+        {
+          "type": "checkbox",
+          "id": "fill",
+          "label": "Fill the card",
+          "info": "For artwork with its own background, such as the app on iPad, iPhone and Watch.",
+          "default": false
         },
         {
           "type": "text",

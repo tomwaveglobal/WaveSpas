@@ -1500,7 +1500,8 @@
         "divider": false,
         "full_width": false,
         "rounded": false,
-        "enable_parallax": true
+        "enable_parallax": true,
+        "show_reviews_badge": true
       }
     },
     "proof_points": {
@@ -1623,7 +1624,9 @@
             "year": "2027",
             "title": "All-new app",
             "text": "Plans your heating around cheaper electricity.",
-            "image_alt": "The new Wave Spa app on an Android phone"
+            "image_alt": "The Wave Spa app on iPad, iPhone and Apple Watch",
+            "image": "shopify://shop_images/handheld-wifi-controller-for-2025-spas-wave-spas-uk-5373361.png",
+            "fill": true
           }
         }
       },
