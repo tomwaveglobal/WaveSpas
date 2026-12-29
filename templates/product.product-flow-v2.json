@@ -1104,8 +1104,8 @@
       "settings": {
         "nav_label": "Running costs",
         "eyebrow": "Running costs",
-        "heading": "Save money two ways.",
-        "lede": "Keep the heat in with EnergySave™. Buy the heat for less with Ready by.",
+        "heading": "What it costs to run.",
+        "lede": "Your monthly heating bill, and how much EnergySave™ takes off it.",
         "show_es": true,
         "es_photo": "show",
         "es_tag": "1 · Keep the heat in",
@@ -1139,7 +1139,8 @@
         "note": "Based on [litres] at [rate] per kWh. Ready by compares one warm-up from fill at the standard rate with the cheap rate.",
         "how_label": "How this is worked out",
         "es_basis": "Running costs: about [kwh] kWh a day, [days] days a month, at [rate] per kWh. EnergySave™ assumes [pct]% less energy. Your bill depends on the weather and how you use the spa.",
-        "fine_print": "Ready by: a [litres] fill from the tap at [t10], heated to [t40] over 4 nights on a [rate]/kWh tariff with a cheap rate of [offpeak] from [window]. Your saving depends on your tariff, the weather and using the cover."
+        "fine_print": "Ready by: a [litres] fill from the tap at [t10], heated to [t40] over 4 nights on a [rate]/kWh tariff with a cheap rate of [offpeak] from [window]. Your saving depends on your tariff, the weather and using the cover.",
+        "layout": "switch"
       }
     },
     "app": {

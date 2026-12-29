@@ -218,6 +218,7 @@
       this.out('save-year', money(stdYear - esYear, this.currency));
       this.out('rate', this.unit === 'p' ? `${Math.round(this.rate * 100)}p` : money(this.rate, this.currency));
       this.out('kwh', `${kwh}`);
+      if (s.label) this.out('size', s.label);
       this.out('days', `${this.days}`);
       const litres = parseInt(s.litres, 10) || 0;
       this.querySelectorAll('[data-litres]').forEach((el) => (el.hidden = !litres));
