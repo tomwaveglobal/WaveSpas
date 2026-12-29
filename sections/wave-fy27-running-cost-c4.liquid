@@ -293,9 +293,14 @@
                   {%- for block in section.blocks -%}
                     {%- liquid
                       assign item_product = block.settings.product
+                      assign item_alt = block.settings.product_2
+                      # In a market where the first product isn't sold (the UK mats in the US), use the second one
+                      if item_product == blank and item_alt != blank
+                        assign item_product = item_alt
+                        assign item_alt = nil
+                      endif
                       assign item_label = block.settings.label | default: item_product.title
                       assign item_img = block.settings.icon | default: item_product.featured_image
-                      assign item_alt = block.settings.product_2
                       assign item_count = 0
                       if item_product != blank
                         assign item_count = item_product.variants.size
