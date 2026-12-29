@@ -61,12 +61,27 @@
       this.lb = this.querySelector('[data-rvm-lb]');
       this.lb.querySelector('[data-rvm-close]').addEventListener('click', () => this.lb.close());
       this.lb.addEventListener('click', (e) => { if (e.target === this.lb) this.lb.close(); });
+      this.lazyPosters();
       if (!this.dataset.skus) return;
       if (!('IntersectionObserver' in window)) { this.load(); return; }
       const io = new IntersectionObserver((entries) => {
         if (!entries.some((en) => en.isIntersecting)) return;
         io.disconnect();
         this.load();
+      }, { rootMargin: '800px 0px' });
+      io.observe(this.sec);
+    }
+
+    /* social video covers come as data-poster (see the section): set them once the section is within 800px of the screen */
+    lazyPosters() {
+      const vids = [...this.querySelectorAll('video[data-poster]')];
+      if (!vids.length) return;
+      const show = () => vids.forEach((v) => { v.poster = v.dataset.poster; v.removeAttribute('data-poster'); });
+      if (!('IntersectionObserver' in window)) { show(); return; }
+      const io = new IntersectionObserver((entries) => {
+        if (!entries.some((en) => en.isIntersecting)) return;
+        io.disconnect();
+        show();
       }, { rootMargin: '800px 0px' });
       io.observe(this.sec);
     }
