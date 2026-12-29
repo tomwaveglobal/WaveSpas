@@ -325,9 +325,12 @@
 }
 
 /* ═══ Out of stock ═══
-   Swatches: faded and crossed through in grey (a colour with every variant sold out). Tiles: see below. */
+   Swatches: lightly faded and crossed through (a colour with every variant sold out). Tiles: see below. */
 .product__info .vpa[data-picker-v3] .vpa__choice--sold-out .vpa__swatch-fill::after { content: none; }
-.product__info .vpa[data-picker-v3] .vpa__swatch.vpa__choice--sold-out .vpa__swatch-fill { opacity: 0.45; filter: grayscale(0.5); }
+/* Keep the real colour visible (on a spa with every colour sold out, faded grey swatches all looked the same):
+   a light fade and the diagonal line say sold out, and the chosen swatch is full strength. */
+.product__info .vpa[data-picker-v3] .vpa__swatch.vpa__choice--sold-out .vpa__swatch-fill { opacity: 0.85; }
+.product__info .vpa[data-picker-v3] .vpa__swatch.vpa__choice--sold-out:has(input:checked) .vpa__swatch-fill { opacity: 1; }
 .product__info .vpa[data-picker-v3] .vpa__swatch.vpa__choice--sold-out::after {
   content: '';
   position: absolute;
