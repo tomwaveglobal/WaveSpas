@@ -214,6 +214,8 @@
       this.out('std-month', money(std, this.currency));
       this.out('es-month', money(es, this.currency));
       this.out('std-year', money(stdYear, this.currency));
+      /* rounded to the nearest 10 for "About £260 a year" lines */
+      this.out('std-year-about', money(Math.round(stdYear / 10) * 10, this.currency));
       this.out('es-year', money(esYear, this.currency));
       this.out('save-year', money(stdYear - esYear, this.currency));
       this.out('rate', this.unit === 'p' ? `${Math.round(this.rate * 100)}p` : money(this.rate, this.currency));

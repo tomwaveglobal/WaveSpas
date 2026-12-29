@@ -492,7 +492,7 @@
             {%- liquid
               assign plain_img = current_variant.featured_image | default: product.featured_image
               assign plain_name = product.metafields.product_card_overwrite.title | default: product.title | split: '|' | first | strip | escape
-              assign plain_note = section.settings.no_es_note | escape | replace: '[year]', '<span data-out="std-year">—</span>' | replace: '[days]', '<span data-out="days"></span>'
+              assign plain_note = section.settings.no_es_note | escape | replace: '[year]', '<span data-out="std-year-about">—</span>' | replace: '[days]', '<span data-out="days"></span>'
               assign plain_rb_save = section.settings.no_es_rb_save | escape | replace: '[save]', '<span data-rb="save"></span>' | replace: '[eco]', '<span data-rb="eco"></span>' | replace: '[std]', '<span data-rb="std"></span>'
             -%}
             <div class="rc4__card rc4__card--es rc4n{% if layout_a %} rc4a{% endif %}" data-wf-reveal>
@@ -640,6 +640,7 @@
               -%}
               "window": {{ rb_window | json }},
               "us": {{ is_us }},
+              "round": true,
               "fine": {{ section.settings.fine_print | json }},
               "variants": [
                 {%- for v in product.variants -%}
