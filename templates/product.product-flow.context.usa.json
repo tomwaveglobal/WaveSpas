@@ -33,32 +33,38 @@
       "blocks": {
         "values_HPGReU": {
           "settings": {
-            "product": "como-hot-tub-etl"
+            "product": "como-hot-tub-etl",
+            "value_6": "<p>1350W eco heater with a max controllable temperature of 104°F (40°C)</p>"
           }
         },
         "values_RrJMQQ": {
           "settings": {
-            "product": "garda-hot-tub-etl"
+            "product": "garda-hot-tub-etl",
+            "value_6": "<p>1350W eco heater with a max controllable temperature of 104°F (40°C)</p>"
           }
         },
         "values_DhMnA6": {
           "settings": {
-            "product": "tahoe-hot-tub-etl"
+            "product": "tahoe-hot-tub-etl",
+            "value_6": "<p>1350W eco heater with a max controllable temperature of 104°F (40°C)</p>"
           }
         },
         "values_8wPDyh": {
           "settings": {
-            "product": "aegean-hot-tub-etl"
+            "product": "aegean-hot-tub-etl",
+            "value_6": "<p>1350W eco heater with a max controllable temperature of 104°F (40°C)</p>"
           }
         },
         "values_TjpQ63": {
           "settings": {
-            "product": "atlantic-hot-tub-etl"
+            "product": "atlantic-hot-tub-etl",
+            "value_6": "<p>1350W eco heater with a max controllable temperature of 104°F (40°C)</p>"
           }
         },
         "values_nLycxb": {
           "settings": {
-            "product": "pacific-hot-tub-etl"
+            "product": "pacific-hot-tub-etl",
+            "value_6": "<p>1350W eco heater with a max controllable temperature of 104°F (40°C)</p>"
           }
         }
       }
