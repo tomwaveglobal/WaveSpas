@@ -13,3 +13,12 @@
 @media screen and (min-width: 768px) {
   .wcr.wcr--beside-tier { inset-inline-end: calc(var(--sp-5) + clamp(30px, 1.6vw + 20px, 52px) + var(--sp-2)); }
 }
+
+/* Product cards with the key-features panel: one light line round the whole card.
+   The base theme only outlines the panel (sides and bottom), so with Card border thickness 0
+   the line stopped halfway up. Draw it once over the full card instead, and only then. */
+.product-card--card:not(.product-card--thickness):has(> .product-card__spec)::after {
+  content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none;
+  border: 1px solid rgb(var(--color-border-light)); border-radius: inherit;
+}
+.product-card--card:not(.product-card--thickness) > .product-card__spec { border-width: 0; }
