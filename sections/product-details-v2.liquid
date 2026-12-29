@@ -11,7 +11,7 @@
   #shopify-section-{{ section.id }} .metafield-rich_text_field :is(h1,h2,h3,h4,h5,h6,.h6),
   #shopify-section-{{ section.id }} .metafield-rich_text_field :is(h1,h2,h3,h4,h5,h6,.h6) * { color: #171717 !important; opacity: 1 !important; }
   #shopify-section-{{ section.id }} .pdv2-box { display: block; padding: 0; text-align: left; border-radius: var(--rounded-block, 12px); overflow: hidden; background: #fff; box-shadow: inset 0 0 0 1px rgb(23 23 23 / .1); }
-  #shopify-section-{{ section.id }} .pdv2-box__photo { position: relative; aspect-ratio: 1200 / 1334; background: #f4f4f4; overflow: hidden; }
+  #shopify-section-{{ section.id }} .pdv2-box__photo { position: relative; aspect-ratio: var(--pdv2-box-ar, 1200 / 1334); background: #f4f4f4; overflow: hidden; }
   #shopify-section-{{ section.id }} .pdv2-box__img { display: block; width: 100%; height: 100%; object-fit: contain; margin: 0; }
   #shopify-section-{{ section.id }} .pdv2-box__count { position: absolute; left: 16px; top: 16px; padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 600; line-height: 1.2; color: #fff; background: #171717; }
   #shopify-section-{{ section.id }} .pdv2-box__body { padding: clamp(20px, 2vw, 28px); }
@@ -327,10 +327,15 @@
         <div class="grow-0">
           <sticky-element class="specs__sidebar pdv2-box relative lg:sticky top-0">
             {%- if box_photo != blank -%}
-              <div class="pdv2-box__photo">
+              {%- comment -%} The frame takes the photo's own shape, so a wide cut-away doesn't sit in a tall box of empty space. {%- endcomment -%}
+              <div class="pdv2-box__photo" style="--pdv2-box-ar: {{ box_photo.aspect_ratio | default: 0.9 }};">
                 {%- assign box_alt = section.settings.box_image_alt | default: box_photo.alt | escape -%}
                 {{- box_photo | image_url: width: 1200 | image_tag: loading: 'lazy', widths: '400, 600, 800, 1200', sizes: '(min-width: 990px) 400px, 100vw', alt: box_alt, class: 'pdv2-box__img' -}}
-                {%- if section.settings.box_count_label != blank -%}
+                {%- comment -%} Pill: "Arrives in 4 boxes" when the product has custom.shipping_boxes, else the item count. {%- endcomment -%}
+                {%- assign ship_boxes = product.metafields.custom.shipping_boxes.value -%}
+                {%- if ship_boxes != blank and section.settings.box_ship_label != blank -%}
+                  <span class="pdv2-box__count">{{ section.settings.box_ship_label | replace: '[boxes]', ship_boxes | escape }}</span>
+                {%- elsif section.settings.box_count_label != blank -%}
                   <span class="pdv2-box__count">{{ section.settings.box_count_label | replace: '[count]', box_count }}</span>
                 {%- endif -%}
               </div>
@@ -463,6 +468,13 @@
       "label": "Item count label",
       "info": "[count] becomes the number of items. Leave blank to hide.",
       "default": "[count] in the box"
+    },
+    {
+      "type": "text",
+      "id": "box_ship_label",
+      "label": "Shipping boxes label",
+      "info": "Shown instead of the item count when the product has a custom.shipping_boxes value (e.g. \"4 boxes\"). [boxes] becomes that value. Leave blank to always show the item count.",
+      "default": "Arrives in [boxes]"
     },
     {
       "type": "select",
