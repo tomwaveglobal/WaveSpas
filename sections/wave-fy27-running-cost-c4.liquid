@@ -393,7 +393,7 @@
                     {%- liquid
                       assign a_chip = section.settings.a_chip | escape | replace: '[eco]', '<b data-rb="eco"></b>' | replace: '[std]', '<span data-rb="std"></span>'
                     -%}
-                    {%- if a_chip != blank -%}<p class="rc4a__chip" data-rb-save hidden><i aria-hidden="true"></i><span>{{ a_chip }}</span></p>{%- endif -%}
+                    {%- if a_chip != blank -%}<p class="rc4a__chip" data-rb-save hidden><i aria-hidden="true"></i><span>{%- if section.settings.a_chip_title != blank -%}<small>{{ section.settings.a_chip_title | escape }}</small>{%- endif -%}<span>{{ a_chip }}</span></span></p>{%- endif -%}
                   {%- endif -%}
                 </div>
                 <div class="rc4a__body">
@@ -650,7 +650,8 @@
     { "type": "text", "id": "a_es_label", "label": "EnergySave label", "default": "With EnergySave™" },
     { "type": "text", "id": "a_drop", "label": "Line under the Standard figure", "default": "Add EnergySave™ and it drops to [es] a month.", "info": "[es] is the EnergySave monthly cost." },
     { "type": "text", "id": "a_items_heading", "label": "Above the bundle items", "default": "EnergySave™ adds" },
-    { "type": "text", "id": "a_chip", "label": "Label on the photo", "default": "Ready by · first warm-up [eco]", "info": "[eco] is the cheap-rate warm-up cost. Hidden when it can't be worked out." },
+    { "type": "text", "id": "a_chip_title", "label": "Label on the photo: first line", "default": "Heat up from cold with Ready by" },
+    { "type": "text", "id": "a_chip", "label": "Label on the photo: second line", "default": "[eco], not [std]", "info": "[eco] is the cheap-rate cost of one warm-up from a fresh fill, [std] the standard-rate cost. The label hides when they can't be worked out." },
     { "type": "text", "id": "a_rb_lead", "label": "Ready by line: bold start", "default": "Ready by," },
     { "type": "textarea", "id": "a_rb_line", "label": "Ready by line", "default": "free in the Wave Spa app, warms it up on cheap-rate electricity: the first warm-up from a fresh fill costs [eco] instead of [std].", "info": "[eco] and [std] as in Card 2. Blank hides the line." },
     { "type": "text", "id": "a_rb_cta", "label": "Ready by line: link", "default": "See the app ↑", "info": "Uses Card 2's button link. Blank hides it." },
