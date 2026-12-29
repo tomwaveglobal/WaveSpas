@@ -873,7 +873,7 @@
           "type": "step",
           "settings": {
             "title": "Plug in, fill, heat",
-            "text": "Set 40°C. Fill today, soak tomorrow."
+            "text": "Set 40°C (104°F). Fill today, soak tomorrow."
           }
         }
       },
@@ -975,7 +975,7 @@
           "settings": {
             "topic": "",
             "question": "Can I use it in winter?",
-            "answer": "<p>Yes, all year round. Keep the cover on between soaks. Models with frost protection switch it on by themselves below 5°C.</p>"
+            "answer": "<p>Yes, all year round. Keep the cover on between soaks. Models with frost protection switch it on by themselves below 5°C (41°F).</p>"
           }
         },
         "question_4": {

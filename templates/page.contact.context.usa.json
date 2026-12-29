@@ -1,0 +1,27 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "context": {
+    "market": "usa"
+  },
+  "parent": "page.contact.json",
+  "sections": {
+    "multicolumn_PUdCbp": {
+      "settings": {},
+      "blocks": {
+        "column_CGAwDJ": {
+          "settings": {
+            "text": "<p>Thinking of making a return? We're here to help.</p><p>Whether you've changed your mind or have an issue with a faulty or damaged item, the first step is to contact our support team.</p><ul><li><strong>For \"Change of Mind\":</strong> You have 14 days from the day after delivery to notify us.</li><li><strong>For Faulty/Damaged Items:</strong> Please contact us as soon as you discover an issue.</li></ul><p>To start a return and receive instructions, please start the process in the chat window above. For complete details on all procedures, timeframes, and our warranty policy, please read our <a href=\"/en-us/pages/knowledge-base-shipping-and-returns\" title=\"Wave shipping and returns policy\">full returns policy</a>.</p>"
+          }
+        }
+      }
+    }
+  }
+}

@@ -18,12 +18,18 @@
       "blocks": {
         "link_list_GQyK37": {
           "settings": {
+            "heading": "Help Center",
             "menu": "footer-help-usa"
           }
         },
         "link_list_JPFmdY": {
           "settings": {
             "menu": "footer-about-usa"
+          }
+        },
+        "text_4y9YzE": {
+          "settings": {
+            "text": "{{ metaobjects.address[\"us-address\"].address | metafield_tag }}"
           }
         }
       }

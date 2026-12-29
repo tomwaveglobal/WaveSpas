@@ -420,7 +420,8 @@
                 assign rating_block = section.blocks | where: "type", "rating" | first
               -%}
               <div class="product__title grid gap-3{% if price_block == blank and block.settings.show_price %} with-price{% if product.selected_or_first_available_variant.compare_at_price > product.selected_or_first_available_variant.price %} with-price--on-sale{% endif %}{% endif %}" {{ block.shopify_attributes }}>
-                <{{ block.settings.title_tag }} class="heading leading-none {{ block.settings.title_size }} mobile:{{ block.settings.title_size_mobile }} col-span-full">
+                {%- comment -%} Product title is always the page H1 (SEO audit P1.2); the title_tag setting is no longer used here. {%- endcomment -%}
+                <h1 class="heading leading-none {{ block.settings.title_size }} mobile:{{ block.settings.title_size_mobile }} col-span-full">
                   {%- if settings.enable_heading_reveal -%}
                     <split-words class="split-words block" data-animate="fade-up">
                       {% if product.metafields.product_card_overwrite.title != blank %}
@@ -436,7 +437,7 @@
                       {{- product.title -}}
                     {% endif %}
                   {%- endif -%}
-                </{{ block.settings.title_tag }}>
+                </h1>
 
                 {%- if price_block == blank and block.settings.show_price -%}
                   <div id="Price-{{ section.id }}-{{ product.id }}" class="product__price">
@@ -1036,7 +1037,8 @@
                                 {%- assign max_width = variant_image.width -%}
                                 {%- capture sizes -%}64px{%- endcapture -%}
                                 {%- capture widths -%}{{ 64 | times: 1.5 | at_most: max_width | round }}, {{ 64 | times: 2 | at_most: max_width }}, {{ 64 | times: 3 | at_most: max_width }}{%- endcapture -%}
-                                {{- variant_image | image_url: width: variant_image.width | image_tag: loading: 'lazy', widths: widths, sizes: sizes, is: 'lazy-image' -}}
+                                {%- assign variant_image_alt = variant_image.alt | default: variant.product.title -%}
+                                {{- variant_image | image_url: width: variant_image.width | image_tag: loading: 'lazy', widths: widths, sizes: sizes, is: 'lazy-image', alt: variant_image_alt -}}
                               </picture>
                             {%- endif -%}
                             <div class="horizontal-product__details grow flex flex-col justify-start gap-1d5">
@@ -1213,7 +1215,8 @@
               {%- capture sizes -%}80px{%- endcapture -%}
               {%- capture widths -%}{{ 80 | times: 1.5 | at_most: max_width | round }}, {{ 80 | times: 2 | at_most: max_width }}, {{ 80 | times: 3 | at_most: max_width }}{%- endcapture -%}
               <div class="hidden md:block media media--adapt relative overflow-hidden" data-widths="{{ widths }}" data-sticky-product-media>
-                {{- featured_media | image_url: width: max_width | image_tag: loading: 'lazy', sizes: sizes, widths: widths, is: 'lazy-image' -}}
+                {%- assign featured_media_alt = featured_media.alt | default: product.title -%}
+                {{- featured_media | image_url: width: max_width | image_tag: loading: 'lazy', sizes: sizes, widths: widths, is: 'lazy-image', alt: featured_media_alt -}}
               </div>
             {%- endif -%}
 
@@ -2492,9 +2495,9 @@
               "label": "t:sections.global.settings.heading_tag.options__9.label"
             }
           ],
-          "default": "h2",
+          "default": "h1",
           "label": "t:sections.global.settings.title_tag.label",
-          "info": "t:sections.global.settings.heading_tag.info"
+          "info": "Ignored on product pages: the product title is always the page H1 (SEO)."
         },
         {
           "type": "checkbox",

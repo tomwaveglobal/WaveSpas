@@ -6,7 +6,7 @@
   Copy comes from the collection (custom.uk_seo_description; custom.us_seo_description in the US
   market and custom.eu_seo_description in other non-UK markets, each falling back to UK; optionally
   the collection description when there is no About copy) or from the section's own text. [collection] in the heading is replaced
-  with the collection title.
+  with the collection title; a collection's custom.read_more_heading metafield, when set, replaces the heading.
 {%- endcomment -%}
 {%- liquid
   assign body = blank
@@ -33,6 +33,10 @@
 
   assign heading = section.settings.heading
   if collection != blank
+    # optional per-collection heading (custom.read_more_heading), so the H2 doesn't just repeat the H1
+    if collection.metafields.custom.read_more_heading != blank
+      assign heading = collection.metafields.custom.read_more_heading.value | default: collection.metafields.custom.read_more_heading
+    endif
     assign heading = heading | replace: '[collection]', collection.title
   endif
   assign uid = 'WfReadMore-' | append: section.id
@@ -199,7 +203,7 @@
       "info": "Collection's About copy uses custom.uk_seo_description, custom.us_seo_description in the US market or custom.eu_seo_description in other non-UK markets."
     },
     { "type": "checkbox", "id": "fallback_description", "label": "Use the collection description if there is no About copy", "visible_if": "{{ section.settings.source == 'collection' }}", "default": false },
-    { "type": "text", "id": "heading", "label": "Heading", "info": "[collection] is replaced with the collection title.", "default": "[collection]" },
+    { "type": "text", "id": "heading", "label": "Heading", "info": "[collection] is replaced with the collection title. A collection can set its own heading in the custom.read_more_heading metafield.", "default": "More about [collection]" },
     { "type": "richtext", "id": "text", "label": "Text", "visible_if": "{{ section.settings.source == 'custom' }}", "default": "<p>Add your text here.</p>" },
     { "type": "range", "id": "collapsed_height", "label": "Height before Read more", "min": 120, "max": 600, "step": 20, "unit": "px", "default": 300 },
     { "type": "text", "id": "more_label", "label": "Read more label", "default": "Read more" },

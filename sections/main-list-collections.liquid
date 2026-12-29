@@ -40,13 +40,13 @@
               endif
 
               for collection in collections
-                render 'collection-card', collection: collection, card_style: section.settings.card_style, image_type: section.settings.image_type, image_ratio: section.settings.image_ratio, show_products_count: section.settings.show_products_count
+                render 'collection-card', collection: collection, card_style: section.settings.card_style, image_type: section.settings.image_type, image_ratio: section.settings.image_ratio, show_products_count: section.settings.show_products_count, columns: section.settings.columns, columns_mobile: section.settings.columns_mobile
               endfor
 
             else
               for block in section.blocks
                 assign collection = collections[block.settings.collection]
-                render 'collection-card', collection: collection, card_style: section.settings.card_style, image_type: section.settings.image_type, image_ratio: section.settings.image_ratio, show_products_count: section.settings.show_products_count, block: block
+                render 'collection-card', collection: collection, card_style: section.settings.card_style, image_type: section.settings.image_type, image_ratio: section.settings.image_ratio, show_products_count: section.settings.show_products_count, block: block, columns: section.settings.columns, columns_mobile: section.settings.columns_mobile
               endfor
             endif
           -%}
