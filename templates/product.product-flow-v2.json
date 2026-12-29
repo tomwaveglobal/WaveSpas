@@ -870,7 +870,8 @@
         "aspect": "100/52",
         "start_idle": true,
         "dot_style": "default",
-        "lock_main_photo": true
+        "lock_main_photo": true,
+        "photo_size": 84
       }
     },
     "product-details": {
