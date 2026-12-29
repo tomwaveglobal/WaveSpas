@@ -507,7 +507,7 @@
           {%- liquid
             assign a_rb_line = section.settings.a_rb_line | escape | replace: '[eco]', '<b data-rb="eco"></b>' | replace: '[std]', '<span data-rb="std"></span>' | replace: '[save]', '<b data-rb="save"></b>'
           -%}
-          <div class="rc4a__rb" data-rb-save hidden>
+          <div class="rc4a__rb"{% if section.settings.a_rb_line contains '[' %} data-rb-save hidden{% endif %}>
             <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2.5h6"/></svg>
             <p>{%- if section.settings.a_rb_lead != blank -%}<b>{{ section.settings.a_rb_lead | escape }}</b> {% endif -%}{{ a_rb_line }}</p>
             {%- if section.settings.a_rb_cta != blank -%}
@@ -664,7 +664,7 @@
     { "type": "text", "id": "a_chip", "label": "Label on the photo: main line", "default": "Save [save] heating it from cold", "info": "For one warm-up of a fresh fill (10 → 40 °C) on the selected size: [save] = standard-rate cost minus cheap-rate cost, [eco] = cheap-rate cost, [std] = standard-rate cost. The label hides when they can't be worked out." },
     { "type": "text", "id": "a_chip_sub", "label": "Label on the photo: small last line", "default": "[eco] on cheap-rate power, not [std]" },
     { "type": "text", "id": "a_rb_lead", "label": "Ready by line: bold start", "default": "Ready by," },
-    { "type": "textarea", "id": "a_rb_line", "label": "Ready by line", "default": "free in the Wave Spa app, heats it on cheap-rate electricity: warming a fresh fill from cold costs [eco] instead of [std], saving [save].", "info": "[eco], [std] and [save] as on the photo label. Blank hides the line." },
+    { "type": "textarea", "id": "a_rb_line", "label": "Ready by line", "default": "free in the Wave Spa app: tell it when you want to get in and it heats overnight on cheap-rate electricity, so it's warm on time.", "info": "How Ready by works; the photo label gives the figures. [eco], [std] and [save] also work here, but a line with them hides when they can't be worked out. Blank hides the line." },
     { "type": "text", "id": "a_rb_cta", "label": "Ready by line: link", "default": "See the app ↑", "info": "Uses Card 2's button link. Blank hides it." },
 
     { "type": "header", "content": "Running cost maths" },
