@@ -1,0 +1,84 @@
+{%- doc -%}
+  Says which URL serves the current blog post or page on one side of the store:
+  the UK side (the root and every market that is not the US) or the US side
+  (/en-us). Read by layout/theme.liquid for the canonical and robots tags, and by
+  market-hreflang for the alternates, so both follow the same rules.
+
+  Echoes one of:
+    ''          this page itself (no change from Shopify's behaviour)
+    '-'         this content is not for that side
+    '/blogs/…'  a market-neutral path to the twin article that serves that side
+
+  Rules (owner decision, 18 Dec 2026: blog content serves both markets):
+    - Posts in wave-spas-uk and wave-spas-usa serve both sides by default.
+    - Tag `uk-only` (wave-spas-uk) or `us-only` (wave-spas-usa): not for the
+      other side.
+    - Twins: an article's custom.us_override_url / custom.uk_override_url names
+      the article that serves that side (same convention as products), e.g.
+      `blogs/wave-spas-usa/<handle>`. A leading slash or a full URL is accepted.
+      Set it on both articles so the pair is reciprocal. With no metafield, an
+      article with the same handle in the other blog counts as the twin (the
+      7 same-handle pairs that existed before this rule).
+    - Pages: metafield custom.market_only = "uk" or "us" makes the page not for
+      the other side.
+    - Every other page type (Knowledge Base, products, collections, home): ''.
+
+  @param {string} side - 'UK' or 'US'.
+
+  @example
+  {%- capture scope_path -%}{%- render 'market-content-scope', side: 'US' -%}{%- endcapture -%}
+{%- enddoc -%}
+
+{%- liquid
+  assign result = ''
+
+  if request.page_type == 'article' and article
+    assign home = ''
+    if blog.handle == 'wave-spas-uk'
+      assign home = 'UK'
+      assign other_blog = 'wave-spas-usa'
+      assign only_tag = 'uk-only'
+    elsif blog.handle == 'wave-spas-usa'
+      assign home = 'US'
+      assign other_blog = 'wave-spas-uk'
+      assign only_tag = 'us-only'
+    endif
+
+    if home != '' and side != home
+      assign tag_text = article.tags | join: '|' | downcase
+      assign tag_list = tag_text | split: '|'
+      if tag_list contains only_tag
+        assign result = '-'
+      else
+        if side == 'US'
+          assign twin = article.metafields.custom.us_override_url | strip
+        else
+          assign twin = article.metafields.custom.uk_override_url | strip
+        endif
+        if twin contains '/blogs/'
+          assign twin = twin | split: '/blogs/' | last
+          assign twin = 'blogs/' | append: twin
+        endif
+        assign twin_kind = twin | slice: 0, 6
+        if twin_kind == 'blogs/'
+          assign result = '/' | append: twin
+        else
+          assign article_slug = article.handle | split: '/' | last
+          assign twin_key = other_blog | append: '/' | append: article_slug
+          if articles[twin_key] != blank
+            assign result = '/blogs/' | append: twin_key
+          endif
+        endif
+      endif
+    endif
+  elsif request.page_type == 'page' and page
+    assign market_only = page.metafields.custom.market_only | strip | downcase
+    if market_only == 'uk' and side == 'US'
+      assign result = '-'
+    elsif market_only == 'us' and side == 'UK'
+      assign result = '-'
+    endif
+  endif
+
+  echo result
+-%}
