@@ -665,7 +665,7 @@
         "heading_Wqyzm3": {
           "type": "heading",
           "settings": {
-            "heading": "Tonight Could Look Like This",
+            "heading": "Picture Yourself Here",
             "heading_size": "title-lg tracking-heading",
             "heading_tag": "h2",
             "highlighted_text": "none",
@@ -946,7 +946,7 @@
         "box_image": "{{ product.metafields.custom.product_image_2.value }}",
         "box_image_alt": "Everything in the box laid out",
         "box_count_label": "[count] items included",
-        "box_ship_label": "Arrives in [boxes]",
+        "box_ship_label": "Comes in [boxes]",
         "style": "with-border",
         "open_first_row": true,
         "specifications_heading": "Included in the box",
