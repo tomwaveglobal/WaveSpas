@@ -27,6 +27,17 @@
           }
         }
       }
+    },
+    "multicolumn-with-icons": {
+      "settings": {},
+      "blocks": {
+        "column-3": {
+          "settings": {
+            "heading": "UK Designed",
+            "text": "<p>Shipped from the USA</p>"
+          }
+        }
+      }
     }
   }
 }
