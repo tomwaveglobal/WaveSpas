@@ -698,13 +698,13 @@
       "name": "t:sections.image-with-text-overlay.name",
       "settings": {
         "transparent_header": false,
-        "image": "{{ product.metafields.custom.product_image_5.value }}",
+        "image": "{{ product.metafields.custom.campaign_image.value }}",
         "image_height": "750px",
         "content_width": "small",
-        "content_position": "md:items-center md:justify-start",
+        "content_position": "md:items-end md:justify-start",
         "text_alignment": "left",
-        "image_mobile": "{{ product.metafields.custom.product_image_6.value }}",
-        "image_height_mobile": "auto",
+        "image_mobile": "{{ product.metafields.custom.campaign_image_mobile.value }}",
+        "image_height_mobile": "adapt",
         "content_position_mobile": "items-end justify-start",
         "text_alignment_mobile": "left",
         "color_text": "#ffffff",
@@ -722,7 +722,7 @@
         "divider": false,
         "full_width": true,
         "rounded": false,
-        "enable_parallax": true,
+        "enable_parallax": false,
         "parallax_direction": "vertical"
       }
     },
@@ -869,7 +869,8 @@
         "crop_top": 24,
         "aspect": "100/52",
         "start_idle": true,
-        "dot_style": "default"
+        "dot_style": "default",
+        "lock_main_photo": true
       }
     },
     "product-details": {

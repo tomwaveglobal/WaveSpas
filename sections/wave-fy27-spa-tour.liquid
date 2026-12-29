@@ -60,6 +60,10 @@
 
   assign main_media = product.metafields.hotspots.image.value
   assign has_main = true
+  assign lock_main = false
+  if main_media != blank and section.settings.lock_main_photo
+    assign lock_main = true
+  endif
   if main_media == blank
     assign has_main = false
     assign main_media = pv.featured_media | default: product.featured_media
@@ -105,7 +109,7 @@
           {%- if section.settings.heading != blank -%}<h2 class="wf-h2" data-wf-reveal>{{ section.settings.heading }}</h2>{%- endif -%}
           {%- if section.settings.lede != blank -%}<p class="wf-lede" data-wf-reveal style="--wf-delay: .08s">{{ section.settings.lede }}</p>{%- endif -%}
         </div>
-        {%- if colour_idx >= 0 and colour_opt.values.size > 1 -%}
+        {%- if colour_idx >= 0 and colour_opt.values.size > 1 and lock_main == false -%}
           {%- assign cv_colour = pv.options[colour_idx] -%}
           <div class="wf-tour__sw">
             <p>{{ section.settings.colour_label | default: colour_opt.name }}: <b data-tour-colour>{{ cv_colour }}</b></p>
@@ -236,6 +240,7 @@
         {
           "colour": {{ colour_idx }},
           "hasMain": {{ has_main }},
+          "lockMain": {{ lock_main }},
           "current": {{ cv.id }},
           "options": [
             {%- for opt in product.options_with_values -%}
@@ -276,6 +281,7 @@
     { "type": "range", "id": "crop_top", "label": "Crop from the top (%)", "min": 0, "max": 40, "step": 1, "default": 24, "info": "Used when the product has no hotspots.crop_top_percent." },
     { "type": "text", "id": "aspect", "label": "Visible shape (width/height)", "default": "100/52", "info": "Used when the product has no hotspots.crop_bottom_percent." },
     { "type": "header", "content": "Behaviour" },
+    { "type": "checkbox", "id": "lock_main_photo", "label": "Keep the main photo when the colour changes", "default": false, "info": "Only when the product has a Spa tour main image (hotspots.image). Hides the colour swatches here, so the dots always sit on that photo." },
     { "type": "checkbox", "id": "start_idle", "label": "Desktop: nothing selected until hover", "default": false },
     {
       "type": "select", "id": "dot_style", "label": "Hotspot colour", "default": "default",

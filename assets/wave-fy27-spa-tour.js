@@ -121,6 +121,8 @@
       this.querySelectorAll('.wf-tour__sw button').forEach((b) => b.setAttribute('aria-pressed', norm(b.dataset.colour) === norm(colour)));
       const label = this.querySelector('[data-tour-colour]');
       if (label && colour) label.textContent = colour;
+      /* "Keep the main photo" setting: the dots are placed on it, so it never swaps */
+      if (this.data.lockMain) { this.paintCards(); return; }
       /* keep the uploaded main photo until the shopper actually picks a different colour */
       if (this.mainShown && !force && norm(colour) === norm(this.initialColour)) { this.paintCards(); return; }
       this.setPhoto(this.photoVariant(v));
