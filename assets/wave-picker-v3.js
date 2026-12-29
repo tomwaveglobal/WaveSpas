@@ -290,9 +290,11 @@
         if (allChosen) {
           addonsStepEl.setAttribute('data-revealed', 'true');
           addonsStepEl.setAttribute('aria-hidden', 'false');
+          addonsStepEl.inert = false;
         } else {
           addonsStepEl.removeAttribute('data-revealed');
           addonsStepEl.setAttribute('aria-hidden', 'true');
+          addonsStepEl.inert = true; // hidden add-ons stay out of the Tab order too, not only screen readers
         }
         var addonsNum = addonsStepEl.querySelector('[data-num-label]');
         if (addonsNum) addonsNum.textContent = optionSteps.length + 1;

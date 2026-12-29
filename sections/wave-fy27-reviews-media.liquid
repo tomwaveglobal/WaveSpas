@@ -63,7 +63,13 @@
             assign video_count = video_count | plus: 1
             capture video_li
               echo '<li>'
-              echo vid | video_tag: image_size: '600x', controls: true, playsinline: true, muted: false, preload: 'none', aria-label: 'Social video'
+              comment
+                Poster as data-poster: wave-fy27-reviews-media.js sets it once the section nears the screen, so
+                the cover images don't download with the top of the page. The <img> Shopify adds inside <video> is
+                fallback content (never drawn): alt="" and lazy, so it is neither flagged nor fetched.
+              endcomment
+              assign video_html = vid | video_tag: image_size: '600x', controls: true, playsinline: true, muted: false, preload: 'none', aria-label: 'Social video'
+              echo video_html | replace: ' poster="', ' data-poster="' | replace: '<img ', '<img alt="" loading="lazy" '
               echo '</li>'
             endcapture
             assign videos = videos | append: video_li

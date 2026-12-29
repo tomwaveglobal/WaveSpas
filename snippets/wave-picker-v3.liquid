@@ -654,7 +654,7 @@
       assign priority_kw_raw = block.settings.addon_priority_keywords | default: ''
       assign priority_keywords = priority_kw_raw | downcase | split: ','
     -%}
-    <fieldset class="vpa__step vpa__step--addons" style="order: 50;" data-addons-step data-addon-text-size="{{ block.settings.addon_text_size | default: 'm' }}" aria-hidden="true">
+    <fieldset class="vpa__step vpa__step--addons" style="order: 50;" data-addons-step data-addon-text-size="{{ block.settings.addon_text_size | default: 'm' }}" aria-hidden="true" inert>
       <div class="vpa__head">
         <span class="vpa__num" data-num-label>4</span>
         <span class="vpa__title">{{ block.settings.addons_heading | default: 'Popular Add-Ons' }}</span>
