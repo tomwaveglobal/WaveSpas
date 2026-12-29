@@ -47,6 +47,16 @@
           }
         }
       }
+    },
+    "help-drawer": {
+      "settings": {},
+      "blocks": {
+        "content-1": {
+          "settings": {
+            "text": "<p>Free shipping via FedEx Ground on orders of $50 or more ($100 or more in California). Orders under that ship via USPS for $10. Spas usually arrive within 3–5 business days.</p>"
+          }
+        }
+      }
     }
   }
 }

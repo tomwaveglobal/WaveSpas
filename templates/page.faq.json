@@ -310,7 +310,7 @@
           "type": "question",
           "settings": {
             "title": "What are your shipping costs?",
-            "text": "<p>We offer free shipping on orders over £100</p>",
+            "text": "<p>We offer free standard shipping on orders over £50.</p>",
             "highlighted_text": "none",
             "highlighted_scribble": "circle"
           }
