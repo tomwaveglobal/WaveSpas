@@ -356,7 +356,7 @@
         "text": {
           "type": "text",
           "settings": {
-            "text": "<p>Most people don't have a hot tub because they think it requires a patio, a contractor, and a five-figure budget. We've spent the last decade proving it doesn't.</p><p>A Wave Spa arrives in a box and sets up in twenty minutes, no tools required. Thousands of five-star reviews on Trustpilot come from people who hadn't thought this was for them either.</p><p><strong>Soak, relax, </strong><em><strong>switch off.</strong></em><strong>&nbsp;</strong></p>",
+            "text": "<p>Designed in Newcastle since 2018. Rated 4.8 out of 5 by over 11,000 owners on REVIEWS.io. Gold Standard award winners in 2020 and 2025.</p><p>Every Wave arrives in a box, ready to set up on the patio or deck you already have.</p><p><strong>Soak, relax, </strong><em><strong>switch off.</strong></em></p>",
             "text_font": "body",
             "text_size": "subtext-lg",
             "text_max_size": 32,
@@ -383,7 +383,7 @@
         "subheading": "",
         "description": "",
         "button_label": "Our Story",
-        "button_link": "shopify://pages/why-wave-1",
+        "button_link": "shopify://pages/why-wave",
         "button_external": false,
         "button_icon": true,
         "highlighted_text": "scribble",
@@ -728,7 +728,8 @@
         "divider": false,
         "full_width": false,
         "rounded": true
-      }
+      },
+      "disabled": true
     },
     "collage_aPckAU": {
       "type": "collage",
@@ -1168,7 +1169,7 @@
         "text_xe9HUR": {
           "type": "text",
           "settings": {
-            "text": "<p>Rated <em>4.8</em> Based on <em>11,300 Reviews</em> with Reviews.io</p>",
+            "text": "<p>Rated <em>4.8</em> out of 5 from over <em>16,000 reviews</em> on REVIEWS.io</p>",
             "text_font": "body",
             "text_size": "subtext-md",
             "text_max_size": 32,
@@ -1198,7 +1199,7 @@
         "subheading": "",
         "description": "",
         "button_label": "",
-        "button_link": "https://uk.trustpilot.com/review/wavespas.com",
+        "button_link": "https://www.reviews.co.uk/company-reviews/store/wave-spas",
         "button_external": false,
         "button_icon": true,
         "highlighted_text": "none",
@@ -1366,22 +1367,356 @@
       ],
       "disabled": true,
       "settings": {}
+    },
+    "why_wave": {
+      "type": "collage",
+      "blocks": {
+        "why": {
+          "type": "image",
+          "settings": {
+            "subheading": "Our story",
+            "heading": "Why Wave",
+            "link": "shopify://pages/why-wave",
+            "invert_subheading_heading": false,
+            "image": "shopify://shop_images/Ontario_Lush_Grey_Lifestyle_1.jpg",
+            "image_ratio": "square",
+            "content_position": "md:items-end md:justify-start",
+            "text_alignment": "left",
+            "image_ratio_mobile": "square",
+            "content_position_mobile": "items-end justify-start",
+            "text_alignment_mobile": "left",
+            "highlighted_text": "none",
+            "highlighted_scribble": "circle",
+            "color_text": "#ffffff",
+            "color_highlight": "",
+            "gradient_highlight": "",
+            "color_overlay": "#171717",
+            "overlay_opacity": 30
+          }
+        },
+        "app": {
+          "type": "image",
+          "settings": {
+            "subheading": "Wave Spa app",
+            "heading": "Warms while electricity is cheaper",
+            "link": "shopify://pages/app",
+            "invert_subheading_heading": false,
+            "image": "shopify://shop_images/Adriatic_Hero_SPA_Grade.jpg",
+            "image_ratio": "square",
+            "content_position": "md:items-end md:justify-start",
+            "text_alignment": "left",
+            "image_ratio_mobile": "square",
+            "content_position_mobile": "items-end justify-start",
+            "text_alignment_mobile": "left",
+            "highlighted_text": "none",
+            "highlighted_scribble": "circle",
+            "color_text": "#ffffff",
+            "color_highlight": "",
+            "gradient_highlight": "",
+            "color_overlay": "#171717",
+            "overlay_opacity": 30
+          }
+        },
+        "compare": {
+          "type": "image",
+          "settings": {
+            "subheading": "Compare",
+            "heading": "How we compare",
+            "link": "shopify://pages/wave-spas-vs-lay-z-spa",
+            "invert_subheading_heading": false,
+            "image": "shopify://shop_images/Como_Lush_Burgundy_Lifestyle_5.jpg",
+            "image_ratio": "square",
+            "content_position": "md:items-end md:justify-start",
+            "text_alignment": "left",
+            "image_ratio_mobile": "square",
+            "content_position_mobile": "items-end justify-start",
+            "text_alignment_mobile": "left",
+            "highlighted_text": "none",
+            "highlighted_scribble": "circle",
+            "color_text": "#ffffff",
+            "color_highlight": "",
+            "gradient_highlight": "",
+            "color_overlay": "#171717",
+            "overlay_opacity": 30
+          }
+        },
+        "reviews": {
+          "type": "image",
+          "settings": {
+            "subheading": "Owner reviews",
+            "heading": "4.8 out of 5 from 11,000+ owners",
+            "link": "https://www.reviews.co.uk/company-reviews/store/wave-spas",
+            "invert_subheading_heading": false,
+            "image": "shopify://shop_images/Tahoe_Pebble_1.jpg",
+            "image_ratio": "square",
+            "content_position": "md:items-end md:justify-start",
+            "text_alignment": "left",
+            "image_ratio_mobile": "square",
+            "content_position_mobile": "items-end justify-start",
+            "text_alignment_mobile": "left",
+            "highlighted_text": "none",
+            "highlighted_scribble": "circle",
+            "color_text": "#ffffff",
+            "color_highlight": "",
+            "gradient_highlight": "",
+            "color_overlay": "#171717",
+            "overlay_opacity": 30
+          }
+        }
+      },
+      "block_order": [
+        "why",
+        "app",
+        "compare",
+        "reviews"
+      ],
+      "name": "t:sections.collage.presets.name",
+      "settings": {
+        "heading": "Why choose <em>Wave?</em>",
+        "heading_size": "title-md",
+        "heading_alignment": "text-left md:items-end md:flex-row",
+        "heading_tag": "h2",
+        "subheading": "",
+        "description": "<p>We design our own hot tubs in Newcastle, and since 2018 we have brought new ideas to portable hot tubs: a heater built in, foam walls, twin filters and an app that warms your spa while electricity is cheaper.</p>",
+        "button_label": "",
+        "button_link": "",
+        "button_external": false,
+        "button_icon": true,
+        "highlighted_text": "none",
+        "highlighted_scribble": "circle",
+        "highlighted_reveal": false,
+        "color_text": "",
+        "color_background": "",
+        "gradient_background": "",
+        "color_highlight": "",
+        "gradient_highlight": "",
+        "color_button_text": "",
+        "color_button_background": "",
+        "color_button_gradient": "",
+        "padding_top": 52,
+        "padding_bottom": 52,
+        "divider": false,
+        "full_width": false,
+        "rounded": false,
+        "enable_parallax": true
+      }
+    },
+    "proof_points": {
+      "type": "multicolumn-with-icons",
+      "blocks": {
+        "col_1": {
+          "type": "column",
+          "settings": {
+            "icon": "map_pin",
+            "heading": "Designed in Newcastle",
+            "text": "<p>Our own team in Newcastle designs every Wave.</p>"
+          }
+        },
+        "col_2": {
+          "type": "column",
+          "settings": {
+            "icon": "trophy",
+            "heading": "Gold Standard award winners",
+            "text": "<p>Spa Product of the Year in 2020 and 2025.</p>"
+          }
+        },
+        "col_3": {
+          "type": "column",
+          "settings": {
+            "icon": "check_mark",
+            "heading": "WaveFlow™ twin filters",
+            "text": "<p>Two filters on every Wave, for cleaner, more hygienic water. Gold Standard 2025.</p>"
+          }
+        },
+        "col_4": {
+          "type": "column",
+          "settings": {
+            "icon": "lightning",
+            "heading": "Warms while electricity is cheaper",
+            "text": "<p>Smart warm in the Wave Spa app plans the heating around your cheap-rate hours.</p>"
+          }
+        },
+        "col_5": {
+          "type": "column",
+          "settings": {
+            "icon": "star",
+            "heading": "Rated 4.8 out of 5",
+            "text": "<p>By over 11,000 owners on REVIEWS.io.</p>"
+          }
+        },
+        "col_6": {
+          "type": "column",
+          "settings": {
+            "icon": "time",
+            "heading": "Sets up in about 20 minutes",
+            "text": "<p>No tools and no builder, just a flat spot on the patio or deck.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "col_1",
+        "col_2",
+        "col_3",
+        "col_4",
+        "col_5",
+        "col_6"
+      ],
+      "settings": {
+        "style": "with-background",
+        "columns": 3,
+        "text_alignment": "left",
+        "heading": "What you get with a Wave",
+        "heading_size": "title-md",
+        "heading_alignment": "text-left md:items-end md:flex-row",
+        "heading_tag": "h2",
+        "subheading": "",
+        "description": "",
+        "button_label": "",
+        "button_link": "",
+        "highlighted_text": "none",
+        "highlighted_scribble": "circle",
+        "padding_top": 40,
+        "padding_bottom": 40,
+        "divider": false,
+        "full_width": false,
+        "rounded": true
+      }
+    },
+    "brand_story": {
+      "type": "wave-vs-story",
+      "blocks": {
+        "y2018": {
+          "type": "step",
+          "settings": {
+            "year": "2018",
+            "title": "Built-in heater",
+            "text": "Wave begins, with the heater inside the spa. Less to see, more garden.",
+            "image_alt": "Wave Pacific inflatable hot tub with built-in heater in slate",
+            "image": "shopify://shop_images/Pacific_Slate_Hero.jpg"
+          }
+        },
+        "y2020": {
+          "type": "step",
+          "settings": {
+            "year": "2020",
+            "title": "Foam walls",
+            "text": "Solid, sturdy sides that help keep the warmth in.",
+            "image_alt": "Wave Como eco foam hot tub in flint grey",
+            "image": "shopify://shop_images/como-6-person-eco-foam-hot-tub-built-in-integrated-heater-flint-grey-wave-spas-uk-8258480.jpg"
+          }
+        },
+        "y2022": {
+          "type": "step",
+          "settings": {
+            "year": "2022",
+            "title": "Square foam spa",
+            "text": "Clean, square lines with room to stretch out. First sold with John Lewis.",
+            "image_alt": "Wave Garda square foam hot tub in charcoal black",
+            "image": "shopify://shop_images/garda-46-person-eco-foam-hot-tub-built-in-integrated-heater-charcoal-black-wave-spas-uk-8325009.jpg"
+          }
+        },
+        "y2027": {
+          "type": "step",
+          "settings": {
+            "year": "2027",
+            "title": "All-new app",
+            "text": "Plans your heating around cheaper electricity.",
+            "image_alt": "The new Wave Spa app on an Android phone"
+          }
+        }
+      },
+      "block_order": [
+        "y2018",
+        "y2020",
+        "y2022",
+        "y2027"
+      ],
+      "settings": {
+        "kicker": "Who we are",
+        "heading": "Hot tubs for the garden you already have.",
+        "text": "<p>Wave started in 2018 with a simple idea: a hot tub shouldn’t mean a new patio, a builder and a big bill.</p><p>So our team in Newcastle designs hot tubs you set up yourself, on the patio or deck you already have, at a price that makes sense.</p>",
+        "image": "shopify://shop_images/Pacific-Hero-Family_b461206c-4213-40ff-9ef1-0faabc2253da.jpg",
+        "image_alt": "Family relaxing in a Wave Pacific inflatable hot tub outside a stone cottage",
+        "image_label": "Pacific",
+        "steps_heading": "We designed them. And led the way.",
+        "steps_text": "<p>Every Wave starts with our own designers in Newcastle. It is how we brought new ideas to portable hot tubs: a heater built in, foam walls, a square foam spa and an app that plans around cheaper electricity.</p>",
+        "sources": "<p>Wave dates are from our own launches. Our foam spas were reviewed by owners on REVIEWS.io in 2020. Photos show current Wave spas.</p>"
+      }
+    },
+    "brand_awards": {
+      "type": "wave-vs-awards",
+      "blocks": {
+        "a1": {
+          "type": "award",
+          "settings": {
+            "icon": "award",
+            "year": "2025",
+            "title": "Spa Product of the Year",
+            "text": "Gold Standard, for the Adriatic"
+          }
+        },
+        "a2": {
+          "type": "award",
+          "settings": {
+            "icon": "drop",
+            "year": "2025",
+            "title": "WaveFlow™",
+            "text": "Gold Standard, for our twin filter system"
+          }
+        },
+        "a3": {
+          "type": "award",
+          "settings": {
+            "icon": "award",
+            "year": "2020",
+            "title": "Spa Product of the Year",
+            "text": "Gold Standard"
+          }
+        },
+        "a4": {
+          "type": "award",
+          "settings": {
+            "icon": "star",
+            "year": "2020",
+            "title": "Spa Retailer of the Year",
+            "text": "Gold Standard"
+          }
+        }
+      },
+      "block_order": [
+        "a1",
+        "a2",
+        "a3",
+        "a4"
+      ],
+      "settings": {
+        "kicker": "Award winning",
+        "heading": "Gold Standard, again and again.",
+        "text": "<p>We won our first industry awards two years after we began. Five years later, we did it again.</p>",
+        "image": "shopify://shop_images/Adriatic_Hero_SPA_Grade.jpg",
+        "image_alt": "Wave Adriatic hot tub at sunset beside a modern house",
+        "image_label": "Adriatic, 2025 Spa Product of the Year"
+      }
     }
   },
   "order": [
     "slideshow_aYCGKX",
+    "rich-text-1",
     "slideshow",
     "countdown_timer_EWMdYc",
-    "rich-text-1",
     "collection_list_ia4R7V",
+    "featured-collections",
+    "why_wave",
+    "proof_points",
+    "brand_story",
+    "brand_awards",
+    "rich_text_EczWEh",
+    "custom_liquid_Pmw4Nf",
+    "blog-posts-collage",
     "video-with-text-overlay",
     "featured-product",
     "collage_aPckAU",
     "collection-list",
-    "featured-collections",
-    "blog-posts-collage",
-    "rich_text_EczWEh",
-    "custom_liquid_Pmw4Nf",
     "17525779273de64cfc",
     "product_bundle_jxjH8A",
     "1776865835daf9f9f6"

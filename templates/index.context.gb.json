@@ -83,22 +83,32 @@
           }
         },
         "image_rmPQY4": {
-          "disabled": true,
+          "disabled": false,
           "settings": {
-            "image": "shopify://shop_images/10Off_Pebble_May26_V2.jpg",
-            "image_mobile": "shopify://shop_images/Mobile_V2.jpg",
-            "heading": "‎",
-            "button_label": "Shop Pebble White",
-            "button_link": "shopify://collections/foam-hot-tubs"
+            "image": "shopify://shop_images/Adriatic_Hero_SPA_Grade.jpg",
+            "image_tablet": "shopify://shop_images/Adriatic_Hero_SPA_Grade.jpg",
+            "image_mobile": "shopify://shop_images/Adriatic_Hero_SPA_Grade.jpg",
+            "heading": "Designed in Newcastle.<br><span style=\"color: #F59E0B;\">Gold Standard,</span> again and again.",
+            "heading_size": "title-md",
+            "heading_tag": "h2",
+            "secondary_heading": "Our own team designs every Wave. Spa Product of the Year in 2020 and 2025.",
+            "secondary_heading_size": "title-xxs",
+            "secondary_heading_weight": "font-normal",
+            "button_position": "below",
+            "button_label": "Why Wave",
+            "button_link": "shopify://pages/why-wave",
+            "button_style": "primary",
+            "button_external": false,
+            "button_icon": false
           }
         }
       },
       "block_order": [
         "image_YL8tbf",
+        "image_rmPQY4",
         "image_9rd3Vt",
         "image_EUEdiE",
-        "image_JUM7dH",
-        "image_rmPQY4"
+        "image_JUM7dH"
       ]
     },
     "17525779273de64cfc": {
@@ -107,6 +117,31 @@
         "reviews_io_reviewsio_card_carousel_MjbGUz": {
           "settings": {
             "enable_rich_snippets": true
+          }
+        }
+      }
+    },
+    "proof_points": {
+      "blocks": {
+        "col_1": {
+          "settings": {
+            "icon": "map_pin",
+            "heading": "Designed in Newcastle",
+            "text": "<p>Our own team designs every Wave, and our UK team is here 7 days a week.</p>"
+          }
+        },
+        "col_5": {
+          "settings": {
+            "icon": "shield",
+            "heading": "2-year heater warranty",
+            "text": "<p>On built-in heaters when you buy from us. Nothing to register.</p>"
+          }
+        },
+        "col_6": {
+          "settings": {
+            "icon": "truck",
+            "heading": "Free UK delivery",
+            "text": "<p>Tracked by DPD, in smaller, lighter boxes one person can carry.</p>"
           }
         }
       }
