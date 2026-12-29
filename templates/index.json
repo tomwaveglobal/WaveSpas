@@ -356,7 +356,7 @@
         "text": {
           "type": "text",
           "settings": {
-            "text": "<p>Designed in Newcastle since 2018. Rated 4.8 out of 5 by over 11,000 owners on REVIEWS.io. Gold Standard award winners in 2020 and 2025.</p><p>Every Wave arrives in a box, ready to set up on the patio or deck you already have.</p><p><strong>Soak, relax, </strong><em><strong>switch off.</strong></em></p>",
+            "text": "<p>UK designed since 2018. Rated 4.8 out of 5 by over 11,000 owners on REVIEWS.io. Gold Standard award winners in 2020 and 2025.</p><p>Every Wave arrives in a box, ready to set up on the patio or deck you already have.</p><p><strong>Soak, relax, </strong><em><strong>switch off.</strong></em></p>",
             "text_font": "body",
             "text_size": "subtext-lg",
             "text_max_size": 32,
@@ -1479,7 +1479,7 @@
         "heading_alignment": "text-left md:items-end md:flex-row",
         "heading_tag": "h2",
         "subheading": "",
-        "description": "<p>Every Wave is designed by our own team in Newcastle. Since 2018 we have led the way in portable hot tubs, with heaters built in, foam walls, WaveFlow™ twin filters and an app that warms your spa while electricity is cheaper.</p><p>Award-winning, rated 4.8 out of 5 by our owners, and better every year.</p>",
+        "description": "<p>Every Wave is UK designed, by our own team. Since 2018 we have led the way in portable hot tubs, with heaters built in, foam walls, WaveFlow™ twin filters and an app that warms your spa while electricity is cheaper.</p><p>Award-winning, rated 4.8 out of 5 by our owners, and better every year.</p>",
         "button_label": "",
         "button_link": "",
         "button_external": false,
@@ -1510,8 +1510,8 @@
           "type": "column",
           "settings": {
             "icon": "map_pin",
-            "heading": "Designed in Newcastle",
-            "text": "<p>Our own team in Newcastle designs every Wave.</p>"
+            "heading": "UK Designed",
+            "text": "<p>Our own UK team designs every Wave.</p>"
           }
         },
         "col_2": {
@@ -1636,12 +1636,12 @@
       "settings": {
         "kicker": "Who we are",
         "heading": "Hot tubs for the garden you already have.",
-        "text": "<p>Wave started in 2018 with a simple idea: a hot tub shouldn’t mean a new patio, a builder and a big bill.</p><p>So our team in Newcastle designs hot tubs you set up yourself, on the patio or deck you already have, at a price that makes sense. We wanted heaters built in, not bolted on. Designs that look beautiful in any garden. And a range with a shape and size for every space, from a cosy corner to a family patio.</p><p>And we never stand still. We improve our range every year, so the newest Wave is always the best one yet.</p>",
+        "text": "<p>Wave started in 2018 with a simple idea: a hot tub shouldn’t mean a new patio, a builder and a big bill.</p><p>So our UK team designs hot tubs you set up yourself, on the patio or deck you already have, at a price that makes sense. We wanted heaters built in, not bolted on. Designs that look beautiful in any garden. And a range with a shape and size for every space, from a cosy corner to a family patio.</p><p>And we never stand still. We improve our range every year, so the newest Wave is always the best one yet.</p>",
         "image": "shopify://shop_images/Pacific-Hero-Family_b461206c-4213-40ff-9ef1-0faabc2253da.jpg",
         "image_alt": "Family relaxing in a Wave Pacific inflatable hot tub outside a stone cottage",
         "image_label": "Pacific",
         "steps_heading": "We designed them. And led the way.",
-        "steps_text": "<p>Every Wave starts with our own designers in Newcastle. It is how we brought new ideas to portable hot tubs: a heater built in, foam walls, a square foam spa and an app that plans around cheaper electricity.</p>",
+        "steps_text": "<p>Every Wave starts with our own UK designers. It is how we brought new ideas to portable hot tubs: a heater built in, foam walls, a square foam spa and an app that plans around cheaper electricity.</p>",
         "sources": ""
       }
     },
