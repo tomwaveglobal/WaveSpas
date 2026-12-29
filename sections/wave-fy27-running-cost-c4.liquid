@@ -11,6 +11,9 @@
     <wf-app>       (wave-fy27-app.js)                Ready by maths (documented in sections/wave-fy27-app.liquid)
   Card 1 shows when the spa has kWh a day (specs.kwh_per_day) and an "EnergySave Bundle" Edition; card 2 when
   the Ready by heading is set. The Ready by figures hide when the litres or the off-peak price are unknown.
+  A spa with kWh a day but no EnergySave Edition (the Adriatics) gets a running-cost card instead of card 1:
+  the monthly and yearly cost for the chosen size (<wf-cost>, Standard figures only), the spa photo, and the
+  Ready by warm-up figures (<wf-app>), with its own intro line (lede_no_es).
 {%- endcomment -%}
 {{ 'wave-fy27.css' | asset_url | stylesheet_tag }}
 {{ 'wave-fy27-running-cost-c4.css' | asset_url | stylesheet_tag }}
@@ -143,6 +146,13 @@
   if kwh_day != blank and es_count > 0 and section.settings.show_es
     assign show_es = true
   endif
+  comment
+    No EnergySave Edition at all (not just none for this colour/size): show the plain running-cost card.
+  endcomment
+  assign show_plain = false
+  if kwh_day != blank and es_count == 0
+    assign show_plain = true
+  endif
   assign show_rb = false
   if section.settings.rb_heading != blank
     assign show_rb = true
@@ -161,7 +171,7 @@
     assign start_label = current_variant.options[start_size_index] | split: '|' | first | strip
   endif
 -%}
-{%- if show_es or show_rb -%}
+{%- if show_es or show_rb or show_plain -%}
 {%- liquid
   comment
     Per-size kWh a day for <wf-cost>, as in wave-fy27-running-cost-v2: the variant's specs.kwh_per_day, else
@@ -219,7 +229,13 @@
     <div class="rc4__head">
       {%- if section.settings.eyebrow != blank -%}<p class="rc4__eyebrow" data-wf-reveal>{{ section.settings.eyebrow }}</p>{%- endif -%}
       {%- if section.settings.heading != blank -%}<h2 class="rc4__h2" data-wf-reveal style="--wf-delay: .08s">{{ section.settings.heading }}</h2>{%- endif -%}
-      {%- if section.settings.lede != blank -%}<p class="rc4__lede" data-wf-reveal style="--wf-delay: .16s">{{ section.settings.lede }}</p>{%- endif -%}
+      {%- liquid
+        assign lede = section.settings.lede
+        if show_plain and section.settings.lede_no_es != blank
+          assign lede = section.settings.lede_no_es
+        endif
+      -%}
+      {%- if lede != blank -%}<p class="rc4__lede" data-wf-reveal style="--wf-delay: .16s">{{ lede }}</p>{%- endif -%}
     </div>
 
     {%- liquid
@@ -227,7 +243,7 @@
         <wf-cost> only when it has its size data (card 1); it throws without it.
       endcomment
       assign wrap_tag = 'div'
-      if show_es
+      if show_es or show_plain
         assign wrap_tag = 'wf-cost'
       endif
     -%}
@@ -239,7 +255,7 @@
       data-rate="{{ rate_decimal }}"
       data-unit="{{ unit }}"
     >
-      {%- if show_es -%}
+      {%- if show_es or show_plain -%}
         <script type="application/json" data-sizes>
           [
             {%- if size_option -%}
@@ -472,6 +488,50 @@
             </wf-es-card>
           {%- endif -%}
 
+          {%- if show_plain -%}
+            {%- liquid
+              assign plain_img = current_variant.featured_image | default: product.featured_image
+              assign plain_name = product.metafields.product_card_overwrite.title | default: product.title | split: '|' | first | strip | escape
+              assign plain_note = section.settings.no_es_note | escape | replace: '[year]', '<span data-out="std-year-about">—</span>' | replace: '[days]', '<span data-out="days"></span>'
+              assign plain_rb_save = section.settings.no_es_rb_save | escape | replace: '[save]', '<span data-rb="save"></span>' | replace: '[eco]', '<span data-rb="eco"></span>' | replace: '[std]', '<span data-rb="std"></span>'
+            -%}
+            <div class="rc4__card rc4__card--es rc4n{% if layout_a %} rc4a{% endif %}" data-wf-reveal>
+              {%- if layout_a -%}
+                <div class="rc4a__media">
+                  {%- if plain_img -%}
+                    <img class="rc4a__photo" src="{{ plain_img | image_url: width: 1200 }}" alt="{{ plain_img.alt | default: product.title | escape }}" width="1200" height="{{ 1200 | divided_by: plain_img.aspect_ratio | round }}" loading="lazy" data-plain-img>
+                  {%- endif -%}
+                  {%- if show_rb and section.settings.rb_image != blank -%}
+                    <div class="rc4a__phone">
+                      {{ section.settings.rb_image | image_url: width: 700 | image_tag: loading: 'lazy', widths: '300, 450, 700', sizes: '(min-width: 990px) 220px, 140px', alt: section.settings.rb_image_alt }}
+                    </div>
+                  {%- endif -%}
+                </div>
+              {%- elsif section.settings.no_es_heading != blank -%}
+                <div class="rc4__titles">
+                  <h3 class="rc4__h">{{ section.settings.no_es_heading }}</h3>
+                </div>
+              {%- endif -%}
+              <div class="rc4a__body rc4n__body">
+                <div class="rc4a__fig" aria-live="polite">
+                  <p class="rc4a__for">{{ plain_name }}{% if start_label != blank %}, <span data-out="size">{{ start_label | escape }}</span>{% endif %}</p>
+                  <p class="rc4a__big"><span data-out="std-month">—</span> <small>{{ section.settings.per_month }}</small></p>
+                  {%- if plain_note != blank -%}<p class="rc4a__note">{{ plain_note }}</p>{%- endif -%}
+                </div>
+                {%- if show_rb -%}
+                  <div class="rc4n__rb" data-rb-save hidden>
+                    {%- if section.settings.no_es_rb_title != blank -%}<p class="rc4__tag"><i aria-hidden="true"></i>{{ section.settings.no_es_rb_title | escape }}</p>{%- endif -%}
+                    {%- if plain_rb_save != blank -%}<p class="rc4n__save">{{ plain_rb_save }}</p>{%- endif -%}
+                    <div class="rc4a__bars rc4n__bars">
+                      <p><span>{{ section.settings.no_es_std_label | escape }}</span><i aria-hidden="true"></i><b data-rb="std">—</b></p>
+                      <p class="rc4n__bar--rb"><span>{{ section.settings.no_es_rb_label | escape }}</span><i aria-hidden="true" data-rb="bar"></i><b data-rb="eco">—</b></p>
+                    </div>
+                  </div>
+                {%- endif -%}
+              </div>
+            </div>
+          {%- endif -%}
+
           {%- if show_rb and layout_a == false -%}
             <div class="rc4__card rc4__card--rb" data-wf-reveal style="--wf-delay: .1s">
               <div class="rc4__titles">
@@ -547,6 +607,10 @@
             <summary>{{ note }} {% if section.settings.how_label != blank %}<span class="rc4__how">{{ section.settings.how_label }}</span>{% endif %}</summary>
             <div class="rc4__how-body">
               {%- if show_es and es_basis != blank -%}<p>{{ es_basis }}</p>{%- endif -%}
+              {%- if show_plain -%}
+                {%- assign plain_basis = section.settings.no_es_basis | escape | replace: '[kwh]', '<span data-out="kwh"></span>' | replace: '[days]', '<span data-out="days"></span>' | replace: '[rate]', rate_html -%}
+                {%- if plain_basis != blank -%}<p>{{ plain_basis }}</p>{%- endif -%}
+              {%- endif -%}
               {%- if show_rb -%}<p data-rb="fine" data-rb-save hidden></p>{%- endif -%}
             </div>
           </details>
@@ -561,11 +625,24 @@
               "unit": {{ rb_unit | json }},
               "rate": {{ rate | default: 0 | json }},
               "offpeak": {% if offpeak != blank %}{{ offpeak | json }}{% else %}null{% endif %},
-              "window": {{ section.settings.offpeak_window | json }},
+              {%- liquid
+                # USD shoppers: US time-of-use off-peak hours, and the US 1350 W heater's slower warm-up
+                assign rb_window = section.settings.offpeak_window
+                assign heat_fallback = section.settings.heat_rate_fallback | default: 1.5
+                if cur_iso == 'USD'
+                  if section.settings.offpeak_window_usd != blank
+                    assign rb_window = section.settings.offpeak_window_usd
+                  endif
+                  if section.settings.heat_rate_fallback_usd != blank
+                    assign heat_fallback = section.settings.heat_rate_fallback_usd
+                  endif
+                endif
+              -%}
+              "window": {{ rb_window | json }},
               "us": {{ is_us }},
+              "round": true,
               "fine": {{ section.settings.fine_print | json }},
               "variants": [
-                {%- assign heat_fallback = section.settings.heat_rate_fallback | default: 1.5 -%}
                 {%- for v in product.variants -%}
                   {%- liquid
                     assign litres = 0
@@ -614,6 +691,24 @@
     })();
   </script>
 {%- endif -%}
+{%- if show_plain and layout_a -%}
+  <script>
+    (() => {
+      /* No EnergySave: the spa photo follows the colour/size chosen in the buy box (when that variant has its own). */
+      const img = document.querySelector('#wf-{{ section.id }} [data-plain-img]');
+      if (!img) return;
+      document.addEventListener('variant:change', (e) => {
+        const f = e.detail && e.detail.variant && e.detail.variant.featured_image;
+        const src = f && (f.src || (typeof f === 'string' ? f : ''));
+        if (!src) return;
+        const url = new URL(src, location.href);
+        url.searchParams.set('width', '1200');
+        img.removeAttribute('srcset');
+        img.src = url.toString();
+      }, true);
+    })();
+  </script>
+{%- endif -%}
 {%- if show_rb -%}
   <script>
     (() => {
@@ -642,6 +737,7 @@
     { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Running costs" },
     { "type": "text", "id": "heading", "label": "Heading", "default": "Save money two ways." },
     { "type": "textarea", "id": "lede", "label": "Intro", "default": "Keep the heat in with EnergySave™. Buy the heat for less with Ready by." },
+    { "type": "textarea", "id": "lede_no_es", "label": "Intro for spas without EnergySave", "default": "Your monthly heating bill, and how Ready by cuts it.", "info": "Used instead of the intro when the spa has no EnergySave Bundle edition. Blank uses the intro." },
 
     { "type": "select", "id": "layout", "label": "Layout", "options": [ { "value": "cards", "label": "Two cards" }, { "value": "switch", "label": "One switch, app on the photo" } ], "default": "cards" },
 
@@ -672,6 +768,16 @@
     { "type": "textarea", "id": "a_rb_line", "label": "Ready by line", "default": "free in the Wave Spa app: tell it when you want to get in and it heats overnight on cheap-rate electricity, so it's warm on time.", "info": "How Ready by works; the photo label gives the figures. [eco], [std] and [save] also work here, but a line with them hides when they can't be worked out. Blank hides the line." },
     { "type": "text", "id": "a_rb_cta", "label": "Ready by line: link", "default": "See the app ↑", "info": "Uses Card 2's button link. Blank hides it." },
 
+    { "type": "header", "content": "Spas without EnergySave" },
+    { "type": "paragraph", "content": "When the spa has kWh a day but no 'EnergySave Bundle' Edition (the Adriatics), one card shows the monthly cost for the chosen size, the spa photo, and the Ready by warm-up figures." },
+    { "type": "text", "id": "no_es_heading", "label": "Heading (Two cards layout)", "default": "Monthly heating" },
+    { "type": "text", "id": "no_es_note", "label": "Line under the monthly figure", "default": "About [year] a year, used [days] days a month.", "info": "[year] is the yearly cost, [days] the days used a month. Blank hides the line." },
+    { "type": "text", "id": "no_es_rb_title", "label": "Ready by: small heading", "default": "Ready by, in the Wave Spa app" },
+    { "type": "text", "id": "no_es_rb_save", "label": "Ready by: main line", "default": "Save [save] heating it from cold", "info": "For one warm-up of a fresh fill on the selected size: [save], [eco] cheap-rate cost, [std] standard-rate cost. The Ready by part hides when they can't be worked out." },
+    { "type": "text", "id": "no_es_std_label", "label": "Ready by: standard bar", "default": "Standard rate" },
+    { "type": "text", "id": "no_es_rb_label", "label": "Ready by: cheap-rate bar", "default": "With Ready by" },
+    { "type": "textarea", "id": "no_es_basis", "label": "Detail: running costs", "default": "Running costs: about [kwh] kWh a day, [days] days a month, at [rate] per kWh. Your bill depends on the weather and how you use the spa.", "info": "Placeholders: [kwh], [days], [rate]." },
+
     { "type": "header", "content": "Running cost maths" },
     { "type": "range", "id": "energysave_saving", "label": "EnergySave saving", "min": 5, "max": 60, "step": 1, "unit": "%", "default": 30 },
     { "type": "select", "id": "usage_days", "label": "Days used a month", "options": [ { "value": "6", "label": "6 (weekends)" }, { "value": "15", "label": "15 (most days)" }, { "value": "30", "label": "30 (every day)" } ], "default": "15" },
@@ -698,6 +804,8 @@
     { "type": "number", "id": "offpeak_eur", "label": "Off-peak price, EUR (cents)", "info": "Blank hides the saving for EUR shoppers." },
     { "type": "text", "id": "offpeak_window", "label": "Off-peak hours", "default": "23:30–04:30" },
     { "type": "number", "id": "heat_rate_fallback", "label": "Heat-up rate if not set (°C per hour)", "default": 1.5, "info": "Used when the variant has no specs.heat_rate_c_per_hour." },
+    { "type": "text", "id": "offpeak_window_usd", "label": "Off-peak hours, USD shoppers", "default": "11pm–6am", "info": "US time-of-use plans run longer overnight windows than UK Economy 7. Blank uses the hours above." },
+    { "type": "number", "id": "heat_rate_fallback_usd", "label": "Heat-up rate if not set, USD shoppers (°C per hour)", "default": 1, "info": "US spas have a 1350 W heater, so they warm more slowly than UK ones (about 1 °C, 1.8 °F, an hour). Blank uses the rate above." },
 
     { "type": "header", "content": "Small print" },
     { "type": "textarea", "id": "note", "label": "Note under the cards", "default": "Based on [litres] at [rate] per kWh. Ready by compares one warm-up from fill at the standard rate with the cheap rate.", "info": "[litres] and [rate] follow the chosen size and currency. Blank hides the note." },

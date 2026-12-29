@@ -39,15 +39,22 @@
     }
 
     windowHours() {
-      const m = /(\d{1,2})(?::(\d{2}))?\D+(\d{1,2})(?::(\d{2}))?/.exec(this.data.window || '');
-      if (!m) return 0;
-      const a = +m[1] + (+m[2] || 0) / 60, b = +m[3] + (+m[4] || 0) / 60;
-      return (b - a + 24) % 24;
+      /* "23:30–04:30" or "11pm–6am": the first two times, with am/pm when given */
+      const t = [...(this.data.window || '').matchAll(/(\d{1,2})(?::(\d{2}))?\s*([ap])?\.?m?\.?/gi)].slice(0, 2);
+      if (t.length < 2) return 0;
+      const h = (m) => {
+        let x = (+m[1] % 24) + (+m[2] || 0) / 60;
+        const ap = (m[3] || '').toLowerCase();
+        if (ap === 'p' && x < 12) x += 12;
+        if (ap === 'a' && x >= 12) x -= 12;
+        return x;
+      };
+      return (h(t[1]) - h(t[0]) + 24) % 24;
     }
 
     temp(c) { return Math.round(this.data.us ? c * 9 / 5 + 32 : c) + '°'; }
     tempU(c) { return this.temp(c) + (this.data.us ? 'F' : 'C'); }
-    money(v) { return this.data.sym + v.toFixed(2); }
+    money(v) { return this.data.sym + v.toFixed(this.data.round ? 0 : 2); }
     pence(v) { return this.data.unit === 'p' || this.data.unit === 'c' || this.data.unit === '¢' ? `${+(+v).toFixed(2)}${this.data.unit}` : String(v); }
 
     render() {
@@ -78,13 +85,16 @@
       const kwh = litres * 4.186 * RISE / 3600;
       const share = Math.min(RISE, NIGHTS * gain) / RISE;
       const std = kwh * rate, eco = kwh * (share * off + (1 - share) * rate);
+      /* "round": whole pounds/dollars, so the saving is the difference of the two figures shown */
+      const cut = (x) => (d.round ? Math.round(x) : Math.round(x * 100) / 100);
+      if (d.round && cut(std) - cut(eco) < 1) { save.forEach((el) => { el.hidden = true; }); return; }
       const pct = Math.min(99, Math.max(1, Math.round((1 - eco / std) * 100)));
       const put = (k, t) => this.querySelectorAll(`[data-rb="${k}"]`).forEach((el) => { el.textContent = t; });
       put('pct', pct + '%');
-      put('std', this.money(std));
-      put('eco', this.money(eco));
+      put('std', this.money(cut(std)));
+      put('eco', this.money(cut(eco)));
       /* from the rounded figures, so the saving always equals the two prices shown */
-      put('save', this.money((Math.round(std * 100) - Math.round(eco * 100)) / 100));
+      put('save', this.money(cut(std) - cut(eco)));
       const bar = this.querySelector('[data-rb="bar"]');
       if (bar) bar.style.width = Math.round(eco / std * 100) + '%';
       const vol = d.us ? `${Math.round(litres / 3.785)} gallon` : `${litres} litre`;
