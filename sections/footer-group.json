@@ -41,8 +41,8 @@
           "settings": {
             "icon": "map_pin",
             "custom_icon": "",
-            "heading": "Designed in Newcastle",
-            "text": "<p>Designed in the North East, UK</p>",
+            "heading": "UK Designed",
+            "text": "<p>By our own team in the UK</p>",
             "highlighted_text": "none",
             "highlighted_scribble": "circle"
           }
