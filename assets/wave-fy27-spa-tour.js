@@ -35,6 +35,7 @@
       this.photo = this.photoVariant(this.variant);
       this.initialColour = this.colourOf(this.variant);
 
+      this.balance();
       this.paintCards();
       this.bind();
       this.layout();
@@ -175,6 +176,18 @@
         const vx = dx - ex, vy = dy - sy, L = Math.hypot(vx, vy) || 1, ox = dx - (vx / L) * 22, oy = dy - (vy / L) * 22;
         return `<path data-i="${n}" class="${n === this.cur ? 'is-on' : ''}" d="M${sx} ${sy}H${ex}L${ox} ${oy}"/>`;
       }).join('');
+    }
+
+    /* even columns: while one side has two or more extra cards, move the card whose hotspot is nearest the other side */
+    balance() {
+      const on = (side) => this.cards.filter((c) => (c.dataset.side === 'right') === (side === 'right'));
+      for (;;) {
+        const l = on('left'), r = on('right');
+        if (Math.abs(l.length - r.length) < 2) return;
+        const fromLeft = l.length > r.length;
+        const card = (fromLeft ? l : r).reduce((a, b) => ((fromLeft ? +b.dataset.x > +a.dataset.x : +b.dataset.x < +a.dataset.x) ? b : a));
+        card.dataset.side = fromLeft ? 'right' : 'left';
+      }
     }
 
     /* desktop: cards in their side column, top to bottom by hotspot height; phone: one row, numbered 1..n */
