@@ -22,7 +22,7 @@
             "image": "shopify://shop_images/Adriatic_Hero_SPA_Grade.jpg",
             "image_tablet": "shopify://shop_images/Adriatic_Hero_SPA_Grade.jpg",
             "image_mobile": "shopify://shop_images/Adriatic_Hero_SPA_Grade.jpg",
-            "heading": "UK Designed.<br><span style=\"color: #F59E0B;\">Gold Standard,</span> again and again.",
+            "heading": "UK Designed.<br><span style=\"color: #F59E0B;\">Shipped from the USA.</span>",
             "heading_size": "title-md",
             "heading_tag": "h2",
             "secondary_heading": "Our own team designs every Wave. Spa Product of the Year in 2020 and 2025.",
@@ -131,13 +131,27 @@
             "link": "shopify://pages/wave-spas-vs-saluspa"
           }
         }
+      },
+      "settings": {
+        "description": "<p>Every Wave is UK designed by our own team, and shipped from the USA. Since 2018 we have led the way in portable hot tubs, with heaters built in, foam walls, WaveFlow™ twin filters and an app that warms your spa while electricity is cheaper.</p><p>Award-winning, rated 4.8 out of 5 by our owners, and better every year.</p>"
       }
     },
     "rich-text-1": {
       "blocks": {
         "text": {
           "settings": {
-            "text": "<p>Most people think a hot tub means a new patio, a builder and a five-figure budget. Since 2018, we’ve been proving it doesn’t.</p><p>Every Wave is UK designed and arrives ready to set up yourself, on the patio or deck you already have. Choose from <a href=\"/en-us/collections/inflatable-hot-tubs\" title=\"Inflatable Hot Tubs\">inflatable hot tubs</a>, <a href=\"/en-us/collections/foam-hot-tubs\" title=\"Eco Foam Hot Tubs\">eco foam hot tubs</a> with solid, insulated walls, or <a href=\"/en-us/collections/hot-tub-modular-spas\" title=\"Modular Hot Tubs\">modular frame hot tubs</a> with a built-in look.</p><p>Rated 4.8 out of 5 from over 16,000 reviews on REVIEWS.io, and Gold Standard award winners in 2020 and 2025.</p><p><strong>Soak, relax, </strong><em><strong>switch off.</strong></em></p>"
+            "text": "<p>Most people think a hot tub means a new patio, a builder and a five-figure budget. Since 2018, we’ve been proving it doesn’t.</p><p>Every Wave is UK designed, shipped from the USA and arrives ready to set up yourself, on the patio or deck you already have. Choose from <a href=\"/en-us/collections/inflatable-hot-tubs\" title=\"Inflatable Hot Tubs\">inflatable hot tubs</a>, <a href=\"/en-us/collections/foam-hot-tubs\" title=\"Eco Foam Hot Tubs\">eco foam hot tubs</a> with solid, insulated walls, or <a href=\"/en-us/collections/hot-tub-modular-spas\" title=\"Modular Hot Tubs\">modular frame hot tubs</a> with a built-in look.</p><p>Rated 4.8 out of 5 from over 16,000 reviews on REVIEWS.io, and Gold Standard award winners in 2020 and 2025.</p><p><strong>Soak, relax, </strong><em><strong>switch off.</strong></em></p>"
+          }
+        }
+      }
+    },
+    "proof_points": {
+      "settings": {},
+      "blocks": {
+        "col_1": {
+          "settings": {
+            "heading": "UK Designed, Shipped from the USA",
+            "text": "<p>Designed by our own UK team, shipped to you from the USA.</p>"
           }
         }
       }
