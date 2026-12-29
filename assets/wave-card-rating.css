@@ -22,3 +22,5 @@
   border: 1px solid rgb(var(--color-border-light)); border-radius: inherit;
 }
 .product-card--card:not(.product-card--thickness) > .product-card__spec { border-width: 0; }
+/* A line across the top of the key-features panel, so it reads as its own block under the price. */
+.product-card--card:not(.product-card--thickness) > .product-card__spec { border-block-start: 1px solid rgb(var(--color-border-light)); }
