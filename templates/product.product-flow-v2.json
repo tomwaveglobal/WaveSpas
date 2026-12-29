@@ -1134,6 +1134,7 @@
         "rb_link": "",
         "rb_store_url": "https://apps.apple.com/gb/app/wave-spa/id6477339416",
         "offpeak_gbp": 8,
+        "offpeak_usd": 10,
         "offpeak_window": "23:30–04:30",
         "heat_rate_fallback": 1.5,
         "note": "Based on [litres] at [rate] per kWh. Ready by compares one warm-up from fill at the standard rate with the cheap rate.",

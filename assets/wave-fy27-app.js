@@ -39,10 +39,17 @@
     }
 
     windowHours() {
-      const m = /(\d{1,2})(?::(\d{2}))?\D+(\d{1,2})(?::(\d{2}))?/.exec(this.data.window || '');
-      if (!m) return 0;
-      const a = +m[1] + (+m[2] || 0) / 60, b = +m[3] + (+m[4] || 0) / 60;
-      return (b - a + 24) % 24;
+      /* "23:30–04:30" or "11pm–6am": the first two times, with am/pm when given */
+      const t = [...(this.data.window || '').matchAll(/(\d{1,2})(?::(\d{2}))?\s*([ap])?\.?m?\.?/gi)].slice(0, 2);
+      if (t.length < 2) return 0;
+      const h = (m) => {
+        let x = (+m[1] % 24) + (+m[2] || 0) / 60;
+        const ap = (m[3] || '').toLowerCase();
+        if (ap === 'p' && x < 12) x += 12;
+        if (ap === 'a' && x >= 12) x -= 12;
+        return x;
+      };
+      return (h(t[1]) - h(t[0]) + 24) % 24;
     }
 
     temp(c) { return Math.round(this.data.us ? c * 9 / 5 + 32 : c) + '°'; }

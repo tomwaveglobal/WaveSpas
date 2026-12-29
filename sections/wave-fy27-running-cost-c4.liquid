@@ -625,11 +625,23 @@
               "unit": {{ rb_unit | json }},
               "rate": {{ rate | default: 0 | json }},
               "offpeak": {% if offpeak != blank %}{{ offpeak | json }}{% else %}null{% endif %},
-              "window": {{ section.settings.offpeak_window | json }},
+              {%- liquid
+                # USD shoppers: US time-of-use off-peak hours, and the US 1350 W heater's slower warm-up
+                assign rb_window = section.settings.offpeak_window
+                assign heat_fallback = section.settings.heat_rate_fallback | default: 1.5
+                if cur_iso == 'USD'
+                  if section.settings.offpeak_window_usd != blank
+                    assign rb_window = section.settings.offpeak_window_usd
+                  endif
+                  if section.settings.heat_rate_fallback_usd != blank
+                    assign heat_fallback = section.settings.heat_rate_fallback_usd
+                  endif
+                endif
+              -%}
+              "window": {{ rb_window | json }},
               "us": {{ is_us }},
               "fine": {{ section.settings.fine_print | json }},
               "variants": [
-                {%- assign heat_fallback = section.settings.heat_rate_fallback | default: 1.5 -%}
                 {%- for v in product.variants -%}
                   {%- liquid
                     assign litres = 0
@@ -791,6 +803,8 @@
     { "type": "number", "id": "offpeak_eur", "label": "Off-peak price, EUR (cents)", "info": "Blank hides the saving for EUR shoppers." },
     { "type": "text", "id": "offpeak_window", "label": "Off-peak hours", "default": "23:30–04:30" },
     { "type": "number", "id": "heat_rate_fallback", "label": "Heat-up rate if not set (°C per hour)", "default": 1.5, "info": "Used when the variant has no specs.heat_rate_c_per_hour." },
+    { "type": "text", "id": "offpeak_window_usd", "label": "Off-peak hours, USD shoppers", "default": "11pm–6am", "info": "US time-of-use plans run longer overnight windows than UK Economy 7. Blank uses the hours above." },
+    { "type": "number", "id": "heat_rate_fallback_usd", "label": "Heat-up rate if not set, USD shoppers (°C per hour)", "default": 1, "info": "US spas have a 1350 W heater, so they warm more slowly than UK ones (about 1 °C, 1.8 °F, an hour). Blank uses the rate above." },
 
     { "type": "header", "content": "Small print" },
     { "type": "textarea", "id": "note", "label": "Note under the cards", "default": "Based on [litres] at [rate] per kWh. Ready by compares one warm-up from fill at the standard rate with the cheap rate.", "info": "[litres] and [rate] follow the chosen size and currency. Blank hides the note." },
