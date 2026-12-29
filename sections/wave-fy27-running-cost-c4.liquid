@@ -574,6 +574,16 @@
           -%}
           <div class="rc4a__rb"{% if section.settings.a_rb_line contains '[' %} data-rb-save hidden{% endif %}>
             <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2.5h6"/></svg>
+            {%- liquid
+              # Spas without built-in Wi-Fi (tagged Lite): say Ready by needs the controller upgrade
+              if product.tags contains 'Lite' and section.settings.lite_rb_note != blank
+                capture ctl_link
+                  render 'wave-wifi-upgrade-link', text: section.settings.lite_rb_link_text
+                endcapture
+                assign lite_note = section.settings.lite_rb_note | escape | replace: '[controller]', ctl_link
+                assign a_rb_line = a_rb_line | append: ' ' | append: lite_note
+              endif
+            -%}
             <p>{%- if section.settings.a_rb_lead != blank -%}<b>{{ section.settings.a_rb_lead | escape }}</b> {% endif -%}{{ a_rb_line }}</p>
             {%- if section.settings.a_rb_cta != blank -%}
               <a class="rc4a__link" href="{{ section.settings.rb_link | default: section.settings.rb_store_url | default: '#' }}"{% if section.settings.rb_link == blank %} data-rc4-app{% endif %}>{{ section.settings.a_rb_cta | escape }}</a>
@@ -766,6 +776,8 @@
     { "type": "text", "id": "a_chip_sub", "label": "Label on the photo: small last line", "default": "[eco] on cheap-rate power, not [std]" },
     { "type": "text", "id": "a_rb_lead", "label": "Ready by line: bold start", "default": "Ready by," },
     { "type": "textarea", "id": "a_rb_line", "label": "Ready by line", "default": "free in the Wave Spa app: tell it when you want to get in and it heats overnight on cheap-rate electricity, so it's warm on time.", "info": "How Ready by works; the photo label gives the figures. [eco], [std] and [save] also work here, but a line with them hides when they can't be worked out. Blank hides the line." },
+    { "type": "text", "id": "lite_rb_note", "label": "Ready by line add-on, no built-in Wi-Fi (Lite)", "default": "On this spa, add the [controller] to use it.", "info": "[controller] links to the Handheld Wi-Fi Controller for the shopper's market. Blank adds nothing." },
+    { "type": "text", "id": "lite_rb_link_text", "label": "Controller link text", "default": "Wi-Fi controller upgrade" },
     { "type": "text", "id": "a_rb_cta", "label": "Ready by line: link", "default": "See the app ↑", "info": "Uses Card 2's button link. Blank hides it." },
 
     { "type": "header", "content": "Spas without EnergySave" },

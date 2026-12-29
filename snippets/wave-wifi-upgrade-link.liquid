@@ -1,0 +1,13 @@
+{%- comment -%}
+  Link to the market's Handheld Wi-Fi Controller, for spas without built-in Wi-Fi (the Lite range).
+  Params: text (link text). US shoppers get the ETL controller, everyone else the UKCA one.
+  Outputs plain bold text when the product isn't available in the shopper's market.
+{%- endcomment -%}
+{%- liquid
+  assign ctl_handle = 'handheld-wifi-controller-ukca'
+  if localization.country.iso_code == 'US'
+    assign ctl_handle = 'handheld-wifi-controller-etl'
+  endif
+  assign ctl = all_products[ctl_handle]
+-%}
+{%- if ctl != blank and ctl.url != blank -%}<a href="{{ ctl.url }}" title="Handheld Wi-Fi Controller"><b>{{ text }}</b></a>{%- else -%}<b>{{ text }}</b>{%- endif -%}
