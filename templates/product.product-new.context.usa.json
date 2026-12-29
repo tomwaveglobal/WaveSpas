@@ -13,6 +13,16 @@
   },
   "parent": "product.product-new.json",
   "sections": {
+    "main-product": {
+      "settings": {},
+      "blocks": {
+        "variant_picker_v3_atmRqQ": {
+          "settings": {
+            "step1_label": "Color"
+          }
+        }
+      }
+    },
     "help-drawer": {
       "settings": {},
       "blocks": {
@@ -21,6 +31,11 @@
             "text": "<p>Free shipping via FedEx Ground on orders of $50 or more ($100 or more in California). Orders under that ship via USPS for $10. Spas usually arrive within 3–5 business days.</p>"
           }
         }
+      }
+    },
+    "faq": {
+      "settings": {
+        "description": "<p>Didn't find your answer? You can also check out the <a href=\"/en-us/blogs/knowledge-base\" title=\"Knowledge Base\">Support Center.</a><br/>Or chat to us directly using the chat pop up in the bottom left corner.<br/></p>"
       }
     }
   }
