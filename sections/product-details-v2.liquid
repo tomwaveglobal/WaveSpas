@@ -296,12 +296,17 @@
       </div>
       {%- comment -%}
         v2: "Included in the box" packing-list card. Rows come from custom.in_the_box (a list of
-        in_the_box metaobjects: icon + label); the kit photo is the "Box photo" setting, which falls back to
-        custom.product_image_2. With no in_the_box value the card hides and the original sidebar is used.
+        in_the_box metaobjects: icon + label); the kit photo is the v2-only custom.box_image_v2 metafield when a
+        product has one (so the legacy pages' product_image_2 stays untouched), else the "Box photo" setting,
+        which falls back to custom.product_image_2. With no in_the_box value the card hides and the original
+        sidebar is used.
       {%- endcomment -%}
       {%- liquid
         assign box_items = product.metafields.custom.in_the_box.value
-        assign box_photo = section.settings.box_image
+        assign box_photo = product.metafields.custom.box_image_v2.value
+        if box_photo == blank
+          assign box_photo = section.settings.box_image
+        endif
         if box_photo == blank
           assign box_photo = product.metafields.custom.product_image_2.value
         endif
