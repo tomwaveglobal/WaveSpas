@@ -234,6 +234,8 @@ wvs-slides { position: relative; display: block; }
 .wvs-time li:not(:last-child) .wvs-time__year { margin-right: -20px; }
 .wvs-time__img { aspect-ratio: 1 / 0.86; padding: 12px; border-radius: var(--wvs-radius); background: var(--wvs-soft); overflow: hidden; }
 .wvs-time__img img { object-fit: contain; mix-blend-mode: multiply; }
+.wvs-time__img--fill { padding: 0; }
+.wvs-time__img--fill img { object-fit: cover; mix-blend-mode: normal; }
 .wvs .wvs-time__img .wvs-time__app { width: 62%; height: auto; margin: 10px auto 0; mix-blend-mode: normal; }
 .wvs-time__text { padding-top: 18px; font-size: 15px; color: var(--wvs-ink-2); }
 .wvs-time__text h3 { margin-bottom: 4px !important; color: #000; }

@@ -8,23 +8,68 @@
   videos the whole section stays collapsed (no heading, no space). The Reviews.io app widget is separate.
 {%- endcomment -%}
 {%- liquid
-  assign skus = product.variants | map: 'sku' | compact | uniq | join: ';'
+  # On a product page everything comes from that product. Elsewhere (the home page) it comes from the
+  # chosen collection: its first products' SKUs (kept under ~1,800 characters, as REVIEWS.io refuses
+  # longer requests) and their custom.ugc_1 to ugc_5 videos, each video once, up to video_limit.
+  if product != blank
+    assign src_count = 1
+    assign skus = product.variants | map: 'sku' | compact | uniq | join: ';'
+  else
+    assign src_products = section.settings.collection.products
+    assign src_count = section.settings.product_limit
+    assign skus = ''
+    for p in src_products limit: section.settings.product_limit
+      for v in p.variants
+        if v.sku != blank and skus.size < 1800
+          assign sku_key = ';' | append: v.sku | append: ';'
+          assign skus_wrapped = ';' | append: skus | append: ';'
+          unless skus_wrapped contains sku_key
+            if skus == blank
+              assign skus = v.sku
+            else
+              assign skus = skus | append: ';' | append: v.sku
+            endif
+          endunless
+        endif
+      endfor
+    endfor
+  endif
 
   assign videos = ''
   assign video_count = 0
+  assign video_ids = ','
+  assign video_cap = 5
+  if product == blank
+    assign video_cap = section.settings.video_limit
+  endif
   if section.settings.show_social
-    for n in (1..5)
-      assign key = 'ugc_' | append: n
-      assign vid = product.metafields.custom[key].value
-      if vid != blank and vid.media_type == 'video'
-        assign video_count = video_count | plus: 1
-        capture video_li
-          echo '<li>'
-          echo vid | video_tag: image_size: '600x', controls: true, playsinline: true, muted: false, preload: 'none', aria-label: 'Social video'
-          echo '</li>'
-        endcapture
-        assign videos = videos | append: video_li
+    for i in (1..src_count)
+      if product != blank
+        assign p = product
+      else
+        assign p_idx = i | minus: 1
+        assign p = src_products[p_idx]
       endif
+      if p == blank
+        break
+      endif
+      for n in (1..5)
+        assign key = 'ugc_' | append: n
+        assign vid = p.metafields.custom[key].value
+        if vid != blank and vid.media_type == 'video' and video_count < video_cap
+          assign vid_key = ',' | append: vid.id | append: ','
+          unless video_ids contains vid_key
+            assign video_ids = video_ids | append: vid.id | append: ','
+            assign video_count = video_count | plus: 1
+            capture video_li
+              echo '<li>'
+              echo vid | video_tag: image_size: '600x', controls: true, playsinline: true, muted: false, preload: 'none', aria-label: 'Social video'
+              echo '</li>'
+            endcapture
+            assign videos = videos | append: video_li
+          endunless
+        endif
+      endfor
     endfor
   endif
 
@@ -74,7 +119,7 @@
       data-limit="{{ section.settings.photo_limit }}"
       data-photos-text="{{ section.settings.photos_text | escape }}"
     >
-      <div class="wf-rvm__top" data-rvm-rating hidden>
+      <div class="wf-rvm__top" data-rvm-rating hidden{% unless section.settings.show_rating %} style="display: none !important;"{% endunless %}>
         <span class="wf-rvm__avg" data-rvm-avg></span>
         <span class="wf-rvm__stars" data-rvm-stars role="img"></span>
         <span class="wf-rvm__count" data-rvm-count></span>
@@ -157,7 +202,7 @@
 {% schema %}
 {
   "name": "FY27 reviews media",
-  "enabled_on": { "templates": ["product"] },
+  "enabled_on": { "templates": ["product", "index"] },
   "settings": [
     { "type": "text", "id": "nav_label", "label": "Nav label", "info": "Leave blank when the heading section above already has the nav link." },
     { "type": "text", "id": "heading", "label": "Heading", "info": "Leave blank when a heading section (e.g. \"What people say.\") sits above this one." },
@@ -178,6 +223,12 @@
     { "type": "text", "id": "photos_text", "label": "Line under the heading", "default": "[count] photos from customers", "info": "[count] is replaced by the number of photos." },
     { "type": "range", "id": "photo_limit", "label": "Photos before \"+N\"", "min": 3, "max": 23, "step": 1, "default": 11, "info": "Grid layout only. The +N tile adds one more square, so 11 fills two rows of six on desktop." },
     { "type": "text", "id": "store", "label": "REVIEWS.io store ID", "default": "wave-spas" },
+    { "type": "checkbox", "id": "show_rating", "label": "Show the rating line", "default": true, "info": "The average and count for the products shown. Turn off on the home page, where the heading already gives the store-wide rating." },
+    { "type": "header", "content": "Home page" },
+    { "type": "paragraph", "content": "Off a product page, photos and videos come from this collection's first products instead." },
+    { "type": "collection", "id": "collection", "label": "Collection" },
+    { "type": "range", "id": "product_limit", "label": "Products to include", "min": 2, "max": 24, "step": 1, "default": 12 },
+    { "type": "range", "id": "video_limit", "label": "Videos to show", "min": 2, "max": 12, "step": 1, "default": 8 },
     { "type": "header", "content": "On social" },
     { "type": "checkbox", "id": "show_social", "label": "Show social videos", "default": true, "info": "Videos from the product metafields custom.ugc_1 to custom.ugc_5." },
     { "type": "text", "id": "social_heading", "label": "Heading", "default": "On social" },

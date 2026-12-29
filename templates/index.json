@@ -356,7 +356,7 @@
         "text": {
           "type": "text",
           "settings": {
-            "text": "<p>Most people don't have a hot tub because they think it requires a patio, a contractor, and a five-figure budget. We've spent the last decade proving it doesn't.</p><p>A Wave Spa arrives in a box and sets up in twenty minutes, no tools required. Thousands of five-star reviews on Trustpilot come from people who hadn't thought this was for them either.</p><p><strong>Soak, relax, </strong><em><strong>switch off.</strong></em><strong>&nbsp;</strong></p>",
+            "text": "<p>Most people think a hot tub means a new patio, a builder and a five-figure budget. Since 2018, we’ve been proving it doesn’t.</p><p>Every Wave is UK designed and arrives ready to set up yourself, on the patio or deck you already have. Choose from <a href=\"/collections/inflatable-hot-tubs\" title=\"Inflatable Hot Tubs\">inflatable hot tubs</a>, <a href=\"/collections/foam-hot-tubs\" title=\"Eco Foam Hot Tubs\">eco foam hot tubs</a> with solid, insulated walls, or <a href=\"/collections/hot-tub-modular-spas\" title=\"Modular Hot Tubs\">modular frame hot tubs</a> with a built-in look.</p><p>Rated 4.8 out of 5 from over 16,000 reviews on REVIEWS.io, and Gold Standard award winners in 2020 and 2025.</p><p><strong>Soak, relax, </strong><em><strong>switch off.</strong></em></p>",
             "text_font": "body",
             "text_size": "subtext-lg",
             "text_max_size": 32,
@@ -383,7 +383,7 @@
         "subheading": "",
         "description": "",
         "button_label": "Our Story",
-        "button_link": "shopify://pages/why-wave-1",
+        "button_link": "shopify://pages/why-wave",
         "button_external": false,
         "button_icon": true,
         "highlighted_text": "scribble",
@@ -728,7 +728,8 @@
         "divider": false,
         "full_width": false,
         "rounded": true
-      }
+      },
+      "disabled": true
     },
     "collage_aPckAU": {
       "type": "collage",
@@ -1102,7 +1103,8 @@
         "divider": false,
         "full_width": false,
         "rounded": true,
-        "water_fx_cards": "theme"
+        "water_fx_cards": "theme",
+        "badge_mode": "text"
       }
     },
     "blog-posts-collage": {
@@ -1163,12 +1165,13 @@
             "highlighted_text": "none",
             "highlighted_scribble": "circle",
             "highlighted_reveal": false
-          }
+          },
+          "disabled": true
         },
         "text_xe9HUR": {
           "type": "text",
           "settings": {
-            "text": "<p>Rated <em>4.8</em> Based on <em>11,300 Reviews</em> with Reviews.io</p>",
+            "text": "<p>Rated <em>4.8</em> out of 5 from over <em>16,000 reviews</em> on REVIEWS.io</p>",
             "text_font": "body",
             "text_size": "subtext-md",
             "text_max_size": 32,
@@ -1188,17 +1191,17 @@
       ],
       "name": "t:sections.rich-text.presets.name",
       "settings": {
-        "text_alignment": "center",
-        "text_alignment_mobile": "center",
-        "heading": "",
-        "heading_size": "title-sm",
+        "text_alignment": "left",
+        "text_alignment_mobile": "left",
+        "heading": "What people say.",
+        "heading_size": "title-md",
         "heading_alignment": "text-left md:items-end md:flex-row",
         "heading_width": "small",
         "heading_tag": "h2",
         "subheading": "",
         "description": "",
         "button_label": "",
-        "button_link": "https://uk.trustpilot.com/review/wavespas.com",
+        "button_link": "https://www.reviews.co.uk/company-reviews/store/wave-spas",
         "button_external": false,
         "button_icon": true,
         "highlighted_text": "none",
@@ -1212,18 +1215,19 @@
         "color_button_text": "",
         "color_button_background": "",
         "color_button_gradient": "",
-        "padding_top": 40,
+        "padding_top": 72,
         "padding_bottom": 0,
         "divider": false,
-        "narrow": true,
+        "narrow": false,
         "rounded": false
-      }
+      },
+      "disabled": true
     },
     "custom_liquid_Pmw4Nf": {
       "type": "custom-liquid",
       "name": "t:sections.custom-liquid.name",
       "settings": {
-        "liquid": "<script src=\"https://widget.reviews.co.uk/carousel-inline-iframeless/dist.js?_t=2026110309\"></script>\n<link rel=\"stylesheet\" href=\"https://assets.reviews.io/css/widgets/carousel-widget.css?_t=2026110309\">\n<link rel=\"stylesheet\" href=\"https://assets.reviews.io/iconfont/reviewsio-icons/style.css?_t=2026110309\">\n<div id=\"reviewsio-carousel-widget\"></div>\n<script>\n\nnew carouselInlineWidget('reviewsio-carousel-widget',{\n      /*Your REVIEWS.io account ID:*/\n      store: 'wave-spas',\n      sku: '',\n      lang: 'en',\n      carousel_type: 'default',\n      styles_carousel: 'CarouselWidget--sideHeader--withcards',\n\n      /*Widget settings:*/\n      options:{\n        general:{\n          /*What reviews should the widget display? Available options: company, product, third_party. You can choose one type or multiple separated by comma.*/\n          review_type: 'company, product',\n          /*Minimum number of reviews required for widget to be displayed*/\n          min_reviews: '1',\n          /*Maximum number of reviews to include in the carousel widget.*/\n          max_reviews: '20',\n          address_format: 'CITY, COUNTRY',\n          /*Carousel auto-scrolling speed. 3000 = 3 seconds. If you want to disable auto-scroll, set this value to false.*/\n          enable_auto_scroll: 10000,\n          /*Enable pause button for auto-scrolling carousel. Only works when auto-scroll is enabled.*/\n          enable_pause_button: true,\n          enable_sorting: false,\n        },\n        header:{\n          /*Show overall rating stars*/\n          enable_overall_stars: true,\n          rating_decimal_places: 1,\n        },\n        reviews: {\n          /*Show customer name*/\n          enable_customer_name: true,\n          /*Show customer location*/\n          enable_customer_location: true,\n          /*Show \"verified review\" badge*/\n          enable_verified_badge: true,\n          /*Show \"verified subscriber\" badge*/\n          enable_subscriber_badge: true,\n          /*Show \"I recommend this product\" badge (Only for product reviews)*/\n          enable_recommends_badge: true,\n          /*Show photos attached to reviews*/\n          enable_photos: true,\n          /*Show videos attached to reviews*/\n          enable_videos: true,\n          /*Show when review was written*/\n          enable_review_date: true,\n          /*Hide reviews written by the same customer (This may occur when customer reviews multiple products)*/\n          disable_same_customer: true,\n          /*Minimum star rating*/\n          min_review_percent: 4,\n          /*Show 3rd party review source*/\n          third_party_source: true,\n          /*Hide reviews without comments (still shows if review has a photo)*/\n          hide_empty_reviews: true,\n          /*Show product name*/\n          enable_product_name: true,\n          /*Show only reviews which have specific tags (multiple semicolon separated tags allowed i.e tag1;tag2)*/\n          tags: \"Website\",\n          /*Show branch, only one input*/\n          branch: \"\",\n          enable_branch_name: false,\n        },\n        popups: {\n          /*Make review items clickable (When they are clicked, a popup appears with more information about a customer and review)*/\n          enable_review_popups:  true,\n          /*Show \"was this review helpful\" buttons*/\n          enable_helpful_buttons: true,\n          /*Show how many times review was upvoted as helpful*/\n          enable_helpful_count: true,\n          /*Show share buttons*/\n          enable_share_buttons: true,\n        },\n    },\n    translations: {\n      verified_customer:  \"Verified Customer\",\n    },\n    styles:{\n      /*Base font size is a reference size for all text elements. When base value gets changed, all TextHeading and TexBody elements get proportionally adjusted.*/\n      '--base-font-size': '16px',\n      '--base-maxwidth':'100%',\n\n      /*Logo styles:*/\n      '--reviewsio-logo-style':'var(--logo-inverted)',\n\n      /*Star styles:*/\n      '--common-star-color':'#E8BD0B',\n      '--common-star-disabled-color':' rgba(0,0,0,0.25)',\n      '--medium-star-size':' 22px',\n      '--small-star-size':'19px', /*Modal*/\n      '--x-small-star-size':'16px',\n      '--x-small-star-display':'inline-flex',\n\n      /*Header styles:*/\n      '--header-order':'1',\n      '--header-width':'280px',\n      '--header-bg-start-color':'#000000',\n      '--header-bg-end-color':'#0E1311',\n      '--header-gradient-direction':'135deg',\n      '--header-padding':'1.5em',\n      '--header-border-width':'0px',\n      '--header-border-color':'rgba(0,0,0,0.1)',\n      '--header-border-radius':'0px',\n      '--header-shadow-size':'10px',\n      '--header-shadow-color':'rgba(0, 0, 0, 0.05)',\n\n      /*Header content styles:*/\n      '--header-star-color':'#F3C309',\n      '--header-disabled-star-color':'inherit',\n      '--header-heading-text-color':'#ffffff',\n      '--header-heading-font-size':'inherit',\n      '--header-heading-font-weight':'inherit',\n      '--header-heading-line-height':'inherit',\n      '--header-heading-text-transform':'inherit',\n      '--header-subheading-text-color':'#ffffff',\n      '--header-subheading-font-size':'inherit',\n      '--header-subheading-font-weight':'300',\n      '--header-subheading-line-height':'inherit',\n      '--header-subheading-text-transform':'inherit',\n\n      /*Review item styles:*/\n      '--item-maximum-columns':'5',/*Must be 3 or larger*/\n      '--item-background-start-color':'#ffffff',\n      '--item-background-end-color':'#ffffff',\n      '--item-gradient-direction':'135deg',\n      '--item-padding':'1.5em',\n      '--item-border-width':'0px',\n      '--item-border-color':'rgba(0,0,0,0.1)',\n      '--item-border-radius':'0px',\n      '--item-shadow-size':'10px',\n      '--item-shadow-color':'rgba(0,0,0,0.05)',\n\n      /*Heading styles:*/\n      '--heading-text-color':' #0E1311',\n      '--heading-text-font-weight':' 600',\n      '--heading-text-font-family':' inherit',\n      '--heading-text-line-height':' 1.4',\n      '--heading-text-letter-spacing':'0',\n      '--heading-text-transform':'none',\n\n      /*Body text styles:*/\n      '--body-text-color':' #0E1311',\n      '--body-text-font-weight':'400',\n      '--body-text-font-family':' inherit',\n      '--body-text-line-height':' 1.4',\n      '--body-text-letter-spacing':'0',\n      '--body-text-transform':'none',\n\n      /*Scroll button styles:*/\n      '--scroll-button-icon-color':'#0E1311',\n      '--scroll-button-icon-size':'24px',\n      '--scroll-button-bg-color':'transparent',\n\n      '--scroll-button-border-width':'0px',\n      '--scroll-button-border-color':'rgba(0,0,0,0.1)',\n\n      '--scroll-button-border-radius':'60px',\n      '--scroll-button-shadow-size':'0px',\n      '--scroll-button-shadow-color':'rgba(0,0,0,0.1)',\n      '--scroll-button-horizontal-position':'3px',\n      '--scroll-button-vertical-position':'0px',\n\n      /*Badge styles:*/\n      '--badge-icon-color':'#0E1311',\n      '--badge-icon-font-size':'15px',\n      '--badge-text-color':'#0E1311',\n      '--badge-text-font-size':'inherit',\n      '--badge-text-letter-spacing':'inherit',\n      '--badge-text-transform':'inherit',\n\n      /*Author styles:*/\n      '--author-font-size':'inherit',\n      '--author-font-weight':'inherit',\n      '--author-text-transform':'inherit',\n\n      /*Product photo or review photo styles:*/\n      '--photo-video-thumbnail-size':'60px',\n      '--photo-video-thumbnail-border-radius':'0px',\n\n      /*Popup styles:*/\n      '--popup-backdrop-color':'rgba(0,0,0,0.75)',\n      '--popup-color':'#ffffff',\n      '--popup-star-color':'inherit',\n      '--popup-disabled-star-color':'inherit',\n      '--popup-heading-text-color':'inherit',\n      '--popup-body-text-color':'inherit',\n      '--popup-badge-icon-color':'inherit',\n      '--popup-badge-icon-font-size':'19px',\n      '--popup-badge-text-color':'inherit',\n      '--popup-badge-text-font-size':'14px',\n      '--popup-border-width':'0px',\n      '--popup-border-color':'rgba(0,0,0,0.1)',\n      '--popup-border-radius':'0px',\n      '--popup-shadow-size':'0px',\n      '--popup-shadow-color':'rgba(0,0,0,0.1)',\n      '--popup-icon-color':'#0E1311',\n\n      /*Tooltip styles:*/\n      '--tooltip-bg-color':'#0E1311',\n      '--tooltip-text-color':'#ffffff',\n    },\n});\n\n</script>",
+        "liquid": "<script src=\"https://widget.reviews.co.uk/carousel-inline-iframeless/dist.js?_t=2026110309\"></script>\n<link rel=\"stylesheet\" href=\"https://assets.reviews.io/css/widgets/carousel-widget.css?_t=2026110309\">\n<link rel=\"stylesheet\" href=\"https://assets.reviews.io/iconfont/reviewsio-icons/style.css?_t=2026110309\">\n<div id=\"reviewsio-carousel-widget\"></div>\n<script>\n\nnew carouselInlineWidget('reviewsio-carousel-widget',{\n      /*Your REVIEWS.io account ID:*/\n      store: 'wave-spas',\n      sku: '',\n      lang: 'en',\n      carousel_type: 'default',\n      styles_carousel: 'CarouselWidget--sideHeader--withcards',\n\n      /*Widget settings:*/\n      options:{\n        general:{\n          /*What reviews should the widget display? Available options: company, product, third_party. You can choose one type or multiple separated by comma.*/\n          review_type: 'company, product',\n          /*Minimum number of reviews required for widget to be displayed*/\n          min_reviews: '1',\n          /*Maximum number of reviews to include in the carousel widget.*/\n          max_reviews: '20',\n          address_format: 'CITY, COUNTRY',\n          /*Carousel auto-scrolling speed. 3000 = 3 seconds. If you want to disable auto-scroll, set this value to false.*/\n          enable_auto_scroll: 10000,\n          /*Enable pause button for auto-scrolling carousel. Only works when auto-scroll is enabled.*/\n          enable_pause_button: true,\n          enable_sorting: false,\n        },\n        header:{\n          /*Show overall rating stars*/\n          enable_overall_stars: true,\n          rating_decimal_places: 1,\n        },\n        reviews: {\n          /*Show customer name*/\n          enable_customer_name: true,\n          /*Show customer location*/\n          enable_customer_location: true,\n          /*Show \"verified review\" badge*/\n          enable_verified_badge: true,\n          /*Show \"verified subscriber\" badge*/\n          enable_subscriber_badge: true,\n          /*Show \"I recommend this product\" badge (Only for product reviews)*/\n          enable_recommends_badge: true,\n          /*Show photos attached to reviews*/\n          enable_photos: true,\n          /*Show videos attached to reviews*/\n          enable_videos: true,\n          /*Show when review was written*/\n          enable_review_date: true,\n          /*Hide reviews written by the same customer (This may occur when customer reviews multiple products)*/\n          disable_same_customer: true,\n          /*Minimum star rating*/\n          min_review_percent: 4,\n          /*Show 3rd party review source*/\n          third_party_source: true,\n          /*Hide reviews without comments (still shows if review has a photo)*/\n          hide_empty_reviews: true,\n          /*Show product name*/\n          enable_product_name: true,\n          /*Show only reviews which have specific tags (multiple semicolon separated tags allowed i.e tag1;tag2)*/\n          tags: \"Website\",\n          /*Show branch, only one input*/\n          branch: \"\",\n          enable_branch_name: false,\n        },\n        popups: {\n          /*Make review items clickable (When they are clicked, a popup appears with more information about a customer and review)*/\n          enable_review_popups:  true,\n          /*Show \"was this review helpful\" buttons*/\n          enable_helpful_buttons: true,\n          /*Show how many times review was upvoted as helpful*/\n          enable_helpful_count: true,\n          /*Show share buttons*/\n          enable_share_buttons: true,\n        },\n    },\n    translations: {\n      verified_customer:  \"Verified Customer\",\n    },\n    styles:{\n      /*Base font size is a reference size for all text elements. When base value gets changed, all TextHeading and TexBody elements get proportionally adjusted.*/\n      '--base-font-size': '16px',\n      '--base-maxwidth':'100%',\n\n      /*Logo styles:*/\n      '--reviewsio-logo-style':'var(--logo-normal)',\n\n      /*Star styles:*/\n      '--common-star-color':'#171717',\n      '--common-star-disabled-color':' rgba(0,0,0,0.25)',\n      '--medium-star-size':' 22px',\n      '--small-star-size':'19px', /*Modal*/\n      '--x-small-star-size':'16px',\n      '--x-small-star-display':'inline-flex',\n\n      /*Header styles:*/\n      '--header-order':'1',\n      '--header-width':'280px',\n      '--header-bg-start-color':'#f6f6f6',\n      '--header-bg-end-color':'#f6f6f6',\n      '--header-gradient-direction':'135deg',\n      '--header-padding':'1.5em',\n      '--header-border-width':'0px',\n      '--header-border-color':'rgba(0,0,0,0.1)',\n      '--header-border-radius':'10px',\n      '--header-shadow-size':'0px',\n      '--header-shadow-color':'rgba(0, 0, 0, 0.05)',\n\n      /*Header content styles:*/\n      '--header-star-color':'#171717',\n      '--header-disabled-star-color':'inherit',\n      '--header-heading-text-color':'#171717',\n      '--header-heading-font-size':'inherit',\n      '--header-heading-font-weight':'inherit',\n      '--header-heading-line-height':'inherit',\n      '--header-heading-text-transform':'inherit',\n      '--header-subheading-text-color':'#171717',\n      '--header-subheading-font-size':'inherit',\n      '--header-subheading-font-weight':'300',\n      '--header-subheading-line-height':'inherit',\n      '--header-subheading-text-transform':'inherit',\n\n      /*Review item styles:*/\n      '--item-maximum-columns':'5',/*Must be 3 or larger*/\n      '--item-background-start-color':'#f6f6f6',\n      '--item-background-end-color':'#f6f6f6',\n      '--item-gradient-direction':'135deg',\n      '--item-padding':'1.5em',\n      '--item-border-width':'0px',\n      '--item-border-color':'rgba(0,0,0,0.1)',\n      '--item-border-radius':'10px',\n      '--item-shadow-size':'0px',\n      '--item-shadow-color':'rgba(0,0,0,0.05)',\n\n      /*Heading styles:*/\n      '--heading-text-color':' #171717',\n      '--heading-text-font-weight':' 600',\n      '--heading-text-font-family':' inherit',\n      '--heading-text-line-height':' 1.4',\n      '--heading-text-letter-spacing':'0',\n      '--heading-text-transform':'none',\n\n      /*Body text styles:*/\n      '--body-text-color':' #171717',\n      '--body-text-font-weight':'400',\n      '--body-text-font-family':' inherit',\n      '--body-text-line-height':' 1.4',\n      '--body-text-letter-spacing':'0',\n      '--body-text-transform':'none',\n\n      /*Scroll button styles:*/\n      '--scroll-button-icon-color':'#171717',\n      '--scroll-button-icon-size':'24px',\n      '--scroll-button-bg-color':'transparent',\n\n      '--scroll-button-border-width':'0px',\n      '--scroll-button-border-color':'rgba(0,0,0,0.1)',\n\n      '--scroll-button-border-radius':'60px',\n      '--scroll-button-shadow-size':'0px',\n      '--scroll-button-shadow-color':'rgba(0,0,0,0.1)',\n      '--scroll-button-horizontal-position':'3px',\n      '--scroll-button-vertical-position':'0px',\n\n      /*Badge styles:*/\n      '--badge-icon-color':'#0E1311',\n      '--badge-icon-font-size':'15px',\n      '--badge-text-color':'#0E1311',\n      '--badge-text-font-size':'inherit',\n      '--badge-text-letter-spacing':'inherit',\n      '--badge-text-transform':'inherit',\n\n      /*Author styles:*/\n      '--author-font-size':'inherit',\n      '--author-font-weight':'inherit',\n      '--author-text-transform':'inherit',\n\n      /*Product photo or review photo styles:*/\n      '--photo-video-thumbnail-size':'60px',\n      '--photo-video-thumbnail-border-radius':'8px',\n\n      /*Popup styles:*/\n      '--popup-backdrop-color':'rgba(0,0,0,0.75)',\n      '--popup-color':'#ffffff',\n      '--popup-star-color':'inherit',\n      '--popup-disabled-star-color':'inherit',\n      '--popup-heading-text-color':'inherit',\n      '--popup-body-text-color':'inherit',\n      '--popup-badge-icon-color':'inherit',\n      '--popup-badge-icon-font-size':'19px',\n      '--popup-badge-text-color':'inherit',\n      '--popup-badge-text-font-size':'14px',\n      '--popup-border-width':'0px',\n      '--popup-border-color':'rgba(0,0,0,0.1)',\n      '--popup-border-radius':'10px',\n      '--popup-shadow-size':'0px',\n      '--popup-shadow-color':'rgba(0,0,0,0.1)',\n      '--popup-icon-color':'#0E1311',\n\n      /*Tooltip styles:*/\n      '--tooltip-bg-color':'#0E1311',\n      '--tooltip-text-color':'#ffffff',\n    },\n});\n\n</script>",
         "color_text": "",
         "color_background": "",
         "gradient_background": "",
@@ -1366,22 +1370,383 @@
       ],
       "disabled": true,
       "settings": {}
+    },
+    "why_wave": {
+      "type": "collage",
+      "blocks": {
+        "why": {
+          "type": "image",
+          "settings": {
+            "subheading": "Our story",
+            "heading": "Why Wave",
+            "link": "shopify://pages/why-wave",
+            "invert_subheading_heading": false,
+            "image": "shopify://shop_images/Ontario_Lush_Grey_Lifestyle_1.jpg",
+            "image_ratio": "square",
+            "content_position": "md:items-end md:justify-start",
+            "text_alignment": "left",
+            "image_ratio_mobile": "square",
+            "content_position_mobile": "items-end justify-start",
+            "text_alignment_mobile": "left",
+            "highlighted_text": "none",
+            "highlighted_scribble": "circle",
+            "color_text": "#ffffff",
+            "color_highlight": "",
+            "gradient_highlight": "",
+            "color_overlay": "#171717",
+            "overlay_opacity": 30
+          }
+        },
+        "app": {
+          "type": "image",
+          "settings": {
+            "subheading": "",
+            "heading": "",
+            "link": "shopify://pages/app",
+            "invert_subheading_heading": false,
+            "image": "shopify://shop_images/handheld-wifi-controller-for-2025-spas-wave-spas-uk-5373361.png",
+            "image_ratio": "square",
+            "content_position": "md:items-start md:justify-start",
+            "text_alignment": "left",
+            "image_ratio_mobile": "square",
+            "content_position_mobile": "items-start justify-start",
+            "text_alignment_mobile": "left",
+            "highlighted_text": "none",
+            "highlighted_scribble": "circle",
+            "color_text": "#171717",
+            "color_highlight": "",
+            "gradient_highlight": "",
+            "color_overlay": "#171717",
+            "overlay_opacity": 0
+          }
+        },
+        "compare": {
+          "type": "image",
+          "settings": {
+            "subheading": "Compare",
+            "heading": "How we compare",
+            "link": "shopify://pages/wave-spas-vs-lay-z-spa",
+            "invert_subheading_heading": false,
+            "image": "shopify://shop_images/Como_Lush_Burgundy_Lifestyle_5.jpg",
+            "image_ratio": "square",
+            "content_position": "md:items-end md:justify-start",
+            "text_alignment": "left",
+            "image_ratio_mobile": "square",
+            "content_position_mobile": "items-end justify-start",
+            "text_alignment_mobile": "left",
+            "highlighted_text": "none",
+            "highlighted_scribble": "circle",
+            "color_text": "#ffffff",
+            "color_highlight": "",
+            "gradient_highlight": "",
+            "color_overlay": "#171717",
+            "overlay_opacity": 30
+          }
+        },
+        "reviews": {
+          "type": "image",
+          "settings": {
+            "subheading": "Owner reviews",
+            "heading": "4.8 out of 5 from 16,000+ reviews",
+            "link": "https://www.reviews.co.uk/company-reviews/store/wave-spas",
+            "invert_subheading_heading": false,
+            "image": "shopify://shop_images/Tahoe_Pebble_1.jpg",
+            "image_ratio": "square",
+            "content_position": "md:items-end md:justify-start",
+            "text_alignment": "left",
+            "image_ratio_mobile": "square",
+            "content_position_mobile": "items-end justify-start",
+            "text_alignment_mobile": "left",
+            "highlighted_text": "none",
+            "highlighted_scribble": "circle",
+            "color_text": "#ffffff",
+            "color_highlight": "",
+            "gradient_highlight": "",
+            "color_overlay": "#171717",
+            "overlay_opacity": 30
+          }
+        }
+      },
+      "block_order": [
+        "why",
+        "app",
+        "compare",
+        "reviews"
+      ],
+      "name": "t:sections.collage.presets.name",
+      "settings": {
+        "heading": "Why choose <em>Wave?</em>",
+        "heading_size": "title-md",
+        "heading_alignment": "text-left md:items-end md:flex-row",
+        "heading_tag": "h2",
+        "subheading": "",
+        "description": "<p>Every Wave is UK designed, by our own team. Since 2018 we have led the way in portable hot tubs, with heaters built in, foam walls, WaveFlow™ twin filters and an app that warms your spa while electricity is cheaper.</p><p>Award-winning, rated 4.8 out of 5 by our owners, and better every year.</p>",
+        "button_label": "",
+        "button_link": "",
+        "button_external": false,
+        "button_icon": true,
+        "highlighted_text": "none",
+        "highlighted_scribble": "circle",
+        "highlighted_reveal": false,
+        "color_text": "",
+        "color_background": "",
+        "gradient_background": "",
+        "color_highlight": "",
+        "gradient_highlight": "",
+        "color_button_text": "",
+        "color_button_background": "",
+        "color_button_gradient": "",
+        "padding_top": 52,
+        "padding_bottom": 52,
+        "divider": false,
+        "full_width": false,
+        "rounded": false,
+        "enable_parallax": true,
+        "show_reviews_badge": true
+      }
+    },
+    "proof_points": {
+      "type": "multicolumn-with-icons",
+      "blocks": {
+        "col_1": {
+          "type": "column",
+          "settings": {
+            "icon": "map_pin",
+            "heading": "UK Designed",
+            "text": "<p>Our own UK team designs every Wave.</p>"
+          }
+        },
+        "col_2": {
+          "type": "column",
+          "settings": {
+            "icon": "trophy",
+            "heading": "Gold Standard award winners",
+            "text": "<p>Spa Product of the Year in 2020 and 2025.</p>"
+          }
+        },
+        "col_3": {
+          "type": "column",
+          "settings": {
+            "icon": "check_mark",
+            "heading": "WaveFlow™ twin filters",
+            "text": "<p>Two filters on every Wave, for cleaner, more hygienic water. Gold Standard 2025.</p>"
+          }
+        },
+        "col_4": {
+          "type": "column",
+          "settings": {
+            "icon": "lightning",
+            "heading": "Warms while electricity is cheaper",
+            "text": "<p>Smart warm in the Wave Spa app plans the heating around your cheap-rate hours.</p>"
+          }
+        },
+        "col_5": {
+          "type": "column",
+          "settings": {
+            "icon": "star",
+            "heading": "Rated 4.8 out of 5",
+            "text": "<p>From over 16,000 reviews on REVIEWS.io.</p>"
+          }
+        },
+        "col_6": {
+          "type": "column",
+          "settings": {
+            "icon": "time",
+            "heading": "Sets up in about 20 minutes",
+            "text": "<p>No tools and no builder, just a flat spot on the patio or deck.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "col_1",
+        "col_2",
+        "col_3",
+        "col_4",
+        "col_5",
+        "col_6"
+      ],
+      "settings": {
+        "style": "with-background",
+        "columns": 3,
+        "text_alignment": "left",
+        "heading": "What you get with a Wave",
+        "heading_size": "title-md",
+        "heading_alignment": "text-left md:items-end md:flex-row",
+        "heading_tag": "h2",
+        "subheading": "",
+        "description": "",
+        "button_label": "",
+        "button_link": "",
+        "highlighted_text": "none",
+        "highlighted_scribble": "circle",
+        "padding_top": 40,
+        "padding_bottom": 40,
+        "divider": false,
+        "full_width": false,
+        "rounded": true
+      }
+    },
+    "brand_story": {
+      "type": "wave-vs-story",
+      "blocks": {
+        "y2018": {
+          "type": "step",
+          "settings": {
+            "year": "2018",
+            "title": "Built-in heater",
+            "text": "Wave begins, with the heater inside the spa. Less to see, more garden.",
+            "image_alt": "Wave Pacific inflatable hot tub with built-in heater in slate",
+            "image": "shopify://shop_images/Pacific_Slate_Hero.jpg"
+          }
+        },
+        "y2020": {
+          "type": "step",
+          "settings": {
+            "year": "2020",
+            "title": "Foam walls",
+            "text": "Solid, sturdy sides that help keep the warmth in.",
+            "image_alt": "Wave Como eco foam hot tub in flint grey",
+            "image": "shopify://shop_images/como-6-person-eco-foam-hot-tub-built-in-integrated-heater-flint-grey-wave-spas-uk-8258480.jpg"
+          }
+        },
+        "y2022": {
+          "type": "step",
+          "settings": {
+            "year": "2022",
+            "title": "Square foam spa",
+            "text": "Clean, square lines with room to stretch out. First sold with John Lewis.",
+            "image_alt": "Wave Garda square foam hot tub in charcoal black",
+            "image": "shopify://shop_images/garda-46-person-eco-foam-hot-tub-built-in-integrated-heater-charcoal-black-wave-spas-uk-8325009.jpg"
+          }
+        },
+        "y2027": {
+          "type": "step",
+          "settings": {
+            "year": "2027",
+            "title": "All-new app",
+            "text": "Plans your heating around cheaper electricity.",
+            "image_alt": "The Wave Spa app on iPad, iPhone and Apple Watch",
+            "image": "shopify://shop_images/handheld-wifi-controller-for-2025-spas-wave-spas-uk-5373361.png",
+            "fill": true
+          }
+        }
+      },
+      "block_order": [
+        "y2018",
+        "y2020",
+        "y2022",
+        "y2027"
+      ],
+      "settings": {
+        "kicker": "Who we are",
+        "heading": "Hot tubs for the garden you already have.",
+        "text": "<p>Wave started in 2018 with a simple idea: a hot tub shouldn’t mean a new patio, a builder and a big bill.</p><p>So our UK team designs hot tubs you set up yourself, on the patio or deck you already have, at a price that makes sense. We wanted heaters built in, not bolted on. Designs that look beautiful in any garden. And a range with a shape and size for every space, from a cosy corner to a family patio.</p><p>And we never stand still. We improve our range every year, so the newest Wave is always the best one yet.</p>",
+        "image": "shopify://shop_images/Pacific-Hero-Family_b461206c-4213-40ff-9ef1-0faabc2253da.jpg",
+        "image_alt": "Family relaxing in a Wave Pacific inflatable hot tub outside a stone cottage",
+        "image_label": "Pacific",
+        "steps_heading": "We designed them. And led the way.",
+        "steps_text": "<p>Every Wave starts with our own UK designers. It is how we brought new ideas to portable hot tubs: a heater built in, foam walls, a square foam spa and an app that plans around cheaper electricity.</p>",
+        "sources": ""
+      }
+    },
+    "brand_awards": {
+      "type": "wave-vs-awards",
+      "blocks": {
+        "a1": {
+          "type": "award",
+          "settings": {
+            "icon": "award",
+            "year": "2025",
+            "title": "Spa Product of the Year",
+            "text": "Gold Standard, for the Adriatic"
+          }
+        },
+        "a2": {
+          "type": "award",
+          "settings": {
+            "icon": "drop",
+            "year": "2025",
+            "title": "WaveFlow™",
+            "text": "Gold Standard, for our twin filter system"
+          }
+        },
+        "a3": {
+          "type": "award",
+          "settings": {
+            "icon": "award",
+            "year": "2020",
+            "title": "Spa Product of the Year",
+            "text": "Gold Standard"
+          }
+        },
+        "a4": {
+          "type": "award",
+          "settings": {
+            "icon": "star",
+            "year": "2020",
+            "title": "Spa Retailer of the Year",
+            "text": "Gold Standard"
+          }
+        }
+      },
+      "block_order": [
+        "a1",
+        "a2",
+        "a3",
+        "a4"
+      ],
+      "settings": {
+        "kicker": "Award winning",
+        "heading": "Gold Standard, again and again.",
+        "text": "<p>We won our first industry awards two years after we began. Five years later, we did it again.</p>",
+        "image": "shopify://shop_images/Adriatic_Hero_SPA_Grade.jpg",
+        "image_alt": "Wave Adriatic hot tub at sunset beside a modern house",
+        "image_label": "Adriatic, 2025 Spa Product of the Year"
+      }
+    },
+    "reviews_home": {
+      "type": "wave-fy27-reviews-media",
+      "settings": {
+        "nav_label": "",
+        "heading": "What people say.",
+        "lede": "Rated 4.8 out of 5 from over 16,000 reviews on REVIEWS.io.",
+        "background": "white",
+        "padding_top": 72,
+        "padding_bottom": 24,
+        "layout": "carousel",
+        "photos_heading": "Customer photos",
+        "photos_text": "[count] photos from customers",
+        "photo_limit": 11,
+        "store": "wave-spas",
+        "show_rating": false,
+        "collection": "hot-tub-full-range",
+        "product_limit": 12,
+        "video_limit": 8,
+        "show_social": true,
+        "social_heading": "On social",
+        "social_text": "Videos from creators and customers"
+      }
     }
   },
   "order": [
     "slideshow_aYCGKX",
+    "rich-text-1",
     "slideshow",
     "countdown_timer_EWMdYc",
-    "rich-text-1",
     "collection_list_ia4R7V",
+    "featured-collections",
+    "why_wave",
+    "proof_points",
+    "brand_story",
+    "brand_awards",
+    "rich_text_EczWEh",
+    "reviews_home",
+    "custom_liquid_Pmw4Nf",
+    "blog-posts-collage",
     "video-with-text-overlay",
     "featured-product",
     "collage_aPckAU",
     "collection-list",
-    "featured-collections",
-    "blog-posts-collage",
-    "rich_text_EczWEh",
-    "custom_liquid_Pmw4Nf",
     "17525779273de64cfc",
     "product_bundle_jxjH8A",
     "1776865835daf9f9f6"

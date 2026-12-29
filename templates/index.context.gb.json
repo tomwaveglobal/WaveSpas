@@ -83,22 +83,32 @@
           }
         },
         "image_rmPQY4": {
-          "disabled": true,
+          "disabled": false,
           "settings": {
-            "image": "shopify://shop_images/10Off_Pebble_May26_V2.jpg",
-            "image_mobile": "shopify://shop_images/Mobile_V2.jpg",
-            "heading": "‎",
-            "button_label": "Shop Pebble White",
-            "button_link": "shopify://collections/foam-hot-tubs"
+            "image": "shopify://shop_images/Adriatic_Hero_SPA_Grade.jpg",
+            "image_tablet": "shopify://shop_images/Adriatic_Hero_SPA_Grade.jpg",
+            "image_mobile": "shopify://shop_images/Adriatic_Hero_SPA_Grade.jpg",
+            "heading": "UK Designed.<br><span style=\"color: #F59E0B;\">Gold Standard,</span> again and again.",
+            "heading_size": "title-md",
+            "heading_tag": "h2",
+            "secondary_heading": "Our own team designs every Wave. Spa Product of the Year in 2020 and 2025.",
+            "secondary_heading_size": "title-xxs",
+            "secondary_heading_weight": "font-normal",
+            "button_position": "below",
+            "button_label": "Why Wave",
+            "button_link": "shopify://pages/why-wave",
+            "button_style": "primary",
+            "button_external": false,
+            "button_icon": false
           }
         }
       },
       "block_order": [
         "image_YL8tbf",
+        "image_rmPQY4",
         "image_9rd3Vt",
         "image_EUEdiE",
-        "image_JUM7dH",
-        "image_rmPQY4"
+        "image_JUM7dH"
       ]
     },
     "17525779273de64cfc": {
@@ -107,6 +117,40 @@
         "reviews_io_reviewsio_card_carousel_MjbGUz": {
           "settings": {
             "enable_rich_snippets": true
+          }
+        }
+      }
+    },
+    "proof_points": {
+      "blocks": {
+        "col_1": {
+          "settings": {
+            "icon": "map_pin",
+            "heading": "UK Designed",
+            "text": "<p>Our own team designs every Wave, and our UK team is here 7 days a week.</p>"
+          }
+        },
+        "col_5": {
+          "settings": {
+            "icon": "shield",
+            "heading": "2-year heater warranty",
+            "text": "<p>On built-in heaters when you buy from us. Nothing to register.</p>"
+          }
+        },
+        "col_6": {
+          "settings": {
+            "icon": "truck",
+            "heading": "Free UK delivery",
+            "text": "<p>Tracked by DPD, in smaller, lighter boxes one person can carry.</p>"
+          }
+        }
+      }
+    },
+    "rich-text-1": {
+      "blocks": {
+        "text": {
+          "settings": {
+            "text": "<p>Most people think a hot tub means a new patio, a builder and a five-figure budget. Since 2018, we’ve been proving it doesn’t.</p><p>Every Wave is UK designed and arrives ready to set up yourself, on the patio or deck you already have. Choose from <a href=\"/collections/inflatable-hot-tubs\" title=\"Inflatable Hot Tubs\">inflatable hot tubs</a>, <a href=\"/collections/foam-hot-tubs\" title=\"Eco Foam Hot Tubs\">eco foam hot tubs</a> with solid, insulated walls, <a href=\"/collections/hot-tub-modular-spas\" title=\"Modular Hot Tubs\">modular frame hot tubs</a> with a built-in look, and <a href=\"/collections/saunas\" title=\"Saunas\">barrel and infrared saunas</a>.</p><p>Rated 4.8 out of 5 from over 16,000 reviews on REVIEWS.io, and Gold Standard award winners in 2020 and 2025.</p><p><strong>Soak, relax, </strong><em><strong>switch off.</strong></em></p>"
           }
         }
       }

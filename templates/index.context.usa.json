@@ -17,14 +17,23 @@
       "settings": {},
       "blocks": {
         "image_JUM7dH": {
-          "disabled": true,
+          "disabled": false,
           "settings": {
-            "image": "shopify://shop_images/US_20_-labor-day.jpg",
-            "image_tablet": "shopify://shop_images/Tablet_US_20_-labor-day.jpg",
-            "image_mobile": "shopify://shop_images/Mobile_Tablet_US_20_-labor-day.jpg",
-            "heading": "‎",
-            "button_label": "Shop Labor Day Sale",
-            "button_link": "shopify://collections/sale"
+            "image": "shopify://shop_images/Adriatic_Hero_SPA_Grade.jpg",
+            "image_tablet": "shopify://shop_images/Adriatic_Hero_SPA_Grade.jpg",
+            "image_mobile": "shopify://shop_images/Adriatic_Hero_SPA_Grade.jpg",
+            "heading": "UK Designed.<br><span style=\"color: #F59E0B;\">Gold Standard,</span> again and again.",
+            "heading_size": "title-md",
+            "heading_tag": "h2",
+            "secondary_heading": "Our own team designs every Wave. Spa Product of the Year in 2020 and 2025.",
+            "secondary_heading_size": "title-xxs",
+            "secondary_heading_weight": "font-normal",
+            "button_position": "below",
+            "button_label": "Why Wave",
+            "button_link": "shopify://pages/why-wave",
+            "button_style": "primary",
+            "button_external": false,
+            "button_icon": false
           }
         },
         "image_EUEdiE": {
@@ -96,9 +105,9 @@
         }
       },
       "block_order": [
+        "image_rmPQY4",
         "image_JUM7dH",
         "image_EUEdiE",
-        "image_rmPQY4",
         "image_9rd3Vt",
         "image_hc4WwT"
       ]
@@ -114,6 +123,24 @@
         "blog": "wave-spas-usa"
       },
       "blocks": {}
+    },
+    "why_wave": {
+      "blocks": {
+        "compare": {
+          "settings": {
+            "link": "shopify://pages/wave-spas-vs-saluspa"
+          }
+        }
+      }
+    },
+    "rich-text-1": {
+      "blocks": {
+        "text": {
+          "settings": {
+            "text": "<p>Most people think a hot tub means a new patio, a builder and a five-figure budget. Since 2018, we’ve been proving it doesn’t.</p><p>Every Wave is UK designed and arrives ready to set up yourself, on the patio or deck you already have. Choose from <a href=\"/en-us/collections/inflatable-hot-tubs\" title=\"Inflatable Hot Tubs\">inflatable hot tubs</a>, <a href=\"/en-us/collections/foam-hot-tubs\" title=\"Eco Foam Hot Tubs\">eco foam hot tubs</a> with solid, insulated walls, or <a href=\"/en-us/collections/hot-tub-modular-spas\" title=\"Modular Hot Tubs\">modular frame hot tubs</a> with a built-in look.</p><p>Rated 4.8 out of 5 from over 16,000 reviews on REVIEWS.io, and Gold Standard award winners in 2020 and 2025.</p><p><strong>Soak, relax, </strong><em><strong>switch off.</strong></em></p>"
+          }
+        }
+      }
     }
   }
 }

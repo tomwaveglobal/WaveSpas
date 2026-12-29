@@ -115,6 +115,7 @@
                       show_sold_out: settings.product_sold_out,
                       show_save_amount: settings.product_save_amount,
                       save_type: settings.product_save_type,
+                      badge_mode_override: section.settings.badge_mode,
                       show_icon_list: settings.product_icon_list
                     -%}
                   {%- else -%}
@@ -508,6 +509,23 @@
       ],
       "default": "theme",
       "info": "The Wave Spas app's live water over spa photos on these cards. 'Use theme setting' follows Theme settings > Live water effects > Product cards."
+    },
+    {
+      "type": "header",
+      "content": "Badges"
+    },
+    {
+      "type": "select",
+      "id": "badge_mode",
+      "label": "Badge style",
+      "info": "'Text only' shows just the small pill, so the sale artwork doesn't cover the spa.",
+      "options": [
+        { "value": "inherit", "label": "Use theme setting" },
+        { "value": "text", "label": "Text only" },
+        { "value": "image", "label": "Image only" },
+        { "value": "both", "label": "Image + text" }
+      ],
+      "default": "inherit"
     }
   ],
   "blocks": [
