@@ -14,6 +14,17 @@
   const stem = (sku) => String(sku || '').toUpperCase().replace(/(UK|US|EU|CA|AU|IE)$/, '');
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* Customer photos are the full uploads (often 3-6 MB, 4000px+). REVIEWS.io's own resizer (the one its
+     reviews widget uses) serves small copies: square-cropped for tiles, whole photo (crop=0) for the pop-up.
+     If a resized copy fails, the image falls back to the original once. */
+  const RESIZE = 'https://media.reviews.co.uk/resize/create?format=jpg&height=0';
+  const sized = (src, w, whole) => RESIZE + '&width=' + w + (whole ? '&crop=0' : '') + '&src=' + encodeURIComponent(src);
+  const thumb = (img, src) => {
+    img.src = sized(src, 480);
+    img.srcset = sized(src, 240) + ' 240w, ' + sized(src, 480) + ' 480w';
+    img.sizes = '(min-width: 650px) 220px, 36vw';
+    img.addEventListener('error', () => { if (img.dataset.orig) return; img.dataset.orig = '1'; img.removeAttribute('srcset'); img.src = src; });
+  };
   /* carousel: arrows scroll the row by most of its width; each arrow is disabled at its end and the
      pair hides when everything already fits. Returns refresh(), to call after the row is redrawn. */
   const rail = (track, nav) => {
@@ -168,7 +179,7 @@
         b.dataset.i = i;
         b.setAttribute('aria-label', 'Photo from ' + p.name + (p.colour ? ', ' + p.colour : '') + '. Open review');
         const img = el('img');
-        img.src = p.img; img.alt = ''; img.loading = 'lazy'; img.decoding = 'async';
+        img.alt = ''; img.loading = 'lazy'; img.decoding = 'async'; thumb(img, p.img);
         b.append(img); li.append(b); frag.append(li);
       });
       if (cut) {
@@ -178,7 +189,7 @@
         b.dataset.more = '';
         b.setAttribute('aria-label', 'Show all ' + items.length + ' customer photos');
         const img = el('img');
-        img.src = items[this.limit][0].img; img.alt = ''; img.loading = 'lazy';
+        img.alt = ''; img.loading = 'lazy'; img.decoding = 'async'; thumb(img, items[this.limit][0].img);
         b.append(img, el('span', '', '+' + (items.length - this.limit)));
         li.append(b); frag.append(li);
       }
@@ -189,7 +200,9 @@
     open(p) {
       if (!p) return;
       const q = (s) => this.lb.querySelector(s);
-      q('[data-rvm-lb-img]').src = p.img;
+      const big = q('[data-rvm-lb-img]');
+      big.onerror = () => { big.onerror = null; big.src = p.img; };
+      big.src = sized(p.img, 1200, true);
       const st = q('[data-rvm-lb-stars]');
       st.innerHTML = stars(p.rating);
       st.setAttribute('aria-label', p.rating + ' out of 5');
