@@ -36,11 +36,11 @@
           "disabled": true,
           "settings": {
             "icon": "none",
-            "text": "&nbsp;Relax, unwind and recharge,<em><strong> right at home.&nbsp;</strong></em>",
+            "text": "Relax, unwind and recharge, <em><strong>right at home.</strong></em>",
             "link": "https://wavespas.com/collections/hot-tub-full-range",
             "header-72938282b4a6b9f7b17fbdb13f7f1b2d": null,
             "hide_icon_mobile": true,
-            "text_mobile": "&nbsp; Relax, unwind and recharge, <em><strong>right at home. &nbsp;</strong></em>",
+            "text_mobile": "Relax, unwind and recharge, <em><strong>right at home.</strong></em>",
             "header-17b87969f10ab6c2b359cff6fac636c9": null,
             "highlighted_text": "text",
             "highlighted_scribble": "circle"
@@ -50,9 +50,9 @@
           "disabled": false,
           "settings": {
             "icon": "gift",
-            "text": "<em><strong>&nbsp;Free headrest & drink holder</strong></em> with inflatable spas.",
+            "text": "<em><strong>Free headrest & drink holder</strong></em> with inflatable spas.",
             "link": "shopify://collections/inflatable-hot-tubs",
-            "text_mobile": "<em><strong>&nbsp;Free headrest & drink holder</strong></em> with inflatable spas.",
+            "text_mobile": "<em><strong>Free headrest & drink holder</strong></em> with inflatable spas.",
             "highlighted_text": "text"
           }
         },
@@ -66,8 +66,8 @@
           "disabled": false,
           "settings": {
             "icon": "creadit_card",
-            "text": "<em><strong>&nbsp; &nbsp;Buy Now, Pay Later</strong></em> With Klarna & PayPal&nbsp;",
-            "text_mobile": "<em><strong>&nbsp;Buy Now, Pay Later</strong></em> With Klarna & PayPal&nbsp;"
+            "text": "<em><strong>Buy Now, Pay Later</strong></em> With Klarna & PayPal",
+            "text_mobile": "<em><strong>Buy Now, Pay Later</strong></em> With Klarna & PayPal"
           }
         }
       },
