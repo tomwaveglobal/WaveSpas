@@ -228,3 +228,19 @@
   .rc4-section .rc4a__rb p { flex: 1 1 calc(100% - 36px); font-size: 14px; }
   .rc4a__link { margin-left: 36px; }
 }
+
+/* No EnergySave edition (the Adriatics): one card with the monthly cost for the chosen size and the Ready by
+   warm-up figures. Uses the One switch card; without that layout it is a plain light card. */
+.rc4n:not(.rc4a) .rc4n__body { padding: 0 8px; }
+.rc4n__body { gap: 28px; }
+.rc4n__rb { display: flex; flex-direction: column; gap: 12px; padding-top: 24px; border-top: 1px solid var(--rc4-line); }
+.rc4-section .rc4n__save { font-family: var(--font-heading-family); font-size: 22px; font-weight: 700; line-height: 1.2; letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
+.rc4n__bars { margin-top: 4px; }
+.rc4n__bars i { background: #d4d4d4; }
+.rc4n__bar--rb i { background: var(--rc4-accent); }
+@media (max-width: 549px) {
+  .rc4n:not(.rc4a) .rc4n__body { padding: 0; }
+  .rc4-section .rc4n__save { font-size: 20px; }
+}
+/* the spa photos sit on an off-white studio background: blend it into the white panel */
+.rc4n .rc4a__photo { mix-blend-mode: multiply; }
