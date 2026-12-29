@@ -203,6 +203,7 @@
       const big = q('[data-rvm-lb-img]');
       big.onerror = () => { big.onerror = null; big.src = p.img; };
       big.src = sized(p.img, 1200, true);
+      big.alt = 'Customer photo from ' + p.name;
       const st = q('[data-rvm-lb-stars]');
       st.innerHTML = stars(p.rating);
       st.setAttribute('aria-label', p.rating + ' out of 5');

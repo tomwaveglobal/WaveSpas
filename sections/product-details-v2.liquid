@@ -8,8 +8,8 @@
 </style>
 
 <style>
-  #shopify-section-{{ section.id }} .metafield-rich_text_field :is(h1,h2,h3,h4,h5,h6),
-  #shopify-section-{{ section.id }} .metafield-rich_text_field :is(h1,h2,h3,h4,h5,h6) * { color: #171717 !important; opacity: 1 !important; }
+  #shopify-section-{{ section.id }} .metafield-rich_text_field :is(h1,h2,h3,h4,h5,h6,.h6),
+  #shopify-section-{{ section.id }} .metafield-rich_text_field :is(h1,h2,h3,h4,h5,h6,.h6) * { color: #171717 !important; opacity: 1 !important; }
   #shopify-section-{{ section.id }} .pdv2-box { display: block; padding: 0; text-align: left; border-radius: var(--rounded-block, 12px); overflow: hidden; background: #fff; box-shadow: inset 0 0 0 1px rgb(23 23 23 / .1); }
   #shopify-section-{{ section.id }} .pdv2-box__photo { position: relative; aspect-ratio: 1200 / 1334; background: #f4f4f4; overflow: hidden; }
   #shopify-section-{{ section.id }} .pdv2-box__img { display: block; width: 100%; height: 100%; object-fit: contain; margin: 0; }
@@ -154,7 +154,7 @@
                         endif
                         
                         assign metafield_content = metafield_content | replace_first: '<h6>', '<div class="grid grid-cols-12 gap-6 md:gap-10"><h6>'
-                        assign metafield_content = metafield_content | replace: '<h6>', '</div><div class="col-span-full md:col-span-6"><h6 class="leading-none tracking-none">'
+                        assign metafield_content = metafield_content | replace: '<h6>', '</div><div class="col-span-full md:col-span-6"><p class="h6 tracking-none">' | replace: '</h6>', '</p>'
                         assign metafield_content = metafield_content | remove_first: '</div>'
                         assign metafield_content = metafield_content | append: '</div></div>'
                       else
@@ -185,7 +185,7 @@
   
                       {%- if metafield.value != blank -%}
                         <div class="col-span-full md:col-span-6">
-                          <h6 class="leading-none tracking-none">{{ metafield_name | escape }}</h6>
+                          <p class="h6 tracking-none">{{ metafield_name | escape }}</p>
                           {%- if metafield.list? -%}
                             <p>
                               {%- liquid

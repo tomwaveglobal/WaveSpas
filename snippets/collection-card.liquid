@@ -17,6 +17,8 @@
   @param {boolean} [show_products_count] - Display product count badge
   @param {number} [position] - Card position for placeholder cycling (1-5)
   @param {object} [block] - Block object for content overrides
+  @param {number} [columns] - Cards per row on desktop (for the image sizes hint, default 4)
+  @param {string} [columns_mobile] - Cards per row on mobile (for the image sizes hint, default 1)
 
   @example
   {% render 'collection-card',
@@ -60,6 +62,28 @@
   if image_ratio == 'adapt' and collection_image == blank
     assign image_ratio = 'wide'
   endif
+
+  # sizes hint matching the card-grid breakpoints in theme.css, so the browser
+  # picks a file near the card's real width instead of a ~900px one
+  assign cols = columns | default: 4 | plus: 0 | at_least: 1 | at_most: 5
+  assign cols_lg = cols | at_most: 4
+  assign cols_md = cols | at_most: 3
+  assign cols_mobile = columns_mobile | default: 1 | plus: 0 | at_least: 1
+  assign vw_xl = 100 | divided_by: cols
+  assign vw_lg = 100 | divided_by: cols_lg
+  assign vw_md = 100 | divided_by: cols_md
+  if cols_md == 3
+    assign vw_md = 36
+  endif
+  assign vw_sm = 50
+  if cols_md == 1
+    assign vw_sm = 100
+  endif
+  assign vw_mobile = 100 | divided_by: cols_mobile
+  capture card_sizes
+    echo '(min-width: 1536px) ' | append: vw_xl | append: 'vw, (min-width: 1280px) ' | append: vw_lg | append: 'vw, (min-width: 768px) ' | append: vw_md | append: 'vw, (min-width: 640px) ' | append: vw_sm | append: 'vw, ' | append: vw_mobile | append: 'vw'
+  endcapture
+  assign collection_image_alt = collection_image.alt | default: collection_title
 -%}
 
 
@@ -75,7 +99,7 @@
     <a href="{{ collection.url }}" class="media-card__link flex flex-col w-full h-full relative" aria-label="{{ collection_title | escape }}">
       <div class="media media--{{ image_ratio }} relative overflow-hidden">
         {%- if collection_image != blank -%}
-          {{- collection_image | image_url: width: collection_image.width | image_tag: loading: 'lazy', widths: '180,360,540,720,900,1080', is: 'lazy-image' -}}
+          {{- collection_image | image_url: width: collection_image.width | image_tag: loading: 'lazy', widths: '180,360,540,720,900,1080', sizes: card_sizes, alt: collection_image_alt, is: 'lazy-image' -}}
         {%- else -%}
           <span class="block aspect-{{ image_ratio }}"></span>
         {%- endif -%}
@@ -101,7 +125,7 @@
     <a href="#" class="media-card__link flex flex-col w-full h-full relative" aria-label="{{ collection_title | escape }}">
       <div class="media media--{{ image_ratio }} relative overflow-hidden">
         {%- if collection_image != blank -%}
-          {{- collection_image | image_url: width: collection_image.width | image_tag: loading: 'lazy', widths: '180,360,540,720,900,1080', is: 'lazy-image' -}}
+          {{- collection_image | image_url: width: collection_image.width | image_tag: loading: 'lazy', widths: '180,360,540,720,900,1080', sizes: card_sizes, alt: collection_image_alt, is: 'lazy-image' -}}
         {%- else -%}
           <span class="block aspect-{{ image_ratio }}"></span>
         {%- endif -%}

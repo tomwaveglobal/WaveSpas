@@ -13,6 +13,16 @@
   },
   "parent": "product.product-flow-new.json",
   "sections": {
+    "main-product": {
+      "settings": {},
+      "blocks": {
+        "variant_picker_v3_BichLL": {
+          "settings": {
+            "step1_label": "Color"
+          }
+        }
+      }
+    },
     "help-drawer": {
       "settings": {},
       "blocks": {
@@ -24,11 +34,25 @@
       }
     },
     "wave_fy27_questions_zCr8mk": {
-      "settings": {},
+      "settings": {
+        "contact_text": "Still deciding? Our team is here to help."
+      },
       "blocks": {
         "question_BgT9WH": {
           "settings": {
             "answer": "<p>Spas usually arrive within 3–5 business days. Shipping is free via FedEx Ground on orders of $50 or more ($100 or more in California); smaller orders ship via USPS for $10.</p>"
+          }
+        },
+        "question_UkQbmy": {
+          "settings": {
+            "question": "Will it fit in my backyard?",
+            "answer": "<p>Check the footprint in the size options and leave about 3 feet (1 m) around it. It needs flat, firm, level ground. A filled spa can weigh a ton or more, so decking must be rated for it.</p>"
+          }
+        },
+        "question_3kKPwb": {
+          "settings": {
+            "question": "Do I need a permit?",
+            "answer": "<p>Rules vary by area. Check with your city or county, and your HOA if you have one, before you set up, especially if the spa will sit on raised decking.</p>"
           }
         }
       }
