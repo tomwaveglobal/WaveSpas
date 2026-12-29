@@ -1,0 +1,51 @@
+{%- comment -%}
+  Sends a shopper who lands on the other market's version of a spa to this market's twin.
+
+  Why: each spa has a UK product (handle x) and a US product (handle x-etl), linked by the
+  custom.uk_override_url / custom.us_override_url fields. Those fields only drive the country
+  switcher and hreflang; they never move a visitor. A product only sells in its own market, so a
+  US visitor who opens a UK link (shared link, UK ad, old bookmark) is sent to
+  /en-us/products/x, which doesn't exist in the US market, and they get this 404 page.
+
+  Shopify URL redirects can only go one way per pair, and the x-etl -> x direction is already
+  used for most pairs. So this runs on the 404 page instead:
+    - US market:     {root}/products/x      -> {root}/products/x-etl
+    - other markets: /products/x-etl        -> /products/x
+  Liquid can't see the requested URL on a 404 (request.path is "/404"), so the browser reads
+  it, then asks Shopify for the twin's .js and only redirects when that twin is on sale in this
+  market. ?variant= is dropped (variant ids differ between twins); utm_ and other params stay.
+
+  Rendered from layout/theme.liquid on the 404 template only.
+{%- endcomment -%}
+{%- liquid
+  assign twin_root = routes.root_url | downcase
+  if twin_root == '/'
+    assign twin_root = ''
+  endif
+  assign twin_us = false
+  if localization.country.iso_code == 'US'
+    assign twin_us = true
+  endif
+-%}
+<script>
+  (function () {
+    var root = {{ twin_root | json }};
+    var usSide = {{ twin_us | json }};
+    var path = location.pathname.toLowerCase();
+    if (root && path.indexOf(root + '/') === 0) path = path.slice(root.length);
+    var m = path.match(/^\/products\/([a-z0-9-]+)\/?$/);
+    if (!m) return;
+    var asked = m[1];
+    var isEtl = /-etl$/.test(asked);
+    var twin = usSide ? (isEtl ? '' : asked + '-etl') : (isEtl ? asked.slice(0, -4) : '');
+    if (!twin) return;
+    var target = root + '/products/' + twin;
+    fetch(target + '.js', { credentials: 'same-origin' }).then(function (r) {
+      if (!r.ok) return;
+      var q = location.search.replace(/^\?/, '').split('&').filter(function (p) {
+        return p && p.indexOf('variant=') !== 0;
+      }).join('&');
+      location.replace(target + (q ? '?' + q : '') + location.hash);
+    }).catch(function () {});
+  })();
+</script>
