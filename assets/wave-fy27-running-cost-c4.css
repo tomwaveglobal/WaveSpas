@@ -1,6 +1,6 @@
 /* FY27 running costs, two ways (sections/wave-fy27-running-cost-c4.liquid). Design "C4 · dark Ready by card,
    full-width buttons": light EnergySave card beside a dark Ready by card, a full-width pill button at the foot
-   of each. Headings use the theme's heading font (Inter). */
+   of each. Headings use the theme heading font (Inter). */
 .rc4-section {
   --rc4-ink: #171717;
   --rc4-ink-2: #525252;
