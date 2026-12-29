@@ -1,3 +1,5 @@
+{%- comment -%} hide_without_image: skip the whole banner when the image is empty (e.g. a product with no campaign_image metafield yet). {%- endcomment -%}
+{%- unless section.settings.hide_without_image and section.settings.image == blank -%}
 {%- liquid
   if section.index == 1
     assign loading = 'eager'
@@ -203,6 +205,7 @@
     </div>
   </div>
 </div>
+{%- endunless -%}
 
 {% schema %}
 {
@@ -219,6 +222,13 @@
       "type": "image_picker",
       "id": "image",
       "label": "t:sections.global.settings.image.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "hide_without_image",
+      "label": "Hide section when there is no image",
+      "info": "Useful when the image comes from a product metafield: products without one skip the banner instead of showing a placeholder.",
+      "default": false
     },
     {
       "type": "select",
