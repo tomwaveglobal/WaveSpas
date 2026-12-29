@@ -21,11 +21,11 @@
           "disabled": false,
           "settings": {
             "icon": "none",
-            "text": "Relax, unwind and recharge, <em><strong>right at home. &nbsp;</strong></em>&nbsp;",
+            "text": "Relax, unwind and recharge, <em><strong>right at home.</strong></em>",
             "link": "https://wavespas.com/en-us/collections/hot-tub-full-range",
             "header-ada446e44ebeff79fce407414281be94": null,
             "hide_icon_mobile": true,
-            "text_mobile": "&nbsp;Relax, unwind and recharge, <em><strong>right at home.&nbsp;</strong></em>",
+            "text_mobile": "Relax, unwind and recharge, <em><strong>right at home.</strong></em>",
             "header-20d281ee29e81f354b35152229dafca7": null,
             "highlighted_text": "text",
             "highlighted_scribble": "circle"
@@ -36,11 +36,11 @@
           "disabled": false,
           "settings": {
             "icon": "rocket",
-            "text": "&nbsp;<em><strong> Buy Now, Pay Later</strong></em> With Klarna & PayPal &nbsp;",
+            "text": "<em><strong>Buy Now, Pay Later</strong></em> With Klarna & PayPal",
             "link": "shopify://collections/inflatable-hot-tubs",
             "header-4efb5bf049961e097c00f531a04f534b": null,
             "hide_icon_mobile": true,
-            "text_mobile": "&nbsp;<em><strong> Buy Now, Pay Later</strong></em> With Klarna & PayPal &nbsp;",
+            "text_mobile": "<em><strong>Buy Now, Pay Later</strong></em> With Klarna & PayPal",
             "header-32693c12966848a21941475e05c2cb5e": null,
             "highlighted_text": "text",
             "highlighted_scribble": "circle"
@@ -50,7 +50,7 @@
           "disabled": true,
           "settings": {
             "icon": "sale",
-            "text": "Order now and get <em><strong>x48 Filters in the box&nbsp;</strong></em>",
+            "text": "Order now and get <em><strong>x48 Filters in the box</strong></em>",
             "link": "shopify://collections/hot-tub-full-range",
             "highlighted_text": "text"
           }
