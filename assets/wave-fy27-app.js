@@ -83,6 +83,8 @@
       put('pct', pct + '%');
       put('std', this.money(std));
       put('eco', this.money(eco));
+      /* from the rounded figures, so the saving always equals the two prices shown */
+      put('save', this.money((Math.round(std * 100) - Math.round(eco * 100)) / 100));
       const bar = this.querySelector('[data-rb="bar"]');
       if (bar) bar.style.width = Math.round(eco / std * 100) + '%';
       const vol = d.us ? `${Math.round(litres / 3.785)} gallon` : `${litres} litre`;

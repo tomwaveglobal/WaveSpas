@@ -631,8 +631,8 @@
         "nav_item_yXJLBm",
         "nav_item_spa_tour",
         "nav_item_pM68Hf",
-        "nav_item_running_costs",
         "nav_item_app",
+        "nav_item_running_costs",
         "nav_item_whatfits",
         "nav_item_setup",
         "nav_item_QUgAC3",
@@ -698,13 +698,13 @@
       "name": "t:sections.image-with-text-overlay.name",
       "settings": {
         "transparent_header": false,
-        "image": "{{ product.metafields.custom.product_image_5.value }}",
+        "image": "{{ product.metafields.custom.campaign_image.value }}",
         "image_height": "750px",
         "content_width": "small",
-        "content_position": "md:items-center md:justify-start",
+        "content_position": "md:items-end md:justify-start",
         "text_alignment": "left",
-        "image_mobile": "{{ product.metafields.custom.product_image_6.value }}",
-        "image_height_mobile": "auto",
+        "image_mobile": "{{ product.metafields.custom.campaign_image_mobile.value }}",
+        "image_height_mobile": "adapt",
         "content_position_mobile": "items-end justify-start",
         "text_alignment_mobile": "left",
         "color_text": "#ffffff",
@@ -722,7 +722,7 @@
         "divider": false,
         "full_width": true,
         "rounded": false,
-        "enable_parallax": true,
+        "enable_parallax": false,
         "parallax_direction": "vertical"
       }
     },
@@ -869,7 +869,9 @@
         "crop_top": 24,
         "aspect": "100/52",
         "start_idle": true,
-        "dot_style": "default"
+        "dot_style": "default",
+        "lock_main_photo": true,
+        "photo_size": 84
       }
     },
     "product-details": {
@@ -1102,8 +1104,8 @@
       "settings": {
         "nav_label": "Running costs",
         "eyebrow": "Running costs",
-        "heading": "Save money two ways.",
-        "lede": "Keep the heat in with EnergySave™. Buy the heat for less with Ready by.",
+        "heading": "What it costs to run.",
+        "lede": "Your monthly heating bill, and how much EnergySave™ takes off it.",
         "show_es": true,
         "es_photo": "show",
         "es_tag": "1 · Keep the heat in",
@@ -1137,7 +1139,8 @@
         "note": "Based on [litres] at [rate] per kWh. Ready by compares one warm-up from fill at the standard rate with the cheap rate.",
         "how_label": "How this is worked out",
         "es_basis": "Running costs: about [kwh] kWh a day, [days] days a month, at [rate] per kWh. EnergySave™ assumes [pct]% less energy. Your bill depends on the weather and how you use the spa.",
-        "fine_print": "Ready by: a [litres] fill from the tap at [t10], heated to [t40] over 4 nights on a [rate]/kWh tariff with a cheap rate of [offpeak] from [window]. Your saving depends on your tariff, the weather and using the cover."
+        "fine_print": "Ready by: a [litres] fill from the tap at [t10], heated to [t40] over 4 nights on a [rate]/kWh tariff with a cheap rate of [offpeak] from [window]. Your saving depends on your tariff, the weather and using the cover.",
+        "layout": "switch"
       }
     },
     "app": {
@@ -1634,9 +1637,9 @@
     "collage",
     "spa_tour",
     "product-details",
+    "app",
     "wave_fy27_running_cost_AG9ek3",
     "running_costs_c4",
-    "app",
     "compatible_accessories",
     "wave_fy27_tiers_GqR9DN",
     "wave_fy27_questions_zCr8mk",

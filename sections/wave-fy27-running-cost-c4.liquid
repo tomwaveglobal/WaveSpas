@@ -147,6 +147,19 @@
   if section.settings.rb_heading != blank
     assign show_rb = true
   endif
+  comment
+    Layout "One switch" (design A): one card with a Standard / With EnergySave switch over a single monthly
+    figure, the Ready by phone laid over the bundle photo, and a slim Ready by line under the card.
+  endcomment
+  assign layout_a = false
+  if section.settings.layout == 'switch'
+    assign layout_a = true
+  endif
+  assign start_label = ''
+  if size_option
+    assign start_size_index = size_option.position | minus: 1
+    assign start_label = current_variant.options[start_size_index] | split: '|' | first | strip
+  endif
 -%}
 {%- if show_es or show_rb -%}
 {%- liquid
@@ -272,58 +285,9 @@
       {%- endif -%}
 
       <wf-app class="rc4__wrap">
-        <div class="rc4__grid">
+        <div class="rc4__grid{% if layout_a %} rc4__grid--a{% endif %}">
           {%- if show_es -%}
-            <wf-es-card
-              class="rc4__card rc4__card--es{% if es_start_chosen %} is-chosen{% endif %}"
-              data-wf-reveal
-              data-variant="{{ current_variant.id }}"
-              data-es-value="{{ es_value | escape }}"
-              {% if es_start == nil %}hidden{% endif %}
-            >
-              <script type="application/json" data-es-map>[{{ es_entries }}]</script>
-              {%- liquid
-                assign size_pos = 0
-                for opt in product.options_with_values
-                  assign opt_lc = opt.name | downcase
-                  if opt_lc contains 'size'
-                    assign size_idx = forloop.index0
-                    assign size_pos = forloop.index
-                  endif
-                endfor
-              -%}
-              <script type="application/json" data-es-spa>{"model":{{ product.title | split: ' ' | first | downcase | json }},"variants":{
-                {%- for v in product.variants -%}
-                  "{{ v.id }}":{"sku":{{ v.sku | json }},"size":{% if size_pos > 0 %}{{ v.options[size_idx] | json }}{% else %}null{% endif %}}{% unless forloop.last %},{% endunless %}
-                {%- endfor -%}
-              }}</script>
-
-              <div class="rc4__titles">
-                {%- if section.settings.es_tag != blank -%}<p class="rc4__tag"><i aria-hidden="true"></i>{{ section.settings.es_tag }}</p>{%- endif -%}
-                {%- if section.settings.es_heading != blank -%}<h3 class="rc4__h">{{ section.settings.es_heading }}</h3>{%- endif -%}
-              </div>
-
-              {%- unless section.settings.es_photo == 'hide' -%}
-                <div class="rc4__photo">
-                  {%- if es_start_img -%}
-                    <img src="{{ es_start_img | image_url: width: 1200 }}" alt="{{ es_start_img.alt | default: product.title | escape }}" width="1200" height="{{ 1200 | divided_by: es_start_img.aspect_ratio | round }}" loading="lazy" data-es-img>
-                  {%- else -%}
-                    <img alt="{{ product.title | escape }}" width="1200" height="750" loading="lazy" data-es-img hidden>
-                  {%- endif -%}
-                </div>
-              {%- endunless -%}
-
-              <div class="rc4__price" aria-live="polite">
-                <p class="rc4__fig">
-                  <s data-out="std-month">—</s>
-                  <span class="rc4__arrow" aria-hidden="true">→</span>
-                  <span data-out="es-month">—</span><small> {{ section.settings.per_month }}</small>
-                </p>
-                {%- if section.settings.save_prefix != blank or section.settings.save_suffix != blank -%}
-                  <p class="rc4__save">{{ section.settings.save_prefix }} <span data-out="save-year">—</span> {{ section.settings.save_suffix }}</p>
-                {%- endif -%}
-              </div>
-
+            {%- capture es_items -%}
               {%- if section.blocks.size > 0 -%}
                 <ul class="rc4__items" role="list">
                   {%- for block in section.blocks -%}
@@ -382,19 +346,128 @@
                   {%- endfor -%}
                 </ul>
               {%- endif -%}
-
-              <div class="rc4__foot">
-                {%- if section.settings.es_foot != blank -%}<p>{{ section.settings.es_foot }}</p>{%- endif -%}
+            {%- endcapture -%}
+            {%- capture es_button -%}
                 <button type="button" class="rc4__btn" data-es-choose aria-pressed="{{ es_start_chosen }}">
                   <span data-es-cta>{% if es_start_chosen %}{{ section.settings.chosen_label }}{% else %}{{ section.settings.cta_label }}{% endif %}</span>
                   {%- if section.settings.cta_show_price -%}<span class="rc4__diff">&nbsp;·&nbsp;+<span data-es-diff>{{ es_start_diff }}</span></span>{%- endif -%}
                 </button>
                 <template data-es-labels><span data-choose>{{ section.settings.cta_label }}</span><span data-chosen>{{ section.settings.chosen_label }}</span></template>
+            {%- endcapture -%}
+            <wf-es-card
+              class="rc4__card rc4__card--es{% if layout_a %} rc4a{% endif %}{% if es_start_chosen %} is-chosen{% endif %}"
+              {% if layout_a %}data-view="{% if es_start_chosen %}es{% else %}std{% endif %}"{% endif %}
+              data-wf-reveal
+              data-variant="{{ current_variant.id }}"
+              data-es-value="{{ es_value | escape }}"
+              {% if es_start == nil %}hidden{% endif %}
+            >
+              <script type="application/json" data-es-map>[{{ es_entries }}]</script>
+              {%- liquid
+                assign size_pos = 0
+                for opt in product.options_with_values
+                  assign opt_lc = opt.name | downcase
+                  if opt_lc contains 'size'
+                    assign size_idx = forloop.index0
+                    assign size_pos = forloop.index
+                  endif
+                endfor
+              -%}
+              <script type="application/json" data-es-spa>{"model":{{ product.title | split: ' ' | first | downcase | json }},"variants":{
+                {%- for v in product.variants -%}
+                  "{{ v.id }}":{"sku":{{ v.sku | json }},"size":{% if size_pos > 0 %}{{ v.options[size_idx] | json }}{% else %}null{% endif %}}{% unless forloop.last %},{% endunless %}
+                {%- endfor -%}
+              }}</script>
+
+              {%- if layout_a -%}
+                <div class="rc4a__media">
+                  {%- if es_start_img -%}
+                    <img class="rc4a__photo" src="{{ es_start_img | image_url: width: 1200 }}" alt="{{ es_start_img.alt | default: product.title | escape }}" width="1200" height="{{ 1200 | divided_by: es_start_img.aspect_ratio | round }}" loading="lazy" data-es-img>
+                  {%- else -%}
+                    <img class="rc4a__photo" alt="{{ product.title | escape }}" width="1200" height="750" loading="lazy" data-es-img hidden>
+                  {%- endif -%}
+                  {%- if show_rb and section.settings.rb_image != blank -%}
+                    <div class="rc4a__phone">
+                      {{ section.settings.rb_image | image_url: width: 700 | image_tag: loading: 'lazy', widths: '300, 450, 700', sizes: '(min-width: 990px) 220px, 140px', alt: section.settings.rb_image_alt }}
+                    </div>
+                    {%- liquid
+                      assign a_chip = section.settings.a_chip | escape | replace: '[save]', '<span data-rb="save"></span>' | replace: '[eco]', '<span data-rb="eco"></span>' | replace: '[std]', '<span data-rb="std"></span>'
+                      assign a_chip_sub = section.settings.a_chip_sub | escape | replace: '[save]', '<span data-rb="save"></span>' | replace: '[eco]', '<span data-rb="eco"></span>' | replace: '[std]', '<span data-rb="std"></span>'
+                    -%}
+                    {%- if a_chip != blank -%}
+                      <p class="rc4a__chip" data-rb-save hidden>
+                        <i aria-hidden="true"></i>
+                        <span>
+                          {%- if section.settings.a_chip_title != blank -%}<small>{{ section.settings.a_chip_title | escape }}</small>{%- endif -%}
+                          <strong>{{ a_chip }}</strong>
+                          {%- if a_chip_sub != blank -%}<small>{{ a_chip_sub }}</small>{%- endif -%}
+                        </span>
+                      </p>
+                    {%- endif -%}
+                  {%- endif -%}
+                </div>
+                <div class="rc4a__body">
+                  <div class="rc4a__seg" role="group" aria-label="{{ section.settings.a_seg_label | escape }}">
+                    <button type="button" data-rc4-view="std" aria-pressed="{% if es_start_chosen %}false{% else %}true{% endif %}">{{ section.settings.a_std_label | escape }}</button>
+                    <button type="button" data-rc4-view="es" aria-pressed="{{ es_start_chosen }}">{{ section.settings.a_es_label | escape }}</button>
+                  </div>
+                  <div class="rc4a__fig" aria-live="polite">
+                    <p class="rc4a__for">{{ product.metafields.product_card_overwrite.title | default: product.title | split: '|' | first | strip | escape }}{% if start_label != blank %}, <span data-out="size">{{ start_label | escape }}</span>{% endif %}</p>
+                    <p class="rc4a__big"><span class="rc4a__v--std" data-out="std-month">—</span><span class="rc4a__v--es" data-out="es-month">—</span> <small>{{ section.settings.per_month }}</small></p>
+                    {%- assign a_drop = section.settings.a_drop | escape | replace: '[es]', '<span data-out="es-month"></span>' -%}
+                    {%- if a_drop != blank -%}<p class="rc4a__note rc4a__note--std">{{ a_drop }}</p>{%- endif -%}
+                    <p class="rc4a__note rc4a__note--es">{{ section.settings.save_prefix }} <span data-out="save-year">—</span> {{ section.settings.save_suffix }}</p>
+                  </div>
+                  <div class="rc4a__bars" style="--rc4-es: {{ 100 | minus: section.settings.energysave_saving }}%">
+                    <p class="rc4a__bar--std"><span>{{ section.settings.a_std_label | escape }}</span><i aria-hidden="true"></i><b data-out="std-month">—</b></p>
+                    <p class="rc4a__bar--es"><span>{{ section.settings.a_es_label | escape }}</span><i aria-hidden="true"></i><b data-out="es-month">—</b></p>
+                  </div>
+                  {%- if section.blocks.size > 0 -%}
+                    <div class="rc4a__adds">
+                      {%- if section.settings.a_items_heading != blank -%}<p class="rc4a__adds-h">{{ section.settings.a_items_heading }}</p>{%- endif -%}
+                      {{ es_items }}
+                    </div>
+                  {%- endif -%}
+                  {{ es_button }}
+                </div>
+              {%- else -%}
+              <div class="rc4__titles">
+                {%- if section.settings.es_tag != blank -%}<p class="rc4__tag"><i aria-hidden="true"></i>{{ section.settings.es_tag }}</p>{%- endif -%}
+                {%- if section.settings.es_heading != blank -%}<h3 class="rc4__h">{{ section.settings.es_heading }}</h3>{%- endif -%}
               </div>
+
+              {%- unless section.settings.es_photo == 'hide' -%}
+                <div class="rc4__photo">
+                  {%- if es_start_img -%}
+                    <img src="{{ es_start_img | image_url: width: 1200 }}" alt="{{ es_start_img.alt | default: product.title | escape }}" width="1200" height="{{ 1200 | divided_by: es_start_img.aspect_ratio | round }}" loading="lazy" data-es-img>
+                  {%- else -%}
+                    <img alt="{{ product.title | escape }}" width="1200" height="750" loading="lazy" data-es-img hidden>
+                  {%- endif -%}
+                </div>
+              {%- endunless -%}
+
+              <div class="rc4__price" aria-live="polite">
+                <p class="rc4__fig">
+                  <s data-out="std-month">—</s>
+                  <span class="rc4__arrow" aria-hidden="true">→</span>
+                  <span data-out="es-month">—</span><small> {{ section.settings.per_month }}</small>
+                </p>
+                {%- if section.settings.save_prefix != blank or section.settings.save_suffix != blank -%}
+                  <p class="rc4__save">{{ section.settings.save_prefix }} <span data-out="save-year">—</span> {{ section.settings.save_suffix }}</p>
+                {%- endif -%}
+              </div>
+
+              {{ es_items }}
+
+              <div class="rc4__foot">
+                {%- if section.settings.es_foot != blank -%}<p>{{ section.settings.es_foot }}</p>{%- endif -%}
+                {{ es_button }}
+              </div>
+              {%- endif -%}
             </wf-es-card>
           {%- endif -%}
 
-          {%- if show_rb -%}
+          {%- if show_rb and layout_a == false -%}
             <div class="rc4__card rc4__card--rb" data-wf-reveal style="--wf-delay: .1s">
               <div class="rc4__titles">
                 {%- if section.settings.rb_tag != blank -%}<p class="rc4__tag rc4__tag--rb"><i aria-hidden="true"></i>{{ section.settings.rb_tag }}</p>{%- endif -%}
@@ -429,6 +502,19 @@
             </div>
           {%- endif -%}
         </div>
+
+        {%- if layout_a and show_rb and section.settings.a_rb_line != blank -%}
+          {%- liquid
+            assign a_rb_line = section.settings.a_rb_line | escape | replace: '[eco]', '<b data-rb="eco"></b>' | replace: '[std]', '<span data-rb="std"></span>' | replace: '[save]', '<b data-rb="save"></b>'
+          -%}
+          <div class="rc4a__rb"{% if section.settings.a_rb_line contains '[' %} data-rb-save hidden{% endif %}>
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2.5h6"/></svg>
+            <p>{%- if section.settings.a_rb_lead != blank -%}<b>{{ section.settings.a_rb_lead | escape }}</b> {% endif -%}{{ a_rb_line }}</p>
+            {%- if section.settings.a_rb_cta != blank -%}
+              <a class="rc4a__link" href="{{ section.settings.rb_link | default: section.settings.rb_store_url | default: '#' }}"{% if section.settings.rb_link == blank %} data-rc4-app{% endif %}>{{ section.settings.a_rb_cta | escape }}</a>
+            {%- endif -%}
+          </div>
+        {%- endif -%}
 
         {%- if section.settings.note != blank -%}
           {%- liquid
@@ -507,6 +593,22 @@
     </{{ wrap_tag }}>
   </div>
 </wf-section>
+{%- if layout_a and show_es -%}
+  <script>
+    (() => {
+      /* One switch: Standard / With EnergySave picks which monthly figure shows; choosing EnergySave shows its figure. */
+      const card = document.querySelector('#wf-{{ section.id }} .rc4a');
+      if (!card) return;
+      const btns = card.querySelectorAll('[data-rc4-view]');
+      const set = (v) => {
+        card.dataset.view = v;
+        btns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.rc4View === v)));
+      };
+      btns.forEach((b) => b.addEventListener('click', () => set(b.dataset.rc4View)));
+      card.querySelector('[data-es-choose]')?.addEventListener('click', () => set('es'));
+    })();
+  </script>
+{%- endif -%}
 {%- if show_rb -%}
   <script>
     (() => {
@@ -536,6 +638,8 @@
     { "type": "text", "id": "heading", "label": "Heading", "default": "Save money two ways." },
     { "type": "textarea", "id": "lede", "label": "Intro", "default": "Keep the heat in with EnergySave™. Buy the heat for less with Ready by." },
 
+    { "type": "select", "id": "layout", "label": "Layout", "options": [ { "value": "cards", "label": "Two cards" }, { "value": "switch", "label": "One switch, app on the photo" } ], "default": "cards" },
+
     { "type": "header", "content": "Card 1: EnergySave" },
     { "type": "paragraph", "content": "Shows when the spa has kWh a day (specs.kwh_per_day) and an 'EnergySave Bundle' Edition. Photo and price come from the bundle variant for the chosen Colour and Size (bundle price minus Standard). The monthly costs follow the size chosen in the buy box." },
     { "type": "checkbox", "id": "show_es", "label": "Show the EnergySave card", "default": true },
@@ -549,6 +653,20 @@
     { "type": "text", "id": "cta_label", "label": "Button label", "default": "Choose EnergySave™" },
     { "type": "checkbox", "id": "cta_show_price", "label": "Show the bundle price on the button", "info": "\"· +£80\": bundle price minus Standard. Hidden once EnergySave is chosen.", "default": true },
     { "type": "text", "id": "chosen_label", "label": "Button label when chosen", "default": "EnergySave™ chosen" },
+    { "type": "header", "content": "One switch layout" },
+    { "type": "paragraph", "content": "Used when Layout is One switch: a Standard / With EnergySave switch over one monthly figure, Card 2's phone image on the bundle photo, and a Ready by line under the card. The card tag, heading and line above the button are not shown." },
+    { "type": "text", "id": "a_seg_label", "label": "Switch name (screen readers)", "default": "Show the running cost" },
+    { "type": "text", "id": "a_std_label", "label": "Standard label", "default": "Standard" },
+    { "type": "text", "id": "a_es_label", "label": "EnergySave label", "default": "With EnergySave™" },
+    { "type": "text", "id": "a_drop", "label": "Line under the Standard figure", "default": "Add EnergySave™ and it drops to [es] a month.", "info": "[es] is the EnergySave monthly cost." },
+    { "type": "text", "id": "a_items_heading", "label": "Above the bundle items", "default": "EnergySave™ adds" },
+    { "type": "text", "id": "a_chip_title", "label": "Label on the photo: small first line", "default": "Ready by, in the Wave Spa app" },
+    { "type": "text", "id": "a_chip", "label": "Label on the photo: main line", "default": "Save [save] heating it from cold", "info": "For one warm-up of a fresh fill (10 → 40 °C) on the selected size: [save] = standard-rate cost minus cheap-rate cost, [eco] = cheap-rate cost, [std] = standard-rate cost. The label hides when they can't be worked out." },
+    { "type": "text", "id": "a_chip_sub", "label": "Label on the photo: small last line", "default": "[eco] on cheap-rate power, not [std]" },
+    { "type": "text", "id": "a_rb_lead", "label": "Ready by line: bold start", "default": "Ready by," },
+    { "type": "textarea", "id": "a_rb_line", "label": "Ready by line", "default": "free in the Wave Spa app: tell it when you want to get in and it heats overnight on cheap-rate electricity, so it's warm on time.", "info": "How Ready by works; the photo label gives the figures. [eco], [std] and [save] also work here, but a line with them hides when they can't be worked out. Blank hides the line." },
+    { "type": "text", "id": "a_rb_cta", "label": "Ready by line: link", "default": "See the app ↑", "info": "Uses Card 2's button link. Blank hides it." },
+
     { "type": "header", "content": "Running cost maths" },
     { "type": "range", "id": "energysave_saving", "label": "EnergySave saving", "min": 5, "max": 60, "step": 1, "unit": "%", "default": 30 },
     { "type": "select", "id": "usage_days", "label": "Days used a month", "options": [ { "value": "6", "label": "6 (weekends)" }, { "value": "15", "label": "15 (most days)" }, { "value": "30", "label": "30 (every day)" } ], "default": "15" },
