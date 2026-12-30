@@ -250,7 +250,7 @@
             "image": "shopify://shop_images/Lush.png",
             "signature": "Settle in.",
             "for": "For evenings you want to last.",
-            "features": "Moulded Air Foam seats\nWiFi app control\nRising VertaAir™ bubbles on foam & frame\nWaveFlow™ dual filtration"
+            "features": "Moulded Air Foam seats\nWaveSmart™ Wi-Fi\nRising VertaAir™ bubbles on foam & frame\nWaveFlow™ dual filtration"
           }
         },
         "luxe": {
@@ -294,7 +294,7 @@
           "settings": {
             "topic": "Choosing",
             "question": "Lite, Lush or Luxe: which is right for me?",
-            "answer": "<p>Lite is the simple way in, with an open floor to stretch out, bubble massage and a cover included. Lush adds moulded seats and WiFi app control. Luxe adds four hydro-massage jets you can run with the bubbles or on their own. Every spa has WaveFlow™ dual filtration.</p>",
+            "answer": "<p>Lite is the simple way in, with an open floor to stretch out, bubble massage and a cover included. Lush adds moulded seats and WaveSmart™ Wi-Fi. Luxe adds four hydro-massage jets you can run with the bubbles or on their own. Every spa has WaveFlow™ dual filtration.</p>",
             "only_tag": "",
             "hide_with_collection_faqs": true
           }

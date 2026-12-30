@@ -1228,7 +1228,7 @@
         "nav_label": "App",
         "icon": "shopify://shop_images/spa-v2-app-icon-wifi.png",
         "heading": "Your spa, in an app.",
-        "body": "Built-in Wi-Fi as standard. The free Wave Spa app runs the heater, bubbles and filter pump from your phone or your wrist, so it's warm the moment you walk through the door.",
+        "body": "Built-in WaveSmart™ Wi-Fi as standard. The free Wave Spa app runs the heater, bubbles and filter pump from your phone or your wrist, so it's warm the moment you walk through the door.",
         "app_store_url": "https://apps.apple.com/gb/app/wave-spa/id6477339416",
         "play_store_url": "https://play.google.com/store/apps/details?id=com.shanghaixintu.wavespa",
         "compat_ios": "iPhone & Apple Watch",
@@ -1320,7 +1320,7 @@
             "collection_handle": "lush-hot-tubs",
             "signature": "Settle in.",
             "for": "For evenings you want to last.",
-            "features": "Moulded Air Foam seats\nWiFi app control\nRising VertaAir™ bubbles on foam & frame\nWaveFlow™ dual filtration"
+            "features": "Moulded Air Foam seats\nWaveSmart™ Wi-Fi\nRising VertaAir™ bubbles on foam & frame\nWaveFlow™ dual filtration"
           }
         },
         "tier_Qth6Fe": {
