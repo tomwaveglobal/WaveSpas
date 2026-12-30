@@ -7,6 +7,12 @@
   elsif product.tags contains 'Luxe'
     assign tier = 'luxe'
   endif
+
+  # Drop stitch spas only have AquaBubble air bubbles round the sides, so their pages never mention VertaAir.
+  assign is_drop_stitch = false
+  if product.handle contains 'caspian' or product.handle contains 'ontario'
+    assign is_drop_stitch = true
+  endif
 -%}
 <wf-section class="wf wf--soft" id="wf-{{ section.id }}" data-wf-nav="{{ section.settings.nav_label | escape }}">
   <div class="wf__inner">
@@ -46,6 +52,9 @@
           <ul role="list">
             {%- for f in features -%}
               {%- assign f = f | strip -%}
+              {%- if is_drop_stitch -%}
+                {%- assign f = f | replace: 'Rising VertaAir™ bubbles on foam & frame', 'AquaBubble™ air bubbles around the sides' | replace: 'VertaAir™ bubbles', 'Air bubbles' -%}
+              {%- endif -%}
               {%- if f != blank -%}
                 <li>{%- render 'wave-fy27-glyph', name: 'check' -%}<span>{{ f }}</span></li>
               {%- endif -%}
