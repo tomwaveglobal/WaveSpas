@@ -51,12 +51,12 @@
           <p class="wf-body">{{ block.settings.for }}</p>
           <ul role="list">
             {%- for f in features -%}
-              {%- assign f = f | strip -%}
+              {%- assign feature = f | strip -%}
               {%- if is_drop_stitch -%}
-                {%- assign f = f | replace: 'Rising VertaAir™ bubbles on foam & frame', 'AquaBubble™ air bubbles around the sides' | replace: 'VertaAir™ bubbles', 'Air bubbles' -%}
+                {%- assign feature = feature | replace: 'Rising VertaAir™ bubbles on foam & frame', 'AquaBubble™ air bubbles around the sides' | replace: 'VertaAir™ bubbles', 'Air bubbles' -%}
               {%- endif -%}
-              {%- if f != blank -%}
-                <li>{%- render 'wave-fy27-glyph', name: 'check' -%}<span>{{ f }}</span></li>
+              {%- if feature != blank -%}
+                <li>{%- render 'wave-fy27-glyph', name: 'check' -%}<span>{{ feature }}</span></li>
               {%- endif -%}
             {%- endfor -%}
           </ul>
