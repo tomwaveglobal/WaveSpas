@@ -7,6 +7,11 @@
   {%- for block in section.blocks -%}
     #shopify-block-{{ block.id }} {
       {%- render 'section-variables', section: block -%}
+      {%- assign dark_text_for = block.settings.dark_text_for | strip -%}
+      {%- if dark_text_for != blank and block.settings.image.src contains dark_text_for -%}
+        --color-foreground: 8 57 64;
+        --overlay-opacity: 0;
+      {%- endif -%}
     }
   {%- endfor -%}
 </style>
@@ -672,6 +677,12 @@
           "unit": "%",
           "label": "t:sections.global.settings.overlay_opacity.label",
           "default": 10
+        },
+        {
+          "type": "text",
+          "id": "dark_text_for",
+          "label": "Dark text for photos named",
+          "info": "Uses dark text and no shading when the photo's file name contains this, for photos on a white background."
         }
       ]
     },
