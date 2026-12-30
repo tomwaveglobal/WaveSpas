@@ -959,7 +959,8 @@
             "color_highlight": "#057b8e",
             "gradient_highlight": "",
             "color_overlay": "#000000",
-            "overlay_opacity": 20
+            "overlay_opacity": 20,
+            "dark_text_for": "External_Heater"
           }
         }
       },
