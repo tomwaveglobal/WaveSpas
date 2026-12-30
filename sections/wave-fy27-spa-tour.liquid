@@ -207,7 +207,7 @@
           {%- endif -%}
         {%- endfor -%}
         <ul class="wf-tour__col" data-side="left">{{ cards_left }}</ul>
-        <div class="wf-tour__stage"{% if lock_main %} data-own-photo{% endif %}{% if section.settings.photo_size < 100 %} data-size style="--wf-photo: {{ section.settings.photo_size }}"{% endif %}>
+        <div class="wf-tour__stage"{% if section.settings.photo_size < 100 %} data-size style="--wf-photo: {{ section.settings.photo_size }}"{% endif %}>
           <div class="wf-tour__crop" style="aspect-ratio: {{ aspect }}">
             <div class="wf-tour__photo" style="margin-top: -{{ margin_top }}%">
               {%- assign photo_alt = main_media.alt | default: product.title -%}
