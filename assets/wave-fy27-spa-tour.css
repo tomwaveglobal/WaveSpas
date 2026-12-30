@@ -62,6 +62,7 @@
 .wf-tour__card-im { flex: none; width: 72px; height: 72px; border-radius: 7px; object-fit: cover; background: #eee; }
 .wf-tour__card-im[hidden] { display: none; }
 .wf-tour__card-n { display: none; }
+.wf-tour__nb { white-space: nowrap; }
 .wf-tour__card-media { display: none; }
 /* a wide picture sits under the copy at its own shape, so nothing is cropped */
 .wf-tour__card--wide { flex-wrap: wrap; }
@@ -95,6 +96,7 @@
   .wf-tour__card { display: grid; grid-template-columns: auto minmax(0, 1fr); align-content: start; align-items: start; gap: 12px; height: 100%; min-height: 0; padding: 12px 12px 12px 14px; }
   .wf-tour__card .wf-tour__card-media { display: block; grid-column: 1 / -1; aspect-ratio: 16 / 9; border-radius: 8px; background-color: #eee; background-repeat: no-repeat; background-size: cover; background-position: center; }
   .wf-tour__card .wf-tour__card-media--contain { background-size: contain; background-color: #131516; }
+  .wf-tour__card .wf-tour__card-media--device { background-size: contain; background-color: #f4f4f4; }
   .wf-tour__card .wf-tour__card-im { display: none; }
   .wf-tour__card-tile { width: 40px; height: 40px; }
   .wf-tour__card-t .wf-tour__card-n { display: inline-grid; place-items: center; width: 18px; height: 18px; margin-right: 6px; border-radius: 50%; background: var(--t-ink); color: #fff; font-size: 10px; line-height: 1; font-weight: 700; vertical-align: 1px; }
