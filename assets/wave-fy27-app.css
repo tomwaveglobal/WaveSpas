@@ -40,6 +40,14 @@
 .wf-app__dev--watch { right: 0; bottom: 0; width: 21%; z-index: 2; }
 .wf-app__dev--watch .wf-app__scr { border-radius: 26% / 22%; }
 
+/* per-spa artwork (custom.app_artwork): one image in the device scene's place, no animation.
+   Same width as the scene (up to 620px) and never taller than it (600:520). */
+.wf-app__art { width: 100%; max-width: 620px; margin: 0 auto; container-type: inline-size; }
+.wf-app__art-img { display: block; width: 100%; height: auto; max-height: 86.667cqw; object-fit: contain; }
+
+/* per-spa pill (custom.app_badge) above the heading */
+.wf-app__pill { display: inline-block; margin-bottom: 14px; padding: 5px 12px; border-radius: 999px; background: #e89b2d; color: #fff; font-size: 13px; font-weight: 600; line-height: 1.3; letter-spacing: 0; }
+
 /* store badges + compatibility line */
 .wf-app__stores { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 32px; }
 .wf-app__badge { display: inline-flex; align-items: center; gap: 8px; height: 48px; padding: 0 16px 0 12px; border-radius: 10px; background: #000; color: #fff; text-decoration: none; border: 1px solid #a6a6a6; font: 500 19px/1 -apple-system, Inter, system-ui, sans-serif; letter-spacing: -.01em; }

@@ -12,6 +12,7 @@
       this.videos();
       this.variant = this.byId(this.data.current) || this.data.variants[0];
       this.render();
+      this.vary();
       document.addEventListener('variant:change', (e) => {
         const v = e.detail && e.detail.variant;
         const mine = v && this.byId(v.id);
@@ -20,6 +21,35 @@
     }
 
     byId(id) { return this.data.variants.find((v) => String(v.id) === String(id)); }
+
+    /* per-variant app artwork/copy (custom.app_* on a variant): re-render the app panel for the picked variant,
+       the way the theme refreshes the gallery (fetch the section for ?variant=, swap the markup). Only on spas
+       where a variant has its own values (data-app-vary); the server render covers no-JS. */
+    vary() {
+      const sid = this.dataset.appVary;
+      if (!sid) return;
+      let shown = String(this.data.current);
+      document.addEventListener('variant:change', (e) => {
+        const v = e.detail && e.detail.variant;
+        if (!v || !v.id || String(v.id) === shown) return;
+        shown = String(v.id);
+        const url = new URL(location.href);
+        url.searchParams.set('variant', v.id);
+        url.searchParams.set('section_id', sid);
+        if (this._ac) this._ac.abort();
+        this._ac = new AbortController();
+        fetch(url, { signal: this._ac.signal })
+          .then((r) => (r.ok ? r.text() : Promise.reject(r.status)))
+          .then((html) => {
+            if (String(v.id) !== shown) return;
+            const doc = new DOMParser().parseFromString(html, 'text/html');
+            const next = doc.querySelector('.wf-app__panel');
+            const cur = this.querySelector('.wf-app__panel');
+            if (next && cur) { cur.replaceWith(document.importNode(next, true)); this.videos(); }
+          })
+          .catch(() => {});
+      }, true);
+    }
 
     /* videos: no download until near the viewport; Reduce Motion keeps the poster */
     videos() {
