@@ -169,6 +169,13 @@
             if media_src == '' and thumb != blank
               assign media_src = thumb | image_url: width: 600
             endif
+            if thumb != blank
+              assign thumb_src = thumb | image_url: width: 600
+              if thumb_src contains '_WiFi_Watch_'
+                assign media_src = thumb_src
+                assign media_fit = 'device'
+              endif
+            endif
             assign from_opt = entry.image_from_option.value | default: ''
           -%}
           {%- capture card -%}
@@ -177,7 +184,7 @@
                 {%- if from_opt != '' -%}
                   <span class="wf-tour__card-media" data-opt-img></span>
                 {%- elsif media_src != '' -%}
-                  <span class="wf-tour__card-media{% if media_fit == 'contain' %} wf-tour__card-media--contain{% endif %}" style="background-image:url('{{ media_src }}')"></span>
+                  <span class="wf-tour__card-media{% if media_fit != '' %} wf-tour__card-media--{{ media_fit }}{% endif %}" style="background-image:url('{{ media_src }}')"></span>
                 {%- else -%}
                   <span class="wf-tour__card-media" data-zoom></span>
                 {%- endif -%}
@@ -187,7 +194,7 @@
                   {%- endif -%}
                 </span>
                 <span class="wf-tour__card-t">
-                  <b><span class="wf-tour__card-n">{{ n | plus: 1 }}</span>{{ title | escape }}</b>
+                  <b><span class="wf-tour__card-n">{{ n | plus: 1 }}</span>{{ title | escape | replace: 'Wi-Fi', '<span class="wf-tour__nb">Wi-Fi</span>' }}</b>
                   <span>{{ entry.description.value | escape }}</span>
                 </span>
                 {%- if from_opt != '' -%}
@@ -195,7 +202,7 @@
                 {%- elsif wide -%}
                   <img class="wf-tour__card-im" src="{{ img | image_url: width: 700 }}" width="{{ img.preview_image.width }}" height="{{ img.preview_image.height }}" alt="{{ img.alt | escape }}" loading="lazy">
                 {%- elsif thumb != blank -%}
-                  <img class="wf-tour__card-im" src="{{ thumb | image_url: width: 144 }}" width="72" height="72" alt="" loading="lazy">
+                  <img class="wf-tour__card-im" src="{{ thumb | image_url: width: 216 }}" width="72" height="72" alt="" loading="lazy">
                 {%- endif -%}
               </button>
             </li>

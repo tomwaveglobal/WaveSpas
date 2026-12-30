@@ -13,7 +13,8 @@
   #shopify-section-{{ section.id }} .pdv2-box { display: block; padding: 0; text-align: left; border-radius: var(--rounded-block, 12px); overflow: hidden; background: #fff; box-shadow: inset 0 0 0 1px rgb(23 23 23 / .1); }
   #shopify-section-{{ section.id }} .pdv2-box__photo { position: relative; aspect-ratio: var(--pdv2-box-ar, 1200 / 1334); background: #f4f4f4; overflow: hidden; }
   #shopify-section-{{ section.id }} .pdv2-box__img { display: block; width: 100%; height: 100%; object-fit: contain; margin: 0; }
-  #shopify-section-{{ section.id }} .pdv2-box__photo[data-render] .pdv2-box__img { mix-blend-mode: multiply; box-sizing: border-box; padding-top: 44px; }
+  #shopify-section-{{ section.id }} .pdv2-box__photo[data-render] .pdv2-box__img { mix-blend-mode: multiply; }
+  #shopify-section-{{ section.id }} .pdv2-box__photo[data-tall] .pdv2-box__img { box-sizing: border-box; padding-top: 44px; }
   #shopify-section-{{ section.id }} .pdv2-box__count { position: absolute; left: 16px; top: 16px; padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 600; line-height: 1.2; color: #fff; background: #171717; }
   #shopify-section-{{ section.id }} .pdv2-box__body { padding: clamp(20px, 2vw, 28px); }
   #shopify-section-{{ section.id }} .pdv2-box__h { margin: 0 0 8px; font-family: var(--font-heading-family); font-size: var(--title-xs, 24px); font-weight: var(--font-heading-weight); letter-spacing: -.02em; line-height: 1.15; color: #171717; }
@@ -306,16 +307,13 @@
         which falls back to custom.product_image_2. With no in_the_box value the card hides and the original
         sidebar is used.
         The photo follows the selected variant, first match wins:
-          1. the variant's own custom.box_image_v2
-          2. EnergySave variants: the variant's photo (the exploded render with the thermal cover and mats)
-          3. the product's custom.box_image_v2
-          4. inflatables with no box photo: the variant's photo, so the colour is always right
-          5. the "Box photo" setting, then custom.product_image_2
+          1. the variant's own custom.box_image_v2 (optional override)
+          2. the variant's photo, so the colour and edition are always right
+          3. the product's custom.box_image_v2, the "Box photo" setting, then custom.product_image_2
       {%- endcomment -%}
       {%- liquid
         assign box_items = product.metafields.custom.in_the_box.value
-        assign box_photo_product = product.metafields.custom.box_image_v2.value
-        assign box_photo = box_photo_product
+        assign box_photo = product.metafields.custom.box_image_v2.value
         if box_photo == blank
           assign box_photo = section.settings.box_image
         endif
@@ -342,26 +340,26 @@
         assign box_photos = ''
         assign box_photo_now = box_photo
         assign box_render_now = false
+        assign box_tall_now = false
         for v in product.variants
           assign v_photo = v.metafields.custom.box_image_v2.value
           assign v_render = false
+          assign v_tall = false
+          if v_photo == blank and v.featured_media != blank
+            assign v_photo = v.featured_media
+            assign v_render = true
+            assign v_title = v.title | downcase
+            if v_title contains 'energysave' or v.metafields.custom.in_the_box_extra.value != blank
+              assign v_tall = true
+            endif
+          endif
           if v_photo == blank
             assign v_photo = box_photo
-            assign v_title = v.title | downcase
-            if v.featured_media != blank
-              if v_title contains 'energysave' or v.metafields.custom.in_the_box_extra.value != blank
-                assign v_render = true
-              elsif box_photo_product == blank and product.type contains 'Inflatable'
-                assign v_render = true
-              endif
-            endif
-            if v_render
-              assign v_photo = v.featured_media
-            endif
           endif
           if v.id == box_variant.id
             assign box_photo_now = v_photo
             assign box_render_now = v_render
+            assign box_tall_now = v_tall
           endif
           if v_photo != blank
             assign v_src = v_photo | image_url: width: 800 | json
@@ -374,7 +372,7 @@
             endif
             capture v_photo_json
               echo '"' | append: v.id | append: '":{"s":' | append: v_src | append: ',"l":' | append: v_src_lg
-              echo ',"ar":' | append: v_ratio | append: ',"r":' | append: v_render | append: ',"alt":' | append: v_alt | append: '},'
+              echo ',"ar":' | append: v_ratio | append: ',"r":' | append: v_render | append: ',"t":' | append: v_tall | append: ',"alt":' | append: v_alt | append: '},'
             endcapture
             assign box_photos = box_photos | append: v_photo_json
           endif
@@ -444,7 +442,7 @@
           <sticky-element class="specs__sidebar pdv2-box relative lg:sticky top-0">
             {%- if box_photo != blank -%}
               {%- comment -%} The frame takes the photo's own shape, so a wide cut-away doesn't sit in a tall box of empty space. {%- endcomment -%}
-              <div class="pdv2-box__photo" data-box-photo{% if box_render_now %} data-render{% endif %} style="--pdv2-box-ar: {{ box_photo.preview_image.aspect_ratio | default: box_photo.aspect_ratio | default: 0.9 }};">
+              <div class="pdv2-box__photo" data-box-photo{% if box_render_now %} data-render{% endif %}{% if box_tall_now %} data-tall{% endif %} style="--pdv2-box-ar: {{ box_photo.preview_image.aspect_ratio | default: box_photo.aspect_ratio | default: 0.9 }};">
                 {%- if box_render_now -%}
                   {%- assign box_alt = box_photo.alt | default: box_variant.title | escape -%}
                 {%- else -%}
@@ -524,6 +522,7 @@
                     img.alt = p.alt || '';
                     frame.style.setProperty('--pdv2-box-ar', p.ar);
                     frame.toggleAttribute('data-render', !!p.r);
+                    frame.toggleAttribute('data-tall', !!p.t);
                   };
                   pre.src = p.s;
                 };
