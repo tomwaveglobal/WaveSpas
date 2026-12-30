@@ -36,7 +36,7 @@
           "settings": {
             "title_size": "product-title-md",
             "title_size_mobile": "product-title-md",
-            "title_tag": "h2",
+            "title_tag": "h1",
             "show_price": true,
             "show_rating": true
           }
@@ -49,7 +49,7 @@
         "liquid_wave_rating": {
           "type": "liquid",
           "settings": {
-            "liquid": "{% render 'wave-product-rating', product: product, section_id: section.id, target: 'rich_text_XazzCf' %}"
+            "liquid": "{% render 'wave-product-rating', product: product, section_id: section.id, target: 'rich_text_XazzCf', hide_empty: true %}"
           }
         },
         "liquid_3cEkGz": {
@@ -72,7 +72,7 @@
             "iwidth": "custom",
             "icon_width": 20,
             "text": "{{ product.metafields.custom.description_snippet.value }}",
-            "text_size": "text-base",
+            "text_size": "text-sm",
             "text_color": "#000000",
             "icon_color": "#000000",
             "background_color": "rgba(0,0,0,0)",
@@ -302,7 +302,7 @@
             "title": "Spread the cost",
             "from_text": "From",
             "per_month_short": "/month",
-            "subheading": "",
+            "subheading": "Over 24 months with Payl8r. Or pay in 3.",
             "show_label": "See all payment options",
             "hide_label": "Hide payment options",
             "calc_label": "Pay over",
@@ -445,7 +445,8 @@
         "padding_bottom": 32,
         "divider": false,
         "full_width": true,
-        "rounded": true
+        "rounded": true,
+        "main_photo_fit": "whole"
       }
     },
     "v2_styles": {
