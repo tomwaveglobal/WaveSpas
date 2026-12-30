@@ -13,6 +13,7 @@
   #shopify-section-{{ section.id }} .pdv2-box { display: block; padding: 0; text-align: left; border-radius: var(--rounded-block, 12px); overflow: hidden; background: #fff; box-shadow: inset 0 0 0 1px rgb(23 23 23 / .1); }
   #shopify-section-{{ section.id }} .pdv2-box__photo { position: relative; aspect-ratio: var(--pdv2-box-ar, 1200 / 1334); background: #f4f4f4; overflow: hidden; }
   #shopify-section-{{ section.id }} .pdv2-box__img { display: block; width: 100%; height: 100%; object-fit: contain; margin: 0; }
+  #shopify-section-{{ section.id }} .pdv2-box__photo[data-render] .pdv2-box__img { mix-blend-mode: multiply; }
   #shopify-section-{{ section.id }} .pdv2-box__count { position: absolute; left: 16px; top: 16px; padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 600; line-height: 1.2; color: #fff; background: #171717; }
   #shopify-section-{{ section.id }} .pdv2-box__body { padding: clamp(20px, 2vw, 28px); }
   #shopify-section-{{ section.id }} .pdv2-box__h { margin: 0 0 8px; font-family: var(--font-heading-family); font-size: var(--title-xs, 24px); font-weight: var(--font-heading-weight); letter-spacing: -.02em; line-height: 1.15; color: #171717; }
@@ -304,10 +305,17 @@
         product has one (so the legacy pages' product_image_2 stays untouched), else the "Box photo" setting,
         which falls back to custom.product_image_2. With no in_the_box value the card hides and the original
         sidebar is used.
+        The photo follows the selected variant, first match wins:
+          1. the variant's own custom.box_image_v2
+          2. EnergySave variants: the variant's photo (the exploded render with the thermal cover and mats)
+          3. the product's custom.box_image_v2
+          4. inflatables with no box photo: the variant's photo, so the colour is always right
+          5. the "Box photo" setting, then custom.product_image_2
       {%- endcomment -%}
       {%- liquid
         assign box_items = product.metafields.custom.in_the_box.value
-        assign box_photo = product.metafields.custom.box_image_v2.value
+        assign box_photo_product = product.metafields.custom.box_image_v2.value
+        assign box_photo = box_photo_product
         if box_photo == blank
           assign box_photo = section.settings.box_image
         endif
@@ -331,7 +339,45 @@
         assign box_extra_rows = ''
         assign box_pills = ''
         assign box_pill_now = ''
+        assign box_photos = ''
+        assign box_photo_now = box_photo
+        assign box_render_now = false
         for v in product.variants
+          assign v_photo = v.metafields.custom.box_image_v2.value
+          assign v_render = false
+          if v_photo == blank
+            assign v_photo = box_photo
+            assign v_title = v.title | downcase
+            if v.featured_media != blank
+              if v_title contains 'energysave' or v.metafields.custom.in_the_box_extra.value != blank
+                assign v_render = true
+              elsif box_photo_product == blank and product.type contains 'Inflatable'
+                assign v_render = true
+              endif
+            endif
+            if v_render
+              assign v_photo = v.featured_media
+            endif
+          endif
+          if v.id == box_variant.id
+            assign box_photo_now = v_photo
+            assign box_render_now = v_render
+          endif
+          if v_photo != blank
+            assign v_src = v_photo | image_url: width: 800 | json
+            assign v_src_lg = v_photo | image_url: width: 1200 | json
+            assign v_ratio = v_photo.preview_image.aspect_ratio | default: v_photo.aspect_ratio | default: 0.9
+            if v_render
+              assign v_alt = v_photo.alt | default: v.title | json
+            else
+              assign v_alt = section.settings.box_image_alt | default: v_photo.alt | json
+            endif
+            capture v_photo_json
+              echo '"' | append: v.id | append: '":{"s":' | append: v_src | append: ',"l":' | append: v_src_lg
+              echo ',"ar":' | append: v_ratio | append: ',"r":' | append: v_render | append: ',"alt":' | append: v_alt | append: '},'
+            endcapture
+            assign box_photos = box_photos | append: v_photo_json
+          endif
           assign v_count = box_count
           for x in v.metafields.custom.in_the_box_extra.value
             if x.label.value == blank
@@ -384,6 +430,8 @@
           assign box_pills = box_pills | append: '"' | append: v.id | append: '":' | append: v_pill_json | append: ','
         endfor
         assign box_pills = '{' | append: box_pills | append: '"_":""}'
+        assign box_photos = '{' | append: box_photos | append: '"_":null}'
+        assign box_photo = box_photo_now
         assign box_has_spec = false
         for block in specifications
           if block.settings.icon != blank or block.settings.heading != blank
@@ -396,8 +444,12 @@
           <sticky-element class="specs__sidebar pdv2-box relative lg:sticky top-0">
             {%- if box_photo != blank -%}
               {%- comment -%} The frame takes the photo's own shape, so a wide cut-away doesn't sit in a tall box of empty space. {%- endcomment -%}
-              <div class="pdv2-box__photo" style="--pdv2-box-ar: {{ box_photo.aspect_ratio | default: 0.9 }};">
-                {%- assign box_alt = section.settings.box_image_alt | default: box_photo.alt | escape -%}
+              <div class="pdv2-box__photo" data-box-photo{% if box_render_now %} data-render{% endif %} style="--pdv2-box-ar: {{ box_photo.preview_image.aspect_ratio | default: box_photo.aspect_ratio | default: 0.9 }};">
+                {%- if box_render_now -%}
+                  {%- assign box_alt = box_photo.alt | default: box_variant.title | escape -%}
+                {%- else -%}
+                  {%- assign box_alt = section.settings.box_image_alt | default: box_photo.alt | escape -%}
+                {%- endif -%}
                 {{- box_photo | image_url: width: 1200 | image_tag: loading: 'lazy', widths: '400, 600, 800, 1200', sizes: '(min-width: 990px) 400px, 100vw', alt: box_alt, class: 'pdv2-box__img' -}}
                 {%- comment -%} Pill: "Comes in 4 boxes" from the selected variant's (else the product's) custom.shipping_boxes, else the item count. {%- endcomment -%}
                 <span class="pdv2-box__count" data-box-pill{% if box_pill_now == blank %} hidden{% endif %}>{{ box_pill_now | escape }}</span>
@@ -448,18 +500,40 @@
               </ul>
             </div>
             <script type="application/json" data-box-pills>{{ box_pills }}</script>
+            <script type="application/json" data-box-photos>{{ box_photos }}</script>
             <script>
               (function () {
                 var root = document.currentScript.closest('.pdv2-box');
                 if (!root) return;
                 var pills = {};
                 try { pills = JSON.parse(root.querySelector('[data-box-pills]').textContent); } catch (e) {}
+                var photos = {};
+                try { photos = JSON.parse(root.querySelector('[data-box-photos]').textContent); } catch (e) {}
+                var frame = root.querySelector('[data-box-photo]');
+                var img = frame && frame.querySelector('.pdv2-box__img');
+                var wanted = '';
+                /* load the new photo first, then swap, so the card never flashes empty */
+                var showPhoto = function (p) {
+                  if (!img || !p || !p.s || p.s === wanted) return;
+                  wanted = p.s;
+                  var pre = new Image();
+                  pre.onload = function () {
+                    if (wanted !== p.s) return;
+                    img.srcset = p.s + ' 800w, ' + p.l + ' 1200w';
+                    img.src = p.s;
+                    img.alt = p.alt || '';
+                    frame.style.setProperty('--pdv2-box-ar', p.ar);
+                    frame.toggleAttribute('data-render', !!p.r);
+                  };
+                  pre.src = p.s;
+                };
                 document.addEventListener('variant:change', function (e) {
                   var v = e.detail && e.detail.variant;
                   if (!v || !v.id) return;
                   var id = String(v.id);
                   var pill = root.querySelector('[data-box-pill]');
                   if (pill && id in pills) { pill.textContent = pills[id]; pill.hidden = !pills[id]; }
+                  showPhoto(photos[id]);
                   root.querySelectorAll('[data-box-variants]').forEach(function (li) {
                     li.hidden = (',' + li.getAttribute('data-box-variants')).indexOf(',' + id + ',') === -1;
                   });
