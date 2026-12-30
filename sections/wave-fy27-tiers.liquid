@@ -1,9 +1,12 @@
 {{ 'wave-fy27.css' | asset_url | stylesheet_tag }}
 <script src="{{ 'wave-fy27.js' | asset_url }}" defer></script>
 {%- liquid
-  assign tier = 'lush'
+  # Original spas have no range tag, so no card is marked "You're viewing" on their pages.
+  assign tier = ''
   if product.tags contains 'Lite'
     assign tier = 'lite'
+  elsif product.tags contains 'Lush'
+    assign tier = 'lush'
   elsif product.tags contains 'Luxe'
     assign tier = 'luxe'
   endif
@@ -26,7 +29,7 @@
       {%- for block in section.blocks -%}
         {%- liquid
           assign is_current = false
-          if block.settings.tier == tier
+          if tier != '' and block.settings.tier == tier
             assign is_current = true
           endif
           assign col = collections[block.settings.collection_handle]

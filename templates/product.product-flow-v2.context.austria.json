@@ -1,0 +1,43 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "parent": "product.product-flow-v2.json",
+  "context": {
+    "market": "austria"
+  },
+  "sections": {
+    "help-drawer": {
+      "blocks": {
+        "content-1": {
+          "settings": {
+            "text": "<p>Delivery is free on orders over €50 and tracked by DPD, usually in 2–3 working days. Orders under €50 have a €4.99 delivery fee.</p>"
+          }
+        }
+      }
+    },
+    "wave_fy27_questions_zCr8mk": {
+      "settings": {
+        "contact_text": "Still deciding? Our team is here to help."
+      },
+      "blocks": {
+        "question_BgT9WH": {
+          "settings": {
+            "answer": "<p>Delivery is free on orders over €50 and tracked by DPD, usually in 2–3 working days. Orders under €50 have a €4.99 delivery fee.</p>"
+          }
+        },
+        "question_3kKPwb": {
+          "settings": {
+            "answer": "<p>Rules vary by country and area. Check with your local authority before you set up, especially if you live in a listed building or a flat, or if the spa will sit on raised decking.</p>"
+          }
+        }
+      }
+    }
+  }
+}
