@@ -5,6 +5,13 @@
   if section.settings.collection_faqs and collection != blank and collection.metafields.custom.faq_question_1 != blank
     assign use_collection_faqs = true
   endif
+  comment
+    A product with six questions of its own (custom.faq_question_1-6) shows those instead of the shared blocks
+  endcomment
+  assign use_product_faqs = false
+  if product != blank and product.metafields.custom.faq_question_6 != blank and product.metafields.custom.faq_answer_6 != blank
+    assign use_product_faqs = true
+  endif
   assign range_name = collection.title | split: ' ' | first
   assign lede = section.settings.lede | replace: '[collection]', range_name
 -%}
@@ -48,7 +55,22 @@
             </details>
           {%- endfor -%}
         {%- endif -%}
+        {%- if use_product_faqs -%}
+          {%- for i in (1..6) -%}
+            {%- assign q_key = 'faq_question_' | append: i -%}
+            {%- assign a_key = 'faq_answer_' | append: i -%}
+            {%- assign q = product.metafields.custom[q_key].value -%}
+            {%- assign a = product.metafields.custom[a_key] -%}
+            {%- if q == blank or a == blank -%}{%- continue -%}{%- endif -%}
+            {%- assign shown = shown | plus: 1 -%}
+            <details{% if shown == 1 and section.settings.open_first %} open{% endif %}>
+              <summary><span class="wf-h3">{{ q }}</span><i aria-hidden="true"></i></summary>
+              <div class="wf-qa__a">{{ a | metafield_tag }}</div>
+            </details>
+          {%- endfor -%}
+        {%- endif -%}
         {%- for block in section.blocks -%}
+          {%- if use_product_faqs -%}{%- break -%}{%- endif -%}
           {%- if block.settings.only_tag != blank and product.tags contains block.settings.only_tag -%}{%- elsif block.settings.only_tag != blank -%}{%- continue -%}{%- endif -%}
           {%- if use_collection_faqs and block.settings.hide_with_collection_faqs -%}{%- continue -%}{%- endif -%}
           {%- assign shown = shown | plus: 1 -%}
@@ -81,7 +103,22 @@
         },
       {%- endfor -%}
     {%- endif -%}
+    {%- if use_product_faqs -%}
+      {%- for i in (1..6) -%}
+        {%- assign q_key = 'faq_question_' | append: i -%}
+        {%- assign a_key = 'faq_answer_' | append: i -%}
+        {%- assign q = product.metafields.custom[q_key].value -%}
+        {%- assign a = product.metafields.custom[a_key] -%}
+        {%- if q == blank or a == blank -%}{%- continue -%}{%- endif -%}
+        {
+          "@type": "Question",
+          "name": {{ q | strip_html | json }},
+          "acceptedAnswer": { "@type": "Answer", "text": {{ a | metafield_tag | strip_html | strip | json }} }
+        },
+      {%- endfor -%}
+    {%- endif -%}
     {%- for block in section.blocks -%}
+      {%- if use_product_faqs -%}{%- break -%}{%- endif -%}
       {%- if block.settings.only_tag != blank and product.tags contains block.settings.only_tag -%}{%- elsif block.settings.only_tag != blank -%}{%- continue -%}{%- endif -%}
       {%- if use_collection_faqs and block.settings.hide_with_collection_faqs -%}{%- continue -%}{%- endif -%}
       {%- if block.settings.question == blank or block.settings.answer == blank -%}{%- continue -%}{%- endif -%}

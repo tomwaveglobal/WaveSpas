@@ -18,7 +18,8 @@
       "blocks": {
         "variant_picker_v3_BichLL": {
           "settings": {
-            "step1_label": "Color"
+            "step1_label": "Color",
+            "addon_sku_match_map": "GAR4: GAR4EPSCVRWW\nGAR6: GAR6EPSCVRWW\nTAH4: TAH4EPSCVRWW\nTAH6: TAH6EPSCVRWW\nCOM6: COM6EPSCVRWW\nAEG6: AEG6TCVBLKWW\nATL4: ATL4TCVBLKWW\nATL6: ATL6TCVBLKWW\nPAC4: PAC4TCVBLKWW\nPAC6: PAC6TCVBLKWW\nLSGAR4: GAR4EPSCVRWW\nLSGAR6: GAR6EPSCVRWW\nLXGAR4: GAR4EPSCVRWW\nLXGAR6: GAR6EPSCVRWW\nLSCOM6: COM6EPSCVRWW"
           }
         }
       }
@@ -65,6 +66,35 @@
             "answer": "<p>Yes, all year round. Keep the cover on between soaks. Models with frost protection switch it on by themselves below 41°F (5°C).</p>"
           }
         }
+      }
+    },
+    "wave_fy27_tiers_GqR9DN": {
+      "settings": {},
+      "blocks": {
+        "tier_nTU6A7": {
+          "settings": {
+            "features": "Molded Air Foam seats\nWaveSmart™ Wi-Fi\nRising VertaAir™ bubbles on foam & frame\nWaveFlow™ dual filtration"
+          }
+        }
+      }
+    },
+    "app": {
+      "settings": {},
+      "blocks": {
+        "feature_2": {
+          "settings": {
+            "text": "Heats on off-peak electricity."
+          }
+        }
+      }
+    },
+    "running_costs_c4": {
+      "settings": {
+        "a_chip_sub": "[eco] on off-peak power, not [std]",
+        "a_rb_line": "free in the Wave Spa app: tell it when you want to get in and it heats overnight on off-peak electricity, so it's warm on time.",
+        "rb_body": "Pick when you want to get in; it heats on off-peak electricity.",
+        "note": "Based on [litres] at [rate] per kWh. Ready by compares one warm-up from fill at the standard rate with the off-peak rate.",
+        "fine_print": "Ready by: a [litres] fill from the tap at [t10], heated to [t40] over 4 nights on a [rate]/kWh rate plan with an off-peak rate of [offpeak] from [window]. Your saving depends on your rate plan, the weather and using the cover."
       }
     }
   }
