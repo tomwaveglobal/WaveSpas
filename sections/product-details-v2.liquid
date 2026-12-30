@@ -19,6 +19,7 @@
   #shopify-section-{{ section.id }} .pdv2-box__list { margin: 0; padding: 0; list-style: none; }
   #shopify-section-{{ section.id }} .pdv2-box__list li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 14px; align-items: center; padding: 12px 0; border-top: 1px solid rgb(23 23 23 / .1); }
   #shopify-section-{{ section.id }} .pdv2-box__list li:first-child { border-top: 0; }
+  #shopify-section-{{ section.id }} .pdv2-box__list li[hidden], #shopify-section-{{ section.id }} .pdv2-box__count[hidden] { display: none; }
   #shopify-section-{{ section.id }} .pdv2-box__tile { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; background: #fafafa; box-shadow: inset 0 0 0 1px rgb(23 23 23 / .1); }
   #shopify-section-{{ section.id }} .pdv2-box__tile img { width: 26px; height: 26px; object-fit: contain; margin: 0; }
   #shopify-section-{{ section.id }} .pdv2-box__name { font-size: var(--text-base, 16px); font-weight: 500; line-height: 1.3; color: #171717; }
@@ -316,6 +317,70 @@
             assign box_count = box_count | plus: 1
           endif
         endfor
+        comment
+          Per-variant additions (e.g. the EnergySave Bundle): a variant can list extra in_the_box rows in
+          custom.in_the_box_extra and its own carton count in custom.shipping_boxes (falls back to the
+          product's). Extra rows show only while their variant is selected; the pill text for every variant
+          is pre-rendered into box_pills so the variant:change listener below can swap it without a fetch.
+        endcomment
+        assign box_variant = product.selected_or_first_available_variant
+        assign box_extra_seen = ','
+        assign box_extra_rows = ''
+        assign box_pills = ''
+        assign box_pill_now = ''
+        for v in product.variants
+          assign v_count = box_count
+          for x in v.metafields.custom.in_the_box_extra.value
+            if x.label.value == blank
+              continue
+            endif
+            assign v_count = v_count | plus: 1
+            assign x_key = ',' | append: x.system.handle | append: ','
+            unless box_extra_seen contains x_key
+              assign box_extra_seen = box_extra_seen | append: x.system.handle | append: ','
+              assign x_variants = ''
+              assign x_now = false
+              for w in product.variants
+                for y in w.metafields.custom.in_the_box_extra.value
+                  if y.system.handle == x.system.handle
+                    assign x_variants = x_variants | append: w.id | append: ','
+                    if w.id == box_variant.id
+                      assign x_now = true
+                    endif
+                  endif
+                endfor
+              endfor
+              capture x_row
+                echo '<li data-box-variants="' | append: x_variants | append: '"'
+                unless x_now
+                  echo ' hidden'
+                endunless
+                echo '><span class="pdv2-box__tile">'
+                if x.icon.value != blank
+                  echo x.icon.value | image_url: width: 96 | image_tag: loading: 'lazy', alt: '', width: 26, height: 26
+                endif
+                assign x_label = x.label.value | escape
+                echo '</span><span class="pdv2-box__name">' | append: x_label | append: '</span>'
+                echo '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></li>'
+              endcapture
+              assign box_extra_rows = box_extra_rows | append: x_row
+            endunless
+          endfor
+          assign v_boxes = v.metafields.custom.shipping_boxes.value | default: product.metafields.custom.shipping_boxes.value
+          if v_boxes != blank and section.settings.box_ship_label != blank
+            assign v_pill = section.settings.box_ship_label | replace: '[boxes]', v_boxes
+          elsif section.settings.box_count_label != blank
+            assign v_pill = section.settings.box_count_label | replace: '[count]', v_count
+          else
+            assign v_pill = ''
+          endif
+          if v.id == box_variant.id
+            assign box_pill_now = v_pill
+          endif
+          assign v_pill_json = v_pill | json
+          assign box_pills = box_pills | append: '"' | append: v.id | append: '":' | append: v_pill_json | append: ','
+        endfor
+        assign box_pills = '{' | append: box_pills | append: '"_":""}'
         assign box_has_spec = false
         for block in specifications
           if block.settings.icon != blank or block.settings.heading != blank
@@ -331,13 +396,8 @@
               <div class="pdv2-box__photo" style="--pdv2-box-ar: {{ box_photo.aspect_ratio | default: 0.9 }};">
                 {%- assign box_alt = section.settings.box_image_alt | default: box_photo.alt | escape -%}
                 {{- box_photo | image_url: width: 1200 | image_tag: loading: 'lazy', widths: '400, 600, 800, 1200', sizes: '(min-width: 990px) 400px, 100vw', alt: box_alt, class: 'pdv2-box__img' -}}
-                {%- comment -%} Pill: "Arrives in 4 boxes" when the product has custom.shipping_boxes, else the item count. {%- endcomment -%}
-                {%- assign ship_boxes = product.metafields.custom.shipping_boxes.value -%}
-                {%- if ship_boxes != blank and section.settings.box_ship_label != blank -%}
-                  <span class="pdv2-box__count">{{ section.settings.box_ship_label | replace: '[boxes]', ship_boxes | escape }}</span>
-                {%- elsif section.settings.box_count_label != blank -%}
-                  <span class="pdv2-box__count">{{ section.settings.box_count_label | replace: '[count]', box_count }}</span>
-                {%- endif -%}
+                {%- comment -%} Pill: "Comes in 4 boxes" from the selected variant's (else the product's) custom.shipping_boxes, else the item count. {%- endcomment -%}
+                <span class="pdv2-box__count" data-box-pill{% if box_pill_now == blank %} hidden{% endif %}>{{ box_pill_now | escape }}</span>
               </div>
             {%- endif -%}
             <div class="pdv2-box__body">
@@ -358,8 +418,28 @@
                     </li>
                   {%- endif -%}
                 {%- endfor -%}
+                {{- box_extra_rows -}}
               </ul>
             </div>
+            <script type="application/json" data-box-pills>{{ box_pills }}</script>
+            <script>
+              (function () {
+                var root = document.currentScript.closest('.pdv2-box');
+                if (!root) return;
+                var pills = {};
+                try { pills = JSON.parse(root.querySelector('[data-box-pills]').textContent); } catch (e) {}
+                document.addEventListener('variant:change', function (e) {
+                  var v = e.detail && e.detail.variant;
+                  if (!v || !v.id) return;
+                  var id = String(v.id);
+                  var pill = root.querySelector('[data-box-pill]');
+                  if (pill && id in pills) { pill.textContent = pills[id]; pill.hidden = !pills[id]; }
+                  root.querySelectorAll('[data-box-variants]').forEach(function (li) {
+                    li.hidden = (',' + li.getAttribute('data-box-variants')).indexOf(',' + id + ',') === -1;
+                  });
+                });
+              })();
+            </script>
           </sticky-element>
         </div>
       {%- elsif box_has_spec -%}
