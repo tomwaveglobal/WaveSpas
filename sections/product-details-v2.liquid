@@ -21,6 +21,11 @@
   #shopify-section-{{ section.id }} .pdv2-box__list { margin: 0; padding: 0; list-style: none; }
   #shopify-section-{{ section.id }} .pdv2-box__list li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 14px; align-items: center; padding: 12px 0; border-top: 1px solid rgb(23 23 23 / .1); }
   #shopify-section-{{ section.id }} .pdv2-box__list li:first-child { border-top: 0; }
+  #shopify-section-{{ section.id }} .pdv2-box__list > .pdv2-box__group { display: block; margin: 4px 0 12px; padding: 14px 14px 4px; border: 0; border-radius: 12px; background: #f4f4f4; }
+  #shopify-section-{{ section.id }} .pdv2-box__group:not([hidden]) + li { border-top: 0; }
+  #shopify-section-{{ section.id }} .pdv2-box__group-h { margin: 0 0 2px; font-size: 14px; font-weight: 600; line-height: 1.3; color: #171717; }
+  #shopify-section-{{ section.id }} .pdv2-box__group-list { margin: 0; padding: 0; list-style: none; }
+  #shopify-section-{{ section.id }} .pdv2-box__group .pdv2-box__tile { background: #fff; }
   #shopify-section-{{ section.id }} .pdv2-box__list li[hidden], #shopify-section-{{ section.id }} .pdv2-box__count[hidden] { display: none; }
   #shopify-section-{{ section.id }} .pdv2-box__tile { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; background: #fafafa; box-shadow: inset 0 0 0 1px rgb(23 23 23 / .1); }
   #shopify-section-{{ section.id }} .pdv2-box__tile img { width: 26px; height: 26px; object-fit: contain; margin: 0; }
@@ -331,10 +336,15 @@
           custom.in_the_box_extra and its own carton count in custom.shipping_boxes (falls back to the
           product's). Extra rows show only while their variant is selected; the pill text for every variant
           is pre-rendered into box_pills so the variant:change listener below can swap it without a fetch.
+          Extras whose handle contains "energysave" sit together in their own panel (box_group_rows), headed
+          by the "EnergySave group heading" setting; blank that setting to list them as plain rows.
         endcomment
         assign box_variant = product.selected_or_first_available_variant
         assign box_extra_seen = ','
         assign box_extra_rows = ''
+        assign box_group_rows = ''
+        assign box_group_variants = ','
+        assign box_group_now = false
         assign box_pills = ''
         assign box_pill_now = ''
         assign box_photos = ''
@@ -383,6 +393,17 @@
             endif
             assign v_count = v_count | plus: 1
             assign x_key = ',' | append: x.system.handle | append: ','
+            assign x_grouped = false
+            if section.settings.box_group_label != blank and x.system.handle contains 'energysave'
+              assign x_grouped = true
+              assign v_key = ',' | append: v.id | append: ','
+              unless box_group_variants contains v_key
+                assign box_group_variants = box_group_variants | append: v.id | append: ','
+              endunless
+              if v.id == box_variant.id
+                assign box_group_now = true
+              endif
+            endif
             unless box_extra_seen contains x_key
               assign box_extra_seen = box_extra_seen | append: x.system.handle | append: ','
               assign x_variants = ''
@@ -410,7 +431,11 @@
                 echo '</span><span class="pdv2-box__name">' | append: x_label | append: '</span>'
                 echo '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></li>'
               endcapture
-              assign box_extra_rows = box_extra_rows | append: x_row
+              if x_grouped
+                assign box_group_rows = box_group_rows | append: x_row
+              else
+                assign box_extra_rows = box_extra_rows | append: x_row
+              endif
             endunless
           endfor
           assign v_boxes = v.metafields.custom.shipping_boxes.value | default: product.metafields.custom.shipping_boxes.value
@@ -473,6 +498,14 @@
                   {%- endif -%}
                 {%- endfor -%}
                 {{- box_extra_rows -}}
+                {%- if box_group_rows != blank -%}
+                  <li class="pdv2-box__group" data-box-variants="{{ box_group_variants | remove_first: ',' }}"{% unless box_group_now %} hidden{% endunless %}>
+                    <p class="pdv2-box__group-h" id="pdv2-box-group-{{ section.id }}">{{ section.settings.box_group_label | escape }}</p>
+                    <ul class="pdv2-box__group-list" role="list" aria-labelledby="pdv2-box-group-{{ section.id }}">
+                      {{- box_group_rows -}}
+                    </ul>
+                  </li>
+                {%- endif -%}
                 {%- comment -%}
                   The instruction manual (an in_the_box entry whose handle starts "manual-") is always the last row,
                   below any EnergySave extras. With a "link" it opens the PDF; without one it is a plain row.
@@ -654,6 +687,13 @@
       "label": "Shipping boxes label",
       "info": "Shown instead of the item count when the product has a custom.shipping_boxes value (e.g. \"4 boxes\"). [boxes] becomes that value. Leave blank to always show the item count.",
       "default": "Comes in [boxes]"
+    },
+    {
+      "type": "text",
+      "id": "box_group_label",
+      "label": "EnergySave group heading",
+      "info": "Heading above the EnergySave extras, shown when an EnergySave option is selected. Leave blank to list them as plain rows.",
+      "default": "EnergySave™ bundle adds"
     },
     {
       "type": "text",
