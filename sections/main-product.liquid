@@ -187,10 +187,23 @@
   </script>
 {%- endif -%}
 
-{%- if section.settings.main_photo_fit == 'whole' -%}
+{%- if section.settings.main_photo_fit == 'whole' or section.settings.main_photo_fit == 'whole_wide' -%}
   {%- comment -%} Tall sticky photo (scroll layout, desktop): show the whole product instead of cropping its sides. Live water follows object-fit. {%- endcomment -%}
   <style>
     #shopify-section-{{ section.id }} .product__preview .product__media > img { object-fit: contain; }
+  </style>
+{%- endif -%}
+{%- if section.settings.main_photo_fit == 'whole_wide' -%}
+  {%- comment -%}
+    Short windows: the tile is wider than it is tall, so a square photo would shrink. Fill the width instead and trim the
+    blank space above and below. Only photos marked data-photo-fills-width (not EnergySave: its cover and mats reach the
+    photo's edges), and only up to 8:5, so the spa itself is never trimmed. Taller tiles are unchanged.
+  {%- endcomment -%}
+  <style>
+    #shopify-section-{{ section.id }} .product__preview .product__media:has([data-photo-fills-width]) { container-type: size; }
+    @container (min-aspect-ratio: 1/1) and (max-aspect-ratio: 8/5) {
+      #shopify-section-{{ section.id }} .product__preview .product__media:has([data-photo-fills-width]) > img { object-fit: cover; }
+    }
   </style>
 {%- endif -%}
 
@@ -208,6 +221,13 @@
             {%- render 'product-badges', product: product, use_variant: true, show_save_amount: true, save_type: 'percentage', class: 'badges--pdp z-2 absolute top-0 left-0 grid gap-3 p-4' -%}
             {%- if template.suffix == 'product-flow-new' or template.suffix == 'product-flow-v2' -%}
               {%- render 'wave-collection-colour', product: product, part: 'label' -%}
+            {%- endif -%}
+            {%- if section.settings.main_photo_fit == 'whole_wide' -%}
+              {%- assign photo_variant = product.selected_or_first_available_variant -%}
+              {%- assign photo_variant_title = photo_variant.title | downcase -%}
+              {%- unless photo_variant_title contains 'energysave' or photo_variant.metafields.custom.in_the_box_extra.value != blank -%}
+                <span data-photo-fills-width hidden></span>
+              {%- endunless -%}
             {%- endif -%}
           {%- endcapture -%}
           {%- render 'product-media-gallery',
@@ -1474,7 +1494,8 @@
       "label": "Main photo on desktop",
       "options": [
         { "value": "fill", "label": "Fill the tile (sides may crop)" },
-        { "value": "whole", "label": "Show the whole photo" }
+        { "value": "whole", "label": "Show the whole photo" },
+        { "value": "whole_wide", "label": "Whole photo, full width in short windows" }
       ],
       "default": "fill",
       "info": "The tall photo beside the gallery. 'Show the whole photo' fits it to the tile's width, so the product is never cut off."
