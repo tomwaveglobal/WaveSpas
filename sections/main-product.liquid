@@ -193,6 +193,41 @@
     #shopify-section-{{ section.id }} .product__preview .product__media > img { object-fit: contain; }
   </style>
 {%- endif -%}
+{%- if section.settings.gallery_layout == 'scroll' and section.settings.gallery_own_scroll -%}
+  {%- comment -%}
+    Desktop: the smaller photos scroll inside their own column, as tall as the main photo. With the pointer anywhere else
+    the page scrolls on past the product details, instead of every photo having to go by first. At the end of the photos
+    the page carries on scrolling as normal.
+  {%- endcomment -%}
+  <style>
+    @media screen and (min-width: 1280px) {
+      #shopify-section-{{ section.id }} { --photo-column: calc(var(--screen-height) - var(--header-height) - var(--topbar-height) - var(--sp-5)); }
+      #shopify-section-{{ section.id }} .product__gallery:not(.with-only1) { align-items: start; }
+      #shopify-section-{{ section.id }} .product__gallery:not(.with-only1) .product__preview.product__preview { height: var(--photo-column) !important; }
+      #shopify-section-{{ section.id }} .product__gallery:not(.with-only1) > .product__media-container {
+        height: var(--photo-column);
+        overflow-x: hidden;
+        overflow-y: auto;
+        scrollbar-width: none;
+        border-radius: var(--rounded-block, 1.25rem);
+      }
+      #shopify-section-{{ section.id }} .product__gallery:not(.with-only1) > .product__media-container::-webkit-scrollbar { display: none; }
+      #shopify-section-{{ section.id }} .product__gallery:not(.with-only1) > .product__media-container > * { flex: none; }
+      #shopify-section-{{ section.id }} .product__gallery:not(.with-only1) > .product__media-container :is(div:has(> slider-element), slider-element) { height: auto; }
+      /* Soft fade at the bottom while there are more photos to see; gone at the last one. No fade in older browsers. */
+      @supports (animation-timeline: scroll()) {
+        #shopify-section-{{ section.id }} .product__gallery:not(.with-only1) > .product__media-container {
+          animation: wave-more-photos linear both;
+          animation-timeline: scroll(self);
+        }
+      }
+    }
+    @keyframes wave-more-photos {
+      from, 85% { mask: linear-gradient(#000 calc(100% - 72px), transparent) top / 100% 100% no-repeat; }
+      to { mask: linear-gradient(#000 calc(100% - 72px), transparent) top / 100% calc(100% + 72px) no-repeat; }
+    }
+  </style>
+{%- endif -%}
 {%- if section.settings.main_photo_fit == 'whole_wide' -%}
   {%- comment -%}
     Short windows: the tile is wider than it is tall, so a square photo would shrink. Fill the width instead and trim the
@@ -1486,6 +1521,14 @@
       ],
       "default": "thumbnail",
       "label": "t:sections.main-product.settings.gallery_layout.label"
+    },
+    {
+      "visible_if": "{{ section.settings.gallery_layout == 'scroll' }}",
+      "type": "checkbox",
+      "id": "gallery_own_scroll",
+      "label": "Photos scroll in their own column",
+      "default": false,
+      "info": "Desktop only. The page scrolls past the photos unless the mouse is over them."
     },
     {
       "visible_if": "{{ section.settings.gallery_layout == 'scroll' }}",
