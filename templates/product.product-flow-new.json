@@ -427,6 +427,7 @@
         "media_size": 66,
         "gallery_layout": "scroll",
         "main_photo_fit": "whole_wide",
+        "gallery_own_scroll": true,
         "thumbnail_position": "below",
         "image_ratio": "square",
         "image_zoom": "lightbox",
